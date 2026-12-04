@@ -1,0 +1,88 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1909.02855",
+ "qid": "34e9e54fa79e89ecacac35f97b33ef3ca3a00f85",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are the three SOTA models evaluated?",
+ "prompt": "Passages:\n[Passage 1 | Morphological Dictionaries ::: Existing Dictionaries]\nFrequent word forms can often be found in human-curated dictionaries. Thus, the practical purpose of training a BLI model should be to create translations of new and less common forms, not present in the existing resources. In spite of this, most ground truth lexica used for BLI evaluation contain mainly frequent word forms. Many available resources are restricted to the top 200k most frequent words; this applies to the English–Italian dictionary of BIBREF8, the English–German and English–Finnish dictionaries of BIBREF4, and BIBREF9's English–Spanish resource. The dictionaries of BIBREF10 contain only the top most frequent 10k words for each language. BIBREF11 extracted their Spanish–English and Italian–English lexica from Open Multilingual WordNet BIBREF12, a resource which only yields\n\n[Passage 2 | Morphological Dictionaries ::: Comparison with MUSE ::: Word Frequency]\nThe first and most prominent difference lies in the skew towards frequent word forms in MUSE evaluation. While our test dictionaries contain a representative sample of forms in lower frequency bins, the majority of forms present in MUSE are ranked in the top 10k in their respective language vocabularies. This is clearly presented in Figure FIGREF2 for the French–Spanish resource and also holds for the remaining 11 dictionaries.\n\n[Passage 3 | Morphological Dictionaries ::: Comparison with MUSE ::: Morphological Diversity]\nAnother difference lies in the morphological diversity of both dictionaries. The average proportion of paradigm covered for lemmata present in MUSE test dictionaries is 53% for nouns, 37% for adjectives and only 3% for verbs. We generally observe that for most lemmata the dictionaries contain only one inflection. In contrast, for our test dictionaries we get 97% coverage for nouns, 98% for adjectives and 67% for verbs. Note that we do not get 100% coverage as we are limited by the compatibility of source language and target language UniMorph resources.\n\n[Passage 4 | Morphological Dictionaries ::: Comparison with MUSE ::: Train–test Paradigm Leakage]\nFinally, we carefully analyze the magnitude of the train–test paradigm leakage. We found that, on average 20% (299 out of 1500) of source words in MUSE test dictionaries share their lemma with a word in the corresponding train dictionary. E.g. the French–Spanish test set includes the form perdent—a third-person plural present indicative of perdre (to lose) which is present in the train set. Note that the splits we provide for our dictionaries do not suffer from any leakage as we ensure that each dictionary contains the full paradigm of every lemma.\n\n[Passage 5 | Bilingual Lexicon Induction]\nAs we observed the same general trends across all models, in the body of the paper we only report the results for the best performing model of BIBREF5. We present the complete set of results in the supplementary material.\n\n[Passage 6 | Morphological Generalization]\nWe propose a novel quadripartite analysis of the BLI models, in which we independently control for four different variables: (i) word form frequency, (ii) morphology, (iii) lexeme frequency and (iv) lexeme. We provide detailed descriptions for each of those conditions in the following sections. For each condition, we analyzed all 40 language pairs for each of our selected models—a total of 480 experiments. In the body of the paper we only present a small representative subset of our results.\n\n[Passage 7 | Morphological Generalization ::: Controlling for Morphology]\nFrom the results of the previous section, it is not clear whether the models perform badly on inflections of generally infrequent lemmata or whether they fail on infrequent morphosyntactic categories, independently of the lexeme frequency. Indeed, the frequency of different morphosyntactic categories is far from uniform. To shed more light on the underlying cause of the performance drop in sec:freqcontrol, we first analyze the differences in the models' performance as they translate forms belonging to different categories and, next, look at the distribution of these categories across the frequency bins.\n\nIn Table TABREF26 we present our findings for a representative sample of morphosyntactic categories for one Slavic and one Romance language pair (we present the results for all models and all language pairs in the supplementary material). It illustrates the great variability across different paradigm slots—both in terms of their frequency and the difficulty of their translation.\n\nAs expected, the performance is best for the slots belonging to the highest frequency bins and forms residing in the rarer slots prove to be more challenging. For example, for French–Spanish the performance on , and is notably lower than that for the remaining categories. For both language pairs, the accuracy for the second-person plural present imperative () is particularly low: 1.5% accuracy for French–Spanish and 11.1% for Polish–Czech in the in-vocabulary setting. Note that it is unsurprising for an imperative form, expressing an order or command, to be infrequent in the Wikipedia corpora (the resource our monolingual embeddings were trained on). The complex distribution of the French across the frequency bins is likely due to syncretism—the paradigm slot shares a form with 2nd person present plural slot, . \n\n[Passage 8 | Morphological Generalization ::: Controlling for Lexeme]\nWe are, in principle, interested in the ability of the models to generalize morphologically. In the preceding sections we focused on the standard BLI evaluation, which given our objective is somewhat unfair to the models—they are additionally punished for not capturing lexical semantics. To gain more direct insight into the models' generalization abilities we develop a novel experiment in which the lexeme is controlled for. At test time, the BLI model is given a set of candidate translations, all of which belong to the same paradigm, and is asked to select the most suitable form. Note that the model only requires morphological knowledge to successfully complete the task—no lexical semantics is required. When mapping between closely related languages this task is particularly straightforward, and especially so in the case of fastText where a single $n$-gram, e.g. the suffix -ing in English as in the noun running, can be highly indicative of the inflectional morphology of the word.\n\nWe present results on 8 representative language pairs in Table TABREF35 (column Lexeme). We report the accuracy on the in-vocabulary pairs as well as all the pairs in the dictionary, including OOVs. As expected, compared to standard BLI this task is much easier for the models—the performance is generally high. For Slavic languages numbers remain high even in the open-vocabulary setup, which suggests that the models can generalize morphologically. On the other hand, for Romance languages we observe a visible drop in performance. We hypothesize that this difference is due to the large quantities of verbs in Romance dictionaries; in both Slavic and Romance languages verbs have substantial paradigms, often of more than 60 forms, which makes identifying the correct form more difficult. In contrast, most words in our Slavic dictionaries are nouns and adjectives with much smaller paradigms.\n\n\n\nQuestion: What are the three SOTA models evaluated?\nAnswer:",
+ "references": [
+  "BIBREF3, BIBREF4, BIBREF5 ",
+  "BIBREF3, BIBREF4, BIBREF5"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1909.02855:7:363",
+  "agentic:1909.02855:9:0",
+  "agentic:1909.02855:6:0",
+  "agentic:1909.02855:5:0",
+  "agentic:1909.02855:13:0",
+  "agentic:1909.02855:11:0",
+  "agentic:1909.02855:4:0",
+  "agentic:1909.02855:1:0",
+  "agentic:1909.02855:8:0",
+  "agentic:1909.02855:2:371",
+  "agentic:1909.02855:2:0",
+  "agentic:1909.02855:13:379",
+  "agentic:1909.02855:10:0",
+  "agentic:1909.02855:12:0",
+  "agentic:1909.02855:14:0",
+  "agentic:1909.02855:16:0",
+  "agentic:1909.02855:11:378",
+  "agentic:1909.02855:3:0",
+  "agentic:1909.02855:7:0",
+  "agentic:1909.02855:0:356",
+  "agentic:1909.02855:0:0",
+  "agentic:1909.02855:15:0",
+  "agentic:1909.02855:10:365"
+ ],
+ "packed": [
+  {
+   "start": 3475,
+   "end": 4272,
+   "chunk_id": "agentic:1909.02855:1:0"
+  },
+  {
+   "start": 8121,
+   "end": 8552,
+   "chunk_id": "agentic:1909.02855:4:0"
+  },
+  {
+   "start": 8554,
+   "end": 9112,
+   "chunk_id": "agentic:1909.02855:5:0"
+  },
+  {
+   "start": 9114,
+   "end": 9668,
+   "chunk_id": "agentic:1909.02855:6:0"
+  },
+  {
+   "start": 11210,
+   "end": 11431,
+   "chunk_id": "agentic:1909.02855:7:363"
+  },
+  {
+   "start": 12311,
+   "end": 12807,
+   "chunk_id": "agentic:1909.02855:9:0"
+  },
+  {
+   "start": 14829,
+   "end": 16647,
+   "chunk_id": "agentic:1909.02855:11:0"
+  },
+  {
+   "start": 17988,
+   "end": 19882,
+   "chunk_id": "agentic:1909.02855:13:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.92223186037495,
+ "status": "ok"
+}

@@ -1,0 +1,106 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1909.01720",
+ "qid": "d9a45fea8539aac01dec01f29b7d04b44b9c2ca6",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What architecture does the rest of the multi-task learning setup use?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThere is an effective and novel way to improve the performance of fake news detection combined with stance analysis, which is to build multi-task learning models to jointly train both tasks BIBREF13, BIBREF14, BIBREF15. These approaches model information sharing and representation reinforcement between the two tasks, which expands valuable features for their respective tasks. However, prominent drawback to these methods and even typical multi-task learning methods, like the shared-private model, is that the shared features in the shared layer are equally sent to their respective tasks without filtering, which causes that some useless and even adverse features are mixed in different tasks, as shown in Figure FIGREF2(a). By that the network would be confused by these features, interfering effective sharing, and even mislead the predictions.\n\n\n\n[Passage 2 | Related Work]\nMulti-task Learning A collection of improved models BIBREF26, BIBREF27, BIBREF28 are developed based on multi-task learning. Especially, shared-private model, as a popular multi-task learning model, divides the features of different tasks into private and shared spaces, where shared features, i.e., task-irrelevant features in shared space, as supplementary features are used for different tasks. Nevertheless, the shared space usually mixes some task-relevant features, which makes the learning of different tasks introduce noise. To address this issue, Liu et al. BIBREF29 explore an adversarial shared-private model to alleviate the shared and private latent feature spaces from interfering with each other. However, these models transmit all shared features in the shared layer to related tasks without distillation, which disturb specific tasks due to some useless and even harmful shared features. How to solve this drawback is the main challenge of this work.\n\n[Passage 3 | Method ::: Selected Sharing Layer]\nIn order to select valuable and appropriate shared features for different tasks, we design a selected sharing layer following the shared layer. The selected sharing layer consists of two cells: gated sharing cell for filtering useless features and attention sharing cell for focusing on valuable shared features for specific tasks. The description of this layer is depicted in Figure FIGREF6 and Figure FIGREF15. In the following, we introduce two cells in details.\n\n\n\n[Passage 4 | Method ::: Selected Sharing Layer]\nAttention Sharing Cell To focus on helpful shared features that are beneficial to specific tasks from upstream shared layer, we devise an attention sharing cell based on attention mechanism. Specifically, this cell utilizes input embeddings of the specific task to weight shared features for paying more attention to helpful features. The inputs of this cell include two matrixes: the input embeddings of the specific task and the shared features of both tasks. The basic attention architecture of this cell, the same as shared-private feature extractor, also adopts transformer encoder (the details in subsection SECREF8). However, in this architecture, query matrix and key matrix are not projections of the same matrix, i.e., query matrix ${\\rm \\textbf {E}}_{fake}$ is the input embeddings of fake news detection task, and key matrix ${\\rm \\textbf {K}}_{shared}$ and value matrix ${\\rm \\textbf {V}}_{shared}$ are the projections of shared features ${\\rm \\textbf {H}}_{shared}$. Formally, the attention sharing cell can be formalized as follows:\n\nwhere the dimensions of ${\\rm \\textbf {E}}_{fake}$, ${\\rm \\textbf {K}}_{shared}$, and ${\\rm \\textbf {V}}_{shared}$ are all $\\mathbb {R}^{l\\times (d_p+d_w)}$. The dimensions of remaining parameters in Eqs.(DISPLAY_FORM16, DISPLAY_FORM17) are the same as in Eqs.(DISPLAY_FORM10, DISPLAY_FORM11). \n\n[Passage 5 | Experiments ::: Performance Evaluation ::: Compared with State-of-the-art Methods]\nOn the whole, most well-designed deep learning methods, such as ours, Bayesian-DL, and TRNN, outperform feature engineering-based methods, like SVM. This illustrates that deep learning methods can represent better intrinsic semantics of claims and replies.\n\nIn terms of recall (R), our method and MTL-LSTM, both based on multi-task learning, achieve more competitive performances than other baselines, which presents that sufficient features are shared for each other among multiple tasks. Furthermore, our method reflects a more noticeable performance boost than MTL-LSTM on both datasets, which extrapolates that our method earns more valuable shared features.\n\nAlthough our method shows relatively low performance in terms of precision (P) and recall (R) compared with some specific models, our method achieves the state-of-the-art performance in terms of accuracy (A) and F1-score (F1) on both datasets. Taking into account the tradeoff among different performance measures, this reveals the effectiveness of our method in the task of fake news detection.\n\n[Passage 6 | Experiments ::: Discussions ::: Model Ablation]\nTo evaluate the effectiveness of different components in our method, we ablate our method into several simplified models and compare their performance against related methods. The details of these methods are described as follows:\n\nSingle-task Single-task is a model with transformer\n\n[Passage 7 | Experiments ::: Discussions ::: Model Ablation]\nTable TABREF30 provides the experimental results of these methods on RumourEval and PHEME datasets. We have the following observations:\n\nEffectiveness of multi-task learning. MT-trans boosts about 9% and 15% performance improvements in accuracy on both datasets compared with Single-task, which indicates that the multi-task learning method is effective to detect fake news.\n\nEffectiveness of transformer encoder. Compared with MT-lstm, MT-trans obtains more excellent performance, which explains that transformer encoder has better encoding ability than LSTM for news text on social media.\n\nEffectiveness of the selected sharing layer. Analysis of the results of the comparison with MT-trans, MT-trans-G, MT-Trans-A, and MT-trans-G-A shows that MT-trans-G-A ensures optimal performance with the help of the selected sharing layer of the model, which confirms the reasonability of selectively sharing different features for different tasks.\n\n[Passage 8 | Experiments ::: Discussions ::: Error Analysis]\nAlthough the sifted multi-task learning method outperforms previous state-of-the-art methods on two datasets (From Table TABREF27), we observe that the proposed method achieves more remarkable performance boosts on PHEME than on RumourEval. There are two reasons for our analysis according to Table TABREF24 and Table TABREF27. One is that the number of training examples in RumourEval (including 5,568 tweets) is relatively limited as compared with PHEME (including 105,354 tweets), which is not enough to train deep neural networks. Another is that PHEME includes more threads (6,425 threads) than RumourEval (325 threads) so that PHEME can offer more rich credibility features to our proposed method.\n\n[Passage 9 | Experiments ::: Case Study]\nIn order to obtain deeper insights and detailed interpretability about the effectiveness of the selected shared layer of the sifted multi-task learning method, we devise experiments to explore some ideas in depth: 1) Aiming at different tasks, what effective features can the selected sharing layer in our method obtain? 2) In the selected sharing layer, what features are learned from different cells?\n\nQuestion: What architecture does the rest of the multi-task learning setup use?\nAnswer:",
+ "references": [
+  "shared features in the shared layer are equally sent to their respective tasks without filtering",
+  "transformer"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1909.01720:1:338",
+  "agentic:1909.01720:13:0",
+  "agentic:1909.01720:0:346",
+  "agentic:1909.01720:10:44",
+  "agentic:1909.01720:12:0",
+  "agentic:1909.01720:5:483",
+  "agentic:1909.01720:11:246",
+  "agentic:1909.01720:5:0",
+  "agentic:1909.01720:11:0",
+  "agentic:1909.01720:16:0",
+  "agentic:1909.01720:6:0",
+  "agentic:1909.01720:4:192",
+  "agentic:1909.01720:15:0",
+  "agentic:1909.01720:0:510",
+  "agentic:1909.01720:9:0",
+  "agentic:1909.01720:7:229",
+  "agentic:1909.01720:2:0",
+  "agentic:1909.01720:8:0",
+  "agentic:1909.01720:6:162",
+  "agentic:1909.01720:5:86",
+  "agentic:1909.01720:1:0",
+  "agentic:1909.01720:14:0",
+  "agentic:1909.01720:5:441",
+  "agentic:1909.01720:4:0",
+  "agentic:1909.01720:5:859",
+  "agentic:1909.01720:3:0",
+  "agentic:1909.01720:0:671",
+  "agentic:1909.01720:10:0",
+  "agentic:1909.01720:1:191",
+  "agentic:1909.01720:7:0",
+  "agentic:1909.01720:0:147",
+  "agentic:1909.01720:3:350",
+  "agentic:1909.01720:4:530",
+  "agentic:1909.01720:17:0",
+  "agentic:1909.01720:5:904",
+  "agentic:1909.01720:0:0"
+ ],
+ "packed": [
+  {
+   "start": 1677,
+   "end": 2529,
+   "chunk_id": "agentic:1909.01720:0:346"
+  },
+  {
+   "start": 5618,
+   "end": 6585,
+   "chunk_id": "agentic:1909.01720:1:338"
+  },
+  {
+   "start": 10548,
+   "end": 11015,
+   "chunk_id": "agentic:1909.01720:5:0"
+  },
+  {
+   "start": 12422,
+   "end": 13765,
+   "chunk_id": "agentic:1909.01720:5:483"
+  },
+  {
+   "start": 18642,
+   "end": 19701,
+   "chunk_id": "agentic:1909.01720:10:44"
+  },
+  {
+   "start": 19703,
+   "end": 19986,
+   "chunk_id": "agentic:1909.01720:11:0"
+  },
+  {
+   "start": 20768,
+   "end": 21708,
+   "chunk_id": "agentic:1909.01720:11:246"
+  },
+  {
+   "start": 21710,
+   "end": 22413,
+   "chunk_id": "agentic:1909.01720:12:0"
+  },
+  {
+   "start": 22415,
+   "end": 22817,
+   "chunk_id": "agentic:1909.01720:13:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The rest of the multi-task learning setup uses the shared-private model.",
+ "f1": 0.0,
+ "seconds": 0.9193955889999188,
+ "status": "ok"
+}

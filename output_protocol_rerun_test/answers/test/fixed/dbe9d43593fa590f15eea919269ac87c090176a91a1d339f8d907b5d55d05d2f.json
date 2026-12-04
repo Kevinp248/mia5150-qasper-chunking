@@ -1,0 +1,83 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1907.00168",
+ "qid": "903ac8686ed7e6e3269a5d863f06ff11c50e49e8",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are the restrictions of the restricted track?",
+ "prompt": "Passages:\n[Passage 1 | FST-based Grammatical Error Correction]\nof dev set deletions to avoid under-estimating INLINEFORM5 in tuning.\n\nIn a next step, we compose the transducer from step 1 with the edit transducer INLINEFORM0 in Fig. FIGREF7 . This step addresses substitution errors such as spelling or morphology errors. Like BIBREF3 , we use the confusion sets of BIBREF9 based on CyHunspell for spell checking BIBREF10 , the AGID morphology database for morphology errors BIBREF11 , and manually defined corrections for determiner and preposition errors to construct INLINEFORM1 . Additionally, we extracted all substitution errors from the BEA-2019 dev set which occurred more than five times, and added a small number of manually defined rules that fix tokenization around punctuation symbols.\n\nWe found it challenging to allow insertions in LM-based GEC because the LM often prefers inserting words with high unigram probability such as articles and prepositions before less predictable words like proper names. We therefore restrict insertions to the three tokens “,”, “-”, and “'s” and allow only one insertion per sentence. We achieve this by adding the transducer INLINEFORM0 in Fig. FIGREF8 \n\n[Passage 2 | FST-based Grammatical Error Correction]\nto our composition cascade.\n\nFinally, we map the word-level FSTs to the subword-level by composition with a mapping transducer INLINEFORM0 that applies byte pair encoding BIBREF12 to the full words. Word-to-BPE mapping transducers have been used in prior work to combine word-level models with subword-level neural sequence models BIBREF3 , BIBREF13 , BIBREF14 , BIBREF15 .\n\nIn a more condensed form, we can describe the final transducer as: DISPLAYFORM0 \n\nwith INLINEFORM0 for deletions, INLINEFORM1 for substitutions, INLINEFORM2 for insertions, and INLINEFORM3 for converting words to BPE tokens. Path scores in the FST in Eq. EQREF14 are the accumulated penalties INLINEFORM4 , INLINEFORM5 , and INLINEFORM6 . The INLINEFORM7 -parameters are tuned on the dev set using a variant of Powell search BIBREF16 . We apply standard FST operations like output projection, INLINEFORM8 -removal, determinization, minimization, and weight pushing BIBREF17 , BIBREF18 to help downstream decoding. Following BIBREF3 we then \n\n[Passage 3 | FST-based Grammatical Error Correction]\nuse the resulting transducer to constrain a neural LM beam decoder.\n\n[Passage 4 | Experimental Setup]\ns. Tab. TABREF22 lists some corpus statistics for the BEA-2019 training sets. In our experiments without fine-tuning we decode with the average of the 20 most recent checkpoints BIBREF26 . We use the SGNMT decoder BIBREF13 , BIBREF14 in\n\n[Passage 5 | Experimental Setup]\nTABREF28 ). We will proceed with the 5M setup for the remainder of this paper.\n\nAs explained previously, we over-sample the W&I+LOCNESS corpus by factor 4 to mitigate the domain gap between the training set and the BEA-2019 dev and test sets. To further adapt our system to the target domain, we fine-tune the NMT models on W&I+LOCNESS after convergence on the full training set. We do that by continuing training on W&I+LOCNESS from the last checkpoint of the first training pass. Fig. FIGREF30 plots the INLINEFORM0 score on the BEA-2019 dev set for two different setups. For the red curve, we average all checkpoints BIBREF26 (including the last unadapted checkpoint) up to a certain training iteration. Checkpoints are dumped every 500 steps. The green curve does not use any checkpoint averaging. Checkpoint averaging helps to smooth out fluctuations in INLINEFORM1 score, and also generalizes better to CoNLL-2014 (Tab. TABREF31 ).\n\nTab. TABREF33 contains our experiments with the Big configuration. In addition to W&I+LOCNESS over-sampling, back-translation \n\n[Passage 6 | Experimental Setup]\nwith 5M sentences, and fine-tuning with checkpoint averaging, we report further gains by adding the language models from our low-resource system (Sec. SECREF15 ) and ensembling. Our best system (4 NMT models, 2 language models) achieves 58.9 M2 on CoNLL-2014, which is slightly (2.25 points) worse than the best published result on that test set BIBREF27 . However, we note that we have tailored our system towards the BEA-2019 dev set and not the CoNLL-2013 or CoNLL-2014 test sets. As we argued in Sec. SECREF18 , our results throughout this work suggest strongly that the optimal system parameters for these test sets are very different from each other, and that our final system settings are not optimal for CoNLL-2014. We also note that unlike the system of BIBREF27 , our system for the restricted track does not use spell checkers or other NLP tools but relies solely on neural sequence models.\n\n[Passage 7 | Differences Between CoNLL-2014 and BEA-2019 Dev]\nOur results in Tab. TABREF9 differ significantly between the CoNLL-2014 test set and the BEA-2019 dev set. Allowing insertions is beneficial on BEA-2019 Dev but decreases the M2 score on CoNLL-2014. Increasing the beam size improves our system by 3.28 points on CoNLL-2014 while the impact on BEA-2019 Dev is smaller (+0.85 points). These differences can be partially explained by comparing the error type frequencies in the reference annotations in both test sets (Tab. TABREF19 ). Samples in CoNLL-2014 generally need more corrections per sentence than in BEA-2019 Dev. More importantly, the CoNLL-2014 test set contains fewer missing words, but much more unnecessary words than BEA-2019 Dev. This mismatch tempers with tuning as we explicitly tune insertion and deletion penalties.\n\n[Passage 8 | Conclusion]\nWe participated in the BEA 2019 Shared Task on grammatical error correction with submissions to the low-resource and the restricted track. Our low-resource system is an extension of prior work on FST-based GEC BIBREF3 to allow insertions and deletions. Our restricted track submission is a purely neural system based on standard NMT and LM architectures. We pointed out the similarity between GEC and machine translation, and demonstrated that several techniques which originate from MT research such as over-sampling, back-translation, and fine-tuning, are also useful for GEC. Our models have been used in a joint submission with the Cambridge University Computer Lab BIBREF7 .\n\nQuestion: What are the restrictions of the restricted track?\nAnswer:",
+ "references": [
+  "explore the potential of purely neural models for grammatical error correction",
+  "The organizers provided a dataset allowed to use for training",
+  "goal on the restricted track was to explore the potential of purely neural models for grammatical error correction"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1907.00168:6:0",
+  "fixed:1907.00168:2:1024",
+  "fixed:1907.00168:1:768",
+  "fixed:1907.00168:4:0",
+  "fixed:1907.00168:2:1280",
+  "fixed:1907.00168:1:256",
+  "fixed:1907.00168:1:512",
+  "fixed:1907.00168:2:256",
+  "fixed:1907.00168:2:768",
+  "fixed:1907.00168:3:0",
+  "fixed:1907.00168:5:0",
+  "fixed:1907.00168:0:0",
+  "fixed:1907.00168:1:0",
+  "fixed:1907.00168:7:0",
+  "fixed:1907.00168:2:512",
+  "fixed:1907.00168:2:0",
+  "fixed:1907.00168:0:256"
+ ],
+ "packed": [
+  {
+   "start": 2992,
+   "end": 4131,
+   "chunk_id": "fixed:1907.00168:1:256"
+  },
+  {
+   "start": 4131,
+   "end": 5146,
+   "chunk_id": "fixed:1907.00168:1:512"
+  },
+  {
+   "start": 5146,
+   "end": 5213,
+   "chunk_id": "fixed:1907.00168:1:768"
+  },
+  {
+   "start": 6224,
+   "end": 6460,
+   "chunk_id": "fixed:1907.00168:2:256"
+  },
+  {
+   "start": 9718,
+   "end": 10783,
+   "chunk_id": "fixed:1907.00168:2:1024"
+  },
+  {
+   "start": 10783,
+   "end": 11684,
+   "chunk_id": "fixed:1907.00168:2:1280"
+  },
+  {
+   "start": 12435,
+   "end": 13219,
+   "chunk_id": "fixed:1907.00168:4:0"
+  },
+  {
+   "start": 14337,
+   "end": 15016,
+   "chunk_id": "fixed:1907.00168:6:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "We restrict insertions to the three tokens “,”, “-”, and “'s” and allow only one insertion per sentence.",
+ "f1": 0.08,
+ "seconds": 0.6212663067500444,
+ "status": "ok"
+}

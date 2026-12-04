@@ -1,0 +1,97 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1906.01076",
+ "qid": "3450723bf66956486de777f141bde5073e4a7694",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is episodic memory?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThe ability to continuously learn and accumulate knowledge throughout a lifetime and reuse it effectively to adapt to a new problem quickly is a hallmark of general intelligence. State-of-the-art machine learning models work well on a single dataset given enough training examples, but they often fail to isolate and reuse previously acquired knowledge when the data distribution shifts (e.g., when presented with a new dataset)—a phenomenon known as catastrophic forgetting BIBREF0 , BIBREF1 .\n\nThe three main approaches to address catastrophic forgetting are based on: (i) augmenting the loss function that is being minimized during training with extra terms (e.g., a regularization term, an optimization constraint) to prevent model parameters learned on a new dataset from significantly deviating from parameters learned on previously seen datasets BIBREF2 , BIBREF3 , BIBREF4 , (ii) adding extra learning phases such as a knowledge distillation phase, an experience replay BIBREF5 , BIBREF6 , and (iii) augmenting the model with an episodic memory module BIBREF7 . Recent methods have shown that these approaches can be combined—e.g., by defining optimization constraints using samples \n\n[Passage 2 | Introduction]\nfrom the episodic memory BIBREF8 , BIBREF9 .\n\nIn language learning, progress in unsupervised pretraining BIBREF10 , BIBREF11 , BIBREF12 has driven advances in many language understanding tasks BIBREF13 , BIBREF14 . However, these models have been shown to require a lot of in-domain training examples, rapidly overfit to particular datasets, and are prone to catastrophic forgetting BIBREF15 , making them unsuitable as a model of general linguistic intelligence.\n\nIn this paper, we investigate the role of episodic memory for learning a model of language in a lifelong setup. We propose to use such a component for sparse experience replay and local adaptation to allow the model to continually learn from examples drawn from different data distributions. In experience replay, we randomly select examples from memory to retrain on. Our model only performs experience replay very sparsely to consolidate newly acquired knowledge with existing knowledge in the memory into the model. We show that a 1% experience replay to learning new examples ratio is sufficient. Such a process bears some similarity to memory consolidation in human learning BIBREF16 . In local adaptation, we follow Memory-based Parameter Adaptation BIBREF7 and use examples retrieved from \n\n[Passage 3 | Model]\nWe consider a continual (lifelong) learning setup where a model needs to learn from a stream of training examples INLINEFORM0 . We assume that all our training examples in the series come from multiple datasets of the same\n\n[Passage 4 | Episodic Memory]\nOur model is augmented with an episodic memory module that stores previously seen examples throughout its lifetime. The episodic memory module is used for sparse experience replay and local adaptation to prevent catastrophic forgetting and encourage positive transfer. We first describe the architecture of our episodic memory module, before discussing how it is used at training and inference (prediction) time in § SECREF3 .\n\nThe module is a key-value memory block. We obtain the key representation of INLINEFORM0 (denoted by INLINEFORM1 ) using a key network—which is a pretrained BERT model separate from the example encoder. We freeze the key network to prevent key representations from drifting as data distribution changes (i.e. the problem that the key of a test example tends to be closer to keys of recently stored examples).\n\nFor text classification, our key is an encoded representation of the first token of the document to be classified, so INLINEFORM0 (i.e., the special beginning-of-document symbol). For question answering, we first take the question part of the input INLINEFORM1 . We encode it using the key network and take the first token as the key vector INLINEFORM2 . For both tasks, we store the input and the label \n\n[Passage 5 | Models]\nWe compare the following models in our experiments:\n\nEnc-Dec: a standard encoder-decoder model without any episodic memory module.\n\nA-GEM BIBREF9 : Average Gradient Episodic Memory model that defines constraints on the gradients that are used to update model parameters based on retrieved examples from the memory. In its original formulation, A-GEM requires dataset identifiers and randomly samples examples from previous datasets. We generalize it to the setting without dataset identities by randomly sampling from the episodic memory module at fixed intervals, similar to our method.\n\nReplay: a model that uses stored examples for sparse experience replay without local adaptation. We perform experience replay by sampling 100 examples from the memory and perform a gradient update after every 10,000 training steps, which gives us a 1% replay rate.\n\nMbPA BIBREF7 : an episodic memory model that uses stored examples for local adaptation without sparse experience replay. The original MbPA formulation has a trainable key network. Our MbPA baseline uses a fixed key network since MbPA with a trainable key network performs significantly worse.\n\nMbPA INLINEFORM0 : an episodic memory model with randomly retrieved examples for local adaptation (no key network).\n\nMb\n\n[Passage 6 | Models]\nPA++: our episodic memory model described in § SECREF2 .\n\nMTL: a multitask model trained on all datasets jointly, used as a performance upper bound.\n\n[Passage 7 | Analysis]\nPA++ takes as much time as training an encoder-decoder model without an episodic memory module since experience replay is performed sparsely (i.e., every 10,000 steps) with only 100 examples. This cost is negligible in practice and we observe no significant difference in terms of wall clock time to the vanilla encoder-decoder baseline. MbPA++ has a higher space complexity for storing seen examples, which could be controlled by limiting the memory capacity.\n\nAt inference time, MbPA++ requires a local adaptation phase and is thus slower than methods without local adaptation. This can be seen as a limitation of MbPA++ (and MbPA). One way to speed it up is to parallelize predictions across test examples, since each prediction is independent of others. We set the number of local adaptation steps INLINEFORM0 in our experiments. Figure FIGREF44 shows INLINEFORM1 is needed to converge to an optimal performance.\n\nComparing MBpA++ to other episodic memory models, MBpA has roughly the same time and space complexity as MBpA++. A-GEM, on the other hand, is faster at prediction time (no local adaptation), although at training time it is slower due \n\n[Passage 8 | Analysis]\nto extra projection steps and uses more memory since it needs to store two sets of gradients (one from the current batch, and one from samples from the memory). We find that this cost is not negligible when using a large encoder such as BERT.\n\nWe show examples of retrieved neighbors from our episodic memory model in Appendix SECREF9 . We observe that the model manages to retrieve examples that are both syntactically and semantically related to a given query derived from a test example.\n\n[Passage 9 | Conclusion]\nWe introduced a lifelong language learning setup and presented an episodic memory model that performs sparse experience replay and local adaptation to continuously learn and reuse previously acquired knowledge. Our experiments demonstrate that our proposed method mitigates catastrophic forgetting and outperforms baseline methods on text classification and question answering.\n\nQuestion: What is episodic memory?\nAnswer:",
+ "references": [
+  "module that stores previously seen examples throughout its lifetime, used for sparse experience replay and local adaptation to prevent catastrophic forgetting and encourage positive transfer",
+  "It is a memory that stores previously seen examples throughout its lifetime"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1906.01076:4:0",
+  "fixed:1906.01076:12:0",
+  "fixed:1906.01076:0:256",
+  "fixed:1906.01076:8:0",
+  "fixed:1906.01076:8:256",
+  "fixed:1906.01076:11:512",
+  "fixed:1906.01076:0:0",
+  "fixed:1906.01076:11:256",
+  "fixed:1906.01076:1:0",
+  "fixed:1906.01076:10:256",
+  "fixed:1906.01076:11:0",
+  "fixed:1906.01076:4:256",
+  "fixed:1906.01076:0:512",
+  "fixed:1906.01076:16:0",
+  "fixed:1906.01076:10:0",
+  "fixed:1906.01076:3:0",
+  "fixed:1906.01076:13:0",
+  "fixed:1906.01076:10:512",
+  "fixed:1906.01076:7:256",
+  "fixed:1906.01076:15:0",
+  "fixed:1906.01076:2:0",
+  "fixed:1906.01076:14:0",
+  "fixed:1906.01076:9:0",
+  "fixed:1906.01076:5:0",
+  "fixed:1906.01076:7:0",
+  "fixed:1906.01076:6:0",
+  "fixed:1906.01076:3:256"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1191,
+   "chunk_id": "fixed:1906.01076:0:0"
+  },
+  {
+   "start": 1191,
+   "end": 2452,
+   "chunk_id": "fixed:1906.01076:0:256"
+  },
+  {
+   "start": 3449,
+   "end": 3671,
+   "chunk_id": "fixed:1906.01076:1:0"
+  },
+  {
+   "start": 6667,
+   "end": 7908,
+   "chunk_id": "fixed:1906.01076:4:0"
+  },
+  {
+   "start": 11177,
+   "end": 12445,
+   "chunk_id": "fixed:1906.01076:8:0"
+  },
+  {
+   "start": 12445,
+   "end": 12593,
+   "chunk_id": "fixed:1906.01076:8:256"
+  },
+  {
+   "start": 18217,
+   "end": 19369,
+   "chunk_id": "fixed:1906.01076:11:256"
+  },
+  {
+   "start": 19369,
+   "end": 19859,
+   "chunk_id": "fixed:1906.01076:11:512"
+  },
+  {
+   "start": 19861,
+   "end": 20238,
+   "chunk_id": "fixed:1906.01076:12:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Episodic memory is a type of memory that allows an entity to remember specific events or experiences, including their location, context, and temporal sequence.",
+ "f1": 0.18181818181818182,
+ "seconds": 0.6584705380000742,
+ "status": "ok"
+}

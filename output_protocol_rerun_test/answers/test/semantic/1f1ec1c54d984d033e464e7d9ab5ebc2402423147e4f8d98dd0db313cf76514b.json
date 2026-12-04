@@ -1,0 +1,70 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1809.08899",
+ "qid": "7da138ec43a88ea75374c40e8491f7975db29480",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How is urgency identified and what metric is used to quantify it?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nAutomated Essay Scoring (AES) and Automated Short Answer Scoring (ASAS) has become more prevalent among testing agencies BIBREF0 , BIBREF1 , BIBREF2 , BIBREF3 . These systems are often designed to address one task and one task alone; to determine whether a written piece of text addresses a question or not. These engines were originally based on either hand-crafted features or term frequency–inverse document frequency (TF-IDF) approaches BIBREF4 . More recently, these techniques have been superseded by the combination of word-embeddings and neural networks BIBREF5 , BIBREF6 , BIBREF7 . For semantically simple responses, the accuracy of these approaches can often be greater than accuracy of human raters, however, these systems are not trained to appropriately deal with the anomalous cases in which a student writes something that elicits concern for the writer or those around them, which we simply call an `alert'. Typically essay scoring systems do not handle alerts, but rather, separate systems must be designed to process these types of responses before they are sent to the essay scoring system. Our goal is not to produce a classification, but rather to use the same methods developed in AES, ASAS and sentiment analysis BIBREF8 , BIBREF9 to identify some percentage of responses that fit patterns seen in known alerts and send them to be assessed by a team of reviewers.\n\nAssessment organizations typically perform some sort of alert detection as part of doing business. In among hundreds of millions of long and short responses we find cases of alerts in which students have outlined cases of physical abuse, drug abuse, depression, anxiety, threats to others or plans to harm themselves BIBREF10 . Such cases are interesting from a linguistic, educational, statistical and psychological viewpoint BIBREF11 . \n\n[Passage 2 | Introduction]\nWhile some of these responses require urgent attention, given the volume of responses many testing agencies deal with, it is not feasible to systematically review every single student response within a reasonable time-frame. The benefits of an automated system for alert detection is that we can prioritize a small percentage which can be reviewed quickly so that clients can receive alerts within some fixed time period, which is typically 24 hours. Given the prevalence of school shootings and similarly urgent situations, reducing the number of false positives can effectively speed up the review process and hence optimize our clients ability to intervene when necessary.\n\nAs a classification problem in data science, our problem has all the hallmarks of the most difficult problems in natural language processing (NLP) BIBREF12 ; alerts are anomalous in nature making training difficult, the data is messy in that it contains misspellings (both misused real words and incorrectly spelled words) BIBREF13 , students often\n\n[Passage 3 | Defining the Data]\nThis means the classification we seek is binary. Table TABREF1 and Table TABREF2 outline certain subcategories of this classification in addition to some example responses.\n\nThe American Institutes for Research has a hand-scoring team specifically devoted to verifying whether a given response satisfies the requirements of being an alert. At the beginning of this program, we had very few examples of student responses that satisfied the above requirements, moreover, given the diverse nature of what constitutes an alert, the alerts we did have did not span all the types of responses we considered to be worthy of attention. As part of the initial data collection, we accumulated synthetic responses from the sites Reddit and Teen Line that were likely to be of interest. These were sent to the hand-scoring team and assessed as if they were student responses. The responses pulled consisted of posts from forums that we suspected of containing alerts as well as generic forums so that the engine produced did not simply classify forum posts from student responses. We observed that the manner in which the students engaged with the our essay platform in cases of alerts mimicked the way in which students used online forums in a sufficiently similar manner for the data to faithfully represent real alerts. This additional data also provided crucial examples of classes of alerts found too infrequently in student data for a valid classification. \n\n[Passage 4 | Defining the Data]\nThis initial data allowed us to build preliminary models and hence build better engines.\n\nSince the programs inception, we have greatly expanded our collection of training data, which is summarized below in Table TABREF3 . While we have accumulated over 1.11 million essay responses, which include many types of essays over a range of essay topics, student age ranges, styles of writing as well as a multitude of types of alerts, we find that many of them are mapped to the same set of words after applying our preprocessing steps. When we disregard duplicate responses after preprocessing, our training sample consists of only 866,137 unique responses.\n\nOur training sample has vastly over-sampled alerts compared with a typical responses in order to make it easier to train an engine. This also means that a typical test train split would not necessarily be useful in determining the efficacy of our models. The metric we use to evaluate the efficacy of our model is an approximation of the probability that a held-out alert is flagged if a fixed percentage of a typical population were to be flagged as potential alerts.\n\nThis method also lends itself to a method of approximating the number of alerts in a typical population. we use any engine produced to score a set of responses, which we call the threshold data, which consisted of a representative sample of 200,014 responses. Using these scores and given a percentage of responses we wish to flag for review, we produce a threshold value in which scores above this threshold level are considered alerts and those below are normal responses. This threshold data was scored using our best engine and the 200 responses that looked most like alerts were sent to be evaluated by our hand-scorers and while only 14 were found to be true alerts. Using the effectiveness of the model used, this suggests between 15 and 17 alerts may be in the entire threshold data set. \n\n[Passage 5 | Methodology and Results]\nTo examine the efficacy of each model, our methodology consisted of constructing three sets of data:\n\nThe idea is that we use the generic test responses to determine how each model would score the types of responses the engine would typically see. While the number of alerts in any set can vary wildly, it is assumed that the set includes both normal and alert responses in the proportions we expect in production. Our baseline model is logistic regression applied to a TF-IDF model with latent semantic analysis used to reduce the representations of words to three hundred dimensions. This baseline model performs poorly at lower thresholds and fairly well at higher thresholds.\n\nTo evaluate our models, we did a 5-fold validation on a withheld set of 1000 alerts. That is to say we split our set into 5 partitions of 200 alerts, each of which was used as a validation sample for a neural network trained on all remaining data. This produced five very similar models whose performance is given by the percentage of 1000 alerts that were flagged. The percentage of 1000 alerts flagged was computed for each level of sensitivity considered, as measured by the percentage of the total population flagged for potentially being an alert.\n\nEach of the models had 512 recurrent units (the attention mechanisms were not recurrent), hence, in stacking and using bidirectional variants, the number of units were halved. \n\nQuestion: How is urgency identified and what metric is used to quantify it?\nAnswer:",
+ "references": [
+  "Urgency is manually identified by a team of reviewers.",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1809.08899:3:254",
+  "semantic:1809.08899:1:813",
+  "semantic:1809.08899:0:0",
+  "semantic:1809.08899:1:538",
+  "semantic:1809.08899:0:378",
+  "semantic:1809.08899:2:1170",
+  "semantic:1809.08899:3:0",
+  "semantic:1809.08899:1:425",
+  "semantic:1809.08899:4:0",
+  "semantic:1809.08899:2:518",
+  "semantic:1809.08899:0:652",
+  "semantic:1809.08899:2:808",
+  "semantic:1809.08899:1:0",
+  "semantic:1809.08899:1:1196",
+  "semantic:1809.08899:2:141",
+  "semantic:1809.08899:0:771",
+  "semantic:1809.08899:3:535",
+  "semantic:1809.08899:2:0",
+  "semantic:1809.08899:1:137",
+  "semantic:1809.08899:5:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1827,
+   "chunk_id": "semantic:1809.08899:0:0"
+  },
+  {
+   "start": 1827,
+   "end": 2852,
+   "chunk_id": "semantic:1809.08899:0:378"
+  },
+  {
+   "start": 8272,
+   "end": 9723,
+   "chunk_id": "semantic:1809.08899:1:538"
+  },
+  {
+   "start": 9723,
+   "end": 11644,
+   "chunk_id": "semantic:1809.08899:1:813"
+  },
+  {
+   "start": 18942,
+   "end": 20353,
+   "chunk_id": "semantic:1809.08899:3:254"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.25773195876288657,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Urgency is identified through the presence of specific keywords indicative of distressing events such as physical abuse, drug abuse, depression, anxiety, threats to others, or self-harm. The metric used to quantify urgency involves evaluating the likelihood that a subset of the general population might be flagged as potential alerts, thereby estimating the proportion of actual alerts present in the dataset.",
+ "f1": 0.13114754098360656,
+ "seconds": 0.8876602291250038,
+ "status": "ok"
+}

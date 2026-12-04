@@ -1,0 +1,83 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "2004.00809",
+ "qid": "845bdcd900c0f96b2ae091d086fb1ab8bb1063f0",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which websites were used in the web crawl?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nIn recent years there has been an increasing amount of research investigating the use of unstructured geographic information, such as user-generated social media content and textual web data, for geographical analysis. Such unstructured data sources can provide information about places that is difficult to measure through traditional sensor observations. Aggregated representations of places that are extracted from textual corpora, e.g., give us insight into what people feel and think about places, potentially providing a much richer understanding of human geography BIBREF0, BIBREF1. It can also give insight into the relationships between places and human behavior BIBREF2, BIBREF3. However, a recurring issue with this kind of big data, and user-generated content in general, is the question of how representative these data sets are compared to the populations that we wish to study BIBREF4. There exists little previous empirical work to establish how representative web corpora are with respect to different geographic regions of the world (c.f. BIBREF5, BIBREF6). In this paper we describe such a computational experiment using language identification models on two global-scale corpora.\n\nHow well does language data represent both regional population densities and the social characteristics of regional populations? To answer this question, we collect and analyze two large global-scale datasets: web-crawled data from the Common Crawl (16.65 billion words) and social media data from Twitter (4.14 billion words). This paper evaluates demographic-type information that is derived from these datasets, information which traditionally has been collected using survey-instruments as part of a census.\n\n\n\n[Passage 2 | Collecting Global Corpora]\nData comes from two sources of digital texts: web pages from the Common Crawl and social media from Twitter. Starting with the web-crawled data, we can compare this dataset to previous georeferenced web corpora BIBREF12, BIBREF13. The basic pipeline is to process all text within $<p>$ tags, removing boilerplate content, navigation content, and noisy text. We view each web page as a document containing the remaining material. Documents are then deduplicated by site, by time, and by location.\n\nLanguage samples are geo-located using country-specific top-level domains: the assumption is that a language sample from a web-site under the .ca domain originated from Canada. This approach to regionalization does not assume that whoever produced that language sample was born in Canada or represents a traditional Canadian dialect group. Rather, the assumption is only that the sample represents someone in Canada who is producing language data. Previous work has shown that there is a significant relationship between domain-level georeferencing and traditionally-collected linguistic data BIBREF14.\n\nSome countries are not available because their top-level domains are used for other purposes (i.e., .ai, .fm, .io, .ly, .ag, .tv). Domains that do not contain geographic information are also removed from consideration (e.g., .com sites). The Common Crawl dataset covers 2014 through the end of 2017, totalling 81.5 billion web pages. As shown in Table 1, after processing this produces a corpus of 16.65 billion words. Table 1 also shows the number of countries represented in the web corpus against the number of countries in the ground-truth UN dataset and in the collected Twitter corpus. \n\n[Passage 3 | Collecting Global Corpora]\nIn isolation, web-crawled data provides one observation of global language use. Another common source of data used for this purpose is Twitter BIBREF15, BIBREF16, BIBREF17, BIBREF18, BIBREF19, BIBREF20, BIBREF21). A spatial search is used to collect tweets from within a 50km radius of 10k cities. This search avoids biasing the selection by using language-specific keywords or hashtags. The Twitter data covers the period from May of 2017 until early 2019. This creates a corpus containing 1,066,038,000 tweets, all connected with the city from which they were collected. Because the language identification component only provides reliable predictions for samples containing at least 50 characters, the corpus is pruned to that length threshold (this removes approximately 250 million tweets). As shown in Table 1, this produces a corpus containing 4.14 billion words.\n\n\n\n[Passage 4 | Language Identification]\nThe dataset used for training and evaluating the LID component contains several independent sources of data: The first, more formal, set of domains comes from a traditional LID source: religious texts. Bibles are taken from\n\n[Passage 5 | Language Identification]\nThe official Twitter LID data BIBREF32 is also used for the evaluation (note that not all samples from the original dataset are still available). Given the length constraints of the model, this considers only samples containing at least 50 characters after cleaning has been performed. These results, with an F1 of 0.96, show that the LID model can also be used on tweets containing at least 50 characters. It is important to note that the LID model is trained using samples of 50 characters and that no Twitter data was included in the training set. Thus, this result represents the case of Twitter being an out-of-sample domain. It may be the case that future work could produce a LID model capable of accurate predictions on tweets with less than 50 characters. The present model, however, has been trained and evaluated using samples of 50 characters.\n\nTable 2 shows the F1 score of a single LID model that is evaluated on held-out test samples of 50 characters from each domain. This reflects the expected accuracy of the language labels applied to the types of data found in the web-crawled and social media datasets. These datasets are dominated by more widely used languages: only 205 languages are present with at least 100k words in the web-crawled dataset and only 97 in the social media dataset. This means that small minority languages are less likely to be represented here. This fixed threshold of 100k per language is a somewhat arbitrary limit; future work will consider the relative usage of a language by place (i.e., a threshold such as 5% of the language produced by a country) to avoid a geographic bias against non-Western languages.\n\n[Passage 6 | Discussion]\nThe first important finding is that patterns from Twitter and web-crawled data diverge significantly in their representation of the world's population. This simply reflects the fact that data drawn from Twitter and web pages will likely represent people from different places. Why? We have also seen that Twitter data matches populations better when population numbers are weighted by GDP and worse when weighted by internet-usage statistics. This implies that Twitter as a platform represents more wealthy populations than general web-crawled data. An alternate interpretation is that the Twitter collection here is based on urban areas, which tend to have more wealthy populations. Would the same bias be found with a rural-centered collection procedure? That is a secondary problem in this context because the goal is to develop ground-truth population-centered baselines that could be used to evaluate different Twitter collection methods.\n\n\n\nQuestion: Which websites were used in the web crawl?\nAnswer:",
+ "references": [
+  "81.5 billion web pages covered in Common Crawl dataset",
+  "web-crawled data from the Common Crawl"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:2004.00809:1:0",
+  "agentic:2004.00809:1:409",
+  "agentic:2004.00809:2:610",
+  "agentic:2004.00809:0:0",
+  "agentic:2004.00809:6:85",
+  "agentic:2004.00809:2:320",
+  "agentic:2004.00809:1:362",
+  "agentic:2004.00809:6:0",
+  "agentic:2004.00809:4:295",
+  "agentic:2004.00809:4:148",
+  "agentic:2004.00809:2:0",
+  "agentic:2004.00809:4:0",
+  "agentic:2004.00809:4:809",
+  "agentic:2004.00809:1:609",
+  "agentic:2004.00809:4:923",
+  "agentic:2004.00809:3:0",
+  "agentic:2004.00809:4:63",
+  "agentic:2004.00809:6:339",
+  "agentic:2004.00809:5:586",
+  "agentic:2004.00809:0:334",
+  "agentic:2004.00809:4:510",
+  "agentic:2004.00809:3:376",
+  "agentic:2004.00809:6:250",
+  "agentic:2004.00809:0:669",
+  "agentic:2004.00809:5:433",
+  "agentic:2004.00809:5:188",
+  "agentic:2004.00809:0:575",
+  "agentic:2004.00809:5:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1714,
+   "chunk_id": "agentic:2004.00809:0:0"
+  },
+  {
+   "start": 3845,
+   "end": 5538,
+   "chunk_id": "agentic:2004.00809:1:0"
+  },
+  {
+   "start": 5769,
+   "end": 6641,
+   "chunk_id": "agentic:2004.00809:1:409"
+  },
+  {
+   "start": 8886,
+   "end": 9109,
+   "chunk_id": "agentic:2004.00809:2:320"
+  },
+  {
+   "start": 10148,
+   "end": 11804,
+   "chunk_id": "agentic:2004.00809:2:610"
+  },
+  {
+   "start": 24301,
+   "end": 25246,
+   "chunk_id": "agentic:2004.00809:6:85"
+  }
+ ],
+ "context_tokens": 1533,
+ "coverage": 0.8093023255813954,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "web pages from the Common Crawl",
+ "f1": 0.6,
+ "seconds": 0.6966649371665881,
+ "status": "ok"
+}

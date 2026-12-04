@@ -1,0 +1,143 @@
+{
+ "seed": 5150,
+ "dataset_revision": "06806e4608976fc2fac0a090ac425d5b2b29caf4",
+ "exclusions": {
+  "dev": {
+   "eligible": 650,
+   "overlong_paper": 63,
+   "unanswerable_or_no_evidence": 122,
+   "unmapped_or_ambiguous": 39,
+   "figure_or_table": 131
+  },
+  "train_pilot_scan": {
+   "eligible": 16,
+   "unanswerable_or_no_evidence": 6,
+   "overlong_paper": 3,
+   "figure_or_table": 3
+  }
+ },
+ "dev": [
+  {
+   "pid": "1909.09587",
+   "qid": "009ce6f2bea67e7df911b3f93443b23467c9f4a1"
+  },
+  {
+   "pid": "1806.00738",
+   "qid": "c37f65c9f0d543a35c784263b79236ccf1c44fac"
+  },
+  {
+   "pid": "1910.09982",
+   "qid": "fd753ab5177d7bd27db0e0afc12411876ee607df"
+  },
+  {
+   "pid": "1803.05223",
+   "qid": "154a721ccc1d425688942e22e75af711b423e086"
+  },
+  {
+   "pid": "1611.08661",
+   "qid": "b36f867fcda5ad62c46d23513369337352aa01d2"
+  },
+  {
+   "pid": "1906.10225",
+   "qid": "01f4a0a19467947a8f3bdd7ec9fac75b5222d710"
+  },
+  {
+   "pid": "1905.11268",
+   "qid": "8910ee2236a497c92324bbbc77c596dba39efe46"
+  },
+  {
+   "pid": "1809.06537",
+   "qid": "06cc8fcafc0880cf69a2514bb7341642b9833041"
+  },
+  {
+   "pid": "1912.04961",
+   "qid": "f161e6d5aecf8fae3a26374dcb3e4e1b40530c95"
+  },
+  {
+   "pid": "1910.07601",
+   "qid": "1e185a3b8cac1da939427b55bf1ba7e768c5dae4"
+  },
+  {
+   "pid": "1605.03481",
+   "qid": "127d5ddfabec5c58832e5865cbd8ed0978c25a13"
+  },
+  {
+   "pid": "1911.00841",
+   "qid": "51fe4d44887c5cc5fc98b65ca4cb5876f0a56dad"
+  },
+  {
+   "pid": "1912.03804",
+   "qid": "d859cc37799a508bbbe4270ed291ca6394afce2c"
+  },
+  {
+   "pid": "1606.03676",
+   "qid": "3ddff6b707767c3dd54d7104fe88b628765cae58"
+  },
+  {
+   "pid": "2004.01862",
+   "qid": "a2015f02dfb376bf9b218d1c897018f4e70424d7"
+  },
+  {
+   "pid": "1903.11437",
+   "qid": "9225b651e0fed28d4b6261a9f6b443b52597e401"
+  },
+  {
+   "pid": "1905.11268",
+   "qid": "bc01853512eb3c11528e33003ceb233d7c1d7038"
+  },
+  {
+   "pid": "1604.00727",
+   "qid": "7705dd04acedaefee30d8b2c9978537afb2040dc"
+  },
+  {
+   "pid": "1604.08504",
+   "qid": "3cd185b7adc835e1c4449eff81222f5fc15c8500"
+  },
+  {
+   "pid": "1709.10367",
+   "qid": "777217e025132ddc173cf33747ee590628a8f62f"
+  }
+ ],
+ "train": [
+  {
+   "pid": "1808.00265",
+   "qid": "17f5f4a5d943c91d46552fb75940b67a72144697"
+  },
+  {
+   "pid": "1808.00265",
+   "qid": "83f22814aaed9b5f882168e22a3eac8f5fda3882"
+  },
+  {
+   "pid": "1912.09152",
+   "qid": "1c68d18b4b65c4d75dc199d2043079490f6310f8"
+  },
+  {
+   "pid": "1912.09152",
+   "qid": "601f96770726a0063faf9bacd5db01c4af5add1f"
+  },
+  {
+   "pid": "1805.12032",
+   "qid": "b161febf86cdd58bd247a934120410068b24b7d1"
+  },
+  {
+   "pid": "1805.12032",
+   "qid": "b43a8a0f4b8496b23c89730f0070172cd5dca06a"
+  },
+  {
+   "pid": "1905.11037",
+   "qid": "19608e727b527562b750949e41e763908566b58e"
+  },
+  {
+   "pid": "1905.11037",
+   "qid": "b9025c39838ccc2a79c545bec4a676f7cc4600eb"
+  },
+  {
+   "pid": "1910.06061",
+   "qid": "439af1232a012fc4d94ef2ffe305dd405bee3888"
+  },
+  {
+   "pid": "1910.06061",
+   "qid": "8951fde01b1643fcb4b91e51f84e074ce3b69743"
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1603.07252",
+ "qid": "f2bcfdbebb418e7da165c19b8c7167719432ee48",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What domain of text are they working with?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nP tasks such as machine translation BIBREF8 , question answering BIBREF9 , and sentence compression BIBREF10 . Central to these approaches is an encoder-decoder architecture modeled by recurrent neural networks. The encoder reads the source sequence into a list of continuous-space representations from which the decoder generates the target sequence. An attention mechanism BIBREF11 is often used to locate the region of focus during decoding.\n\nWe develop a general framework for single-document summarization which can be used to extract sentences or words. Our model includes a neural network-based hierarchical document reader or encoder and an attention-based content extractor. The role of the reader is to derive the meaning representation of a document based on its sentences and their constituent words. Our models adopt a variant of neural attention to extract sentences or words. Contrary to previous work where attention is an intermediate step used to blend hidden units of an encoder to a vector propagating additional information to the decoder, our model applies attention directly to select sentences or words of the input document as the output summary. Similar neural attention architectures have been previously used for geometry reasoning BIBREF12 , under the name Pointer Networks.\n\nOne stumbling block to applying neural \n\n[Passage 2 | Introduction]\nnetwork models to extractive summarization is the lack of training data, i.e., documents with sentences (and words) labeled as summary-worthy. Inspired by previous work on summarization BIBREF7 , BIBREF13 and reading comprehension BIBREF9 we retrieve hundreds of thousands of news articles and corresponding highlights from the DailyMail website. Highlights usually appear as bullet points giving a brief overview of the information contained in the article (see Figure 1 for an example). Using a number of transformation and scoring algorithms, we are able to match highlights to document content and construct two large scale training datasets, one for sentence extraction and the other for word extraction. Previous approaches have used small scale training data in the range of a few hundred examples.\n\nOur work touches on several strands of research within summarization and neural sequence modeling. The idea of creating a summary by extracting words from the source document was pioneered in bankoetal00 who view summarization as a problem analogous to statistical machine translation and generate headlines using statistical models for selecting and ordering the summary words. Our word-based model is similar in spirit, however, it operates over continuous representations, produces multi-sentence output, and jointly selects summary words and organizes them into sentences. \n\n[Passage 3 | Introduction]\nmarization corpus and our own DailyMail news highlights corpus. Experimental results show that our summarizers achieve performance comparable to state-of-the-art systems employing hand-engineered features and sophisticated linguistic constraints.\n\n[Passage 4 | Training Data for Summarization]\nbigram overlap between document sentences and highlights, the number of entities appearing in the highlight and in the document sentence. We adjusted the weights of the rules on 9,000 documents with manual sentence labels created by woodsend2010automatic. The method obtained an accuracy of 85% when evaluated on a held-out set of 216 documents coming from the same dataset and was subsequently used to label 200K documents. Approximately 30% of the sentences in each document were deemed summary-worthy.\n\nFor the creation of the word extraction dataset, we examine the lexical overlap between the highlights and the news article. In cases where all highlight words (after stemming) come from the original document, the document-highlight pair constitutes a valid training example and is added to the word extraction dataset. For out-of-vocabulary (OOV) words, we try to find a semantically equivalent replacement present in the news article. Specifically, we check if a neighbor, represented by pre-trained embeddings, is in the original document and therefore constitutes a valid substitution. If we cannot find any substitutes, we discard the document-highlight pair. Following this procedure, we obtained a word extraction dataset containing 170K articles, again from the DailyMail.\n\n[Passage 5 | Document Reader]\nThe role of the reader is to derive the meaning representation of the document from its constituent sentences, each of which is treated as a sequence of words. We first obtain representation vectors at the sentence level using a single-layer\n\n[Passage 6 | Experimental Setup]\nIn this section we present our experimental setup for assessing the performance of our summarization models. We discuss the datasets used for training and evaluation, give implementation details, briefly introduce comparison models, and explain how system output was evaluated.\n\n[Passage 7 | Results]\nis able to locate text portions which contribute most to the overall meaning of the document.\n\nRouge scores for the word extraction model are less promising. This is somewhat expected given that Rouge is $n$ -gram based and not very well suited to measuring summaries which contain a significant amount of paraphrasing and may deviate from the reference even though they express similar meaning. However, a meaningful comparison can be carried out between nn-we and nn-abs which are similar in spirit. We observe that nn-we consistently outperforms the purely abstractive model. As nn-we generates summaries by picking words from the original document, decoding is easier for this model compared to nn-abs which deals with an open vocabulary. The extraction-based generation approach is more robust for proper nouns and rare words, which pose a serious problem to open vocabulary models. An example of the generated summaries for nn-we is shown at the lower half of Figure 4 .\n\nTable 1 (lower half) shows system results on the 500 DailyMail news articles (test set). In general, we observe similar trends to DUC 2002, with nn-se performing the best in terms of all rouge metrics. Note that scores here \n\n[Passage 8 | Results]\nare generally lower compared to DUC 2002. This is due to the fact that the gold standard summaries (aka highlights) tend to be more laconic and as a result involve a substantial amount of paraphrasing. More experimental results on this dataset are provided in the appendix.\n\nThe results of our human evaluation study are shown in Table 2 . Specifically, we show, proportionally, how often our participants ranked each system 1st, 2nd, and so on. Perhaps unsurprisingly, the human-written descriptions were considered best and ranked 1st 27% of the time, however closely followed by our nn-se model which was ranked 1st 22% of the time. The ilp system was mostly ranked in 2nd place (38% of the time). The rest of the systems occupied lower ranks. We further converted the ranks to ratings on a scale of 1 to 6 (assigning ratings 6 $\\dots $ 1 to rank placements 1 $\\dots $ 6). This allowed us to perform Analysis of Variance (ANOVA) which revealed a reliable effect of system type. Specifically, post-hoc Tukey tests showed that nn-se and ilp are significantly ( $p < 0.01$ ) better than lead, nn\n\n[Passage 9 | Conclusions]\nin this work.\n\n[Passage 10 | Acknowledgments]\nWe would like to thank three anonymous reviewers and members of the ILCC at the School of Informatics for their valuable feedback. The support of the European Research Council under award number 681760 “Translating Multiple Modalities into Text” is gratefully acknowledged.\n\nQuestion: What domain of text are they working with?\nAnswer:",
+ "references": [
+  "news articles",
+  "news",
+  "news articles",
+  "news"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1603.07252:10:0",
+  "fixed:1603.07252:2:256",
+  "fixed:1603.07252:8:256",
+  "fixed:1603.07252:8:512",
+  "fixed:1603.07252:0:256",
+  "fixed:1603.07252:7:0",
+  "fixed:1603.07252:9:256",
+  "fixed:1603.07252:0:512",
+  "fixed:1603.07252:0:1024",
+  "fixed:1603.07252:4:0",
+  "fixed:1603.07252:0:768",
+  "fixed:1603.07252:4:512",
+  "fixed:1603.07252:1:0",
+  "fixed:1603.07252:8:0",
+  "fixed:1603.07252:3:0",
+  "fixed:1603.07252:4:768",
+  "fixed:1603.07252:0:0",
+  "fixed:1603.07252:2:0",
+  "fixed:1603.07252:6:512",
+  "fixed:1603.07252:1:256",
+  "fixed:1603.07252:4:1024",
+  "fixed:1603.07252:5:512",
+  "fixed:1603.07252:6:0",
+  "fixed:1603.07252:5:0",
+  "fixed:1603.07252:9:0",
+  "fixed:1603.07252:11:0",
+  "fixed:1603.07252:5:256",
+  "fixed:1603.07252:1:512",
+  "fixed:1603.07252:6:256",
+  "fixed:1603.07252:4:256",
+  "fixed:1603.07252:8:768"
+ ],
+ "packed": [
+  {
+   "start": 1320,
+   "end": 2664,
+   "chunk_id": "fixed:1603.07252:0:256"
+  },
+  {
+   "start": 2664,
+   "end": 4048,
+   "chunk_id": "fixed:1603.07252:0:512"
+  },
+  {
+   "start": 5404,
+   "end": 5650,
+   "chunk_id": "fixed:1603.07252:0:1024"
+  },
+  {
+   "start": 9296,
+   "end": 10582,
+   "chunk_id": "fixed:1603.07252:2:256"
+  },
+  {
+   "start": 11371,
+   "end": 11612,
+   "chunk_id": "fixed:1603.07252:4:0"
+  },
+  {
+   "start": 19975,
+   "end": 20252,
+   "chunk_id": "fixed:1603.07252:7:0"
+  },
+  {
+   "start": 21415,
+   "end": 22617,
+   "chunk_id": "fixed:1603.07252:8:256"
+  },
+  {
+   "start": 22617,
+   "end": 23712,
+   "chunk_id": "fixed:1603.07252:8:512"
+  },
+  {
+   "start": 25103,
+   "end": 25116,
+   "chunk_id": "fixed:1603.07252:9:256"
+  },
+  {
+   "start": 25118,
+   "end": 25391,
+   "chunk_id": "fixed:1603.07252:10:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.875,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "news",
+ "f1": 1.0,
+ "seconds": 0.75955092387494,
+ "status": "ok"
+}

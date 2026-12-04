@@ -1,0 +1,29 @@
+{
+ "split": "train",
+ "condition": "oracle",
+ "pid": "1805.12032",
+ "qid": "b161febf86cdd58bd247a934120410068b24b7d1",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are the nine types?",
+ "prompt": "Passages:\n[Passage 1 | Reaction Type Classification]\nIn this section, we describe our approach to classify user reactions into one of eight types of discourse: agreement, answer, appreciation, disagreement, elaboration, humor, negative reaction, or question, or as none of the given labels, which we call “other”, using linguistically-infused neural network models.\n\nQuestion: What are the nine types?\nAnswer:",
+ "references": [
+  "agreement, answer, appreciation, disagreement, elaboration, humor, negative reaction, question, other"
+ ],
+ "ranked_chunk_ids": [
+  null
+ ],
+ "packed": [
+  {
+   "start": 2614,
+   "end": 2926
+  }
+ ],
+ "context_tokens": 72,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.40509736537495655,
+ "status": "ok"
+}

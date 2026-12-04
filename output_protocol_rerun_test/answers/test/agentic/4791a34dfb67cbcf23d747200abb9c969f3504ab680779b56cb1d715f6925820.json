@@ -1,0 +1,70 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1905.01347",
+ "qid": "5429add4f166a3a66bec2ba22232821d2cbafd62",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is the most underrepresented person group in ILSVRC?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nBy convention, computer vision practitioners have effectively abstracted away the details of ImageNet. While this has proved successful in practical applications, there is merit in taking a step back and scrutinizing common practices. In the ten years following the release of ImageNet, there has not been a comprehensive study into the composition of images in the classes it contains.\n\nThis lack of scrutiny into ImageNet's contents is concerning. Without a conscious effort to incorporate diversity in data collection, undesirable biases can collect and propagate. These biases can manifest in the form of patterns learned from data that are influential in the decision of a model, but are not aligned with values of society BIBREF6 . Age, gender and racial biases have been exposed in word embeddings BIBREF7 , image captioning models BIBREF8 , and commercial computer vision gender classifiers BIBREF9 . In the case of ImageNet, there is some evidence that CNNs pretrained on its data may also encode undesirable biases. Using adversarial examples as a form of model criticism, Stock and Cisse BIBREF6 discovered that prototypical examples of the synset `basketball' contain images of black persons, despite a relative balance of race in the class. They hypothesized that an under-representation of black persons in other classes may lead to a biased representation of `basketball'.\n\n\n\n[Passage 2 | Introduction]\nThis paper is the first in a series of works to build a framework for the audit of the demographic attributes of ImageNet and other large image datasets. The main contributions of this work include the introduction of a model-driven demographic annotation pipeline for apparent age and gender, analysis of said annotation models and the presentation of annotations for each image in the training set of the ILSVRC 2012 subset of ImageNet (1.28M images) and the `person' hierarchical synset of ImageNet (1.18M images).\n\n[Passage 3 | Diversity Considerations in ImageNet]\nBefore proceeding with annotation, there is merit in contextualizing this study with a look at the methodology proposed by Deng et al. in the construction of ImageNet. A close reading of their data collection and quality assurance processes demonstrates that the conscious inclusion of demographic diversity in ImageNet was lacking BIBREF0 .\n\nFirst, candidate images for each synset were sourced from commercial image search engines, including Google, Yahoo!, Microsoft's Live Search, Picsearch and Flickr BIBREF10 . Gender BIBREF11 and racial BIBREF12 biases have been demonstrated to exist in image search results (i.e. images of occupations), demonstrating that a more curated approach at the top of the funnel may be necessary to mitigate inherent biases of search engines. Second, English search queries were translated into Chinese,\n\n[Passage 4 | Methodology]\nIn order to provide demographic annotations at scale, there exist two feasible methods: crowdsourcing and model-driven annotations. In the case of large-scale image datasets, crowdsourcing quickly becomes prohibitively expensive; ImageNet, for example, employed 49k AMT workers during its collection BIBREF14 . Model-driven annotations use supervised learning methods to create models that can predict annotations, but this approach comes with its own meta-problem; as the goal of this work is to identify demographic representation in data, we must analyze the annotation models for their performance on intersectional groups to determine if they themselves exhibit bias.\n\n[Passage 5 | Gender Annotation]\nWe recognize that a binary representation of gender does not adequately capture the complexities of gender or represent transgender identities. In this work, we express gender as a continuous value between 0 and 1. When thresholding at 0.5, we use the sex labels of `male' and `female' to define gender classes, as training datasets and evaluation benchmarks use this binary label system. We again follow Merler et al. BIBREF18 and employ a DEX model to annotate the gender of an individual. When tested on APPA-REAL, with enhanced annotations provided by BIBREF21 , the model achieves an accuracy of 91.00%, however its errors are not evenly distributed, as shown in Table TABREF3 . The model errs more on younger and older age groups and on those with a female gender label.\n\nGiven these biased results, we further evaluate the model on the Pilot Parliaments Benchmark (PPB) BIBREF9 , a face dataset developed by Buolamwini and Gebru for parity in gender and skin type. Results for intersectional groups on PPB are shown in Table TABREF4 . The model performs very poorly for darker-skinned females (Fitzpatrick skin types IV - VI), with an average accuracy of 69.00%, reflecting the disparate findings of commercial computer vision gender classifiers in Gender Shades BIBREF9 . We note that use of this model in annotating ImageNet will result in biased gender annotations, but proceed in order to establish a baseline upon which the results of a more fair gender annotation model can be compared in future work, via fine-tuning on crowdsourced gender annotations from the Diversity in Faces dataset BIBREF18 .\n\n[Passage 6 | Results]\nWe evaluate the training set of the ILSVRC 2012 subset of ImageNet (1000 synsets) and the `person' hierarchical synset of ImageNet (2833 synsets) with the proposed methodology. Face detections that receive a confidence score of 0.9 or higher move forward to the annotation phase. Statistics for both datasets are presented in Tables TABREF7 and TABREF10 . In these preliminary annotations, we find that females comprise only 41.62% of images in ILSVRC and 31.11% in the `person' subset of ImageNet, and people over the age of 60 are almost non-existent in ILSVRC, accounting for 1.71%.\n\nTo get a sense of the most biased classes in terms of gender representation for each dataset, we filter synsets that contain at least 20 images in their class and received face detections for at least 15% of their images. We then calculate the percentage of males and females in each synset and rank them in descending order. Top synsets for each gender and dataset are presented in Tables TABREF8 and TABREF11 . Top ILSVRC synsets for males largely represent types of fish, sports and firearm-related items and top synsets for females largely represent types of clothing and dogs.\n\n[Passage 7 | Conclusion]\nThrough the introduction of a preliminary pipeline for automated demographic annotations, this work hopes to provide insight into the ImageNet dataset, a tool that is commonly abstracted away by the computer vision community. In the future, we will continue this work to create fair models for automated demographic annotations, with emphasis on the gender annotation model. We aim to incorporate additional measures of diversity into the pipeline, such as Fitzpatrick skin type and other craniofacial measurements. When annotation models are evaluated as fair, we plan to continue this audit on all 14.2M images of ImageNet and other large image datasets. With accurate coverage of the demographic attributes of ImageNet, we will be able to investigate the downstream impact of under- and over-represented groups in the features learned in pretrained CNNs and how bias represented in these features may propagate in transfer learning to new applications.\n\nQuestion: What is the most underrepresented person group in ILSVRC?\nAnswer:",
+ "references": [
+  "people over the age of 60",
+  "Females and males with age 75+"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1905.01347:6:0",
+  "agentic:1905.01347:2:0",
+  "agentic:1905.01347:5:0",
+  "agentic:1905.01347:7:0",
+  "agentic:1905.01347:0:304",
+  "agentic:1905.01347:0:599",
+  "agentic:1905.01347:1:0",
+  "agentic:1905.01347:0:0",
+  "agentic:1905.01347:3:0",
+  "agentic:1905.01347:4:0"
+ ],
+ "packed": [
+  {
+   "start": 1310,
+   "end": 2699,
+   "chunk_id": "agentic:1905.01347:0:304"
+  },
+  {
+   "start": 2699,
+   "end": 3216,
+   "chunk_id": "agentic:1905.01347:0:599"
+  },
+  {
+   "start": 3218,
+   "end": 4056,
+   "chunk_id": "agentic:1905.01347:1:0"
+  },
+  {
+   "start": 4794,
+   "end": 5466,
+   "chunk_id": "agentic:1905.01347:2:0"
+  },
+  {
+   "start": 6723,
+   "end": 8335,
+   "chunk_id": "agentic:1905.01347:5:0"
+  },
+  {
+   "start": 8337,
+   "end": 9505,
+   "chunk_id": "agentic:1905.01347:6:0"
+  },
+  {
+   "start": 9507,
+   "end": 10462,
+   "chunk_id": "agentic:1905.01347:7:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "People over the age of 60 are almost non-existent in ILSVRC, accounting for 1.71%.",
+ "f1": 0.5555555555555556,
+ "seconds": 0.638727853500086,
+ "status": "ok"
+}

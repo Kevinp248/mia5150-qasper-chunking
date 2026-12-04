@@ -1,0 +1,101 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1706.02427",
+ "qid": "b57ad10468e1ba2a7a34396688dbb10a575d89f5",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What loss function is used?",
+ "prompt": "Passages:\n[Passage 1 | Table Ranking]\nThe goal of table ranking is to rank a short list of candidate tables by measuring the relevance between a query and a table. We develop a feature-based approach and a neural network approach, both of them effectively take into account the structure of table. The details about the features will be described in next section. We use each feature to calculate a relevance score, representing the similarity between a query and a table from some perspective. Afterwards, we use\n\n[Passage 2 | Matching with Designed Features]\n10) \n\n(3) Sentence Level. We design features to match a query with a table at the sentence level. We use CDSSM BIBREF6 , which has been successfully applied in text retrieval. The basic computational component of CDSSM is sub-word, which makes it very suitable for dealing the misspelling queries in web search. The model composes sentence vector from sub-word embedding via convolutional neural network. We use the same model architecture to get query vector and table aspect vector, and calculate their relevance with cosine function. \n\n$$f_{s1}(t_a, q)=cosine(cdssm(t_a), cdssm(q)) \\nonumber $$   (Eq. \n\n[Passage 3 | Matching with Neural Networks]\n14) \n\nwhere $z_i$ and $r_i$ are update and reset gates of GRU. We use a bi-directional RNN to get the meaning of a query from both directions, and use the concatenation of two last hidden states as the final query representation $v_q=[ \\overrightarrow{h}_n , \\overleftarrow{h}_n ]$ .\n\nA table has different types of information, including headers, cells and caption. We develop different mechanisms to match the relevance between a query and each aspect of a table. An important property of a table is that randomly exchanging two rows or tow columns will not change the meaning of a table BIBREF10 . Therefore, a matching model should ensure that exchanging rows or columns will result in the same output. \n\n[Passage 4 | Matching with Neural Networks]\nWe first describe the method to deal with headers. To satisfy these conditions, we represent each header as an embedding vector, and regard a set of header embeddings as external memory $M_h \\in \\mathbb {R}^{k \\times d}$ , where $d$ is the dimension of word embedding, and $k$ is the number of header cells. Given a query vector $v_q$ , the model first assigns a probability $\\alpha _i$ to each memory cell $m_i$ , which is a header embedding in this case. Afterwards, a query-specific header vector is obtained through weighted average BIBREF11 , BIBREF12 , namely $v_{header} = \\sum _{i=1}^{k}\\alpha _i m_i$ , where $\\alpha _i \\in [0,1]$ is the weight of $m_i$ calculated as below and $\\sum _{i} \\alpha _i = 1$ . \n\n$$\\alpha _i = \\frac{exp(tanh(W [m_i; v_q] + b))}{\\sum _{j=1}^k exp(tanh(W [m_j; v_q] + b))}\\nonumber $$   (Eq. \n\n[Passage 5 | Matching with Neural Networks]\n15) \n\nSimilar techniques have been successfully applied in table-based question answering BIBREF13 , BIBREF14 . Afterwards, we feed the concatenation of $v_q$ and $v_{header}$ to a linear layer followed by a $softmax$ function whose output length is 2. We regard the output of the first category as the relevance between query and header. We use $NN_1()$ to denote this model. \n\n$$f_{nn}(header, q)=NN_{1}(M_{h}, v_{q}) \\nonumber $$   (Eq. \n\n[Passage 6 | Matching with Neural Networks]\n17) \n\nSince a table caption is typically a descriptive word sequence. We model it with bi-directional GRU-RNN, the same strategy we have used for modeling the query. We concatenate the caption vector $v_{cap}$ with $v_{q}$ , and feed the results to a linear layer followed by $softmax$ . \n\n$$f_{nn}(caption, q)=NN_{2}(v_{cap}, v_{q}) \\nonumber $$   (Eq. 18) \n\nWe separately train the parameters for each aspect with back-propagation. We use negative log-likelihood as the loss function. \n\n$$loss = -\\frac{1}{|D|}\\sum _{(t_a, q) \\in D} \\log (f_{nn}(t_a,q)) \\nonumber $$   (Eq. 20) \n\n[Passage 7 | Results on WebQueryTable]\nTable 2 shows the performance of different approaches on the WebQueryTable dataset.\n\nWe compare between different features for table ranking. An intuitive baseline is to represent a table as bag-of-words, represent a query with bag-of-words, and calculate their similarity with cosine similarity. Therefore, we use the BM25 score which is calculated in the candidate table retrieval step. This baseline is abbreviated as BM25. We also report the results of using designed features (Feature) described in Section \"Matching with Designed Features\" and neural networks (NeuralNet) described in Section \"Matching with Neural Networks\" . Results from Table 2 show that the neural networks perform comparably with the designed features, and obtain better performance than the BM25 baseline. This results reflect the necessary of taking into account the table structure for table retrieval. Furthermore, we can find that combining designed features and neural networks could achieve further improvement, which indicates the complementation between them.\n\nWe further investigate the effects of headers, cells and caption for table retrieval on WebQueryTable. We first use each aspect separately and then increasingly combine different aspects. \n\n[Passage 8 | Results on WebQueryTable]\nResults are given in Table 3 . We can find that in general the performance of an aspect in designed features is consistent with its performance in neural networks. Caption is the most effective aspect on WebQueryTable. This is reasonable as we find that majority of the queries are asking about a list of objects, such as “polish rivers\", “world top 5 mountains\" and “list of american cruise lines\". These intentions are more likely to be matched in the caption of a table. Combining more aspects could get better results. Using cells, headers and caption simultaneously gets the best results.\n\nMoreover, we investigate whether using a higher threshold could obtain a better precision. Therefore, we increasingly use a set of thresholds, and calculate the corresponding precision and recall in different conditions. An instance is considered to be correct if the top ranked table is correct and its ranking score is greater than the threshold. Results of our NeuralNet approach on WebQueryTable are given in 2 . We can see that using larger threshold results in lower recall and higher precision. The results are consistent with our intuition.\n\nWe conduct case study on our NeuralNet approach and find that the performance is sensitive to the length of queries. Therefore, we split the test set to several groups according to the length of queries. Results are given in Figure 4 . \n\nQuestion: What loss function is used?\nAnswer:",
+ "references": [
+  "negative log-likelihood",
+  "negative log-likelihood",
+  "negative log-likelihood"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1706.02427:7:1334",
+  "semantic:1706.02427:7:610",
+  "semantic:1706.02427:7:905",
+  "semantic:1706.02427:10:0",
+  "semantic:1706.02427:7:439",
+  "semantic:1706.02427:10:232",
+  "semantic:1706.02427:6:1530",
+  "semantic:1706.02427:4:0",
+  "semantic:1706.02427:6:1690",
+  "semantic:1706.02427:7:1042",
+  "semantic:1706.02427:3:0",
+  "semantic:1706.02427:10:639",
+  "semantic:1706.02427:12:187",
+  "semantic:1706.02427:11:129",
+  "semantic:1706.02427:7:0",
+  "semantic:1706.02427:10:503",
+  "semantic:1706.02427:6:221",
+  "semantic:1706.02427:0:306",
+  "semantic:1706.02427:6:0",
+  "semantic:1706.02427:11:0",
+  "semantic:1706.02427:13:0",
+  "semantic:1706.02427:5:0",
+  "semantic:1706.02427:9:199",
+  "semantic:1706.02427:6:503",
+  "semantic:1706.02427:2:0",
+  "semantic:1706.02427:9:346",
+  "semantic:1706.02427:0:0",
+  "semantic:1706.02427:12:0",
+  "semantic:1706.02427:6:1286",
+  "semantic:1706.02427:1:0",
+  "semantic:1706.02427:7:242",
+  "semantic:1706.02427:9:0",
+  "semantic:1706.02427:6:902",
+  "semantic:1706.02427:8:0",
+  "semantic:1706.02427:6:878"
+ ],
+ "packed": [
+  {
+   "start": 6459,
+   "end": 6934,
+   "chunk_id": "semantic:1706.02427:4:0"
+  },
+  {
+   "start": 11743,
+   "end": 12348,
+   "chunk_id": "semantic:1706.02427:6:1530"
+  },
+  {
+   "start": 14312,
+   "end": 15019,
+   "chunk_id": "semantic:1706.02427:7:439"
+  },
+  {
+   "start": 15019,
+   "end": 15847,
+   "chunk_id": "semantic:1706.02427:7:610"
+  },
+  {
+   "start": 15847,
+   "end": 16287,
+   "chunk_id": "semantic:1706.02427:7:905"
+  },
+  {
+   "start": 17115,
+   "end": 17695,
+   "chunk_id": "semantic:1706.02427:7:1334"
+  },
+  {
+   "start": 20853,
+   "end": 22089,
+   "chunk_id": "semantic:1706.02427:10:0"
+  },
+  {
+   "start": 22089,
+   "end": 23470,
+   "chunk_id": "semantic:1706.02427:10:232"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "negative log-likelihood",
+ "f1": 1.0,
+ "seconds": 0.6113057183749788,
+ "status": "ok"
+}

@@ -1,0 +1,105 @@
+{
+ "split": "dev",
+ "condition": "fixed",
+ "pid": "1911.00841",
+ "qid": "51fe4d44887c5cc5fc98b65ca4cb5876f0a56dad",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What type of neural model was used?",
+ "prompt": "Passages:\n[Passage 1 | Related Work]\nPrior work has aimed to make privacy policies easier\n\n[Passage 2 | Related Work]\nBIBREF32. Table.TABREF4 presents the desirable attributes our dataset shares with past approaches. This work is also tied into research in applying NLP approaches to legal documents BIBREF33, BIBREF34, BIBREF35, BIBREF36, BIBREF37, BIBREF38, BIBREF39. While privacy policies have legal implications, their intended audience consists of the general public rather than individuals with legal expertise. This arrangement is problematic because the entities that write privacy policies often have different goals than the audience. feng2015applying, tan-EtAl:2016:P16-1 examine question answering in the insurance domain, another specialized domain similar to privacy, where the intended audience is the general public.\n\n[Passage 3 | Experimental Setup ::: Answerability Identification Baselines]\nWe define answerability identification as a binary classification task, evaluating model ability to predict if a question can be answered, given a question in isolation. This can serve as a prior for downstream question-answering. We describe three baselines on the answerability task, and find they considerably improve performance over a majority-class baseline.\n\nSVM: We define 3 sets of features to characterize each question. The first is a simple bag-of-words set of features over the question (SVM-BOW), the second is bag-of-words features of the question as well as length of the question in words (SVM-BOW + LEN), and lastly we extract bag-of-words features, length of the question in words as well as part-of-speech tags for the question (SVM-BOW + LEN + POS). This results in vectors of 200, 201 and 228 dimensions respectively, which are provided to an SVM with a linear kernel.\n\nCNN: We utilize a CNN neural encoder for answerability prediction. We use GloVe word embeddings BIBREF50, and a filter size of 5 with 64 filters to encode questions.\n\nBERT: BERT BIBREF51 is a bidirectional transformer\n\n[Passage 4 | Experimental Setup ::: Answerability Identification Baselines]\n-based language-model BIBREF52. We fine-tune BERT-base on our binary answerability identification task with a learning rate of 2e-5 for 3 epochs, with a maximum sequence length of 128.\n\n[Passage 5 | Experimental Setup ::: Privacy Question Answering]\nOur goal is to identify evidence within a privacy policy for questions asked by a user. This is framed as an answer sentence selection task, where models identify a set of evidence sentences from all candidate sentences in each policy.\n\n[Passage 6 | Experimental Setup ::: Privacy Question Answering ::: Evaluation Metric]\nOur evaluation metric for answer-sentence selection is sentence-level F1, implemented similar to BIBREF30, BIBREF16. Precision and recall are implemented by measuring the overlap between predicted sentences and sets of gold-reference sentences. We report the average of the maximum F1 from each n$-$1 subset, in relation to the heldout reference.\n\n[Passage 7 | Experimental Setup ::: Privacy Question Answering ::: Baselines]\nWe describe baselines on this task, including a human performance baseline.\n\nNo-Answer Baseline (NA) : Most of the questions we receive are difficult to answer in a legally-sound way on the basis of information present in the privacy policy. We establish a simple baseline to quantify the effect of identifying every question as unanswerable.\n\nWord Count Baseline : To quantify the effect of using simple lexical matching to answer the questions, we retrieve the top candidate policy sentences for each question using a word count baseline BIBREF53, which counts the number of question words that also appear in a sentence. We include the top 2, 3 and 5 candidates as baselines.\n\nBERT: We implement two BERT-based baselines BIBREF51 for evidence identification. First, we train BERT on each query-policy sentence pair as a binary classification task to identify if the sentence is evidence for the question or not (Bert). We also experiment with a two-stage classifier, where we separately train the model on questions only to predict answerability. At inference time, if the answerable classifier predicts the question is answerable, the evidence identification classifier produces a set of candidate sentences (Bert + Unanswerable).\n\nHuman Performance: We pick \n\n[Passage 8 | Experimental Setup ::: Privacy Question Answering ::: Baselines]\neach reference answer provided by an annotator, and compute the F1 with respect to the remaining references, as described in section 4.2.1. Each reference answer is treated as the prediction, and the remaining n-1 answers are treated as the gold reference. The average of the maximum F1 across all reference answers is computed as the human baseline.\n\n[Passage 9 | Results and Discussion]\nThe results of the answerability baselines are presented in Table TABREF31, and on answer sentence selection in Table TABREF32. We observe that bert exhibits the best performance on a binary answerability identification task. However, most baselines considerably exceed the performance of a majority-class baseline. This suggests considerable information in the question, indicating it's possible answerability within this domain.\n\nTable.TABREF32 describes the performance of our baselines on the answer sentence selection task. The No-answer (NA) baseline performs at 28 F1, providing a lower bound on performance at this task. We observe that our best-performing baseline, Bert + Unanswerable achieves an F1 of 39.8. This suggest that bert is capable of making some progress towards answering questions in this difficult domain, while still leaving considerable headroom for improvement to reach human performance. Bert + Unanswerable performance suggests that incorporating information about answerability can help in this difficult domain. We examine this challenging phenomena of unanswerability further in Section .\n\n[Passage 10 | Results and Discussion ::: Error Analysis]\nDisagreements are analyzed based on the OPP-115 categories of each question (Table.TABREF34). We compare our best performing BERT variant against the NA model and human performance. We observe significant room for improvement across all categories of questions but especially for first party, third party and data retention categories.\n\nWe analyze the performance of our strongest BERT variant, to identify classes of errors and directions for future improvement (Table.8). We observe that a majority of answerability mistakes made by the BERT model are questions which are in fact answerable, but are identified as unanswerable by BERT. We observe that BERT makes 124 such mistakes on the test set. We collect expert judgments on relevance, subjectivity , silence and information about how likely the question is to be answered from the privacy policy from our experts. We find that most of these mistakes are relevant questions. However many of them were identified as subjective by the annotators, and at least one annotator marked 19 of these questions as having no answer within the privacy policy. However, only 6 of these questions were unexpected or do not usually have an answer in privacy policies. These findings suggest that a more nuanced understanding of answerability might help improve model performance in his challenging domain.\n\nQuestion: What type of neural model was used?\nAnswer:",
+ "references": [
+  "Bert + Unanswerable",
+  "CNN, BERT"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1911.00841:9:256",
+  "fixed:1911.00841:13:0",
+  "fixed:1911.00841:12:0",
+  "fixed:1911.00841:12:256",
+  "fixed:1911.00841:9:0",
+  "fixed:1911.00841:14:0",
+  "fixed:1911.00841:11:0",
+  "fixed:1911.00841:1:256",
+  "fixed:1911.00841:10:0",
+  "fixed:1911.00841:1:0",
+  "fixed:1911.00841:7:0",
+  "fixed:1911.00841:17:256",
+  "fixed:1911.00841:0:512",
+  "fixed:1911.00841:8:0",
+  "fixed:1911.00841:6:0",
+  "fixed:1911.00841:16:0",
+  "fixed:1911.00841:0:256",
+  "fixed:1911.00841:17:0",
+  "fixed:1911.00841:15:0",
+  "fixed:1911.00841:15:768",
+  "fixed:1911.00841:7:256",
+  "fixed:1911.00841:5:0",
+  "fixed:1911.00841:2:0",
+  "fixed:1911.00841:4:0",
+  "fixed:1911.00841:15:256",
+  "fixed:1911.00841:15:512",
+  "fixed:1911.00841:3:0",
+  "fixed:1911.00841:6:256",
+  "fixed:1911.00841:0:0",
+  "fixed:1911.00841:5:256"
+ ],
+ "packed": [
+  {
+   "start": 2753,
+   "end": 2805,
+   "chunk_id": "fixed:1911.00841:1:0"
+  },
+  {
+   "start": 3948,
+   "end": 4663,
+   "chunk_id": "fixed:1911.00841:1:256"
+  },
+  {
+   "start": 13154,
+   "end": 14263,
+   "chunk_id": "fixed:1911.00841:9:0"
+  },
+  {
+   "start": 14263,
+   "end": 14447,
+   "chunk_id": "fixed:1911.00841:9:256"
+  },
+  {
+   "start": 14449,
+   "end": 14684,
+   "chunk_id": "fixed:1911.00841:10:0"
+  },
+  {
+   "start": 14686,
+   "end": 15032,
+   "chunk_id": "fixed:1911.00841:11:0"
+  },
+  {
+   "start": 15034,
+   "end": 16297,
+   "chunk_id": "fixed:1911.00841:12:0"
+  },
+  {
+   "start": 16297,
+   "end": 16647,
+   "chunk_id": "fixed:1911.00841:12:256"
+  },
+  {
+   "start": 16649,
+   "end": 17770,
+   "chunk_id": "fixed:1911.00841:13:0"
+  },
+  {
+   "start": 17772,
+   "end": 19118,
+   "chunk_id": "fixed:1911.00841:14:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "BERT",
+ "f1": 0.6666666666666666,
+ "seconds": 0.6826998551250085,
+ "status": "ok"
+}

@@ -1,0 +1,107 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1908.11053",
+ "qid": "8d683d2e1f46626ceab60ee4ab833b50b346c29e",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What datasets do they evaluate on?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThere are mainly two kinds of query generation approaches for complex questions. (i) Template-based approaches choose a pre-collected template for query generation BIBREF1 , BIBREF5 . Such approaches highly rely on the coverage of templates, and perform unstably when some complex templates have very few natural language questions as training data. (ii) Approaches based on semantic parsing and neural networks learn entire representations for questions with different query structures, by using a neural network following the encode-and-compare framework BIBREF2 , BIBREF4 . They may suffer from the lack of training data, especially for long-tail questions with rarely appeared structures. Furthermore, both above approaches cannot handle questions with unseen query structures, since they cannot generate new query structures.\n\n\n\n[Passage 2 | Framework]\nOffline. The offline process takes as input a set of training data in form of INLINEFORM0 pairs, and mainly contains three steps:\n\n1. Collect query structures. For questions in the training data, we first discover the structurally-equivalent queries, and then extract the set of all query structures, denoted by INLINEFORM0 .\n\n2. Collect frequent query substructures. We decompose each query structure INLINEFORM0 to get the set for all query substructures. Let INLINEFORM1 be a non-empty subset of INLINEFORM2 , and INLINEFORM3 be the set of vertices used in INLINEFORM4 . INLINEFORM5 should be a query substructure of INLINEFORM6 according to the definition. So, we can generate all query substructures of INLINEFORM7 from\n\n[Passage 3 | Framework]\nThe grounding and validation results for the example question are shown in the bottom of Figure FIGREF12 .\n\n[Passage 4 | Experiments and Results]\nIn this section, we introduce the query generation datasets and state-of-the-art systems that we compare. We first show the end-to-end results of the query generation task, and then perform detailed analysis to show the effectiveness of each module. Question sets, source code and experimental results are available online.\n\n[Passage 5 | Experimental Setup]\nWe employed the same datasets as BIBREF3 ( BIBREF3 ) and BIBREF4 ( BIBREF4 ): (i) the large-scale complex question answering dataset (LC-QuAD) BIBREF8 , containing 3,253 questions with non-empty results on DBpedia (2016-04), and (ii) the fifth edition of question answering over linked data (QALD-5) dataset BIBREF9 , containing 311 questions with non-empty results on DBpedia (2015-10). Both datasets are widely used in KBQA studies BIBREF10 , BIBREF6 , and have become benchmarks for some annual KBQA competitions. We did not employ the WebQuestions BIBREF11 dataset, since approximately 85% of its questions are simple. Also, we did not employ the ComplexQuestions BIBREF0 and ComplexWebQuestions BIBREF12 dataset, since the existing works on these datasets have not reported the formal query generation result, and it is difficult to separate the formal query generation component from the end-to-end KBQA systems in these works.\n\n\n\n[Passage 6 | Experimental Setup]\nAll the experiments were carried out on a machine with an Intel Xeon E3-1225 3.2GHz processor, 32 GB of RAM, and an NVIDIA GTX1080Ti GPU. For the embedding layer, we used random embedding. For each dataset, we performed 5-fold cross-validation with the train set (70%), development set (10%), and test set (20%). The threshold INLINEFORM0 for frequent query substructures is set to 30, the maximum iteration number INLINEFORM1 for merging is set to 2, INLINEFORM2 in Algorithm SECREF22 is set to INLINEFORM3 , the maximum triple number INLINEFORM4 for merged results is set to 5, and the maximum aggregation number INLINEFORM5 is set to 2. Other detailed statistics are shown in Table TABREF33 .\n\n[Passage 7 | End-to-End Results]\nWe compared SubQG with several existing approaches. SINA BIBREF13 and NLIWOD conduct query generation by predefined rules and existing templates. SQG BIBREF4 firstly generates candidate queries by finding valid walks containing all of entities and properties mentioned in questions, and then ranks them based on Tree-LSTM similarity. CompQA BIBREF2 is a KBQA system which achieved state-of-the-art performance on WebQuesions and ComplexQuestions over Freebase. We re-implemented its query generation component for DBpedia, which generates candidate queries by staged query generation, and ranks them using an encode-and-compare network.\n\nThe average F1-scores for the end-to-end query generation task are reported in Table TABREF35 . All these results are based on the gold standard entity/relation linking result as input. Our approach SubQG outperformed all the comparative approaches on both datasets. Furthermore, as the results shown in Table TABREF36 , it gained a more significant improvement on complex questions compared with CompQA.\n\nhttps://github.com/dice-group/NLIWOD\n\n\n\n[Passage 8 | End-to-End Results]\nBoth SINA and NLIWOD did not employ a query ranking mechanism, i.e., their accuracy and coverage are limited by the rules and templates. Although both CompQA and SQG have a strong ability of generating candidate queries, they perform not quite well in query ranking. According to our observation, the main reason is that these approaches tried to learn entire representations for questions with different query structures (from simple to complex) using a single network, thus, they may suffer from the lack of training data, especially for the questions with rarely appeared structures. As a contrast, our approach leveraged multiple networks to learn predictors for different query substructures, and ranked query structures using combinational function, which gained a better performance.\n\nThe results on QALD-5 dataset is not as high as the result on LC-QuAD. This is because QALD-5 contains 11% of very difficult questions, requiring complex filtering conditions such as Regex and numerical comparison. These questions are currently beyond our approach's ability. Also, the size of training data is significant smaller.\n\n[Passage 9 | Detailed Analysis]\nAs the results shown in Table TABREF39 , the full version of SubQG achieved the best results on both datasets. Rank w/o substructures gained a comparatively low performance, especially when there is inadequate training data (on QALD-5). Compared with Rank w/ substructures, SubQG gained a further improvement, which indicates that the merging method successfully handled questions with unseen query structures.\n\n\n\n[Passage 10 | Detailed Analysis]\nTable TABREF40 shows the accuracy of some alternative networks for query substructure prediction (Section SECREF13 ). By removing the attention mechanism (replaced by unweighted average), the accuracy declined approximately 3%. Adding additional part of speech tag sequence of the input question gained no significant improvement. We also tried to replace the attention based BiLSTM with the network in BIBREF14 , which encodes questions with a convolutional layer followed by a max pooling layer. This approach did not perform well since it cannot capture long-term dependencies.\n\n\n\nQuestion: What datasets do they evaluate on?\nAnswer:",
+ "references": [
+  "LC-QuAD, QALD-5",
+  "(LC-QuAD) BIBREF8, (QALD-5) dataset BIBREF9"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1908.11053:7:0",
+  "agentic:1908.11053:8:0",
+  "agentic:1908.11053:3:736",
+  "agentic:1908.11053:9:248",
+  "agentic:1908.11053:10:130",
+  "agentic:1908.11053:9:0",
+  "agentic:1908.11053:0:267",
+  "agentic:1908.11053:10:221",
+  "agentic:1908.11053:8:244",
+  "agentic:1908.11053:3:27",
+  "agentic:1908.11053:5:0",
+  "agentic:1908.11053:10:0",
+  "agentic:1908.11053:3:368",
+  "agentic:1908.11053:10:341",
+  "agentic:1908.11053:10:570",
+  "agentic:1908.11053:1:285",
+  "agentic:1908.11053:11:0",
+  "agentic:1908.11053:11:325",
+  "agentic:1908.11053:10:676",
+  "agentic:1908.11053:4:215",
+  "agentic:1908.11053:0:0",
+  "agentic:1908.11053:4:0",
+  "agentic:1908.11053:6:0",
+  "agentic:1908.11053:1:68",
+  "agentic:1908.11053:0:425",
+  "agentic:1908.11053:1:696",
+  "agentic:1908.11053:2:0",
+  "agentic:1908.11053:13:0",
+  "agentic:1908.11053:1:0",
+  "agentic:1908.11053:12:0",
+  "agentic:1908.11053:1:455",
+  "agentic:1908.11053:3:0"
+ ],
+ "packed": [
+  {
+   "start": 1150,
+   "end": 1982,
+   "chunk_id": "agentic:1908.11053:0:267"
+  },
+  {
+   "start": 6744,
+   "end": 7468,
+   "chunk_id": "agentic:1908.11053:3:27"
+  },
+  {
+   "start": 9997,
+   "end": 10103,
+   "chunk_id": "agentic:1908.11053:3:736"
+  },
+  {
+   "start": 14120,
+   "end": 14443,
+   "chunk_id": "agentic:1908.11053:7:0"
+  },
+  {
+   "start": 14445,
+   "end": 15380,
+   "chunk_id": "agentic:1908.11053:8:0"
+  },
+  {
+   "start": 15380,
+   "end": 16075,
+   "chunk_id": "agentic:1908.11053:8:244"
+  },
+  {
+   "start": 16077,
+   "end": 17159,
+   "chunk_id": "agentic:1908.11053:9:0"
+  },
+  {
+   "start": 17159,
+   "end": 18282,
+   "chunk_id": "agentic:1908.11053:9:248"
+  },
+  {
+   "start": 18923,
+   "end": 19335,
+   "chunk_id": "agentic:1908.11053:10:130"
+  },
+  {
+   "start": 19335,
+   "end": 19917,
+   "chunk_id": "agentic:1908.11053:10:221"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "They evaluate on the large-scale complex question answering dataset (LC-QuAD) and the fifth edition of question answering over linked data (QALD-5) dataset.",
+ "f1": 0.24,
+ "seconds": 0.640164181749924,
+ "status": "ok"
+}

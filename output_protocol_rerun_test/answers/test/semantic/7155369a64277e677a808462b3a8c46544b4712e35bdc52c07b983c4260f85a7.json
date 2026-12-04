@@ -1,0 +1,98 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1906.05685",
+ "qid": "6657ece018b1455035421b822ea2d7961557c645",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What NMT techniques did they explore?",
+ "prompt": "Passages:\n[Passage 1 | Problems]\nAs a result, there are few efforts to fund and focus on translation of these languages, despite their potential impact.\n\nLack of benchmarks: Due to the low discoverability and the lack of research in the field, there are no publicly available benchmarks or leader boards to new compare machine translation techniques to.\n\nThis paper aims to address some of the above problems as follows: We trained models to translate English to Afrikaans, isiZulu, N. Sotho, Setswana and Xitsonga, using modern NMT techniques. We have published the code, datasets and results for the above experiments on GitHub, and in doing so promote reproducibility, ensure discoverability and create a baseline leader board for the five languages, to begin to address the lack of benchmarks.\n\n[Passage 2 | Related Work]\nThis section details published research for machine translation for the South African languages. The existing research is technically incomparable to results published in this paper, because their datasets (in particular their test sets) are not published. Table TABREF1 shows the BLEU scores provided by the existing work.\n\nGoogle Translate BIBREF2 , as of February 2019, provides translations for English,\n\n[Passage 3 | Related Work]\nThis is the only study reviewed that released datasets and code. BIBREF4 performed statistical phrase-based translation for English to Setswana translation. This research used linguistically-motivated pre- and post-processing of the corpus in order to improve the translations. The system was trained on the Autshumato dataset and also used an additional monolingual dataset.\n\n BIBREF5 used statistical machine translation for English to Xitsonga translation. The models were trained on the Autshumato data, as well as a large monolingual corpus. A factored machine translation system was used, making use of a combination of lemmas and part of speech tags.\n\n BIBREF6 used unsupervised word segmentation with phrase-based statistical machine translation models. These models translate from English to Afrikaans, N. \n\n[Passage 4 | Methodology]\nThe following section describes the methodology used to train the machine translation models for each language. Section SECREF4 describes the datasets used for training and their preparation, while the algorithms used are described in Section SECREF8 .\n\n[Passage 5 | Algorithms]\nWe trained translation models for two established NMT architectures for each language, namely, ConvS2S and Transformer. As the purpose of this work is to provide a baseline benchmark, we have not performed significant hyperparameter optimization, and have left that as future work.\n\nThe Fairseq(-py) toolkit was used to model the ConvS2S model BIBREF17 . Fairseq's named architecture “fconv” was used, with the default hyperparameters recommended by Fairseq documentation as follows: The learning rate was set to 0.25, a dropout of 0.2, and the maximum tokens for each mini-batch was set to 4000. The dataset was preprocessed using Fairseq's preprocess script to build the vocabularies and to binarize the dataset. \n\n[Passage 6 | Algorithms]\nTo decode the test data, beam search was used, with a beam width of 5. For each language, a model was trained using traditional white-space tokenisation, as well as byte-pair encoding tokenisation (BPE). To appropriately select the number of tokens for BPE, for each target language, we performed an ablation study (described in Section SECREF25 ).\n\nThe Tensor2Tensor implementation of Transformer was used BIBREF18 . The models were trained on a Google TPU, using Tensor2Tensor's recommended parameters for training, namely, a batch size of 2048, an Adafactor optimizer with learning rate warm-up of 10K steps, and a max sequence length of 64. The model was trained for 125K steps. Each dataset was encoded using the Tensor2Tensor data generation algorithm which invertibly encodes a native string as a sequence of subtokens, using WordPiece, an algorithm similar to BPE BIBREF19 . Beam search was used to decode the test data, with a beam width of 4.\n\n[Passage 7 | Qualitative Results]\nWe examine randomly sampled sentences from the test set for each language and translate them using the trained models. In order for readers to understand the accuracy of the translations, we provide back-translations of the generated translation to English. These back-translations were performed by a speaker of the specific target language. More examples of the translations are provided in the Appendix. Additionally, attention visualizations are provided for particular translations. The attention visualizations showed how the Transformer multi-head attention captured certain syntactic rules of the target languages.\n\nIn Table TABREF20 , ConvS2S did not perform the translation successfully. Despite the content being related to the topic of the original sentence, the semantics did not carry. \n\n[Passage 8 | Future Work]\nFuture work involves improving the current datasets, specifically the isiZulu dataset, and thus improving the performance of the current machine translation models.\n\nAs this paper only provides translation models for English to five of the South African languages and Google Translate provides translation for an additional two languages, further work needs to be done to provide translation for all 11 official languages. This would require performing data collection and incorporating unsupervised BIBREF24 , BIBREF25 , meta-learning BIBREF26 , or zero-shot techniques BIBREF23 .\n\n[Passage 9 | Conclusion]\nAfrican languages are numerous and low-resourced. Existing datasets and research for machine translation are difficult to discover, and the research hard to reproduce. Additionally, very little attention has been given to the African languages so no benchmarks or leader boards exist, and few attempts at using popular NMT techniques exist for translating African languages.\n\nThis paper reviewed existing research in machine translation for South African languages and highlighted their problems of discoverability and reproducibility. In order to begin addressing these problems, we trained models to translate English to five South African languages, using modern NMT techniques, namely ConvS2S and Transformer. The results were promising for the languages that have more higher quality data (Xitsonga, Setswana, Afrikaans), while there is still extensive work to be done for isiZulu and N. Sotho which have exceptionally little data and the data is of worse quality. Additionally, an ablation study over the number of BPE tokens was performed for each language. Given that all data and code for the experiments are published on GitHub, these benchmarks provide a starting point for other researchers to find, compare and build upon.\n\nThe source code and the data used are available at https://github.com/LauraMartinus/ukuxhumana.\n\n[Passage 10 | Appendix]\nAdditional translation results from ConvS2S and Transformer are given in Table TABREF27 along with their back-translations for Afrikaans, N. Sotho, Setswana, and Xitsonga. We include these additional sentences as we feel that the single sentence provided per language in Section SECREF10 , is not enough demonstrate the capabilities of the models. Given the scarcity of research in this field, researchers might find the additional sentences insightful into understanding the real-world capabilities and potential, even if BLEU scores are low.\n\nQuestion: What NMT techniques did they explore?\nAnswer:",
+ "references": [
+  "ConvS2S, Transformer",
+  "ConvS2S, Transformer"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1906.05685:1:271",
+  "semantic:1906.05685:12:0",
+  "semantic:1906.05685:4:0",
+  "semantic:1906.05685:6:182",
+  "semantic:1906.05685:3:237",
+  "semantic:1906.05685:6:0",
+  "semantic:1906.05685:9:0",
+  "semantic:1906.05685:11:0",
+  "semantic:1906.05685:14:0",
+  "semantic:1906.05685:3:0",
+  "semantic:1906.05685:10:0",
+  "semantic:1906.05685:9:142",
+  "semantic:1906.05685:8:0",
+  "semantic:1906.05685:3:408",
+  "semantic:1906.05685:1:0",
+  "semantic:1906.05685:0:0",
+  "semantic:1906.05685:13:0",
+  "semantic:1906.05685:5:0",
+  "semantic:1906.05685:7:0",
+  "semantic:1906.05685:8:274",
+  "semantic:1906.05685:9:464",
+  "semantic:1906.05685:2:0",
+  "semantic:1906.05685:10:382"
+ ],
+ "packed": [
+  {
+   "start": 3303,
+   "end": 4067,
+   "chunk_id": "semantic:1906.05685:1:271"
+  },
+  {
+   "start": 4908,
+   "end": 5315,
+   "chunk_id": "semantic:1906.05685:3:0"
+  },
+  {
+   "start": 6069,
+   "end": 6884,
+   "chunk_id": "semantic:1906.05685:3:237"
+  },
+  {
+   "start": 7730,
+   "end": 7982,
+   "chunk_id": "semantic:1906.05685:4:0"
+  },
+  {
+   "start": 9585,
+   "end": 10300,
+   "chunk_id": "semantic:1906.05685:6:0"
+  },
+  {
+   "start": 10300,
+   "end": 11252,
+   "chunk_id": "semantic:1906.05685:6:182"
+  },
+  {
+   "start": 13671,
+   "end": 14471,
+   "chunk_id": "semantic:1906.05685:9:0"
+  },
+  {
+   "start": 18443,
+   "end": 19024,
+   "chunk_id": "semantic:1906.05685:11:0"
+  },
+  {
+   "start": 19026,
+   "end": 20358,
+   "chunk_id": "semantic:1906.05685:12:0"
+  },
+  {
+   "start": 20659,
+   "end": 21202,
+   "chunk_id": "semantic:1906.05685:14:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "They explored ConvS2S and Transformer.",
+ "f1": 0.5714285714285714,
+ "seconds": 0.6091065993750817,
+ "status": "ok"
+}

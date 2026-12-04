@@ -1,0 +1,81 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1707.06875",
+ "qid": "97708d93bccc832ea671dc31a76dad6a121fcd60",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which metrics were considered?",
+ "prompt": "Passages:\n[Passage 1 | Human Correlation Analysis]\nWe calculate the correlation between automatic metrics and human ratings using the Spearman coefficient ( $\\rho $ ). We split the data per dataset and system in order to make valid pairwise comparisons. To handle outliers within human ratings, we use the median score of the three human raters. Following BIBREF8 , we use the Williams' test BIBREF32 to determine significant differences between correlations. Table 3 summarises the utterance-level correlation results between automatic metrics and human ratings, listing the best (i.e. highest absolute $\\rho $ ) results for each type of metric (details provided in supplementary material). Our results suggest that:\n\n $\\bullet $ In sum, no metric produces an even moderate correlation with human ratings, independently of dataset, system, or aspect of human rating. This contrasts with our initially promising results on the system level (see Section \"System Evaluation\" ) and will be further discussed in Section \"Error Analysis\" . Note that similar inconsistencies between document- and sentence-level evaluation results are observed in MT BIBREF33 .\n\n $\\bullet $ Similar to our results in Section \"System Evaluation\" , we find that WBMs show better correlations to human ratings of informativeness (which reflects content selection), whereas GBMs show better correlations to quality and naturalness.\n\n $\\bullet $ Human ratings for informativeness, naturalness and quality are highly correlated with each other, with the highest correlation between the latter two ( $\\rho =0.81$ ) reflecting that they both target surface realisation.\n\n $\\bullet $ All WBMs produce similar results (see Figure 1 and 2 ): They are strongly correlated with each other, and most of them produce correlations with human ratings which are not significantly different from each other. \n\n[Passage 2 | Accuracy of Relative Rankings]\nWe now evaluate a more coarse measure, namely the metrics' ability to predict relative human ratings. That is, we compute the score of each metric for two system output sentences corresponding to the same MR. The prediction of a metric is correct if it orders the sentences in the same way as median human ratings (note that ties are allowed). Following previous work BIBREF22 , BIBREF8 , we mainly concentrate on WBMs. Results summarised in Table 4 show that most metrics' performance is not significantly different from that of a random score (Wilcoxon signed rank test). While the random score fluctuates between 25.4–44.5% prediction accuracy, the metrics achieve an accuracy of between 30.6–49.8%. Again, the performance of the metrics is dataset-specific: Metrics perform best on Bagel data; for SFHotel, metrics show mixed performance while for SFRest, metrics perform worst.\n\nDiscussion: Our data differs from the one used in previous work BIBREF22 , BIBREF8 , which uses explicit relative rankings (“Which output do you prefer?\"), whereas we compare two Likert-scale ratings. As such, we have 3 possible outcomes (allowing ties). This way, we can account for equally valid system outputs, which is one of the main drawbacks of forced-choice approaches BIBREF34 . Our results are akin to previous work: BIBREF8 report results between 60-74% accuracy for binary classification on machine-machine data, which is comparable to our results for 3-way classification.\n\nStill, we observe a mismatch between the ordinal human ratings and the continuous metrics. \n\n[Passage 3 | Scales]\nWe first explore the hypothesis that metrics are good in distinguishing extreme cases, i.e. system outputs which are rated as clearly good or bad by the human judges, but do not perform well for utterances rated in the middle of the Likert scale, as suggested by BIBREF8 . We `bin' our data into three groups: bad, which comprises low ratings ( $\\le $ 2); good, comprising high ratings ( $\\ge $ 5); and finally a group comprising average ratings.\n\nWe find that utterances with low human ratings of informativeness and naturalness correlate significantly better ( $p<0.05$ ) with automatic metrics than those with average and good human ratings. For example, as shown in Figure 3 , the correlation between WBMs and human ratings for utterances with low informativeness scores ranges between $0.3 \\le \\rho \\le 0.5$ (moderate correlation), while the highest correlation for utterances of average and high informativeness barely reaches $\\rho \\le 0.2$ (very weak correlation). The same pattern can be observed for correlations with quality and naturalness ratings. This discrepancy in correlation results between low and other user ratings, together with the fact that the majority of system outputs are rated “good\" for informativeness (79%), naturalness (64%) and quality (58%), whereas low ratings do not exceed 7% in total, could explain why the overall correlations are low (Section \"Relation of Human and Automatic Metrics\" ) despite the observed trends in relationship between average system-level performance scores (Section \"System Evaluation\" ). It also explains why the rnnlg system, which contains very few instances of low user ratings, shows poor correlation between human ratings and automatic metrics.\n\n[Passage 4 | Related Work]\nTable 6 summarises results published by previous studies in related fields which investigate the relation between human scores and automatic metrics. These studies mainly considered WBMs, while we are the first study to consider GBMs. Some studies ask users to provide separate ratings for surface realisation (e.g. asking about `clarity' or `fluency'), whereas other studies focus only on sentence planning (e.g. `accuracy', `adequacy', or `correctness'). In general, correlations reported by previous work range from weak to strong. The results confirm that metrics can be reliable indicators at system-level BIBREF4 , while they perform less reliably at sentence-level BIBREF2 . Also, the results show that the metrics capture realization better than sentence planning. There is a general trend showing that best-performing metrics tend to be the more complex ones, combining word-overlap, semantic similarity and term frequency weighting. Note, however, that the majority of previous works do not report whether any of the metric correlations are significantly different from each other.\n\n[Passage 5 | Conclusions]\nThis paper shows that state-of-the-art automatic evaluation metrics for NLG systems do not sufficiently reflect human ratings, which stresses the need for human evaluations. This result is opposed to the current trend of relying on automatic evaluation identified in BIBREF1 .\n\nA detailed error analysis suggests that automatic metrics are particularly weak in distinguishing outputs of medium and good quality, which can be partially attributed to the fact that human judgements and metrics are given on different scales. We also show that metric performance is data- and system-specific.\n\nNevertheless, our results also suggest that automatic metrics can be useful for error analysis by helping to find cases where the system is performing poorly. In addition, we find reliable results on system-level, which suggests that metrics can be useful for system development.\n\n[Passage 6 | Appendix A: Detailed Results]\n[thp] max width=1\n\n Spearman correlation between metrics and human ratings for individual datasets and systems. “*” denotes statistically significant correlation ( $p<0.05$ ), bold font denotes significantly stronger correlation when comparing two systems on the same dataset.\n\n[htp] max width=1\n\nQuestion: Which metrics were considered?\nAnswer:",
+ "references": [
+  "ter, bleu , rouge , nist, lepor, cider, meteor, Semantic Text Similarity,  Flesch Reading Ease , characters per utterance (len) and per word (cpw), words per sentence, syllables per sentence (sps) and per word (spw), polysyllabic words per utterance (pol) and per word (ppw), the number of misspellings (msp) and the parsing score as returned by the Stanford parser (prs)",
+  "ter, bleu, rouge, nist, lepor, cider, meteor, Semantic Similarity (sim), readability and grammaticality",
+  "ter BIBREF18 , bleu BIBREF0 , rouge BIBREF19 , nist BIBREF20 , lepor BIBREF21 , cider BIBREF22 , and meteor BIBREF23, Semantic Similarity (sim), readability and grammaticality"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1707.06875:8:0",
+  "agentic:1707.06875:13:0",
+  "agentic:1707.06875:10:0",
+  "agentic:1707.06875:7:0",
+  "agentic:1707.06875:14:0",
+  "agentic:1707.06875:17:0",
+  "agentic:1707.06875:3:0",
+  "agentic:1707.06875:12:0",
+  "agentic:1707.06875:9:0",
+  "agentic:1707.06875:0:368",
+  "agentic:1707.06875:8:354",
+  "agentic:1707.06875:11:0",
+  "agentic:1707.06875:6:0",
+  "agentic:1707.06875:15:0",
+  "agentic:1707.06875:5:197",
+  "agentic:1707.06875:7:375",
+  "agentic:1707.06875:5:0",
+  "agentic:1707.06875:0:0",
+  "agentic:1707.06875:4:0",
+  "agentic:1707.06875:4:374",
+  "agentic:1707.06875:11:383",
+  "agentic:1707.06875:2:0",
+  "agentic:1707.06875:16:0",
+  "agentic:1707.06875:15:357",
+  "agentic:1707.06875:1:0"
+ ],
+ "packed": [
+  {
+   "start": 10833,
+   "end": 12648,
+   "chunk_id": "agentic:1707.06875:7:0"
+  },
+  {
+   "start": 13661,
+   "end": 15223,
+   "chunk_id": "agentic:1707.06875:8:0"
+  },
+  {
+   "start": 16007,
+   "end": 17720,
+   "chunk_id": "agentic:1707.06875:10:0"
+  },
+  {
+   "start": 21728,
+   "end": 22819,
+   "chunk_id": "agentic:1707.06875:13:0"
+  },
+  {
+   "start": 22821,
+   "end": 23691,
+   "chunk_id": "agentic:1707.06875:14:0"
+  },
+  {
+   "start": 25790,
+   "end": 26085,
+   "chunk_id": "agentic:1707.06875:17:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "WBMs and GBMs",
+ "f1": 0.125,
+ "seconds": 0.6937829618749447,
+ "status": "ok"
+}

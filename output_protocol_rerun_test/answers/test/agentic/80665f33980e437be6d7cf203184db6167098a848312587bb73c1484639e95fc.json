@@ -1,0 +1,80 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1911.06815",
+ "qid": "37b972a3afae04193411dc569f672d802c16ad71",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are the propaganda types?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nJournalistic organisations, such as Media Bias/Fact Check, provide reports on news sources highlighting the ones that are propagandistic. Obviously, such analysis is time-consuming and possibly biased and it cannot be applied to the enormous amount of news that flood social media and the Internet. Research on detecting propaganda has focused primarily on classifying entire articles as propagandistic/non-propagandistic BIBREF0, BIBREF1, BIBREF2. Such learning systems are trained using gold labels obtained by transferring the label of the media source, as per Media Bias/Fact Check judgment, to each of its articles. Such distant supervision setting inevitably introduces noise in the learning process BIBREF3 and the resulting systems tend to lack explainability.\n\nWe argue that in order to study propaganda in a sound and reliable way, we need to rely on high-quality trusted professional annotations and it is best to do so at the fragment level, targeting specific techniques rather than using a label for an entire document or an entire news outlet. Therefore, we propose a novel task: identifying specific instances of propaganda techniques used within an article. In particular, we design a novel multi-granularity neural network, and we show that it outperforms several strong BERT-based baselines.\n\n\n\n[Passage 2 | Introduction]\nOur corpus could enable research in propagandistic and non-objective news, including the development of explainable AI systems. A system that can detect instances of use of specific propagandistic techniques would be able to make it explicit to the users why a given article was predicted to be propagandistic. It could also help train the users to spot the use of such techniques in the news.\n\n[Passage 3 | Corpus Annotated with Propaganda Techniques]\nWe retrieved 451 news articles from 48 news outlets, both propagandistic and non-propagandistic according to Media Bias/Fact Check, which professionals annotators annotated according to eighteen persuasion techniques BIBREF4, ranging from leveraging on the emotions of the audience —such as using loaded language or appeal to authority BIBREF5 and slogans BIBREF6— to using logical fallacies —such as straw men BIBREF7 (misrepresenting someone's opinion), hidden ad-hominem fallacies, and red herring BIBREF8 (presenting irrelevant data). Some of these techniques weren studied in tasks such as hate speech detection and computational argumentation BIBREF9.\n\n\n\n[Passage 4 | Corpus Annotated with Propaganda Techniques]\nThe total number of technique instances found in the articles, after the consolidation phase, is $7,485$, out of a total number of $21,230$ sentences (35.2%). The distribution of the techniques in the corpus is also uneven: while there are $2,547$ occurrences of loaded language, there are only 15 instances of straw man (more statistics about the corpus can be found in BIBREF10). We define two tasks based on the corpus described in Section SECREF2: (i) SLC (Sentence-level Classification), which asks to predict whether a sentence contains at least one propaganda technique, and (ii) FLC (Fragment-level classification), which asks to identify both the spans and the type of propaganda technique. Note that these two tasks are of different granularity, $g_1$ and $g_2$, namely tokens for FLC and sentences for SLC. We split the corpus into training, development and test, each containing 293, 57, 101 articles and 14,857, 2,108, 4,265 sentences, respectively.\n\n\n\n[Passage 5 | Models]\nBERT. We add a linear layer on top of BERT and we fine-tune it, as suggested in BIBREF12. For the FLC task, we feed the final hidden representation for each token to a layer $L_{g_2}$ that makes a 19-way classification: does this token belong to one of the eighteen propaganda techniques or to none of them (cf. Figure FIGREF7-a). For the SLC task, we feed the final hidden representation for the special [CLS] token, which BERT uses to represent the full sentence, to a two-dimensional layer $L_{g_1}$ to make a binary classification.\n\nBERT-Joint. We use the layers for both tasks in the BERT baseline, $L_{g_1}$ and $L_{g_2}$, and we train for both FLC and SLC jointly (cf. Figure FIGREF7-b).\n\nBERT-Granularity. We modify BERT-Joint to transfer information from SLC directly to FLC. Instead of using only the $L_{g_2}$ layer for FLC, we concatenate $L_{g_1}$ and $L_{g_2}$, and we add an extra 19-dimensional classification layer $L_{g_{1,2}}$ on top of that concatenation to perform the prediction for FLC (cf. Figure FIGREF7-c).\n\n\n\n[Passage 6 | Models]\nIn our setting, this means that, if the sentence-level classifier is confident that the sentence does not contain propaganda, i.e., $w_{g_{k}}=0$, then $o_{g_{k+1}}=0$ and there would be no propagandistic technique predicted for any span within that sentence. Similarly, when back-propagating the error, if $w_{g_{k}}=0$ for a given example, the final entropy loss would become zero, i.e., the model would not get any information from that example. As a result, only examples strongly classified as negative in a lower-granularity task would be ignored in the high-granularity task. Having the lower-granularity as the main task means that higher-granularity information can be selectively used as additional information to improve the performance, but only if the example is not considered as highly negative.\n\n\n\n[Passage 7 | Conclusions]\nWe have argued for a new way to study propaganda in news media: by focusing on identifying the instances of use of specific propaganda techniques. Going at this fine-grained level can yield more reliable systems and it also makes it possible to explain to the user why an article was judged as propagandistic by an automatic system.\n\nWe experimented with a number of BERT-based models and devised a novel architecture which outperforms standard BERT-based baselines. Our fine-grained task can complement document-level judgments, both to come out with an aggregated decision and to explain why a document —or an entire news outlet— has been flagged as potentially propagandistic by an automatic system.\n\nIn future work, we plan to include more media sources, especially from non-English-speaking media and regions. We further want to extend the tool to support other propaganda techniques.\n\n[Passage 8 | Acknowledgements]\nThis research is part of the Propaganda Analysis Project, which is framed within the Tanbih project. The Tanbih project aims to limit the effect of “fake news”, propaganda, and media bias by making users aware of what they are reading, thus promoting media literacy and critical thinking. The project is developed in collaboration between the Qatar Computing Research Institute (QCRI), HBKU and the MIT Computer Science and Artificial Intelligence Laboratory (CSAIL).\n\nQuestion: What are the propaganda types?\nAnswer:",
+ "references": [
+  "annotated according to eighteen persuasion techniques BIBREF4",
+  "Although not all of the 18 types are listed, they include using loaded language or appeal to authority and slogans, using logical fallacies such as strawmen, hidden ad-hominen fallacies ad red herrings. "
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1911.06815:4:0",
+  "agentic:1911.06815:0:0",
+  "agentic:1911.06815:1:0",
+  "agentic:1911.06815:5:0",
+  "agentic:1911.06815:1:149",
+  "agentic:1911.06815:0:262",
+  "agentic:1911.06815:2:663",
+  "agentic:1911.06815:2:16",
+  "agentic:1911.06815:3:130",
+  "agentic:1911.06815:2:326",
+  "agentic:1911.06815:2:869",
+  "agentic:1911.06815:3:286",
+  "agentic:1911.06815:1:383",
+  "agentic:1911.06815:3:0",
+  "agentic:1911.06815:2:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1312,
+   "chunk_id": "agentic:1911.06815:0:0"
+  },
+  {
+   "start": 1312,
+   "end": 1705,
+   "chunk_id": "agentic:1911.06815:0:262"
+  },
+  {
+   "start": 1707,
+   "end": 2366,
+   "chunk_id": "agentic:1911.06815:1:0"
+  },
+  {
+   "start": 2366,
+   "end": 3330,
+   "chunk_id": "agentic:1911.06815:1:149"
+  },
+  {
+   "start": 4568,
+   "end": 5602,
+   "chunk_id": "agentic:1911.06815:2:16"
+  },
+  {
+   "start": 6807,
+   "end": 7619,
+   "chunk_id": "agentic:1911.06815:2:663"
+  },
+  {
+   "start": 10437,
+   "end": 11326,
+   "chunk_id": "agentic:1911.06815:4:0"
+  },
+  {
+   "start": 11328,
+   "end": 11795,
+   "chunk_id": "agentic:1911.06815:5:0"
+  }
+ ],
+ "context_tokens": 1534,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The propaganda techniques range from leveraging on the emotions of the audience —such as using loaded language or appeal to authority BIBREF5 and slogans BIBREF6— to using logical fallacies —such as straw men BIBREF7 (misrepresenting someone's opinion), hidden ad-hominem fallacies, and red herring BIBREF8 (presenting irrelevant data).",
+ "f1": 0.4533333333333333,
+ "seconds": 0.92223186037495,
+ "status": "ok"
+}

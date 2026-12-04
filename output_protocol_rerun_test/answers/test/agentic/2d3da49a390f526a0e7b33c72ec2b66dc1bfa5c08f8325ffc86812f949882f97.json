@@ -1,0 +1,87 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "2003.11687",
+ "qid": "814e945668e2b6f31b088918758b120fb00ada7d",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How big is constructed dataset?",
+ "prompt": "Passages:\n[Passage 1 | INTRODUCTION]\nThe Systems Engineer's Virtual Assistant (SEVA) BIBREF0 was introduced with the goal to assist systems engineers (SE) in their problem-solving abilities by keeping track of large amounts of information of a NASA-specific project and using the information to answer queries from the user. In this work, we address a system element by constructing a common-knowledge concept recognition system for improving the performance of SEVA, using the static knowledge collected from the Systems Engineering Handbook BIBREF1 that is widely used in projects across the organization as domain-specific commonsense knowledge. At NASA, although there exists knowledge engines and ontologies for the SE domain such as MBSE BIBREF2, IMCE BIBREF3, and OpenCaesar BIBREF4, generic commonsense acquisition is rarely discussed; we aim to address this challenge. SE commonsense comes from years of experience and learning which involves background knowledge that goes beyond any handbook. Although constructing an assistant like SEVA system is the overarching objective, a key problem to first address is to extract elementary common-knowledge concepts using the SE handbook and domain experts. We use the term `common-knowledge' as the `commonsense' knowledge of a specific domain. This knowledge can be seen as a pivot that can be used later to collect `commonsense' knowledge for the SE domain. We propose a preliminary research study that can pave a path towards a comprehensive commonsense knowledge acquisition for an effective Artificial Intelligence (AI) application for the SE domain. Overall structure of this work is summarized in Figure 1. Implementation with demo and dataset is available at: https://github.com/jitinkrishnan/NASA-SE .\n\n[Passage 2 | BACKGROUND AND MOTIVATION]\nCreating commonsense AI still remains an important and challenging task in AI research today. Some of the inspiring works are the CYC project BIBREF5 that tries to serve as a foundational knowledge to all systems with millions of everyday life commonsense assertions, Mosaic Commonsense Knowledge Graphs and Reasoning BIBREF6 that addresses aspects like social situations, mental states, and causal relationships, and Aristo System BIBREF7 that focuses on basic science knowledge. In NASA's context, systems engineering combines several engineering disciplines requiring extreme coordination and is prone to human errors. This, in combination with the lack of efficient knowledge transfer of generic lessons-learned makes most technology-based missions risk-averse. Thus, a comprehensive commonsense engine can significantly enhance the productivity of any mission by letting the experts focus on what they do best.\n\n\n\n[Passage 3 | BACKGROUND AND MOTIVATION]\nConcept Recognition (CR) is a task identical to the traditional Named Entity Recognition (NER) problem. A typical NER task seeks to identify entities like name of a person such as `Shakespeare', a geographical location such as `London', or name of an organisation such as `NASA' from unstructured text. A supervised NER dataset consists of the above mentioned entities annotated at the word-token level using labelling schemes such as BIO which provides beginning (B), continuation or inside (I), and outside (O) representation for each word of an entity. BIBREF8 is the current top-performing NER model for CoNLL-2003 shared task BIBREF9. Off-the-shelf named entity extractors do not suffice in the SE common-knowledge scenario because the entities we want to extract are domain-specific concepts such as `system architecture' or `functional requirements' rather than physical entities such as `Shakespeare' or `London'. This requires defining new labels and fine-tuning.\n\n\n\n[Passage 4 | BACKGROUND AND MOTIVATION]\nRelation extraction tasks extract semantic relationships from text. These extractors aim to connect named entities such as `Shakespeare' and `England' using relations such as `born-in'. Relations can be as simple as using hand-built patterns or as challenging as using unsupervised methods like Open IE BIBREF10; with bootstrapping, supervised, and semi-supervised methods in between. BIBREF11 and BIBREF12 are some of the high performing models that extract relations from New York Times Corpus BIBREF13 and TACRED challenges BIBREF14 respectively. Hyponyms represent hierarchical connection between entities of a domain and represent important relationships. For instance, a well-known work by BIBREF15 uses syntactic patterns such as [Y such as A, B, C], [Y including X], or [Y, including X] to extract hyponyms. Our goal is to extract preliminary hyponym relations from the concepts extracted by the CR and to connect the entities through verb phrases.\n\n[Passage 5 | CONCEPT RECOGNITION]\nSE concepts are less ambiguous as compared to generic natural language text. A word\n\n[Passage 6 | CONCEPT RECOGNITION ::: CR Dataset Construction and Pre-processing]\nUsing python tools such as PyPDF2, NLTK, and RegEx we build a pipeline to convert PDF to raw text along with extensive pre-processing which includes joining sentences that are split, removing URLs, shortening duplicate non-alpha characters, and replacing full forms of abbreviations with their shortened forms. We assume that the SE text is free of spelling errors. For the CR dataset, we select coherent paragraphs and full sentences by avoiding headers and short blurbs. Using domain keywords and a domain expert, we annotate roughly 3700 sentences at the word-token level. An example is shown in Figure 2 and the unique tag count is shown in Table 1.\n\n[Passage 7 | CONCEPT RECOGNITION ::: Fine tuning with BERT]\nAny language model can be used for the purpose of customizing an NER problem to CR. We choose to go with BERT BIBREF16 because of its general-purpose nature and usage of contextualized word embeddings.\n\nIn the hand-labelled dataset, each word gets a label. The idea is to perform multi-class classification using BERT's pre-trained cased language model. We use pytorch transformers and hugging face as per the tutorial by BIBREF17 which uses $BertForTokenClassification$. The text is embedded as tokens and masks with a maximum token length. This embedded tokens are provided as the input to the pre-trained BERT model for a full fine-tuning. The model gives an F1-score of $0.89$ for the concept recognition task. An 80-20 data split is used for training and evaluation. Detailed performance of the CR is shown in Table 2 and 3. Additionally, we also implemented CR using spaCy BIBREF18 which also produced similar results.\n\n[Passage 8 | RELATION EXTRACTION ::: Hyponyms from Definitions]\nThe definition document consists of 241 SE definitions and their descriptions. We iteratively construct entities in increasing order of number of words in the definitions with the help of their parts-of-speech tags. This helps in creating subset-of relation between a lower-word entity and a higher-word entity. Each root entity is lemmatized such that entities like processes and process appear only once.\n\n[Passage 9 | RELATION EXTRACTION ::: Relations from Abbreviations]\nRelations from abbreviations are simple direct connections between the abbreviation and its full form described in the abbreviations dataset. Figure FIGREF25 shows a snippet of knowledge graph constructed using stands-for and subset-of relationships. Larger graphs are shown in the demo.\n\nQuestion: How big is constructed dataset?\nAnswer:",
+ "references": [
+  "3700 sentences",
+  "3700 sentences ",
+  "roughly 3700 sentences at the word-token level"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:2003.11687:6:0",
+  "agentic:2003.11687:9:0",
+  "agentic:2003.11687:1:167",
+  "agentic:2003.11687:11:0",
+  "agentic:2003.11687:1:381",
+  "agentic:2003.11687:7:0",
+  "agentic:2003.11687:1:0",
+  "agentic:2003.11687:0:0",
+  "agentic:2003.11687:2:0",
+  "agentic:2003.11687:13:0",
+  "agentic:2003.11687:5:0",
+  "agentic:2003.11687:12:0",
+  "agentic:2003.11687:10:0",
+  "agentic:2003.11687:8:0",
+  "agentic:2003.11687:4:0",
+  "agentic:2003.11687:3:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1726,
+   "chunk_id": "agentic:2003.11687:0:0"
+  },
+  {
+   "start": 1728,
+   "end": 2645,
+   "chunk_id": "agentic:2003.11687:1:0"
+  },
+  {
+   "start": 2645,
+   "end": 3619,
+   "chunk_id": "agentic:2003.11687:1:167"
+  },
+  {
+   "start": 3619,
+   "end": 4575,
+   "chunk_id": "agentic:2003.11687:1:381"
+  },
+  {
+   "start": 4577,
+   "end": 4660,
+   "chunk_id": "agentic:2003.11687:2:0"
+  },
+  {
+   "start": 7819,
+   "end": 8472,
+   "chunk_id": "agentic:2003.11687:6:0"
+  },
+  {
+   "start": 8474,
+   "end": 9398,
+   "chunk_id": "agentic:2003.11687:7:0"
+  },
+  {
+   "start": 9657,
+   "end": 10063,
+   "chunk_id": "agentic:2003.11687:9:0"
+  },
+  {
+   "start": 10455,
+   "end": 10742,
+   "chunk_id": "agentic:2003.11687:11:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.7493237029999591,
+ "status": "ok"
+}

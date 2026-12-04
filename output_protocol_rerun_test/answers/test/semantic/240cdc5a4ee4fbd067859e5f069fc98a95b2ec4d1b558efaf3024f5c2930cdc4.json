@@ -1,0 +1,90 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1804.05306",
+ "qid": "2a9c7243744b42f1e9fed9ff2ab17c6f156b1ba4",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What was the baseline?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nHowever, not too much work has been reported, probably because the recognition accuracy remained to be relatively low compared to the experiences for speech. But such low accuracy is actually natural considering the various difficulties caused by the significant differences between singing voice and speech. An extra major problem is probably the lack of singing voice database, which pushed the researchers to collect their own closed datasets BIBREF12 , BIBREF15 , BIBREF17 , which made it difficult to compare results from different works.\n\nHaving the language model learned from a data set of lyrics is definitely helpful BIBREF15 , BIBREF17 . Hosoya et al. \n\n[Passage 2 | Acoustic Corpus]\nBelow this database is called vocal data here.\n\nThese songs were manually segmented into fragments with duration ranging from 10 to 35 sec primarily at the end of the verses. Then we randomly divided the vocal data by the singer and split it into training and testing sets. We got a total of 640 fragments in the training set and 97 fragments in the testing set. The singers in the two sets do not overlap. The details of the vocal data are listed in Table. TABREF3 .\n\nBecause music genre may affect the singing style and the audio, for example, hiphop has some rap parts, and rock has some shouting vocal, we obtained five frequently observed genre labels of the vocal data from wikipedia BIBREF21 : pop, electronic, rock, hiphop, and R&B/soul. The details are also listed in Table. TABREF3 . Note that a song may belong to multiple genres.\n\nTo train initial models for speech for adaptation to singing voice, we used 100 hrs of English clean speech data of LibriSpeech.\n\n[Passage 3 | Recognition Approaches and System Structure]\nFIGREF5 are the different versions of trained acoustic models. For example, model B is a monophone model trained with Feature I of the vocal data based on alignment a. Model C is very similar, except based on alignment b which is obtained with Model B, etc. Another four sets of Models E, F, G, H are below. For example Model E includes models E-1, 2, 3, 4, Models F,G and H include F-1,2 , G-1,2,3, and H-1,2,3.\n\nWe take Model E-4 with fragment-level adaptation within model E as the example. Here every fragment of song (10-35 sec long) was used to train a distinct fragment-level fMLLR matrix, with which Feature III was obtained. Using all these fragment-level fMLLR features, a single Model E-4 was trained with Alignment d. Similarly for Models E-1, 2, 3 on genre, singer and song levels. The fragment-level Model E-4 turned out to be the best in model E in the experiments.\n\n[Passage 4 | Special Approaches for Prolonged Vowels]\nConsider the many errors caused by the frequently appearing prolonged vowels in song audio, we considered two approaches below.\n\nThe previously proposed approach BIBREF15 was adopted here as shown by the example in Fig. FIGREF10 (a). For the word “apple”, each vowel within the word ( but not the consonants) can be either repeated or not, so for a word with INLINEFORM0 vowels, INLINEFORM1 pronunciations become possible. In the experiments below, we only did it for words with INLINEFORM2 .\n\nThis is also shown in Fig. FIGREF10 . Assume an vowel HMM have INLINEFORM0 states (including an end state). Let the original self-looped probability of state INLINEFORM1 is denoted INLINEFORM2 and the probability of transition to the next state is INLINEFORM3 . We increased the self-looped transition probabilities by replacing INLINEFORM4 by INLINEFORM5 . This was also done for vowel HMMs only but not for consonants.\n\n[Passage 5 | Recognition Results]\nThe primary recognition results are listed in Table. TABREF14 . Word error rate (WER) is taken as the major performance measure, while phone error rate (PER) is also listed as references. Rows (1)(2) on the top are for the language model trained with LibriSpeech data, while rows (3)-(16) for the language model trained with lyrics corpus. In addition, in rows (4)-(16) the lexicon was extended with possible repetition of vowels as explained in subsection UID8 . Rows (1)-(8) are for GMM-HMM only, while rows (9)-(16) with DNNs, BLSTMs and TDNN-LSTMs.\n\nRow(1) is for Model A in Fig. \n\n[Passage 6 | Recognition Results]\nFIGREF5 taken as the baseline, which was trained on LibriSpeech data with SAT, together with the language model also trained with LibriSpeech. The extremely high WER (96.21%) indicated the wide mismatch between speech and song audio, and the high difficulties in transcribing song audio. This is taken as the baseline of this work. After going through the series of Alignments a, b, c, d and training the series of Models B, C, D, we finally obtained the best GMM-HMM model, Model E-4 in Model E with fMLLR on the fragment level, as explained in section SECREF3 and shown in Fig. FIGREF5 . \n\n[Passage 7 | Recognition Results]\nThe best results for the moment were obtained with 4 hidden layers, 600 and 150 hidden units for p-norm nonlinearity BIBREF26 . The\n\n[Passage 8 | Different Levels of fMLLR Adaptation]\nIn Fig. FIGREF5 Model E includes different models obtained with fMLLR over different levels, Models E-1,2,3,4. But in Table. TABREF14 only Model E-4 is listed. Complete results for Models E-1,2,3,4 are listed in Table. TABREF19 , all for Lyrics Language Model with extended lexicon. Row (4) here is for Model E-4, or fMLLR over fragment level, exactly row (7) of Table. TABREF14 . Rows (1)(2)(3) are the same as row (5) here, except over levels of genre, singer and song. We see fragment level is the best, probably because fragment(10-35 sec long) is the smallest unit and the acoustic characteristic of signals within a fragment is almost uniform (same genre, same singer and the same song).\n\n[Passage 9 | Error Analysis]\nFrom the data, we found errors frequently occurred under some specific circumstances, such as high-pitched voice, widely varying phone duration, overlapping verses (multiple people sing simultaneously), and residual background music.\n\nFigure FIGREF15 shows a sample recognition results obtained with Model E-4 as in row(7) of Table. TABREF14 , showing the error caused by high-pitched voice and overlapping verses. At first, the model successfully decoded the words, \"what doesn't kill you makes\", but afterward the pitch went high and a lower pitch harmony was added, the recognition results then went totally wrong.\n\nQuestion: What was the baseline?\nAnswer:",
+ "references": [
+  "Model A, which was trained on LibriSpeech data with SAT, together with the language model also trained with LibriSpeech.",
+  "a model trained on LibriSpeech data with SAT and a with a LM also trained with LibriSpeech"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1804.05306:7:168",
+  "semantic:1804.05306:9:0",
+  "semantic:1804.05306:7:0",
+  "semantic:1804.05306:8:0",
+  "semantic:1804.05306:0:464",
+  "semantic:1804.05306:1:197",
+  "semantic:1804.05306:3:217",
+  "semantic:1804.05306:5:0",
+  "semantic:1804.05306:7:683",
+  "semantic:1804.05306:6:0",
+  "semantic:1804.05306:4:0",
+  "semantic:1804.05306:3:0",
+  "semantic:1804.05306:2:0",
+  "semantic:1804.05306:4:152",
+  "semantic:1804.05306:7:321",
+  "semantic:1804.05306:0:594",
+  "semantic:1804.05306:1:0",
+  "semantic:1804.05306:0:0",
+  "semantic:1804.05306:0:316",
+  "semantic:1804.05306:10:0"
+ ],
+ "packed": [
+  {
+   "start": 2171,
+   "end": 2834,
+   "chunk_id": "semantic:1804.05306:0:464"
+  },
+  {
+   "start": 5275,
+   "end": 6246,
+   "chunk_id": "semantic:1804.05306:1:197"
+  },
+  {
+   "start": 7609,
+   "end": 8489,
+   "chunk_id": "semantic:1804.05306:3:217"
+  },
+  {
+   "start": 9555,
+   "end": 10469,
+   "chunk_id": "semantic:1804.05306:5:0"
+  },
+  {
+   "start": 11151,
+   "end": 11735,
+   "chunk_id": "semantic:1804.05306:7:0"
+  },
+  {
+   "start": 11735,
+   "end": 12325,
+   "chunk_id": "semantic:1804.05306:7:168"
+  },
+  {
+   "start": 13693,
+   "end": 13824,
+   "chunk_id": "semantic:1804.05306:7:683"
+  },
+  {
+   "start": 14894,
+   "end": 15587,
+   "chunk_id": "semantic:1804.05306:8:0"
+  },
+  {
+   "start": 15589,
+   "end": 16206,
+   "chunk_id": "semantic:1804.05306:9:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.5677083333333334,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "The baseline was trained on LibriSpeech data with SAT, together with the language model also trained with LibriSpeech.",
+ "f1": 0.9090909090909091,
+ "seconds": 0.5452968762499495,
+ "status": "ok"
+}

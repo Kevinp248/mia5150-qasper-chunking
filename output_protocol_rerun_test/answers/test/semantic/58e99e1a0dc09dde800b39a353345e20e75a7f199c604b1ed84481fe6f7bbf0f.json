@@ -1,0 +1,81 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1606.02601",
+ "qid": "0bc305d6b90f77f835bc4c904b22a4be07f963b2",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How are the embeddings evaluated in the human judgement comparison?",
+ "prompt": "Passages:\n[Passage 1 | Character-level models]\nExamining nearest neighbours of morphologically complex words in character-aware models often shows other words with the same morphology BIBREF8 , BIBREF9 . Furthermore, morphosyntactic features such as capitalization and suffix information have long been used in tasks such as POS tagging BIBREF17 , BIBREF18 . By explicitly modelling these features, one might expect good performance gains in many NLP tasks.\n\nWhat is less clear is how well these models learn word semantics. Classical word embedding models seem to capture word semantics, and the nearest neighbours of a given word are typically semantically related words BIBREF3 , BIBREF19 . In addition, the correlation between model word similarity scores and human similarity judgments is typically high BIBREF20 . However, no previous work (to our knowledge) evaluates the similarity judgments of character-level models against human annotators.\n\n[Passage 2 | Experiments]\nWe evaluate our model on three tasks: morphological analysis (§ \"Morphological awareness\" ), semantic similarity (§ \"Capturing semantic similarity\" ), and analogy retrieval (§ \"Capturing syntactic and semantic regularity\" ). We trained all of the models once, and then use the same trained model for all three tasks – we do not perform hyperparameter tuning to optimize performance on each task.\n\nWe trained our Char2Vec model on the Text8 corpus, consisting of the first 100MB of a 2006 cleaned-up dump of Wikipedia. We only trained on words which appeared more than 5 times in our corpus. We used a context window size of 3 words either side of the target word, and took 11 negative samples per positive sample, using the same smoothed unigram distribution as word2vec. The model was trained for 3 epochs using the Adam optimizer BIBREF23 . All experiments were carried out using Keras BIBREF24 and Theano BIBREF25 , BIBREF26 . \n\n[Passage 3 | Experiments]\nWe initialized the context lookup table using word2vec, and kept it fixed during training. In all character-level models, the character embeddings have dimension $d_C = 64$ , while the forward and backward LSTMs have dimension $d_{LSTM} = 256$ . The concatenation of both therefore has dimensionality $d = 512$ . The concatenated LSTM hidden states are then compressed down to $d_{word} = 256$ by a feed-forward layer.\n\nAs baselines, we trained a SGNS model on the same dataset with the same parameters. To test how much the attention model helps the character-level model to generalize, we also trained the Char2Vec model without the attention layer, but with the same parameters. In this model, the word embeddings are just the concatenation of the final forward and backward states, passed through a feedforward layer. We refer to this model as C2V-NO-ATT. We also constructed count-based vectors using SVD on PPMI-weighted co-occurence counts, with a window size of 3. We kept the top\n\n[Passage 4 | Capturing semantic similarity]\nNext, we tested our model similarity scores against human similarity judgments. For these datasets, human annotators are asked to judge how similar two words are on a fixed scale. Model word vectors are evaluated based on ranking the word pairs according to their cosine similarity, and then measuring the correlation (using Spearman's $\\rho $ ) between model judgments and human judgments BIBREF20 .\n\nWe use the WordSim353 dataset BIBREF29 , the test split of the MEN dataset BIBREF30 , and the Rare Word (RW) dataset BIBREF31 . The word pairs in the WordSim353 and MEN datasets are typically simple, commonly occurring words denoting basic concepts, whereas the RW dataset contains many morphologically derived words which have low corpus frequencies. This is reflected by how many of the test pairs in each dataset contain out of vocabulary (OOV) items: 3/353 and 6/1000 of the word pairs in WordSim353 and MEN, compared with 1083/2034 for the RW dataset.\n\nWe report results for in-corpus word pairs in Table 3 , and for all word pairs for those models able to predict vectors for unseen words in Table 4 .\n\nOverall, word-based embedding models learn vectors that correlate better with human judgments, particularly for morphologically simple words. However, character-based models are competitive with word-based models on the RW dataset. While the words in this dataset appear rarely in our corpus (of the in-corpus words, over half appear fewer than 100 times), each morpheme may be common, and the character-level models can use this information. \n\n[Passage 5 | Capturing semantic similarity]\nWe note that on the entire RW dataset (of which over half contain an OOV word), the character-based models still perform reasonably. We also note that on word pairs in the RW test containing at least one OOV word, the full Char2Vec model outperforms the C2V model without morphology. This suggests that character-based embedding models are learning to morphologically analyse complex word forms, even on unseen words, and that giving the model the capability to learn word segments independently helps this process.\n\nWe also present some word nearest neighbours for our Char2Vec model in Table 5 , both on the whole vocabulary and then filtering the nearest neighbours to only include words which appear 100 times or more in our corpus. This corresponds to keeping the top 10k words, which is common among language models BIBREF8 , BIBREF9 . We note that nearest neighbour predictions include words that are orthographically distant but semantically similar, showing that our model has the capability to learn to compose characters into word meanings.\n\nWe also note that word nearest neighbours seem to be more semantically coherent when rarely-observed words are filtered out of the vocabulary, and more based on orthographic overlap when the entire vocabulary is included. This suggests that for rarely-observed words, the model is basing its predictions on orthographic analysis, whereas for more commonly observed words it can `memorize' the mapping between the orthography and word semantics.\n\n[Passage 6 | Capturing syntactic and semantic regularity]\nFinally, we evaluate the structure of the embedding space of our various models. In particular, we test whether affixation corresponds to regular linear shifts in the embedding space.\n\nTo do this, we use the Google analogy dataset BIBREF3 . This consists of 19544 questions of the form “A is to B as C is to X”. We split this collection into semantic and syntactic sections, based on whether the analogies between the words are driven by morphological changes or deeper semantic shifts. Example semantic questions are on capital-country relationships (“Paris is to France as Berlin is to X) and currency-country relationships. Example syntactic questions are adjective-adverb relationships (“amazing is to amazingly as apparent is to X”) and opposites formed by prefixing a negation particle (“acceptable is to unacceptable as aware is to X”). This results in 5537 semantic analogies and 10411 syntactic analogies.\n\n\n\nQuestion: How are the embeddings evaluated in the human judgement comparison?\nAnswer:",
+ "references": [
+  "human annotators are asked to judge how similar two words are on a fixed scale. Model word vectors are evaluated based on ranking the word pairs according to their cosine similarity, and then measuring the correlation (using Spearman's $\\rho $ ) between model judgments and human judgments",
+  "human annotators are asked to judge how similar two words are on a fixed scale. Model word vectors are evaluated based on ranking the word pairs according to their cosine similarity, and then measuring the correlation (using Spearman's $\\rho $ ) between model judgments and human judgments",
+  "Using cosine similarity between the embeddings which is then correlated with human judgement"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1606.02601:8:0",
+  "semantic:1606.02601:3:152",
+  "semantic:1606.02601:9:0",
+  "semantic:1606.02601:6:0",
+  "semantic:1606.02601:8:355",
+  "semantic:1606.02601:6:211",
+  "semantic:1606.02601:9:201",
+  "semantic:1606.02601:0:363",
+  "semantic:1606.02601:4:538",
+  "semantic:1606.02601:0:0",
+  "semantic:1606.02601:4:0",
+  "semantic:1606.02601:4:377",
+  "semantic:1606.02601:4:682",
+  "semantic:1606.02601:5:0",
+  "semantic:1606.02601:7:0",
+  "semantic:1606.02601:4:864",
+  "semantic:1606.02601:2:0",
+  "semantic:1606.02601:0:146",
+  "semantic:1606.02601:11:0",
+  "semantic:1606.02601:4:223",
+  "semantic:1606.02601:3:0",
+  "semantic:1606.02601:10:0",
+  "semantic:1606.02601:7:275",
+  "semantic:1606.02601:7:623",
+  "semantic:1606.02601:1:0"
+ ],
+ "packed": [
+  {
+   "start": 5393,
+   "end": 6297,
+   "chunk_id": "semantic:1606.02601:3:152"
+  },
+  {
+   "start": 11168,
+   "end": 12098,
+   "chunk_id": "semantic:1606.02601:6:0"
+  },
+  {
+   "start": 12098,
+   "end": 13086,
+   "chunk_id": "semantic:1606.02601:6:211"
+  },
+  {
+   "start": 16441,
+   "end": 17995,
+   "chunk_id": "semantic:1606.02601:8:0"
+  },
+  {
+   "start": 17995,
+   "end": 19492,
+   "chunk_id": "semantic:1606.02601:8:355"
+  },
+  {
+   "start": 19494,
+   "end": 20410,
+   "chunk_id": "semantic:1606.02601:9:0"
+  }
+ ],
+ "context_tokens": 1534,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Model word vectors are evaluated based on ranking the word pairs according to their cosine similarity, and then measuring the correlation (using Spearman's ρ) between model judgments and human judgments.",
+ "f1": 0.7714285714285715,
+ "seconds": 0.7338250262499741,
+ "status": "ok"
+}

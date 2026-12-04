@@ -1,0 +1,84 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1811.01183",
+ "qid": "1397b1c51f722a4ee2b6c64dc9fc6afc8bd3e880",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is a study descriptor?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nExtracting data elements such as study descriptors from publication full texts is an essential step in a number of tasks including systematic review preparation BIBREF0 , construction of reference databases BIBREF1 , and knowledge discovery BIBREF2 . These tasks typically involve domain experts identifying relevant literature pertaining to a specific research question or a topic being investigated, identifying passages in the retrieved articles that discuss the sought after information, and extracting structured data from these passages. The extracted data is then analyzed, for example to assess adherence to existing guidelines BIBREF1 . Figure FIGREF2 shows an example text excerpt with information relevant to a specific task (assessment of adherence to existing guidelines BIBREF1 ) highlighted.\n\nExtracting the data elements needed in these tasks is a time-consuming and at present a largely manual process which requires domain expertise. For example, in systematic review preparation, information extraction generally constitutes the most time consuming task BIBREF4 . This situation is made worse by the rapidly expanding body of potentially relevant literature with more than one million papers added into PubMed each year BIBREF5 . Therefore, data annotation and extraction presents an important challenge for automation.\n\nA typical approach to automated identification of relevant information in biomedical texts is to infer a prediction model from labeled training data – such a model can then be used to assign predicted labels to new data instances. However, obtaining training data for creating such prediction models can be very costly as it involves the step which these models are trying to automate – manual data extraction. \n\n[Passage 2 | Introduction]\nFurthermore, depending on the task at hand, the types of information being extracted may vary significantly. For example, in systematic reviews of randomized controlled trials this information generally includes the patient group, the intervention being tested, the comparison, and the outcomes of the study (PICO elements) BIBREF4 . In toxicology research the extraction may focus on routes of exposure, dose, and necropsy timing BIBREF1 . Previous work has largely focused on identifying specific pieces of information such as biomedical events BIBREF6 or PICO elements BIBREF0 . \n\n[Passage 3 | Introduction]\nHowever, depending on the domain and the end goal of the extraction, these may be insufficient to comprehensively describe a given study.\n\nTherefore, in this paper we focus on unsupervised methods for identifying text segments (such as sentences or fixed length sequences of words) relevant to the information being extracted. We develop a model that can be used to identify text segments from text documents without labeled data and that only requires the current document itself, rather than an entire training corpus linked to the target document. More specifically, we utilize representation learning methods BIBREF7 , where words or phrases are embedded into the same vector space. This allows us to compute semantic relatedness among text fragments, in particular sentences or text segments in a given document and a short description of the type of information being extracted from the document, by using similarity measures in the feature space. The model has the potential to speed up identification of relevant segments in text and therefore to expedite annotation of domain specific information without reliance on costly labeled data.\n\nWe have developed and tested our approach on a reference database of rodent uterotropic bioassays BIBREF1 which are labeled according to their adherence to test guidelines set forth in BIBREF3 . Each study in the database is assigned a label determining whether or not it met each of six main criteria defined by the guidelines; however, the database does not contain sentence-level annotations or any information about where the criteria was mentioned in each publication. \n\n[Passage 4 | Introduction]\nDue to the lack of fine-grained annotations, supervised learning methods cannot be easily applied to aid annotating new publications or to annotate related but distinct types of studies. This database therefore presents an ideal use-case for unsupervised approaches.\n\nWhile our approach doesn't require any labeled data to work, we use the labels available in the dataset to evaluate the approach. We train a binary classification model for identifying publications which satisfied given criteria and show the model performs better when trained on relevant sentences identified by our method than when trained on sentences randomly picked from the text. Furthermore, for three out of the six criteria, a model trained solely on the relevant sentences outperforms a model which utilizes full text. The results of our evaluation support the intuition that semantic relatedness to criteria descriptions can help in identifying text sequences discussing sought after information.\n\nThere are two main contributions of this work. We present an unsupervised method that employs representation learning to identify text segments from publication full text which are relevant to/contain specific sought after information (such as number of dose groups). In addition, we explore a new dataset which hasn't been previously used in the field of information extraction.\n\nThe remainder of this paper is organized as follows. In the following section we provide more details of the task and the dataset used in this study. In Section SECREF3 we describe our approach. In Section SECREF4 we evaluate our model and discuss our results. In Section SECREF5 we compare our work to existing approaches. Finally, in Section SECREF6 we provide ideas for further study.\n\n[Passage 5 | Task Description]\nAn example of information pertaining to the criteria\n\n[Passage 6 | Approach]\nThe following two excerpts show two different ways MC 6 was described in text:\n\nAnimals were killed 24 h after being injected and their uteri were removed and weighed.\n\nAll animals were euthanized by exposure to ethyl ether 24 h after the final treatment.\n\nWe hypothesize that the use of word embedding features will allow us to detect relevant words which are not present in the criteria descriptions. BIBREF10 have shown that an important feature of Word2Vec embeddings is that similar words will have similar vectors because they appear in similar contexts. We utilize this feature to calculate similarity between the criteria descriptions and text segments (such as sentences) extracted from each document. \n\n[Passage 7 | Evaluation]\nThe goal of this experiment was to explore empirically whether our approach truly identifies mentions of the minimum criteria in text. As we did not have any fine-grained annotations that could be used to directly evaluate whether our model identifies the correct sequences, we have used a different methodology. We have utilized the existing 0/1 labels which were available in the database (these were discussed in Section SECREF2 ) to train one binary classifier for each MC. The task of each of the classifiers is to determine whether a publication met the given criteria or not. We have then compared a baseline classifier trained on all full text with three other models:\n\nThe only difference between the four models is which sentences from each document are passed to the classifier for training and testing. The intuition is that a classifier utilizing the correct sentences should outperform both other models.\n\nTo avoid selecting the same sentences across the three models we removed documents which contained less than INLINEFORM0 sentences (Table TABREF17 , row Number of documents shows how many documents satisfied this condition). In all of the experiments presented in this section, the publication full text was tokenized, lower-cased, stemmed, and stop words were removed. All models used a Bernoulli Naïve Bayes classifier (scikit-learn implementation which used a uniform class prior) trained on binary occurrence matrices created using 1-3-grams extracted from the publications, with n-grams appearing in only one document removed. The complete results obtained from leave-one-out cross validation are shown in Table TABREF17 . \n\nQuestion: What is a study descriptor?\nAnswer:",
+ "references": [
+  "Study descriptor is a set of structured data elements extracted from a publication text that contains specific expert knowledge pertaining to domain topics.",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1811.01183:1:0",
+  "semantic:1811.01183:1:724",
+  "semantic:1811.01183:1:309",
+  "semantic:1811.01183:7:0",
+  "semantic:1811.01183:5:212",
+  "semantic:1811.01183:1:424",
+  "semantic:1811.01183:3:166",
+  "semantic:1811.01183:10:0",
+  "semantic:1811.01183:5:545",
+  "semantic:1811.01183:8:0",
+  "semantic:1811.01183:4:133",
+  "semantic:1811.01183:8:327",
+  "semantic:1811.01183:5:0",
+  "semantic:1811.01183:9:372",
+  "semantic:1811.01183:6:0",
+  "semantic:1811.01183:9:0",
+  "semantic:1811.01183:2:0",
+  "semantic:1811.01183:5:352",
+  "semantic:1811.01183:3:0",
+  "semantic:1811.01183:11:0",
+  "semantic:1811.01183:6:344",
+  "semantic:1811.01183:4:0",
+  "semantic:1811.01183:7:322",
+  "semantic:1811.01183:0:0"
+ ],
+ "packed": [
+  {
+   "start": 1028,
+   "end": 2779,
+   "chunk_id": "semantic:1811.01183:1:0"
+  },
+  {
+   "start": 2779,
+   "end": 3361,
+   "chunk_id": "semantic:1811.01183:1:309"
+  },
+  {
+   "start": 3361,
+   "end": 4983,
+   "chunk_id": "semantic:1811.01183:1:424"
+  },
+  {
+   "start": 4983,
+   "end": 6728,
+   "chunk_id": "semantic:1811.01183:1:724"
+  },
+  {
+   "start": 7641,
+   "end": 7693,
+   "chunk_id": "semantic:1811.01183:3:166"
+  },
+  {
+   "start": 12031,
+   "end": 12742,
+   "chunk_id": "semantic:1811.01183:5:212"
+  },
+  {
+   "start": 17857,
+   "end": 19505,
+   "chunk_id": "semantic:1811.01183:7:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "a study descriptor is an extractable element from publication full texts",
+ "f1": 0.3333333333333333,
+ "seconds": 0.8871791582500919,
+ "status": "ok"
+}

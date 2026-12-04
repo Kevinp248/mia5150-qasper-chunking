@@ -1,0 +1,22 @@
+{
+ "split": "train",
+ "condition": "no_context",
+ "pid": "1808.00265",
+ "qid": "83f22814aaed9b5f882168e22a3eac8f5fda3882",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they measure the correlation between manual groundings and model generated ones?",
+ "prompt": "Question: How do they measure the correlation between manual groundings and model generated ones?\nAnswer:",
+ "references": [
+  "rank-correlation BIBREF25"
+ ],
+ "ranked_chunk_ids": [],
+ "packed": [],
+ "context_tokens": 0,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "The authors use Pearson's correlation coefficient to quantify the relationship between the number of manually grounded events in each year and the corresponding number of model-generated events.",
+ "f1": 0.0,
+ "seconds": 0.20204147487498858,
+ "status": "ok"
+}

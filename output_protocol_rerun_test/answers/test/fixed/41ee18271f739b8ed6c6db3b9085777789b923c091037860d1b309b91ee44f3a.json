@@ -1,0 +1,101 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1603.01547",
+ "qid": "70512cc9dcd45157e40c8d1f85e82d21ade7645b",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What datasets is the model evaluated on?",
+ "prompt": "Passages:\n[Passage 1 | Task and datasets]\nIn this section we introduce the task that we are seeking to solve and relevant large-scale datasets that have recently been introduced for this task.\n\n[Passage 2 | Datasets]\nWe will now briefly summarize important features of the datasets.\n\nThe first two datasets BIBREF1 were constructed from a large number of news articles from the CNN and Daily Mail websites. The main body of each article forms a context, while the cloze-style question is formed from one of short highlight sentences, appearing at the top of each article page. Specifically, the question is created by replacing a named entity from the summary sentence (e.g. “Producer X will not press charges against Jeremy Clarkson, his lawyer says.”).\n\nFurthermore the named entities in the whole dataset were replaced by anonymous tokens which were further shuffled for each example so that the model cannot build up any world knowledge about the entities and hence has to genuinely rely on the context document to search for an answer to the question.\n\nQualitative analysis of reasoning patterns needed to answer questions in the CNN dataset together with human performance on this task are provided in BIBREF7 .\n\nThe third dataset, the Children's Book Test (CBT) BIBREF3 , is built from books that are freely available thanks to Project Gutenberg. Each context document is formed by 20 consecutive sentences taken from a children's book story. Due to the \n\n[Passage 3 | Evaluation]\nIn this section we evaluate our model on the CNN, Daily Mail and CBT datasets. We show that despite the model's simplicity its ensembles achieve state-of-the-art performance on each of these datasets.\n\n[Passage 4 | Training Details]\nthe assignment of named entities to the corresponding word embedding vectors to match the procedure proposed in BIBREF1 . This guaranteed that word embeddings of named entities were used only as semantically meaningless labels not encoding any intrinsic features of the represented entities. This forced the model to truly deduce the answer from the single context document associated with the question. We also do not use pre-trained word embeddings to make our training procedure comparable to BIBREF1 .\n\nWe did not perform any text pre-processing since the original datasets were already tokenized.\n\nWe do not use any regularization since in our experience it leads to longer training times of single models, however, performance of a model ensemble is usually the same. This way we can train the whole ensemble faster when using multiple GPUs for parallel training.\n\nFor Additional details about the training procedure see Appendix SECREF8 .\n\nDuring training we evaluated the model performance after each epoch and stopped the training when the error on the validation set started increasing. The models usually converged after two epochs of training. Time needed to complete a single epoch of training on each dataset on an Nvidia K40 GPU is shown in Table TABREF46 .\n\nThe hyperparameters\n\n[Passage 5 | Training Details]\n, namely the recurrent hidden layer dimension and the source embedding dimension, were chosen by grid search. We started with a range of 128 to 384 for both parameters and subsequently kept increasing the upper bound by 128 until we started observing a consistent decrease in validation accuracy. The region of the parameter space that we explored together with the parameters of the model with best validation accuracy are summarized in Table TABREF47 .\n\nOur model was implemented using Theano BIBREF18 and Blocks BIBREF19 .\n\n[Passage 6 | Evaluation Method]\nWe evaluated the proposed model both as a single model and using ensemble averaging. Although the model computes attention for every word in the document we restrict the model to select an answer from a list of candidate answers associated with each question-document pair.\n\nFor single models we are reporting results for the best model as well as the average of accuracies for the best 20% of models with best performance on validation data since single models display considerable variation of results due to random weight initialization even for identical hyperparameter values. Single model performance may consequently prove difficult to reproduce.\n\nWhat concerns ensembles, we used simple averaging of the answer probabilities predicted by ensemble members. For ensembling we used 14, 16, 84 and 53 models for CNN, Daily Mail and CBT CN and NE respectively. The ensemble models were chosen either as the top 70% of all trained models, we call this avg ensemble. Alternatively we use the following algorithm: We started with the best performing model according to validation performance. Then in each step we tried adding the best performing model that had not been previously tried. We kept it in the ensemble if it did improve its validation performance and discarded it otherwise. This way we gradually tried each model once. We call the resulting model a greedy ensemble.\n\n[Passage 7 | Results]\nPerformance of our models on the CNN and Daily Mail datasets is summarized in Table TABREF27 , Table TABREF28 shows results on the CBT dataset. The tables also list performance of other published models that were evaluated on these datasets. Ensembles of our models set new state-of-the-art results on all evaluated datasets.\n\nTable TABREF45 then measures accuracy as the proportion of test cases where the ground truth was among the top INLINEFORM0 answers proposed by the greedy ensemble model for INLINEFORM1 .\n\nCNN and Daily Mail. The CNN dataset is the most widely used dataset for evaluation of text comprehension systems published so far. Performance of our single model is a little bit worse than performance of simultaneously published models BIBREF7 , BIBREF12 . Compared to our work these models were trained with Dropout regularization BIBREF17 which might improve single model performance. However, ensemble of our models outperforms these models even though they use pre-trained word embeddings.\n\nOn the CNN dataset our single model with best validation accuracy achieves a test accuracy of 69.5%. The average performance of the top 20% models according to validation accuracy is 69.9% which is even \n\n[Passage 8 | Results]\n0.5% better than the single best-validation model. This shows that there were many models that performed better on test set than the best-validation model. Fusing multiple models then gives a significant further increase in accuracy on both CNN and Daily Mail datasets..\n\nCBT. In named entity prediction our\n\n[Passage 9 | Analysis]\nTo further analyze the properties of our model, we examined the dependence of accuracy on the length of the context document (Figure FIGREF33 ), the number of candidate answers (Figure FIGREF38 ) and the frequency of the correct answer in the context (Figure FIGREF41 ).\n\nOn the CNN and Daily Mail datasets, the accuracy decreases with increasing document length (Figure FIGREF33 ). We hypothesize this may be due to multiple factors. Firstly long documents may make the task more complex. Secondly such cases are quite rare in the training data (Figure FIGREF33 ) which motivates the model to specialize on shorter contexts. Finally the context length is correlated with the number of named entities, i.e. the number of possible answers which is itself negatively correlated with accuracy (see Figure FIGREF38 ).\n\nOn the CBT dataset this negative trend seems to disappear (Fig. FIGREF33 ). This supports the later two explanations since the distribution of document lengths is somewhat more uniform (Figure FIGREF33 ) and the number of candidate answers is constant (10) for all examples in this dataset.\n\nThe effect of increasing number of candidate answers on the model's accuracy can be \n\nQuestion: What datasets is the model evaluated on?\nAnswer:",
+ "references": [
+  "CNN , Daily Mail,  CBT CN and NE",
+  "CNN, Daily Mail and CBT",
+  "CNN, Daily Mail, Children's Book Test"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1603.01547:14:0",
+  "fixed:1603.01547:17:0",
+  "fixed:1603.01547:3:0",
+  "fixed:1603.01547:15:512",
+  "fixed:1603.01547:16:0",
+  "fixed:1603.01547:15:256",
+  "fixed:1603.01547:1:0",
+  "fixed:1603.01547:18:0",
+  "fixed:1603.01547:17:256",
+  "fixed:1603.01547:4:0",
+  "fixed:1603.01547:10:0",
+  "fixed:1603.01547:15:0",
+  "fixed:1603.01547:7:0",
+  "fixed:1603.01547:9:0",
+  "fixed:1603.01547:19:0",
+  "fixed:1603.01547:21:0",
+  "fixed:1603.01547:2:0",
+  "fixed:1603.01547:3:256",
+  "fixed:1603.01547:5:0",
+  "fixed:1603.01547:12:0",
+  "fixed:1603.01547:0:256",
+  "fixed:1603.01547:6:0",
+  "fixed:1603.01547:0:0",
+  "fixed:1603.01547:13:0",
+  "fixed:1603.01547:11:0",
+  "fixed:1603.01547:8:0",
+  "fixed:1603.01547:18:256",
+  "fixed:1603.01547:8:256",
+  "fixed:1603.01547:5:256",
+  "fixed:1603.01547:20:0"
+ ],
+ "packed": [
+  {
+   "start": 2496,
+   "end": 2646,
+   "chunk_id": "fixed:1603.01547:1:0"
+  },
+  {
+   "start": 3462,
+   "end": 4706,
+   "chunk_id": "fixed:1603.01547:3:0"
+  },
+  {
+   "start": 13841,
+   "end": 14041,
+   "chunk_id": "fixed:1603.01547:14:0"
+  },
+  {
+   "start": 15241,
+   "end": 16534,
+   "chunk_id": "fixed:1603.01547:15:256"
+  },
+  {
+   "start": 16534,
+   "end": 17059,
+   "chunk_id": "fixed:1603.01547:15:512"
+  },
+  {
+   "start": 17061,
+   "end": 18441,
+   "chunk_id": "fixed:1603.01547:16:0"
+  },
+  {
+   "start": 18443,
+   "end": 19657,
+   "chunk_id": "fixed:1603.01547:17:0"
+  },
+  {
+   "start": 19657,
+   "end": 19964,
+   "chunk_id": "fixed:1603.01547:17:256"
+  },
+  {
+   "start": 20327,
+   "end": 21518,
+   "chunk_id": "fixed:1603.01547:18:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "The model is evaluated on the CNN, Daily Mail, and CBT datasets.",
+ "f1": 0.6666666666666666,
+ "seconds": 0.7251574853750071,
+ "status": "ok"
+}

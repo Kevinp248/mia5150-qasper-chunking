@@ -1,0 +1,103 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1911.09753",
+ "qid": "0b1b8e1b583242e5be9b7be73160630a0d4a96b2",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What image caption datasets were used in this work?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nImage captioning is the task of automatically generating fluent natural language descriptions for an input image. However, measuring the quality of generated captions in an automatic manner is a challenging and yet-unsolved task; therefore, human evaluations are often required to assess the complex semantic relationships between a visual scene and a generated caption BIBREF0, BIBREF1, BIBREF2. As a result, there is a mismatch between the training objective of the captioning models and their final evaluation criteria. The most simple and frequently-used training objective is maximum likelihood estimation (MLE) BIBREF3, BIBREF4, BIBREF5, BIBREF6, BIBREF7, while other approaches make use of handcrafted evaluation metrics, such as CIDEr BIBREF8, to optimize model parameters using reinforcement learning (RL) BIBREF9, BIBREF10, BIBREF11, BIBREF12. However, these surrogate objectives capture only limited aspects of caption quality, and often fail to guide the training procedure towards models capable of producing outputs that are highly-rated by human evaluators.\n\n\n\n[Passage 2 | Introduction]\nAs a result of the need to understand the performance of the current models, human evaluation studies for measuring caption quality are frequently reported in the literature BIBREF0, BIBREF14, BIBREF15, BIBREF2. In addition to an aggregate model performance, such human evaluation studies also produce a valuable by-product: a dataset of model-generated image captions with human annotated quality labels, as shown in Figure FIGREF1. We argue that such a by-product, henceforth called a caption ratings dataset, can be successfully used to improve the quality of image captioning models, for several reasons. First, optimizing based on instance-level human judgments of caption quality represent a closer-to-truth objective for image captioning: generating more captions judged as good but fewer ones rated as poor by human raters. Second, while having highly-rated captions as positive examples (i.e., how good captions may look like), a caption ratings dataset also contains captions that are highly-scored by a model but annotated as negative examples (i.e., how model-favored yet bad captions look like), which intuitively should be a useful signal for correcting common model biases. To the best of our knowledge, our work is the first to propose using human caption ratings directly for training captioning models.\n\n\n\n[Passage 3 | Introduction]\nOur goal is to leverage the signals from a pre-collected caption ratings dataset BIBREF13 for training an image captioning model. We propose a method based on policy gradient, where the human ratings are considered as rewards for generating captions (seen as taking actions) in an RL framework. Since the dataset provides ratings only for a small set of images and captions, we do not have a generic reward function for random image-caption pairs. Therefore, it is not straightforward to apply policy gradient method that requires a reward for randomly sampled captions. To address this challenge, we use an off-policy technique and force the network to sample captions for which ratings are available in the dataset. We evaluate the effectiveness of our method using human evaluation studies on the T2 test set used for the Conceptual Captions Challenge, using both a similar human evaluation methodology and an additional, multi-dimensional side-by-side human evaluation strategy. Additionally, the human raters in our evaluation study are different from the ones that provided the caption ratings in BIBREF13, thereby ensuring that the results are independent of using a specific human-evaluator pool. The results of our human evaluations indicate that the proposed method improves the image captioning quality, by effectively leveraging both the positive and negative signals from the captions ratings dataset.\n\nThe main contributions of this paper are the following:\n\nWe propose to train captioning models using human ratings produced during evaluations of previous models.\n\nWe propose an off-policy policy gradient method to cope with the sparsity in available caption ratings.\n\nWe present a set of experiments using human evaluations that demonstrates the effectiveness of our approach.\n\n[Passage 4 | Methods ::: Caption Ratings Dataset]\nA sample in a caption ratings dataset is comprised of an image $I$, a machine-generated caption $c$, and a human judgment for the caption quality $r(c|I) \\in \\mathbb {R}$. For each image, multiple captions from several candidate models are available, some of which might be rated higher than others. In the setup used in this paper, the low-rated captions serve as negative examples, because human annotators judged them as bad captions (see examples in Figure FIGREF1). $r(c|I)$ is possibly an aggregate of multiple ratings from different raters. Section SECREF23 provides more details of the caption ratings dataset that we employ.\n\n\n\n[Passage 5 | Experiments ::: Datasets ::: Image captioning dataset]\nIn the experiments, we use Conceptual Captions BIBREF0, a large-scale captioning dataset that consists of images crawled from the Internet, with captions derived from corresponding Alt-text labels on the webpages. The training and validation splits have approximately 3.3M and 16K samples, respectively.\n\n[Passage 6 | Experiments ::: Datasets ::: Caption ratings dataset]\nIn our experiments, we use the Caption-Quality dataset BIBREF13, recently introduced for the purpose of training quality-estimation models for image captions. We re-purpose this data as our caption ratings dataset $\\mathcal {D}_\\mathrm {CR}$. The dataset is divided into training, validation and test splits containing approximately 130K, 7K and 7K rated captions, respectively. Each image has an average of 4.5 captions (generated by different models that underwent evaluation evaluation). The captions are individually rated by asking raters the question “Is this a good caption for the image?”, with the answers “NO” or “YES” mapped to a 0 or 1 score, respectively. Each image/caption pair is evaluated by 10 different human raters, and an average rating score per-caption is obtained by quantizing the resulting averages into a total of nine bins $\\lbrace 0, \\frac{1}{8} \\dots \\frac{7}{8}, 1\\rbrace $.\n\n[Passage 7 | Experiments ::: Datasets ::: Conceptual Captions Challenge T2 dataset]\nTo evaluate our models, we run human evaluation studies on the T2 test dataset used in the CVPR 2019 Conceptual Captions Challenge. The dataset contains 1K images sampled from the Open Images Dataset BIBREF29. Note that the images in the Caption-Quality dataset are also sampled from the Open Images Dataset, but using a disjoint split. So there is no overlap between the caption ratings dataset $\\mathcal {D}_\\mathrm {CR}$ we use for training, and the T2 test set we use for evaluations.\n\n[Passage 8 | Experiments ::: Evaluations]\nWe run two sets of human evaluation studies to evaluate the performance of our models and baselines, using the T2 dataset (1K images). For every evaluation, we generate captions using beam search (beam size of 5).\n\n[Passage 9 | Conclusion]\nIn this paper, we describe how to train an improved captioning model by using a caption ratings dataset, which is often a natural by-product in the development process of image captioning models. We show that an\n\nQuestion: What image caption datasets were used in this work?\nAnswer:",
+ "references": [
+  "Conceptual Captions",
+  "Conceptual Captions BIBREF0"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1911.09753:10:0",
+  "semantic:1911.09753:8:0",
+  "semantic:1911.09753:9:0",
+  "semantic:1911.09753:0:244",
+  "semantic:1911.09753:0:539",
+  "semantic:1911.09753:0:0",
+  "semantic:1911.09753:14:0",
+  "semantic:1911.09753:2:0",
+  "semantic:1911.09753:21:0",
+  "semantic:1911.09753:11:0",
+  "semantic:1911.09753:1:148",
+  "semantic:1911.09753:2:158",
+  "semantic:1911.09753:3:0",
+  "semantic:1911.09753:6:0",
+  "semantic:1911.09753:1:0",
+  "semantic:1911.09753:3:207",
+  "semantic:1911.09753:4:0",
+  "semantic:1911.09753:5:132",
+  "semantic:1911.09753:12:0",
+  "semantic:1911.09753:4:234",
+  "semantic:1911.09753:11:128",
+  "semantic:1911.09753:7:0",
+  "semantic:1911.09753:18:0",
+  "semantic:1911.09753:16:0",
+  "semantic:1911.09753:17:0",
+  "semantic:1911.09753:15:0",
+  "semantic:1911.09753:1:396",
+  "semantic:1911.09753:13:0",
+  "semantic:1911.09753:5:0",
+  "semantic:1911.09753:19:0",
+  "semantic:1911.09753:20:0",
+  "semantic:1911.09753:19:373",
+  "semantic:1911.09753:7:360"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1074,
+   "chunk_id": "semantic:1911.09753:0:0"
+  },
+  {
+   "start": 1074,
+   "end": 2396,
+   "chunk_id": "semantic:1911.09753:0:244"
+  },
+  {
+   "start": 2396,
+   "end": 4189,
+   "chunk_id": "semantic:1911.09753:0:539"
+  },
+  {
+   "start": 6953,
+   "end": 7588,
+   "chunk_id": "semantic:1911.09753:2:0"
+  },
+  {
+   "start": 16527,
+   "end": 16830,
+   "chunk_id": "semantic:1911.09753:8:0"
+  },
+  {
+   "start": 16832,
+   "end": 17737,
+   "chunk_id": "semantic:1911.09753:9:0"
+  },
+  {
+   "start": 17739,
+   "end": 18227,
+   "chunk_id": "semantic:1911.09753:10:0"
+  },
+  {
+   "start": 21980,
+   "end": 22193,
+   "chunk_id": "semantic:1911.09753:14:0"
+  },
+  {
+   "start": 28966,
+   "end": 29177,
+   "chunk_id": "semantic:1911.09753:21:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Conceptual Captions and Caption-Quality",
+ "f1": 0.6666666666666666,
+ "seconds": 0.6113057183749788,
+ "status": "ok"
+}

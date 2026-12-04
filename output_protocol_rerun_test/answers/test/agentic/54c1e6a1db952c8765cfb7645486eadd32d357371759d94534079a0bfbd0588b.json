@@ -1,0 +1,99 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "2002.09616",
+ "qid": "99e99f2c25706085cd4de4d55afe0ac43213d7c8",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is the source of their datasets?",
+ "prompt": "Passages:\n[Passage 1 | Related Work ::: Dialogue Generation]\nDifferent from retrieval method, Natural Language Generation (NLG) tries converting a communication goal, selected by the dialogue manager, into a natural language form. It reflects the naturalness of a dialogue system, and thus the user experience. Traditional template or rule-based approach mainly contains a set of templates, rules, and hand-craft heuristics designed by domain experts. This makes it labor-intensive yet rigid, motivating researchers to find more data-driven approaches BIBREF15, BIBREF2 that aim to optimize a generation module from corpora, one of which, Semantically Controlled LSTM (SC-LSTM) BIBREF16, a variant of LSTM BIBREF17, gives a semantic control on language generation with an extra component.\n\n[Passage 2 | Proposed Framework ::: Arbitrator]\nThe arbitrator module is fundamentally a text classifier. However, in this task, we make the module maximally utilize both dialogue history and ground truth's semantic information. So we turned the problem of maximizing $Y$ from $X$ in equation (DISPLAY_FORM13) to:\n\nwhere $\\textbf {IG}_{agent}$ and $\\textbf {IG}_{user}$ are the trained agent imaginator and user imaginator respectively, and $R^{\\prime }$ is a selection indicator where $R^{\\prime } = 1$ means selecting $R_{agent}$ whereas 0 means selecting $R_{user}$. And Thus we (1) introduce the generation ground truth semantic information and future possible predicted utterances (2) turn the label prediction problem into a response selection problem.\n\n\n\n[Passage 3 | Proposed Framework ::: Arbitrator]\nAs is shown in Figure FIGREF7, the three CNNs with same structure take the inferred responses $R_{agent}$, $R_{user}$ and dialogue history $X$, tags $T$. For each raw word sequence $x_1,...,x_n$, we embed each word as one-hot vector $w_{i} \\in \\textbf {R}^V$. By looking up a word embedding matrix $E \\in \\textbf {R}^{V \\times d}$, the input text is represented as an input matrix $Q \\in \\textbf {R}^{l \\times d}$, where $l$ is the length of sequence of words and $d$ is the dimension of word embedding features. The matrix is then fed into a convolution layer where a filter $\\textbf {w} \\in \\textbf {R}^{k \\times d}$ is applied:\n\nwhere $Q_{i:i+k-1}$ is the window of token representation and the function $f$ is $ReLU$, $W$ and $b$ are learnt parameters. Applying this filter to $m$ possible $Q_{i:i+k-1}$ obtains a feature map:\n\nwhere $\\textbf {c} \\in \\textbf {R}^{l-k+1}$ for $m$ filters. And we use $j \\in \\textbf {R} $ different size of filters in parallel in the\n\n[Passage 4 | Proposed Framework ::: Arbitrator]\nAnd the total loss function of the whole attribution module will be negative log likelihood of the probability of choosing the correct action:\n\nwhere $N$ is the number of samples and $Y_{i}$ is the ground truth label of i-th sample.\n\nThe arbitrator module based on Bi-GRU and BERT is implemented similar to TextCNNs.\n\n[Passage 5 | Experimental Setup ::: Datasets]\nAs the proposed approach mainly concentrates on the interaction of human-computer, we select and modify two very different style datasets to test the performance of our method. One is a task-oriented dialogue dataset MultiWoz 2.0 and the other is a chitchat dataset DailyDialogue . Both datasets are collected from human-to-human conversations. We evaluate and compare the results with the baseline methods in multiple dimensions. Table TABREF28 shows the statistics of datasets.\n\nMultiWOZ 2.0 BIBREF18. MultiDomain Wizard-of-Oz dataset (MultiWOZ) is a fully-labeled collection of human-human written conversations. Compared with previous task-oriented dialogue datasets, e.g. DSTC 2 BIBREF19 and KVR BIBREF20, it is a much larger multi-turn conversational corpus and across serveral domains and topics: It is at least one order of magnitude larger than all previous annotated task-oriented corpora, with dialogues spanning across several domains and topics.\n\nDailyDialogue BIBREF21. DailyDialogue is a high-quality multi-turn dialogue dataset, which contains conversations about daily life. In this dataset, humans often first respond to previous context and then propose their own questions and suggestions. In this way, people show their attention others’ words and are willing to continue the conversation. Compare to the task-oriented dialogue datasets, the speaker's behavior will be more unpredictable and complex for the arbitrator.\n\n[Passage 6 | Experimental Setup ::: Datasets Modification]\nBecause the task we concentrate on is different from traditional ones, to make the datasets fit our problems and real life, we modify the datasets with the following steps:\n\nDrop Slots and Values For task-oriented dialogue, slot labels are important for navigating the system to complete a specific task. However, those labels and accurate values from ontology files will not benefit our task essentially. So we replace all specific values with a slot placeholder in preprocessing step.\n\nSplit Utterances Existing datasets concentrate on the dialogue content, combining multiple sentences into one utterance each turn when gathering the data. In this step, we randomly split the combined utterance into multiple utterances according to the punctuation. And we set a determined probability to decide if the preprocessing program should split a certain sentence.\n\nAdd Turn Tag We add turn tags, subturn tags and role tags to each split and original sentences to (1) label the speaker role and dialogue turns (2) tag the ground truth for training and testing the supervised baselines and our model.\n\nFinally, we have the modified datasets which imitate the real life human chatting behaviors as shown in Figure FIGREF1. Our datasets and code will be released to public for further researches in both academic and industry.\n\n[Passage 7 | Experimental Setup ::: Evaluation Method]\nTo compare with dataset baselines in multiple dimensions and test the model's performance, we use the overall Bilingual Evaluation Understudy (BLEU) BIBREF22 to evaluate the imaginators' generation performance. As for arbitrator, we use accuracy score of the classification to evaluate. Accuracy in our experiments is the correct ratio in all samples.\n\n[Passage 8 | Experimental Setup ::: Baselines and Training Setup]\nThe hyper-parameter settings adopted in baselines and our model are the best practice settings for each training set. All models are tested with various hyper-parameter settings to get their best performance. Baseline models are Bidirectional Gated Recurrent Units (Bi-GRUs) BIBREF23, TextCNNs BIBREF12 and BERT BIBREF14.\n\n[Passage 9 | Experimental Results and Analysis ::: Analysis ::: Imaginators Benefit the Performance]\nFrom Table TABREF30, we can see that not only our BERT based model get the best results in both datasets, the other two models also significantly beat the corresponding baselines. Even the TextCNNs based model can beat all baselines in both datasets.\n\n\n\nQuestion: What is the source of their datasets?\nAnswer:",
+ "references": [
+  "human-to-human conversations",
+  "MultiWoz 2.0, DailyDialogue"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:2002.09616:8:0",
+  "agentic:2002.09616:9:0",
+  "agentic:2002.09616:13:0",
+  "agentic:2002.09616:3:0",
+  "agentic:2002.09616:10:0",
+  "agentic:2002.09616:11:0",
+  "agentic:2002.09616:7:0",
+  "agentic:2002.09616:7:814",
+  "agentic:2002.09616:7:227",
+  "agentic:2002.09616:2:0",
+  "agentic:2002.09616:6:336",
+  "agentic:2002.09616:12:207",
+  "agentic:2002.09616:7:181",
+  "agentic:2002.09616:7:639",
+  "agentic:2002.09616:5:0",
+  "agentic:2002.09616:6:458",
+  "agentic:2002.09616:1:0",
+  "agentic:2002.09616:13:58",
+  "agentic:2002.09616:12:0",
+  "agentic:2002.09616:6:0",
+  "agentic:2002.09616:14:0",
+  "agentic:2002.09616:4:89",
+  "agentic:2002.09616:7:606",
+  "agentic:2002.09616:0:0",
+  "agentic:2002.09616:0:579",
+  "agentic:2002.09616:15:0",
+  "agentic:2002.09616:0:455",
+  "agentic:2002.09616:4:0",
+  "agentic:2002.09616:0:161"
+ ],
+ "packed": [
+  {
+   "start": 5362,
+   "end": 6089,
+   "chunk_id": "agentic:2002.09616:3:0"
+  },
+  {
+   "start": 10316,
+   "end": 11028,
+   "chunk_id": "agentic:2002.09616:7:0"
+  },
+  {
+   "start": 11201,
+   "end": 12170,
+   "chunk_id": "agentic:2002.09616:7:227"
+  },
+  {
+   "start": 13061,
+   "end": 13377,
+   "chunk_id": "agentic:2002.09616:7:814"
+  },
+  {
+   "start": 13379,
+   "end": 14819,
+   "chunk_id": "agentic:2002.09616:8:0"
+  },
+  {
+   "start": 14821,
+   "end": 16140,
+   "chunk_id": "agentic:2002.09616:9:0"
+  },
+  {
+   "start": 16142,
+   "end": 16493,
+   "chunk_id": "agentic:2002.09616:10:0"
+  },
+  {
+   "start": 16495,
+   "end": 16816,
+   "chunk_id": "agentic:2002.09616:11:0"
+  },
+  {
+   "start": 18271,
+   "end": 18523,
+   "chunk_id": "agentic:2002.09616:13:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "MultiWOZ 2.0 and DailyDialogue",
+ "f1": 0.8571428571428571,
+ "seconds": 0.640164181749924,
+ "status": "ok"
+}

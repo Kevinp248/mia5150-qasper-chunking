@@ -1,0 +1,87 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1804.05306",
+ "qid": "2a9c7243744b42f1e9fed9ff2ab17c6f156b1ba4",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What was the baseline?",
+ "prompt": "Passages:\n[Passage 1 | Acoustic Corpus]\nTo train initial models for speech for adaptation to singing voice, we used 100 hrs of English clean speech data of LibriSpeech.\n\n[Passage 2 | DNN, BLSTM and TDNN-LSTM]\nThe deep learning models (Models F,G,H) are based on alignment e, produced by the best GMM-HMM model. Models F-1,2 are respectively for regular DNN and multi-target, LibriSpeech phonemes and vocal data phonemes taken as two targets. The latter tried to adapt the speech model to the vocal model, with the first several layers shared, while the final layers separated.\n\n\n\n[Passage 3 | Special Approaches for Prolonged Vowels]\nConsider the many errors caused by the frequently appearing prolonged vowels in song audio, we considered two approaches below.\n\nThe previously proposed approach BIBREF15 was adopted here as shown by the example in Fig. FIGREF10 (a). For the word “apple”, each vowel within the word ( but not the consonants) can be either repeated or not, so for a word with INLINEFORM0 vowels, INLINEFORM1 pronunciations become possible. In the experiments below, we only did it for words with INLINEFORM2 .\n\nThis is also shown in Fig. FIGREF10 . Assume an vowel HMM have INLINEFORM0 states (including an end state). Let the original self-looped probability of state INLINEFORM1 is denoted INLINEFORM2 and the probability of transition to the next state is INLINEFORM3 . We increased the self-looped transition probabilities by replacing INLINEFORM4 by INLINEFORM5 . This was also done for vowel HMMs only but not for consonants.\n\n[Passage 4 | Data Analysis]\nWe analyzed the perplexity and out-of-vocabulary(OOV) rate of the two language models (trained with LibriSpeech and Lyrics respectively) tested on the transcriptions of the testing set of vocal data. Both models are 3-gram, pruned with SRILM with the same threshold. LM trained with lyrics was found to have\n\n[Passage 5 | Recognition Results]\nThe primary recognition results are listed in Table. TABREF14 . Word error rate (WER) is taken as the major performance measure, while phone error rate (PER) is also listed as references. Rows (1)(2) on the top are for the language model trained with LibriSpeech data, while rows (3)-(16) for the language model trained with lyrics corpus. In addition, in rows (4)-(16) the lexicon was extended with possible repetition of vowels as explained in subsection UID8 . Rows (1)-(8) are for GMM-HMM only, while rows (9)-(16) with DNNs, BLSTMs and TDNN-LSTMs.\n\nRow(1) is for Model A in Fig. FIGREF5 taken as the baseline, which was trained on LibriSpeech data with SAT, together with the language model also trained with LibriSpeech. The extremely high WER (96.21%) indicated the wide mismatch between speech and song audio, and the high difficulties in transcribing song audio. This is taken as the baseline of this work. After going through the series of Alignments a, b, c, d and training the series of Models B, C, D, we finally obtained the best GMM-HMM model, Model E-4 in Model E with fMLLR on the fragment level, as explained in section SECREF3 and shown in Fig. FIGREF5 . As shown in row(2) of Table. TABREF14 , with the same LibriSpeech LM, Model E-4 reduced WER to 88.26%, and brought an absolute improvement of 7.95% (rows (2) vs. \n\n[Passage 6 | Recognition Results]\nRows (4)(5)(6) for Models B, C, D show the incremental improvements when training the acoustic models with a series of improved alignments a, b, c, which led to the Model E-4 in row (7). Some preliminary tests with p-norm DNN with varying parameters were then performed. The best results for the moment were obtained with 4 hidden layers, 600 and 150 hidden units for p-norm nonlinearity BIBREF26 . The result in rows (9) shows absolute improvements of 1.52% (row (9) for Model F-1 vs. row (7)) for regular DNN. Rows(10) is for Models F-1 DNN (multi-target).\n\nRows (11)(12)(13) show the results of BLSTMs with different factors of data augmentation described in SECREF6 . Models G-1,2,3 used three layers with 400 hidden states and 100 units for recurrent and projection layer, however, since the amount of training data were different, the number of training epoches were 15, 7 and 5 respectively. Data augmentation brought much improvement of 5.62% (rows (12) v.s.(11)), while 3-fold BLSTM outperformed 5-fold by 1.03%. Trend for Model H (rows (14)(15)(16)) is the same as Model G, 3-fold turned out to be the best. Row (15) of Model TDNN-LSTM achieved the lowest WER(%) of 73.90%, with architecture INLINEFORM0 , while INLINEFORM1 and INLINEFORM2 denotes that the size of TDNN layer was INLINEFORM3 and the size of hidden units of forward LSTM was INLINEFORM4 . \n\n[Passage 7 | Different Levels of fMLLR Adaptation]\nIn Fig. FIGREF5 Model E includes different models obtained with fMLLR over different levels, Models E-1,2,3,4. But in Table. TABREF14 only Model E-4 is listed. Complete results for Models E-1,2,3,4 are listed in Table. TABREF19 , all for Lyrics Language Model with extended lexicon. Row (4) here is for Model E-4, or fMLLR over fragment level, exactly row (7) of Table. TABREF14 . Rows (1)(2)(3) are the same as row (5) here, except over levels of genre, singer and song. We see fragment level is the best, probably because fragment(10-35 sec long) is the smallest unit and the acoustic characteristic of signals within a fragment is almost uniform (same genre, same singer and the same song).\n\n[Passage 8 | Error Analysis]\nFrom the data, we found errors frequently occurred under some specific circumstances, such as high-pitched voice, widely varying phone duration, overlapping verses (multiple people sing simultaneously), and residual background music.\n\nFigure FIGREF15 shows a sample recognition results obtained with Model E-4 as in row(7) of Table. TABREF14 , showing the error caused by high-pitched voice and overlapping verses. At first, the model successfully decoded the words, \"what doesn't kill you makes\", but afterward the pitch went high and a lower pitch harmony was added, the recognition results then went totally wrong.\n\nQuestion: What was the baseline?\nAnswer:",
+ "references": [
+  "Model A, which was trained on LibriSpeech data with SAT, together with the language model also trained with LibriSpeech.",
+  "a model trained on LibriSpeech data with SAT and a with a LM also trained with LibriSpeech"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1804.05306:9:0",
+  "agentic:1804.05306:7:0",
+  "agentic:1804.05306:7:612",
+  "agentic:1804.05306:4:0",
+  "agentic:1804.05306:8:0",
+  "agentic:1804.05306:5:0",
+  "agentic:1804.05306:1:380",
+  "agentic:1804.05306:6:0",
+  "agentic:1804.05306:4:88",
+  "agentic:1804.05306:0:723",
+  "agentic:1804.05306:3:334",
+  "agentic:1804.05306:3:0",
+  "agentic:1804.05306:2:0",
+  "agentic:1804.05306:1:0",
+  "agentic:1804.05306:7:377",
+  "agentic:1804.05306:0:0",
+  "agentic:1804.05306:4:190",
+  "agentic:1804.05306:0:451",
+  "agentic:1804.05306:1:294",
+  "agentic:1804.05306:10:0",
+  "agentic:1804.05306:7:996",
+  "agentic:1804.05306:0:207"
+ ],
+ "packed": [
+  {
+   "start": 6118,
+   "end": 6246,
+   "chunk_id": "agentic:1804.05306:1:380"
+  },
+  {
+   "start": 8491,
+   "end": 8860,
+   "chunk_id": "agentic:1804.05306:4:0"
+  },
+  {
+   "start": 9555,
+   "end": 10469,
+   "chunk_id": "agentic:1804.05306:5:0"
+  },
+  {
+   "start": 10471,
+   "end": 10778,
+   "chunk_id": "agentic:1804.05306:6:0"
+  },
+  {
+   "start": 11151,
+   "end": 12487,
+   "chunk_id": "agentic:1804.05306:7:0"
+  },
+  {
+   "start": 13422,
+   "end": 14787,
+   "chunk_id": "agentic:1804.05306:7:612"
+  },
+  {
+   "start": 14894,
+   "end": 15587,
+   "chunk_id": "agentic:1804.05306:8:0"
+  },
+  {
+   "start": 15589,
+   "end": 16206,
+   "chunk_id": "agentic:1804.05306:9:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.71875,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "The baseline was the primary recognition results listed in Table. TABREF14, where Word error rate (WER) is taken as the major performance measure, and phone error rate (PER) is also listed as references.",
+ "f1": 0.09090909090909091,
+ "seconds": 0.7442368492500009,
+ "status": "ok"
+}

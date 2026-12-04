@@ -1,0 +1,7 @@
+condition,multi_paragraph,f1,questions
+agentic,False,0.3569208723620489,11
+agentic,True,0.28519608173083294,9
+fixed,False,0.2746367823626478,11
+fixed,True,0.25412871504825524,9
+semantic,False,0.3709917830238686,11
+semantic,True,0.19957965804643607,9

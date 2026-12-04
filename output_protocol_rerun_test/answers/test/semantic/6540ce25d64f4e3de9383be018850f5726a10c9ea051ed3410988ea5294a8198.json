@@ -1,0 +1,76 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1803.02155",
+ "qid": "d48b5e4a7cf1f96c5b939ba9b46350887c5e5268",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Can the new position representation be generalized to other tasks?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nRecent approaches to sequence to sequence learning typically leverage recurrence BIBREF0 , convolution BIBREF1 , BIBREF2 , attention BIBREF3 , or a combination of recurrence and attention BIBREF4 , BIBREF5 , BIBREF6 , BIBREF7 as basic building blocks. These approaches incorporate information about the sequential position of elements differently.\n\nRecurrent neural networks (RNNs) typically compute a hidden state $h_t$ , as a function of their input at time $t$ and a previous hidden state $h_{t-1}$ , capturing relative and absolute positions along the time dimension directly through their sequential structure. Non-recurrent models do not necessarily consider input elements sequentially and may hence require explicitly encoding position information to be able to use sequence order.\n\nOne common approach is to use position encodings which are combined with input elements to expose position information to the model. These position encodings can be a deterministic function of position BIBREF8 , BIBREF3 or learned representations. Convolutional neural networks inherently capture relative positions within the kernel size of each convolution. They have been shown to still benefit from position encodings BIBREF1 , however.\n\nFor the Transformer, which employs neither convolution nor recurrence, incorporating explicit representations of position information is an especially important consideration since the model is otherwise entirely invariant to sequence ordering. Attention-based models have therefore used position encodings or biased attention weights based on distance BIBREF9 .\n\nIn this work we present an efficient way of incorporating relative position representations in the self-attention mechanism of the Transformer. Even when entirely replacing its absolute position encodings, we demonstrate significant improvements in translation quality on two machine translation tasks.\n\n\n\n[Passage 2 | Relation-aware Self-Attention]\n( 7 ), respectively, without requiring additional linear transformations. These representations can be shared across attention heads. We use $d_a = d_z$ .\n\nWe modify eq. ( 3 ) to propagate edge information to the sublayer output: \n\n$$z_i = \\sum _{j=1}^{n} \\alpha _{ij} (x_jW^V + a^V_{ij})$$   (Eq. 6) \n\nThis extension is presumably important for tasks where information about the edge types selected by a given attention head is useful to downstream encoder or decoder layers. However, as explored in \"Model Variations\" , this may not be necessary for machine translation.\n\nWe also, importantly, modify eq. ( 4 ) to consider edges when determining compatibility: \n\n$$e_{ij} = \\frac{x_iW^Q(x_jW^K+a^K_{ij})^T}{\\sqrt{d_z}}$$   (Eq. 7) \n\nThe primary motivation for using simple addition to incorporate edge representations in eq. ( 6 ) and eq. ( 7 ) is to enable an efficient implementation described in \"Efficient Implementation\" .\n\n[Passage 3 | Relative Position Representations]\nFor linear sequences, edges can capture information about the relative position differences between input elements. The maximum relative position we consider is clipped to a maximum absolute value of $k$ . We hypothesized that precise relative position information is not useful beyond a certain distance. Clipping the maximum distance also enables the model to generalize to sequence lengths not seen during training. Therefore, we consider $2k+1$ unique edge labels. $\na^K_{ij} &= w^K_{\\mathrm {clip}(j - i, k)} \\\\\na^V_{ij} &= w^V_{\\mathrm {clip}(j - i, k)} \\\\\n\\mathrm {clip}(x, k) &= \\max (-k, \\min (k, x))\n$ \n\nWe then learn relative position representations $w^K = (w^K_{-k}, \\ldots , w^K_k)$ and $w^V = (w^V_{-k}, \\ldots , w^V_k)$ where $w^K_i, w^V_i \\in \\mathbb {R}^{d_a}$ .\n\n[Passage 4 | Efficient Implementation]\nThere are practical space complexity concerns when considering edges between input elements, as noted by Veličković et al. velivckovic2017, which considers unlabeled graph inputs to an attention model.\n\nFor a sequence of length $n$ and $h$ attention heads, we reduce the space complexity of storing relative position representations from $O(hn^2d_a)$ to $O(n^2d_a)$ by sharing them across each heads. Additionally, relative position representations can be shared across sequences. Therefore, the overall self-attention space complexity increases from $O(bhnd_z)$ to\n\n[Passage 5 | Efficient Implementation]\nEach matrix multiplication computes $e_{ij}$ for all sequence positions, for a particular head and sequence. For any sequence and head, this requires sharing the same representation for each position across all compatibility function applications (dot products) with other positions.\n\nWhen we consider relative positions the representations differ with different pairs of positions. This prevents us from computing all $e_{ij}$ for all pairs of positions in a single matrix multiplication. We also want to avoid broadcasting relative position representations. However, both issues can be resolved by splitting the computation of eq. ( 7 ) into two terms: \n\n$$e_{ij} = \\frac{x_iW^Q(x_jW^K)^T + x_iW^Q(a^K_{ij})^T}{\\sqrt{d_z}}$$   (Eq. 11) \n\n\n\n[Passage 6 | Machine Translation]\nWe compared our model using only relative position representations to the baseline Transformer BIBREF3 with sinusoidal position encodings. We generated baseline results to isolate the impact of relative position representations from any other changes to the underlying library and experimental configuration.\n\nFor English-to-German our approach improved performance over our baseline by 0.3 and 1.3 BLEU for the base and big configurations, respectively. For English-to-French it improved by 0.5 and 0.3 BLEU for the base and big configurations, respectively. In our experiments we did not observe any benefit from including sinusoidal position encodings in addition to relative position representations. The results are shown in Table 1 .\n\n[Passage 7 | Model Variations]\nWe performed several experiments modifying various aspects of our model. All of our experiments in this section use the base model configuration without any absolute position representations. BLEU scores are calculated on the WMT English-to-German task using the development set, newstest2013.\n\nWe evaluated the effect of varying the clipping distance, $k$ , of the maximum absolute relative position difference. Notably, for $k \\ge 2$ , there does not appear to be much variation in BLEU scores. However, as we use multiple encoder layers, precise relative position information may be able to propagate beyond the clipping distance. The results are shown in Table 2 .\n\nWe also evaluated the impact of ablating each of the two relative position representations defined in section \"Conclusions\" , $a^V_{ij}$ in eq. ( 6 ) and $a^K_{ij}$ in eq. ( 7 ). Including relative position representations solely when determining compatibility between elements may be sufficient, but further work is needed to determine whether this is true for other tasks. The results are shown in Table 3 .\n\nQuestion: Can the new position representation be generalized to other tasks?\nAnswer:",
+ "references": [
+  "Not sure",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1803.02155:8:0",
+  "semantic:1803.02155:7:0",
+  "semantic:1803.02155:3:137",
+  "semantic:1803.02155:5:254",
+  "semantic:1803.02155:0:0",
+  "semantic:1803.02155:4:0",
+  "semantic:1803.02155:5:0",
+  "semantic:1803.02155:9:0",
+  "semantic:1803.02155:1:0",
+  "semantic:1803.02155:5:445",
+  "semantic:1803.02155:2:0",
+  "semantic:1803.02155:0:368",
+  "semantic:1803.02155:6:376",
+  "semantic:1803.02155:3:0",
+  "semantic:1803.02155:6:0",
+  "semantic:1803.02155:2:160"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1901,
+   "chunk_id": "semantic:1803.02155:0:0"
+  },
+  {
+   "start": 5072,
+   "end": 6001,
+   "chunk_id": "semantic:1803.02155:3:137"
+  },
+  {
+   "start": 6003,
+   "end": 6783,
+   "chunk_id": "semantic:1803.02155:4:0"
+  },
+  {
+   "start": 6785,
+   "end": 7350,
+   "chunk_id": "semantic:1803.02155:5:0"
+  },
+  {
+   "start": 7774,
+   "end": 8514,
+   "chunk_id": "semantic:1803.02155:5:254"
+  },
+  {
+   "start": 11074,
+   "end": 11813,
+   "chunk_id": "semantic:1803.02155:7:0"
+  },
+  {
+   "start": 11815,
+   "end": 12894,
+   "chunk_id": "semantic:1803.02155:8:0"
+  }
+ ],
+ "context_tokens": 1533,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Yes",
+ "f1": 0.0,
+ "seconds": 0.5452968762499495,
+ "status": "ok"
+}

@@ -1,0 +1,86 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1606.02601",
+ "qid": "2b75df325c98b761faf2fecf6e71ac7366eb15ea",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Is there a difference between the model's performance for morphologically impoverished and morphologically complex languages?",
+ "prompt": "Passages:\n[Passage 1 | Morphemic analysis and semantics]\nAs word semantics is compositional, one might ask whether it is possible to learn morpheme representations, and compose them to obtain good word representations. Lazaridou et al. lazaridou demonstrated precisely this: one can derive good representations of morphemes distributionally, and apply tools from compositional distributional semantics to obtain good word representations. Luong et al. luong also trained a morphological composition model based on recursive neural networks. Botha and Blunsom Botha2014 built a language model incorporating morphemes, and demonstrated improvements in language modelling and in machine translation. All of these approaches incorporated external morphological knowledge, either in the form of gold standard morphological analyses such as CELEX BIBREF12 or an external morphological analyzer such as Morfessor BIBREF13 .\n\nUnsupervised morphology induction aims to decide whether two words are morphologically related or to generate a morphological analysis for a word BIBREF14 , BIBREF15 . While they may use semantic insights to perform the morphological analysis BIBREF16 , they typically are not concerned with obtaining a semantic representation for morphemes, nor of the resulting word.\n\n[Passage 2 | Character-level models]\nExamining nearest neighbours of morphologically complex words in character-aware models often shows other words with the same morphology BIBREF8 , BIBREF9 . Furthermore, morphosyntactic features such as capitalization and suffix information have long been used in tasks such as POS tagging BIBREF17 , BIBREF18 . By explicitly modelling these features, one might expect good performance gains in many NLP tasks.\n\nWhat is less clear is how well these models learn word semantics. Classical word embedding models seem to capture word semantics, and the nearest neighbours of a given word are typically semantically related words BIBREF3 , BIBREF19 . In addition, the correlation between model word similarity scores and human similarity judgments is typically high BIBREF20 . However, no previous work (to our knowledge) evaluates the similarity judgments of character-level models against human annotators.\n\n[Passage 3 | Experiments]\nWe evaluate our model on three tasks: morphological analysis (§ \"Morphological awareness\" ), semantic similarity (§ \"Capturing semantic similarity\" ), and analogy retrieval (§ \"Capturing syntactic and semantic regularity\" ). We trained all of the models once, and then use the same trained model for all three tasks – we do not perform hyperparameter tuning to optimize performance on each task.\n\nWe trained our Char2Vec model on the Text8 corpus, consisting of the first 100MB of a 2006 cleaned-up dump of Wikipedia. We only trained on words which appeared more than 5 times in our corpus. We used a context window size of 3 words either side of the target word, and took 11 negative samples per positive sample, using the same smoothed unigram distribution as word2vec. The model was trained for 3 epochs using the Adam optimizer BIBREF23 . All experiments were carried out using Keras BIBREF24 and Theano BIBREF25 , BIBREF26 . \n\n[Passage 4 | Morphological awareness]\nThe main innovation of our Char2Vec model compared to existing recurrent character-level models is the capability to split words and model each half independently. Here we test whether our model segmentations correspond to gold-standard morphological analyses.\n\nWe obtained morphological analyses for all the words in our training vocabulary which were in the English Lexicon Project BIBREF27 . We then converted these into surface-level segmentations using heuristic affix-matching, and used this as a gold-standard morphemic analysis. We ended up with 14682 words, of which 7867 have at least two morphemes and 1138 have at least three.\n\nEvaluating morphological segmentation is a long-debated issue BIBREF28 . Traditional hard morphological analyzers are normally evaluated on border $F_1$ – that is, how many morpheme borders are recovered. However, our model does not actually posit any hard morpheme borders. Instead, it just associates each character boundary with a weight. Therefore, we treat the problem of recovering intra-word morpheme boundaries as a ranking problem. We rank each inter-character boundary of a word according to our model weights, and then evaluate whether our model ranks morpheme boundaries above non-morpheme boundaries.\n\nWe use mean average precision (MAP) as our evaluation metric. \n\n[Passage 5 | Morphological awareness]\nWe first calculate precision at $N$ for each word, until all the gold standard morpheme boundaries have been recovered. Then, we average over $N$ to obtain the average precision (AP) for that word. We then calculate the mean of the APs across all words to obtain the MAP for the model.\n\nWe report results of a random baseline as a point of comparison, which randomly places morpheme boundaries inside the word. We also report the results of the Porter stemmer, where we place a morpheme boundary at the end of the stem, then randomly thereafter.\n\nFinally, we trained Morfessor 2.0 BIBREF13 on our corpus, using an initial random split value of 0.9, and stopping training when the difference in loss between successive epochs is less than 0.1% of the total loss. We then used our trained Morfessor model to predict morpheme boundaries, and randomly permuted the morpheme boundaries and ranked them ahead of randomly permuted non-morpheme boundaries to calculate MAP.\n\nAs the test set is dominated by words with simple morphology, we also extracted all the morphologically rich words with 3 or more morphemes, and created a separate evaluation on this subsection. We report the results in Table 1 .\n\nAs the results show, our model performs the best out of all the methods at analysing morphologically rich words with multiple morphemes. On these words, our model even outperforms Morfessor, which is explicitly designed as a morphological analyzer. This shows that our model learns splits which correspond well to human morphological analysis, even though we build no morphological knowledge into our model. \n\n[Passage 6 | Capturing syntactic and semantic regularity]\nWe use the method of Mikolov et al. word2vec1 to answer these questions. We first $\\ell _2$ -normalize all of our word vectors. Then,\n\n[Passage 7 | Discussion]\nWe only report results for English. However, English is a morphologically impoverished language, with little inflection and relatively few productive patterns of derivation. Our morphology test set reflects this, with over half the words consisting of a simple morpheme, and over 90% having at most 2 morphemes.\n\nThis is unfortunate for our model, as it performs better on words with richer morphology. It gives consistently more accurate morphological analyses for these words compared to standard baselines, and matches word-level models for semantic similarity on rare words with rich morphology. In addition, it seems to learn morphosyntactic features to help solve the syntactic analogy task. Most of all, it is language-agnostic, and easy to port across different languages. We thus expect our model to perform even better for languages with a richer morphology than English, such as Turkish and German.\n\nQuestion: Is there a difference between the model's performance for morphologically impoverished and morphologically complex languages?\nAnswer:",
+ "references": [
+  "They did not report results for English but expect that morphologically complex languages will perform better.",
+  "Unanswerable",
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1606.02601:10:0",
+  "semantic:1606.02601:6:0",
+  "semantic:1606.02601:7:275",
+  "semantic:1606.02601:2:0",
+  "semantic:1606.02601:7:0",
+  "semantic:1606.02601:3:152",
+  "semantic:1606.02601:9:201",
+  "semantic:1606.02601:8:0",
+  "semantic:1606.02601:8:355",
+  "semantic:1606.02601:5:0",
+  "semantic:1606.02601:0:363",
+  "semantic:1606.02601:4:0",
+  "semantic:1606.02601:0:146",
+  "semantic:1606.02601:11:0",
+  "semantic:1606.02601:0:0",
+  "semantic:1606.02601:3:0",
+  "semantic:1606.02601:7:623",
+  "semantic:1606.02601:4:682",
+  "semantic:1606.02601:9:0",
+  "semantic:1606.02601:6:211",
+  "semantic:1606.02601:1:0",
+  "semantic:1606.02601:4:377",
+  "semantic:1606.02601:4:223",
+  "semantic:1606.02601:4:864",
+  "semantic:1606.02601:4:538"
+ ],
+ "packed": [
+  {
+   "start": 3442,
+   "end": 4672,
+   "chunk_id": "semantic:1606.02601:2:0"
+  },
+  {
+   "start": 5393,
+   "end": 6297,
+   "chunk_id": "semantic:1606.02601:3:152"
+  },
+  {
+   "start": 11168,
+   "end": 12098,
+   "chunk_id": "semantic:1606.02601:6:0"
+  },
+  {
+   "start": 13200,
+   "end": 14517,
+   "chunk_id": "semantic:1606.02601:7:0"
+  },
+  {
+   "start": 14517,
+   "end": 16123,
+   "chunk_id": "semantic:1606.02601:7:275"
+  },
+  {
+   "start": 20410,
+   "end": 20543,
+   "chunk_id": "semantic:1606.02601:9:201"
+  },
+  {
+   "start": 21486,
+   "end": 22395,
+   "chunk_id": "semantic:1606.02601:10:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "Yes",
+ "f1": 1.0,
+ "seconds": 0.7856089371250619,
+ "status": "ok"
+}

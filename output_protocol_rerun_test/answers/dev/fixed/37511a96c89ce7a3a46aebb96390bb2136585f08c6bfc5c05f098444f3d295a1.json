@@ -1,0 +1,118 @@
+{
+ "split": "dev",
+ "condition": "fixed",
+ "pid": "1910.09982",
+ "qid": "fd753ab5177d7bd27db0e0afc12411876ee607df",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What was the baseline for this task?",
+ "prompt": "Passages:\n[Passage 1 | Related Work]\n, BIBREF7, our corpus uses 18 techniques annotated on the same set of news articles. Moreover, our annotations aim at identifying the minimal fragments related to a technique instead of flagging entire arguments.\n\nThe most relevant related work is our own, which is published in parallel to this paper at EMNLP-IJCNLP 2019 BIBREF10 and describes a corpus that is a subset of the one used for this shared task.\n\n[Passage 2 | Tasks]\nThe shared task features two subtasks:\n\n[Passage 3 | Data]\nThe input for both tasks consists of news articles in free-text format, collected from 36 propagandist and 12 non-propagandist news outlets and then annotated by professional annotators. More details about the data collection and the annotation, as well as statistics about the corpus can be found in BIBREF10, where an earlier version of the corpus is described, which includes 450 news articles. We further annotated 47 additional articles for the purpose of the shared task using the same protocol and the same annotators.\n\nThe training, the development, and the test partitions of the corpus used for the shared task consist of 350, 61, and 86 articles and of 16,965, 2,235, and 3,526 sentences, respectively. Figure FIGREF15 shows an annotated example, which contains several propaganda techniques. For example, the fragment babies on line 1 is an instance of both Name_Calling and Labeling. Note that the fragment not looking as though Trump killed his grandma on line 4 is an instance of Exaggeration_or_Minimisation and it overlaps with the fragment killed his grandma, which is an instance of Loaded_Language.\n\nTable TABREF23 reports the total number \n\n[Passage 4 | Setup]\nThe shared task had two phases: In the development phase, the participants were provided labeled training and development datasets; in the testing phase, testing input was further provided.\n\nThe participants tried to achieve the best performance on the development set.\n\n[Passage 5 | Evaluation ::: FLC task.]\nFLC is a composition of two subtasks: the identification of the propagandist text fragments and the identification of the techniques used (18-way classification task). While F$_1$ measure is appropriate for a multi-class classification task, we modified it to account for partial matching between the spans; see BIBREF10 for more details. We further computed an F$_1$ value for each propaganda technique (not shown below for the sake of saving space, but available on the leaderboard).\n\n[Passage 6 | Baselines]\nThe baseline system for the SLC task is a very simple logistic regression classifier with default parameters, where we represent the input instances with a single feature: the length of the sentence. The performance of this baseline on the SLC task is shown in Tables TABREF33 and TABREF34.\n\nThe baseline for the FLC task generates spans and selects one of the 18 techniques randomly. The inefficacy of such a simple random baseline is illustrated in Tables TABREF36 and TABREF41.\n\n[Passage 7 | Participants and Approaches]\nA total of 90 teams registered for the shared task, and 39 of them submitted predictions for a total of 3,065 submissions. For the FLC task, 21 teams made a total of 527 submissions, and for the SLC task, 35 teams made a total of 2,538 submissions.\n\nBelow, we give an overview of the approaches as described in the participants' papers. Tables TABREF28 and TABREF29 offer a high-level summary.\n\n[Passage 8 | Participants and Approaches ::: Teams Participating in Both Tasks]\nTeam MIC-CIS BIBREF42 participated in both tasks. For the sentence-level classification, they used a voting ensemble including logistic regression, convolutional neural networks, and BERT, in all cases using FastText embeddings BIBREF43 and pre-trained BERT models. Beside these representations, multiple features of readability, sentiment and emotions were considered. For the fragment-level task, they used a multi-task neural sequence tagger, based on LSTM-CRF BIBREF44, in conjunction with linguistic features. Finally, they applied sentence- and fragment-level models jointly.\n\nTeam CUNLP BIBREF45 considered two approaches for the sentence-level task. The first approach was based on fine-tuning BERT. The second approach complemented the fine-tuned BERT approach by feeding its decision into a logistic regressor, together with features from the Linguistic Inquiry and Word Count (LIWC) lexicon and punctuation-derived features. Similarly to BIBREF42, for the fragment-level problem they used a Bi-LSTM-CRF architecture, combining both character- and word-level embeddings.\n\nTeam ProperGander BIBREF46 also used BERT, but \n\n[Passage 9 | Evaluation Results]\nThe results on the test set for the SLC task are shown in Table TABREF33, while Table TABREF34 presents the results on the development set at the end of phase 1 (cf. Section SECREF6). The general decrease of the F$_1$ values between the development and the test set could indicate that systems tend to overfit on the development set. Indeed, the winning team ltuorp chose the parameters of their system both on the development set and on a subset of the training set in order to improve the robustness of their system.\n\nTables TABREF36 and TABREF41 report the results on the test and on the development sets for the FLC task. For this task, the results tend to be more stable across the two sets. Indeed, team newspeak managed to almost keep the same difference in performance with respect to team Antiganda. Note that team MIC-CIS managed to reach the third position despite never having submitted a run on the development set.\n\n[Passage 10 | Conclusion and Further Work]\nWe have described the NLP4IF@EMNLP-IJCNLP 2019 shared task on fine-grained propaganda identification. We received 25 and 12 submissions on the test set for the sentence-level classification and the fragment-level classification tasks, respectively. Overall, the sentence-level task was easier and most submitted systems managed to outperform the baseline. The fragment-level task proved to be much more challenging, with lower absolute scores, but most teams still managed to outperform the baseline.\n\nWe plan to make the schema and the dataset publicly available to be used beyond NLP4IF. We hope that the corpus would raise interest outside of the community of researchers studying propaganda: the techniques related to fallacies and the ones relying on emotions might provide a novel setting for researchers interested in Argumentation and Sentiment Analysis.\n\nAs a kind of advertisement, Task 11 at SemEval 2020 is a follow up of this shared task. It features two complimentary tasks:\n\nGiven a free-text article, identify the propagandist text spans.\n\nGiven a text span already flagged as propagandist and its context, identify the specific propaganda technique it contains.\n\nThis setting would allow participants to focus their efforts on binary sequence labeling for Task 1 \n\nQuestion: What was the baseline for this task?\nAnswer:",
+ "references": [
+  "The baseline system for the SLC task is a very simple logistic regression classifier with default parameters. The baseline for the FLC task generates spans and selects one of the 18 techniques randomly.",
+  "SLC task is a very simple logistic regression classifier, FLC task generates spans and selects one of the 18 techniques randomly"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1910.09982:28:0",
+  "fixed:1910.09982:21:0",
+  "fixed:1910.09982:29:0",
+  "fixed:1910.09982:1:256",
+  "fixed:1910.09982:24:0",
+  "fixed:1910.09982:26:0",
+  "fixed:1910.09982:34:0",
+  "fixed:1910.09982:33:0",
+  "fixed:1910.09982:32:0",
+  "fixed:1910.09982:25:0",
+  "fixed:1910.09982:31:0",
+  "fixed:1910.09982:32:256",
+  "fixed:1910.09982:0:0",
+  "fixed:1910.09982:23:0",
+  "fixed:1910.09982:27:0",
+  "fixed:1910.09982:34:256",
+  "fixed:1910.09982:3:0",
+  "fixed:1910.09982:1:0",
+  "fixed:1910.09982:30:0",
+  "fixed:1910.09982:31:256",
+  "fixed:1910.09982:17:0",
+  "fixed:1910.09982:14:0",
+  "fixed:1910.09982:11:0",
+  "fixed:1910.09982:22:0",
+  "fixed:1910.09982:2:0",
+  "fixed:1910.09982:35:0",
+  "fixed:1910.09982:19:0",
+  "fixed:1910.09982:30:256",
+  "fixed:1910.09982:7:0",
+  "fixed:1910.09982:20:0",
+  "fixed:1910.09982:8:0",
+  "fixed:1910.09982:18:0",
+  "fixed:1910.09982:9:0",
+  "fixed:1910.09982:12:0",
+  "fixed:1910.09982:16:0",
+  "fixed:1910.09982:24:256",
+  "fixed:1910.09982:13:0",
+  "fixed:1910.09982:0:256",
+  "fixed:1910.09982:6:0",
+  "fixed:1910.09982:15:0",
+  "fixed:1910.09982:10:0",
+  "fixed:1910.09982:5:0",
+  "fixed:1910.09982:4:0"
+ ],
+ "packed": [
+  {
+   "start": 2446,
+   "end": 2855,
+   "chunk_id": "fixed:1910.09982:1:256"
+  },
+  {
+   "start": 6693,
+   "end": 6731,
+   "chunk_id": "fixed:1910.09982:21:0"
+  },
+  {
+   "start": 7144,
+   "end": 8304,
+   "chunk_id": "fixed:1910.09982:24:0"
+  },
+  {
+   "start": 8447,
+   "end": 8716,
+   "chunk_id": "fixed:1910.09982:25:0"
+  },
+  {
+   "start": 8992,
+   "end": 9477,
+   "chunk_id": "fixed:1910.09982:26:0"
+  },
+  {
+   "start": 9665,
+   "end": 10145,
+   "chunk_id": "fixed:1910.09982:28:0"
+  },
+  {
+   "start": 10147,
+   "end": 10540,
+   "chunk_id": "fixed:1910.09982:29:0"
+  },
+  {
+   "start": 13509,
+   "end": 14638,
+   "chunk_id": "fixed:1910.09982:32:0"
+  },
+  {
+   "start": 15240,
+   "end": 16168,
+   "chunk_id": "fixed:1910.09982:33:0"
+  },
+  {
+   "start": 16170,
+   "end": 17450,
+   "chunk_id": "fixed:1910.09982:34:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "The baseline system for the SLC task is a very simple logistic regression classifier with default parameters, where we represent the input instances with a single feature: the length of the sentence.",
+ "f1": 0.5769230769230769,
+ "seconds": 0.5981794264999962,
+ "status": "ok"
+}

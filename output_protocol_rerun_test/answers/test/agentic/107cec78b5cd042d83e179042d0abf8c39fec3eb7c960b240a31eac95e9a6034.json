@@ -1,0 +1,97 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1908.07491",
+ "qid": "e831ce6c406bf5d1c493162732e1b320abb71b6f",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "where does their dataset come from?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nFocusing here on Wikipedia concepts, we adopt as an initial “ground truth” the titles listed on the Wikipedia list of controversial issues, which is curated based on so-called “edit wars”. We then manually annotate a set of Wikipedia titles which are locked for editing, and evaluate our system on this much larger and more challenging dataset.\n\n\n\n[Passage 2 | Introduction]\nTo estimate the level of controversy associated with a Wikipedia concept, we propose to simply examine the words in the sentences in which the concept is referenced. Because a concept can often be found in multiple contexts, the estimation can be seen as reflecting the “general opinion” about it in the corpus. This contrasts previous works, which consider this a binary problem, and employ a complex combination of features extracted from Wikipedia's article contents and inter-references, and more extensively – from the rich edit history thereof.\n\n[Passage 3 | Estimating a concept's controversiality level ::: Datasets]\nWe consider three datasets, two of which are a contribution of this work.\n\n\n\n[Passage 4 | Estimating a concept's controversiality level ::: Datasets]\nDataset I consists of 480 concepts previously analyzed in BIBREF1, BIBREF4. 240 are positive examples, titles from the Wikipedia list of controversial issues, and 240 are negative examples chosen at random and exclusive of the positives. Over this dataset, we compare the methodology suggested here to those reported by BIBREF1, BIBREF4. As the latter report overall accuracy of their binary prediction, we convert our controversiality estimates to a binary classification by classifying the higher-scored half as controversial, and the lower half as non-controversial.\n\nDataset II is based on a more recent version of the Wikipedia list of controversial issues (May 2017). As positive examples we take, from this list, all concepts which appear more than 50 times in Wikipedia. This leaves 608 controversial Wikipedia concepts. For negative examples, we follow BIBREF1, BIBREF4 and select a like number of concepts at random. Here too, since each concept only has a binary label, we convert our estimation into a binary classification, and report accuracy.\n\n\n\n[Passage 5 | Estimating a concept's controversiality level ::: Datasets]\nDataset III is extracted from 3561 concepts whose Wikipedia pages are under edit protection, assuming that many of them are likely to be controversial. They were then crowd-annotated, with 10 or more annotators per concept. The annotation instructions were: “Given a topic and its description on Wikipedia, mark if this is a topic that people are likely to argue about.”. Average pairwise kappa agreement on this task was 0.532. Annotations were normalized to controversiality scores on an integer scale of 0 - 10. We used this dataset for testing the models trained on Dataset I.\n\n\n\n[Passage 6 | Estimating a concept's controversiality level ::: Datasets]\nIn all datasets, to obtain the sentence-level context of the concepts (positive and negative), we randomly select two equal-sized sets of Wikipedia sentences, that explicitly reference these concepts – i.e., that contain a hyperlink to the article titled by the concept. Importantly, in each sentence we mask the words that reference the concept – i.e., the surface form of the hyperlink leading to the concept – by a fixed, singular token, thus focusing solely on the context within which the concepts are mentioned.\n\n[Passage 7 | Estimating a concept's controversiality level ::: Controversiality Estimators]\nWe employ three estimation schemes based on the textual contexts of concepts. The first relies on the context via pre-trained word embeddings of the concepts, which, in turn, are derived from the concepts' distributional properties in large samples of free texts. The other two schemes directly access the sentence-level contexts of the concepts.\n\n\n\n[Passage 8 | Estimating a concept's controversiality level ::: Validation ::: Random @!START@$k$@!END@-fold]\nWe first examined the estimators in $k$-fold cross-validation scheme on the datasets I and II with $k=10$: the set of positive (controversial) concepts was split into 10 equal size sets, and the corresponding sentences were split accordingly. Each set was matched with similarly sized sets of negative (non-controversial) concepts and corresponding sentences. For each fold, a model was generated from the training sentences and used to score the test concepts. Scores were converted into a binary classification, as described in SECREF3, and accuracy was computed accordingly. Finally, the accuracy over the $k$ folds was averaged.\n\n[Passage 9 | Results]\nTable TABREF14 compares the accuracy reported on Dataset I for the methods suggested in BIBREF1, BIBREF4 with the accuracy obtained by our methods, as well as the latter on Dataset II, using 10-fold cross-validation in all cases. Table TABREF14 reports accuracy results of the more stringent analysis described in section SECREF13.\n\nBIBREF4 review several controversy classifiers. The most accurate one, the Structure classifier, builds, among others, collaboration networks by considering high-level behavior of editors both in their individual forms, and their pairwise interactions. A collaboration profile containing these individual and pairwise features is built for each two interacting editors and is classified based on the agreement or disagreement relation between them. This intensive computation renders that classifier impractical. Table TABREF14 therefore also includes the most accurate classifier BIBREF4 consider practical.\n\nAs seen in Table TABREF14, for the usual 10-fold analysis the simple classifiers suggested here are on par with the best and more complex classifier reported in BIBREF4. Moreover, in the leave-one-category-out setting (Table TABREF14), accuracy indeed drops, but only marginally. We also observe the superiority of classifiers that directly access the context (NB and RNN) over classifiers that access it via word embedding (NN).\n\nTable TABREF14 presents results obtained when models trained on Dataset I are applied to Dataset III. For this experiment we also included a BERT network BIBREF14 fine tuned on Dataset I. The Pearson correlation between the scores obtained via manual annotation and the scores generated by our automatic estimators suggests a rather strong linear relationship between the two. \n\n[Passage 10 | Conclusions]\nWe demonstrated that the sentence–level context in which a concept appears is indicative of its controversiality. This follows BIBREF10, who show this for concept abstractness and suggest to explore further properties identifiable in this way. Importantly, we observed that this method may pick up signals which are not directly related to the property of interest. For example, since many controversial concepts have to do with religion, part of what this method may learn is thematic relatedness to religion. However, when controlling for this effect, the drop in accuracy is fairly small.\n\nThe major advantages of our estimation scheme are its simplicity and reliance on abundantly accessible features. At the same time, its accuracy is similar to state-of-the-art classifiers, which depend on complex meta-data, and rely on sophisticated - in some cases impractical - algorithmic techniques. Because the features herein are so simple, our estimators are convertible to any corpus, in any language, even of moderate size.\n\n\n\nQuestion: where does their dataset come from?\nAnswer:",
+ "references": [
+  "Wikipedia list of controversial issues, concepts whose Wikipedia pages are under edit protection",
+  "Wikipedia ",
+  "The topics from Wikipedia list of controversial issues that appear more than 50 times in Wikipedia, topics with their Wikipedia pages under edit protection."
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1908.07491:2:0",
+  "agentic:1908.07491:2:17",
+  "agentic:1908.07491:2:361",
+  "agentic:1908.07491:2:233",
+  "agentic:1908.07491:7:0",
+  "agentic:1908.07491:0:228",
+  "agentic:1908.07491:6:0",
+  "agentic:1908.07491:3:0",
+  "agentic:1908.07491:4:0",
+  "agentic:1908.07491:0:298",
+  "agentic:1908.07491:5:0",
+  "agentic:1908.07491:3:68",
+  "agentic:1908.07491:1:0",
+  "agentic:1908.07491:3:181",
+  "agentic:1908.07491:7:200",
+  "agentic:1908.07491:1:292",
+  "agentic:1908.07491:0:0",
+  "agentic:1908.07491:3:337",
+  "agentic:1908.07491:6:366",
+  "agentic:1908.07491:8:0",
+  "agentic:1908.07491:0:85"
+ ],
+ "packed": [
+  {
+   "start": 1196,
+   "end": 1542,
+   "chunk_id": "agentic:1908.07491:0:228"
+  },
+  {
+   "start": 1542,
+   "end": 2092,
+   "chunk_id": "agentic:1908.07491:0:298"
+  },
+  {
+   "start": 3839,
+   "end": 3914,
+   "chunk_id": "agentic:1908.07491:2:0"
+  },
+  {
+   "start": 3914,
+   "end": 4973,
+   "chunk_id": "agentic:1908.07491:2:17"
+  },
+  {
+   "start": 4973,
+   "end": 5555,
+   "chunk_id": "agentic:1908.07491:2:233"
+  },
+  {
+   "start": 5555,
+   "end": 6072,
+   "chunk_id": "agentic:1908.07491:2:361"
+  },
+  {
+   "start": 6074,
+   "end": 6422,
+   "chunk_id": "agentic:1908.07491:3:0"
+  },
+  {
+   "start": 7822,
+   "end": 8454,
+   "chunk_id": "agentic:1908.07491:4:0"
+  },
+  {
+   "start": 10155,
+   "end": 11906,
+   "chunk_id": "agentic:1908.07491:6:0"
+  },
+  {
+   "start": 12141,
+   "end": 13167,
+   "chunk_id": "agentic:1908.07491:7:0"
+  }
+ ],
+ "context_tokens": 1520,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "Wikipedia pages are under edit protection, assuming that many of them are likely to be controversial.",
+ "f1": 0.5517241379310345,
+ "seconds": 0.541185927000015,
+ "status": "ok"
+}

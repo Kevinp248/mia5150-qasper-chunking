@@ -1,0 +1,90 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "2004.03090",
+ "qid": "c66e0aa86b59bbf9e6a1dc725fb9785473bfa137",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which news outlets did they focus on?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nLarge repositories of textual communications (e.g. forum and microblog posts) have gained recent popularity as proxies for dialog BIBREF0, BIBREF1, BIBREF2. \n\n[Passage 2 | Related Works]\nSeveral initiatives have recorded and manually transcribed natural conversations occurring in the course of normal life, resulting in small, high-quality natural dialog datasets BIBREF11, BIBREF12, BIBREF13, BIBREF14. We explore an alternative venue for collecting a large-scale dataset of natural dialog: conversations and interviews on public radio.\n\nThe US Defense Advanced Research Projects Agency (DARPA) has undertaken efforts to collect broadcast and informal conversation from public and private sources including messaging boards, SMS BIBREF15, and broadcast newswire content BIBREF16, BIBREF17. However, it proves difficult to adopt these datasets as widely available benchmarks on dialog modeling tasks, as they come with a substantial cost ($100-$1000 per dataset/year, covering up to a hundred hours of transcribed conversation). In this vein, we contribute an open-access large-scale corpus of cleanly annotated broadcast media dialog.\n\nBIBREF18 explores the patterns and discourse within media dialog and contrast the associated speaker role dynamics with spontaneous natural conversation. The author manually annotates and investigates 24 hours of Israeli news television programs. We see an opportunity for the investigation of speaker dynamics and significance of speaker roles at scale with our dataset.\n\n\n\n[Passage 3 | Interview Dataset]\nWe collect a novel dataset of 105K multi-party interview transcripts for 7 programs on National Public Radio (NPR) over 20 years (1999–2019), total of 10k hours. These transcripts contain a total of 3M turns comprising 7.5M sentences (127M words) from 184K speakers, of which 287 are hosts. To investigate role-play in media dialog, we curate a subset, Interview 2P, with two roles: a host and a guest, comprising 23K two-party conversations encompassing 455K turns, with 1.24M sentences and 21.7M words.\n\nIn these two-party conversations, each speaker takes an average of nine turns per dialog. Guests tend to speak longer on their turns, with 1.6x as many sentences spoken and 2x as many words per turn, and also use a more diverse vocabulary (1.6x size). Meanwhile, hosts ask five times as many questions as guests, with 40% of their dialog turns containing questions. When asking questions, hosts and guests use interrogative forms BIBREF26 at the same rate (65%). We note that the host and guest roles have differing discourse patterns, which support the notion of role modeling.\n\n[Passage 4 | Interview Dataset ::: Comparison with Other Datasets]\nTo assess how well\n\n[Passage 5 | Tasks and Experiments]\nWe additionally explore two tasks that are facilitated by speaker role annotations in Interview: 1) generating appropriate responses for a specific role given a conversation history (speaker role modeling); and 2) predicting whether a new speaker will interject on the next sentence of a conversation. These tasks are crucial components to building fluent and role-specific dialog systems, for settings such as healthcare and customer service.\n\n[Passage 6 | Tasks and Experiments ::: Task 1: Role Modeling]\nWe generate a response conditioned on the host speaker role, to specifically model how an interview host speaks and inquires, contrary to speaker-agnostic dialog settings BIBREF28, BIBREF29. Individual guests appear sparsely and their utterances heavily rely on external world knowledge. Thus, we model host responses, which are generally aimed towards moderating the conversation via follow-up questions and acknowledgements. Role-specific generation like this can benefit the development of assistive technologies and role-dependent dialog systems.\n\nWe approach speaker role modeling conditional language modeling task: generating the next response $T_{t, \\textbf {h}}$ for host $\\textbf {h}$ with the highest likelihood given a trace of prior utterances $T_{1\\dots t, g}$ and $T_{1\\dots t-1, \\textbf {h}}$. We use a transformer decoder to generate tokens $T_{1 \\dots t}$ from inputs $T_{0 \\dots t-1}$, but calculate loss only across the target sequence (gold host response). We mimic the input schema for DialoGPT, concatenating all historical turns with separator tokens, appending the host target response.\n\n[Passage 7 | Tasks and Experiments ::: Task 1: Role Modeling ::: Performance]\nSpeaker-conditioned models generate utterances closer to gold length than speaker-agnostic baselines, with significantly lower perplexity and higher BLEU scores. This indicates that including speaker information promotes the generation of higher fidelity responses. Our speaker models, especially Speaker GPT2, produce the most inquisitive responses (59.4% question-asking rate).\n\nIn an interview setting, it is also important for host utterances to be related to the conversation at hand. We evaluate the content similarity between generated responses and the dialog history. We show that our speaker-conditioned models generate responses with the most noun-phrases / topical references. These also overlap the most with topics in the dialog history, indicating topical relatedness. We note that gold responses include more noun phrases with lower historical overlap, possibly due to hosts bringing up new topics.\n\n[Passage 8 | Tasks and Experiments ::: Task 2: Role Change Detection]\nWe also investigate role change detection as a binary classification task for two-party dialogs. As a single turn of dialog may consist of multiple sentences, we aim to use a series of historical sentences and their speakers to classify whether a role change will occur in the next sentence of dialog. In contrast to previous textual speaker change detection tasks BIBREF33, we do not provide the target sentence for which we are predicting the role change. This setting is more realistic for a real-time assistive dialog system and online prediction in general.\n\nWe fine-tune BERT BIBREF34 to encode the dialog history, classifying speaker changes with a linear layer over the [CLS] representation. To understand the role of contextual speaker information in this task, we investigate representing the dialog history with and without speaker labels for each turn. This is a difficult task on our dataset, as BERT obtains a 63.2 F1 score without speaker information, struggling to predict role changes substantially better than random. While the task remains difficult, the classifier benefits from the inclusion of speaker labels, learning speaker embeddings and achieving a 66.1 F1 score. We see the potential for further research toward learning speaker representations to predict role changes and infer the structure of dialogs.\n\n[Passage 9 | Conclusion]\nWe contribute a large-scale media dialog dataset that can act as a benchmark for complex open-domain, role-dependent grounded dialog. We present baseline model for role-conditioned dialog generation and show that they benefit from speaker information when added. In future work, we aim to perform temporal analyses of trends and biases within Interview and take advantage of the news setting to investigate external knowledge grounding in long natural conversations. These directions could potentially lead to more coherent free-form and assistive dialog systems.\n\nQuestion: Which news outlets did they focus on?\nAnswer:",
+ "references": [
+  "natural dialog",
+  "Unanswerable",
+  "NPR"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:2004.03090:11:0",
+  "semantic:2004.03090:1:136",
+  "semantic:2004.03090:2:0",
+  "semantic:2004.03090:4:0",
+  "semantic:2004.03090:7:0",
+  "semantic:2004.03090:0:0",
+  "semantic:2004.03090:10:0",
+  "semantic:2004.03090:5:0",
+  "semantic:2004.03090:3:0",
+  "semantic:2004.03090:3:156",
+  "semantic:2004.03090:0:46",
+  "semantic:2004.03090:8:0",
+  "semantic:2004.03090:6:308",
+  "semantic:2004.03090:1:0",
+  "semantic:2004.03090:6:0",
+  "semantic:2004.03090:1:401",
+  "semantic:2004.03090:12:0",
+  "semantic:2004.03090:9:0",
+  "semantic:2004.03090:6:180"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 157,
+   "chunk_id": "semantic:2004.03090:0:0"
+  },
+  {
+   "start": 2611,
+   "end": 3935,
+   "chunk_id": "semantic:2004.03090:1:136"
+  },
+  {
+   "start": 4720,
+   "end": 5804,
+   "chunk_id": "semantic:2004.03090:2:0"
+  },
+  {
+   "start": 5806,
+   "end": 5824,
+   "chunk_id": "semantic:2004.03090:3:0"
+  },
+  {
+   "start": 7573,
+   "end": 8016,
+   "chunk_id": "semantic:2004.03090:4:0"
+  },
+  {
+   "start": 8018,
+   "end": 9129,
+   "chunk_id": "semantic:2004.03090:5:0"
+  },
+  {
+   "start": 11019,
+   "end": 11933,
+   "chunk_id": "semantic:2004.03090:7:0"
+  },
+  {
+   "start": 13467,
+   "end": 14799,
+   "chunk_id": "semantic:2004.03090:10:0"
+  },
+  {
+   "start": 14801,
+   "end": 15364,
+   "chunk_id": "semantic:2004.03090:11:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.23863636363636365,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "National Public Radio (NPR)",
+ "f1": 0.4,
+ "seconds": 0.6869275236250587,
+ "status": "ok"
+}

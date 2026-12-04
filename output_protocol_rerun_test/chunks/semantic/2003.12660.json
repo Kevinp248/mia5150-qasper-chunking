@@ -1,0 +1,217 @@
+{
+ "source_sha256": "3a41eaf18110898ec4bb06aabbebc4a70a4aba6b330c7519cc0a4da2ed0ba813",
+ "paper_id": "2003.12660",
+ "method": "semantic",
+ "chunks": [
+  {
+   "method": "semantic",
+   "paper_id": "2003.12660",
+   "section_id": 0,
+   "chunk_id": "semantic:2003.12660:0:0",
+   "start": 0,
+   "end": 1343,
+   "section": "Introduction",
+   "paragraph_ids": [
+    0,
+    1,
+    2
+   ],
+   "text": "Over 500 languages are spoken in Nigeria, but Nigerian Pidgin is the uniting language in the country. Between three and five million people are estimated to use this language as a first language in performing their daily activities. Nigerian Pidgin is also considered a second language to up to 75 million people in Nigeria, accounting for about half of the country's population according to BIBREF0.\n\nThe language is considered an informal lingua franca and offers several benefits to the country. In 2020, 65% of Nigeria's population is estimated to have access to the internet according to BIBREF1. However, over 58.4% of the internet's content is in English language, while Nigerian languages, such as Igbo, Yoruba and Hausa, account for less than 0.1% of internet content according to BIBREF2. For Nigerians to truly harness the advantages the internet offers, it is imperative that English content is able to be translated to Nigerian languages, and vice versa.\n\nThis work is a first attempt towards using contemporary neural machine translation (NMT) techniques to perform machine translation for Nigerian Pidgin, establishing solid baselines that will ease and spur future work. We evaluate the performance of supervised and unsupervised neural machine translation models using word-level and the subword-level tokenization of BIBREF3.",
+   "tokens": 279,
+   "bge_token_count": 279,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "2003.12660",
+   "section_id": 1,
+   "chunk_id": "semantic:2003.12660:1:0",
+   "start": 1345,
+   "end": 2259,
+   "section": "Related Work",
+   "paragraph_ids": [
+    3,
+    4
+   ],
+   "text": "Some work has been done on developing neural machine translation baselines for African languages. BIBREF4 implemented a transformer model which significantly outperformed existing statistical machine translation architectures from English to South-African Setswana. Also, BIBREF5 went further, to train neural machine translation models from English to five South African languages using two different architectures - convolutional sequence-to-sequence and transformer. Their results showed that neural machine translation models are very promising for African languages.\n\nThe only known natural language processing work done on any variant of Pidgin English is by BIBREF6. The authors provided the largest known Nigerian Pidgin English corpus and trained the first ever translation models between both languages via unsupervised neural machine translation due to the absence of parallel training data at the time.",
+   "tokens": 168,
+   "bge_token_count": 168,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "2003.12660",
+   "section_id": 2,
+   "chunk_id": "semantic:2003.12660:2:0",
+   "start": 2261,
+   "end": 2621,
+   "section": "Methodology",
+   "paragraph_ids": [
+    5
+   ],
+   "text": "All baseline models were trained using the Transformer architecture of BIBREF7. We experiment with both word-level and Byte Pair Encoding (BPE) subword-level tokenization methods for the supervised models. We learned 4000 byte pair encoding tokens, following the findings of BIBREF5. For the unuspervised model, we experiment with only word-level tokenization.",
+   "tokens": 80,
+   "bge_token_count": 80,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "2003.12660",
+   "section_id": 3,
+   "chunk_id": "semantic:2003.12660:3:0",
+   "start": 2623,
+   "end": 3050,
+   "section": "Methodology ::: Dataset",
+   "paragraph_ids": [
+    6
+   ],
+   "text": "The dataset used for the supervised was obtained from the JW300 large-scale, parallel corpus for Machine Translation (MT) by BIBREF8. The train set contained 20214 sentence pairs, while the validation contained 1000 sentence pairs. Both the supervised and unsupervised models were evaluated on a test set of 2101 sentences preprocessed by the Masakhane group. The model with the highest test BLEU score is selected as the best.",
+   "tokens": 97,
+   "bge_token_count": 97,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "2003.12660",
+   "section_id": 4,
+   "chunk_id": "semantic:2003.12660:4:0",
+   "start": 3052,
+   "end": 3793,
+   "section": "Methodology ::: Models",
+   "paragraph_ids": [
+    7,
+    8
+   ],
+   "text": "Unsupervised model training followed BIBREF6 which used a Transformer of 4 encoder and 4 decoder layers with 10 attention heads. Embedding dimension was set to 300.\n\nSupervised model training was performed with the open-source machine translation toolkit JoeyNMT by BIBREF9. For the byte pair encoding, embedding dimension was set to 256, while the embedding dimension was set to 300 for the word-level tokenization. The Transformer used for the byte pair encoding model had 6 encoder and 6 decoder layers, with 4 attention heads. For word-level, the encoder and decoder each had 4 layers with 10 attention heads for fair comparison to the unsupervised model. The models were each trained for 200 epochs on an Amazon EC2 p3.2xlarge instance.",
+   "tokens": 178,
+   "bge_token_count": 178,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "2003.12660",
+   "section_id": 5,
+   "chunk_id": "semantic:2003.12660:5:0",
+   "start": 3795,
+   "end": 4749,
+   "section": "Results ::: Quantitative",
+   "paragraph_ids": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "English to Pidgin:\n\nPidgin to English:\n\nFor the word-level tokenization English to Pidgin models, the supervised model outperforms the unsupervised model, achieving a BLEU score of 17.73 in comparison to the BLEU score of 5.18 achieved by the unsupervised model. The supervised model trained with byte pair encoding tokenization outperforms both word-level tokenization models, achieving a BLEU score of 24.29.\n\nTaking a look at the results from the word-level tokenization Pidgin to English models, the supervised model outperforms the unsupervised model, achieving a BLEU score of 24.67 in comparison to the BLEU score of 7.93 achieved by the unsupervised model. The supervised model trained with byte pair encoding tokenization achieved a BLEU score of 13.00. One thing that is worthy of note is that word-level tokenization methods seem to perform better on Pidgin to English translation models, in comparison to English to Pidgin translation models.",
+   "tokens": 230,
+   "bge_token_count": 230,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "2003.12660",
+   "section_id": 6,
+   "chunk_id": "semantic:2003.12660:6:0",
+   "start": 4751,
+   "end": 5035,
+   "section": "Results ::: Qualitative",
+   "paragraph_ids": [
+    13
+   ],
+   "text": "When analyzed by L1 speakers, the translation qualities were rated very well. In particular, the unsupervised model makes many translations that did not exactly match the reference translation, but conveyed the same meaning. More analysis and translation examples are in the Appendix.",
+   "tokens": 53,
+   "bge_token_count": 53,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "2003.12660",
+   "section_id": 7,
+   "chunk_id": "semantic:2003.12660:7:0",
+   "start": 5037,
+   "end": 5576,
+   "section": "Conclusion",
+   "paragraph_ids": [
+    14,
+    15,
+    16
+   ],
+   "text": "There is an increasing need to use neural machine translation techniques for African languages. Due to the low-resourced nature of these languages, these techniques can help build useful translation models that could hopefully help with the preservation and discoverability of these languages.\n\nFuture works include establishing qualitative metrics and the use of pre-trained models to bolster these translation models.\n\nCode, data, trained models and result translations are available here - https://github.com/orevaoghene/pidgin-baseline",
+   "tokens": 106,
+   "bge_token_count": 106,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "2003.12660",
+   "section_id": 8,
+   "chunk_id": "semantic:2003.12660:8:0",
+   "start": 5578,
+   "end": 5641,
+   "section": "Conclusion ::: Acknowledgments",
+   "paragraph_ids": [
+    17
+   ],
+   "text": "Special thanks to the Masakhane group for catalysing this work.",
+   "tokens": 15,
+   "bge_token_count": 15,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "2003.12660",
+   "section_id": 9,
+   "chunk_id": "semantic:2003.12660:9:0",
+   "start": 5643,
+   "end": 5729,
+   "section": "Appendix ::: English to Pidgin translations",
+   "paragraph_ids": [
+    18,
+    19,
+    20
+   ],
+   "text": "Unsupervised (Word-Level):\n\nSupervised (Word-Level):\n\nSupervised (Byte Pair Encoding):",
+   "tokens": 25,
+   "bge_token_count": 25,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "2003.12660",
+   "section_id": 10,
+   "chunk_id": "semantic:2003.12660:10:0",
+   "start": 5731,
+   "end": 6430,
+   "section": "Appendix ::: English to Pidgin translations ::: Discussions:",
+   "paragraph_ids": [
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "text": "The following insights can be drawn from the example translations shown in the tables above:\n\nThe unsupervised model performed poorly at some simple translation examples, such as the first translation example.\n\nFor all translation models, the model makes hypothesis that are grammatically and qualitatively correct, but do not exactly match the reference translation, such as the second translation example.\n\nSurprisingly, the unsupervised model performs better at some relatively simple translation examples than both supervised models. The third example is a typical such case.\n\nThe supervised translation models seem to perform better at longer example translations than the unsupervised example.",
+   "tokens": 126,
+   "bge_token_count": 126,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "2003.12660",
+   "section_id": 11,
+   "chunk_id": "semantic:2003.12660:11:0",
+   "start": 6432,
+   "end": 6518,
+   "section": "Appendix ::: Pidgin to English translations",
+   "paragraph_ids": [
+    26,
+    27,
+    28
+   ],
+   "text": "Unsupervised (Word-Level):\n\nSupervised (Word-Level):\n\nSupervised (Byte Pair Encoding):",
+   "tokens": 25,
+   "bge_token_count": 25,
+   "fallback_status": false
+  }
+ ],
+ "index_seconds": 0.7533590049997656
+}

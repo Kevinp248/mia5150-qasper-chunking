@@ -1,0 +1,91 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1909.11232",
+ "qid": "1a0794ebbc9ee61bbb7ef2422d576a10576d9d96",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is the sign language recognition task investigated?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nMost current systems have capability of ASL recognition with RGB video data BIBREF1, BIBREF2, BIBREF3. An ASL sign is performed by a combination of hand gestures,\n\n[Passage 2 | Literature Review]\nMost sign language recognition systems use RGB video data as input. These approaches model sequential dependencies using Hidden Markov Models (HMM). Zafrullah et al. BIBREF7 used colored gloves (worn on hands) during data collection and developed an HMM based framework for ASL phrase verification. They also used hand crafted features from Kinect skeletal data and accelerometers worn on hand BIBREF8. Huang et al. BIBREF1 demonstrated the effectiveness of using Convolutional neural network (CNN) with RGB video data for sign language recognition. Three dimensional CNN have been used to extract spatio-temporal features from video BIBREF2. Similar architecture was implemented for Italian gestures BIBREF9. Sun et al. BIBREF3 hypothesized that not all RGB frames in a video are equally important and assigned a binary latent variable to each frame in training videos for indicating the importance of a frame within a latent support vector machine model. Zaki et al. BIBREF10 proposed two new features with existing hand crafted features and developed the system using HMM based approach. Some researchers have used appearance-based features and divided the approach into sub units of RGB and tracking data, with a HMM model for recognition BIBREF11.\n\n\n\n[Passage 3 | Literature Review]\nCompared to RGB methods, skeletal data has received little attention in ASL recognition. However, in a closely similar human action recognition task, a significant amount of work has been done using body joint location related data. Shahroudy et al. BIBREF12 published the largest dataset for human activity recognition. They proposed an extension of long short term memory (LSTM) model which leverages group motion of several body joints to recognize human activity from skeletal data. A different adaptation of the LSTM model was proposed by Liu et al. BIBREF13 where spatial interaction among joints was considered in addition to the temporal dynamics. Veeriah et al. BIBREF14 proposed a LSTM network to capture the salient motion pattern of body joints. This method takes into account the derivative of motion states associated with different body joints. Some have treated the whole body as a hierarchical configuration of different body parts and proposed a hierarchical RNN to recognize human activities BIBREF5. Several attention based models were proposed for human activity analysis BIBREF15, BIBREF16. Some prior works converted skeleton sequences of body joints or RGB videos into an image representation and then applied state-of-the-art image recognition models BIBREF17, BIBREF18. Motivated by the success of skeletal data in human activity recognition, we investigate its suitability for recognizing ASL signs.\n\n[Passage 4 | Dataset]\nASL recognition with skeletal data has received little attention, resulting in a scarcity of public datasets. There exists one dataset for ASL recognition with skeletal data BIBREF19. This dataset has 9800 samples from 6 subjects and more than 3300 sign classes. The number of samples per class was small for use in deep learning based models. Adding to this, the samples were collected in controlled settings with uncluttered background. In contrast, GMU-ASL51 has 13107 samples for 51 word level classes from 12 distinct subjects of different height, build and signing (using sign language) experience.\n\nFigure FIGREF6 shows the T-SNE representation of a subset of samples from GMU-ASL51. It was performed on output vectors from a trained RNN model for each sign example in the subset. The used model, AI-LSTM, is described in section SECREF19.\n\n[Passage 5 | Dataset ::: Data Modality]\nAll of our experiments on ASL recognition were done with RGB video data and/or skeletal data. Skeletal data is a multivariate, multidimensional time series input where each body part acts as a variable and each of them have 3D coordinate data at each time step. The skeletal data provides motion trajectory of different body parts such as wrist, elbow and shoulder (total 25 such body parts) over whole video frames. This process is called skeletal tracking. Skeletal data provides high level motion of different body parts. These are useful for capturing discriminant features associated with different types of gestures. However, for better modeling of sign language, hand shape is crucial, as different signs may have similar motion but different hand shapes and orientation. Figure FIGREF10 presents one such example where the sign pair Alarm and Doorbell have exact same motion pattern according to skeletal data but have different hand shapes. We observe similar situation for sign pairs such as Kitchen/Room, Time/Movie, Quote/Camera, Lock/Stop and many more.\n\nWe hypothesize that hand shape is useful in situations where skeletal data has similar dynamic motion pattern for different sign classes. Due to this fact, we extract and use hand shape patterns from RGB video data.\n\n[Passage 6 | Our Approach]\nInspired by the success of deep learning approaches in computer vision BIBREF20, we applied different deep learning architectures to model sign languages from both input modes (RGB and skeletal). Unlike traditional image classification or object detection models where neural networks learn hierarchical spatial features from data, sign recognition requires capture of temporal body motion.\n\n[Passage 7 | Experiments ::: Experimental Results]\nTable TABREF28 shows the comparative results among our proposed architectures and baselines. Overall, we use data from 12 subjects for our experiments which sum up to 13107 sign gesture samples in total. To evaluate model performance on a specific subject (test subject), we adopt cross subject evaluation criteria. Suppose, X is the test subject. We train our networks with all sign samples except those are from subject X. We use subject X's data as test split to evaluate the performance of the networks. Table TABREF28 shows the average test accuracy for all 12 subjects. We can see that 3D CNN network alone performs worse than simpler baselines. But when coupled with AI-LSTM as Max CNN-LSTM, it shows an increase in recognition accuracy by 2% from AI-LSTM alone. This is because some of the signs are confused by the AI-LSTM network because of similar skeletal motion pattern. Incorporating spatial relationship among joints leads to a significant accuracy gain. The Spatial AI-LSTM is trained only on skeletal data but outperforms the combined network by 6%.\n\n\n\n[Passage 8 | Conclusion]\nWe present a deep learning based approach for ASL recognition that leverages skeletal and video data. The proposed model captures the underlying temporal dynamics associated with sign language and also identifies specific hand shape patterns from video data to improve recognition performance. A new data augmentation technique was introduced that allowed the LSTM networks to capture spatial dynamics among joints. Finally, a large public dataset for ASL recognition will be released to the community to spur research in this direction; and bring benefits of digital assistants to the deaf and hard of hearing community. For future research direction, we are looking into the problem of sentence level ASL recognition. We also plan to use other data modality such as wifi signals which can be complimentary to video in sign language recognition.\n\nQuestion: What is the sign language recognition task investigated?\nAnswer:",
+ "references": [
+  "We present a deep learning based approach for ASL recognition that leverages skeletal and video data. The proposed model captures the underlying temporal dynamics associated with sign language and also identifies specific hand shape patterns from video data to improve recognition performance. ",
+  " American Sign Language recognition ",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1909.11232:2:0",
+  "agentic:1909.11232:1:0",
+  "agentic:1909.11232:18:0",
+  "agentic:1909.11232:16:0",
+  "agentic:1909.11232:5:0",
+  "agentic:1909.11232:4:0",
+  "agentic:1909.11232:1:266",
+  "agentic:1909.11232:0:194",
+  "agentic:1909.11232:3:0",
+  "agentic:1909.11232:12:0",
+  "agentic:1909.11232:0:363",
+  "agentic:1909.11232:10:0",
+  "agentic:1909.11232:0:0",
+  "agentic:1909.11232:16:228",
+  "agentic:1909.11232:13:0",
+  "agentic:1909.11232:17:0",
+  "agentic:1909.11232:9:0",
+  "agentic:1909.11232:11:0",
+  "agentic:1909.11232:15:0",
+  "agentic:1909.11232:14:0",
+  "agentic:1909.11232:8:0",
+  "agentic:1909.11232:6:0",
+  "agentic:1909.11232:19:0",
+  "agentic:1909.11232:7:0",
+  "agentic:1909.11232:6:359"
+ ],
+ "packed": [
+  {
+   "start": 970,
+   "end": 1132,
+   "chunk_id": "agentic:1909.11232:0:194"
+  },
+  {
+   "start": 2485,
+   "end": 3739,
+   "chunk_id": "agentic:1909.11232:1:0"
+  },
+  {
+   "start": 3739,
+   "end": 5165,
+   "chunk_id": "agentic:1909.11232:1:266"
+  },
+  {
+   "start": 5167,
+   "end": 6013,
+   "chunk_id": "agentic:1909.11232:2:0"
+  },
+  {
+   "start": 7119,
+   "end": 8402,
+   "chunk_id": "agentic:1909.11232:4:0"
+  },
+  {
+   "start": 8404,
+   "end": 8794,
+   "chunk_id": "agentic:1909.11232:5:0"
+  },
+  {
+   "start": 19206,
+   "end": 20274,
+   "chunk_id": "agentic:1909.11232:16:0"
+  },
+  {
+   "start": 22677,
+   "end": 23523,
+   "chunk_id": "agentic:1909.11232:18:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 0.37922705314009664,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "The sign language recognition task investigated involves leveraging both RGB video data and skeletal data to accurately identify and classify various sign language gestures.",
+ "f1": 0.3225806451612903,
+ "seconds": 0.5573967310000398,
+ "status": "ok"
+}

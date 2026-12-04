@@ -1,0 +1,82 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1708.00549",
+ "qid": "0c7cb3010ed92b8d46583a67e72946a6c0115f1f",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What do they mean by intrinsic geometry of spaces of learned representations?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nA core problem in artificial intelligence is to capture, in machine-usable form, the collection of information that\n\n[Passage 2 | Introduction]\nBIBREF4 , BIBREF5 , BIBREF6 , BIBREF7 , BIBREF8 , under the umbrella of knowledge graph completion. However, none of these naturally lend themselves to traditional methods of logical reasoning such as transitivity and negation.\n\nWhile a knowledge graph completion model can represent relations such as Is-A and entailment, there is no mechanism to ensure that its predictions are internally consistent. For example, if we know that a dog is a mammal, and a pit bull is a dog, we would like the model to also predict that a pit bull is a mammal. These transitive entailment relations describe ontologies of hierarchical data, a key component of commonsense knowledge which we focus on in this work.\n\nRecently, a thread of research on representation learning has aimed to create embedding spaces that automatically enforce consistency in these predictions using the intrinsic geometry of the embedding space BIBREF9 , BIBREF0 , BIBREF10 . In these models, the inferred embedding space creates a globally consistent structured prediction of the ontology, rather than the local relation predictions of previous models.\n\nWe focus on the order-embedding model BIBREF0 which was proposed for general hierarchical prediction \n\n[Passage 3 | Order Embeddings]\nOrder Embeddings are a model for automatically enforcing partial-ordering (or lattice) constraints among predictions directly in embedding space. The vector embeddings satisfy the following property with respect to the partial order: $\nx \\preceq y \\text{ if and only if } \\bigwedge _{i=1}^{N}x_{i}\\ge y_i\n$ \n\nwhere $x$ is the subcategory and $y$ is the supercategory. This means the general concept embedding should be smaller than the specific concept embedding in every coordinate of the embeddings. An illustration of this geometry can be found in Figure 1. We can define a surrogate energy for this ordering function as $d(x, y) = \\left\\Vert  \\max (0,y-x) \\right\\Vert ^2$ . The learning objective for order embeddings becomes the following, where $m$ is a margin parameter, $x$ and $y$ are the hierarchically supervised pairs, and $x^{\\prime }$ and $y^{\\prime }$ are negatively sampled concepts: $\nL_{\\text{Order\n\n[Passage 4 | Joint Text and Order Embedding]\nWe aim to augment our ontology prediction embedding model with more general commonsense knowledge mined from raw text. A standard method for learning word representations is word2vec BIBREF14 , which predicts current word embeddings using a context of surrounding word embeddings. We incorporate a modification of the CBOW model in this work, which uses the average embedding from a window around the current word as a context vector $v_2$ to predict the current word vector $v_1$ : $\nv_2 = \\frac{1}{window}\\sum _{k \\in \\lbrace -window/2,...,window/2\\rbrace \\setminus \\lbrace t\\rbrace }v_{t+k}\n$ \n\n Because order embeddings are all positive and compared coordinate-wise, we use a variant of CBOW that scores similarity to context based on based on $L_1$ distance and not dot product, $v^{\\prime }_1$ and $v^{\\prime }_2$ are the negative examples selected from the vocabulary during training: $\n& d_\\text{pos} = d(v\n\n[Passage 5 | Joint Text and Order Embedding]\n_1,v_2) = \\left\\Vert  v_1- v_2\\right\\Vert \\\\\n& d_\\text{neg} = d(v^{\\prime }_1, v^{\\prime }_2) = \\left\\Vert  v^{\\prime }_1- v^{\\prime }_2\\right\\Vert  \\\\\n& L_{\\text{CBOW}}= \\sum _{w_c,w_t}\\max (0, m+d_\\text{pos}-d_\\text{neg})\n$ \n\nFinally, after each gradient update, we map the embeddings back to the positive domain by applying the absolute value function. We propose jointly learning both the order- and text- embedding model with a simple weighted combination of the two objective functions: $\n&L_{\\text{Joint}} = \\alpha _{1}L_{\\text{Order}}+\\alpha _{2}L_{\\text{CBOW}}\n$ \n\nWe perform two sets of experiments on the combined ConceptNet and MCG Is-A relations, using different amounts \n\n[Passage 6 | Long-Range Join and Meet Constraints]\nOrder embeddings map words to a partially-ordered space, which we can think of as a directed acyclic graph (DAG). A simple way to add more training examples is to take the transitive closure of this graph. For example, if we have $<$ dog IsA mammal $>$ , $<$ mammal IsA animal $>$ , we can produce the training example $<$ dog IsA animal $>$ .\n\nWe observe that even more training examples can be created by treating our partial-order structure as a lattice. A lattice is a partial order equipped with two additional operations, join and meet. The join and meet of a pair P are respectively the supremum (least upper bound) of P, denoted $\\vee $ , and the infimum (greatest lower bound), denoted $\\wedge $ . In our case, the vector join and meet would be the pointwise max and min of two embeddings.\n\nWe can add many additional training examples to our data by enforcing that the vector join and meet operations satisfy the joins and meets found in the training lattice/DAG. If $w_c$ and $w_p$ are the nearest common child and parent for a pair $\n\n[Passage 7 | Long-Range Join and Meet Constraints]\nw_1, w_2$ , the loss for join and meet learning can be written as the following: $\n& d_c(w_1,w_2,w_c) = \\left\\Vert  \\max (0,w_1 \\vee w_2-w_c) \\right\\Vert ^2 \\\\\n& d_p(w_1,w_2,w_p) = \\left\\Vert  \\max (0,w_p - w_1 \\wedge w_2) \\right\\Vert ^2 \\\\\n& {\\small L_\\text{join} = \\sum _{w_1,w_2,w_c}\\max (0, m+d_c(w_1,w_2,w_c))}\\\\\n& {\\small L_\\text{meet} = \\sum _{w_1,w_2,w_p}\\max (0, m+d_p(w_1,w_2,w_p))}\\\\\n& L = L_\\text{join} + L_\\text{meet}\n$ \n\nIn this \n\n[Passage 8 | Experiments]\nIn both sets of experiments we train all models using the Adam optimizer BIBREF15 , using embeddings of dimension 50, with all hyperparameters tuned on a development set. When embedding multi-word phrases, we represent them as the average of the constituent word embeddings.\n\nQuestion: What do they mean by intrinsic geometry of spaces of learned representations?\nAnswer:",
+ "references": [
+  "In these models, the inferred embedding space creates a globally consistent structured prediction of the ontology, rather than the local relation predictions of previous models.",
+  "The intrinsic geometry is that the general concept embedding should be smaller than the specific concept embedding in every coordinate of the embeddings",
+  "the inferred embedding space creates a globally consistent structured prediction of the ontology, rather than local relation predictions"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1708.00549:3:0",
+  "fixed:1708.00549:0:256",
+  "fixed:1708.00549:5:0",
+  "fixed:1708.00549:4:256",
+  "fixed:1708.00549:4:0",
+  "fixed:1708.00549:5:256",
+  "fixed:1708.00549:6:0",
+  "fixed:1708.00549:0:0",
+  "fixed:1708.00549:4:512",
+  "fixed:1708.00549:5:512",
+  "fixed:1708.00549:7:0",
+  "fixed:1708.00549:2:0",
+  "fixed:1708.00549:0:512",
+  "fixed:1708.00549:0:768",
+  "fixed:1708.00549:1:0",
+  "fixed:1708.00549:3:256"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 115,
+   "chunk_id": "fixed:1708.00549:0:0"
+  },
+  {
+   "start": 1288,
+   "end": 2505,
+   "chunk_id": "fixed:1708.00549:0:256"
+  },
+  {
+   "start": 5125,
+   "end": 6041,
+   "chunk_id": "fixed:1708.00549:3:0"
+  },
+  {
+   "start": 6108,
+   "end": 7022,
+   "chunk_id": "fixed:1708.00549:4:0"
+  },
+  {
+   "start": 7022,
+   "end": 7706,
+   "chunk_id": "fixed:1708.00549:4:256"
+  },
+  {
+   "start": 8359,
+   "end": 9404,
+   "chunk_id": "fixed:1708.00549:5:0"
+  },
+  {
+   "start": 9404,
+   "end": 9847,
+   "chunk_id": "fixed:1708.00549:5:256"
+  },
+  {
+   "start": 10359,
+   "end": 10633,
+   "chunk_id": "fixed:1708.00549:6:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The inference space creates a globally consistent structured prediction of the ontology, rather than the local relation predictions of previous models.",
+ "f1": 0.8421052631578947,
+ "seconds": 0.7342011136249766,
+ "status": "ok"
+}

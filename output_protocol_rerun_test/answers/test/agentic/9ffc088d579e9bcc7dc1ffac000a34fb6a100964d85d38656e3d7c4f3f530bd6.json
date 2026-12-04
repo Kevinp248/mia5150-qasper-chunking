@@ -1,0 +1,78 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1802.09059",
+ "qid": "4ae0b50c88a174cfc283b90cd3c9407de13fd370",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Do they use pretrained word embeddings?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nWe outline the organization of the rest of the paper as follows. In Section 2, we briefly explore earlier efforts in WSD and discuss recent approaches that incorporate deep neural networks and word embeddings. Our main model that employs BLSTM with the sense and word embeddings is detailed in Section 3. We then present our experiments and results in Section 4 supported by a discussion on how to avoid some drawbacks of the current model in order to achieve higher accuracies and demand less number of training data which is desirable. Finally, in Section 5, we conclude with some future research directions for the construction of sense embeddings as well as applications of such model in other domains such as biomedicine.\n\n[Passage 2 | Neural Embeddings for WSD]\nIn the past few years, there has been an increasing interest in training neural word embeddings from large unlabeled corpora using neural networks BIBREF9 BIBREF10 . Word embeddings are typically represented as a dense real-valued low dimensional matrix INLINEFORM0 (i.e. a lookup table) of size INLINEFORM1 , where INLINEFORM2 is the predefined embedding dimension and INLINEFORM3 is the vocabulary size. Each column of the matrix is an embedding vector associated with a word in the vocabulary and each row of the matrix represents a latent feature. These vectors can subsequently be used to initialize the input layer of a neural network or some other NLP model. GloVe BIBREF2 is one of the existing unsupervised learning algorithms for obtaining these vector representations of the words in which training is performed on aggregated global word-word co-occurrence statistics from a corpus.\n\nBesides word embeddings, recently, computation of sense embeddings has gained the attention of numerous studies as well. For example, Chen et al. BIBREF11 adapted neural word embeddings to compute different sense embeddings (of the same word) and showed competitive performance on the SemEval-2007 data BIBREF12 .\n\n[Passage 3 | One Single BLSTM network for WSD]\nGiven a document and the position of a target word, our model computes a probability distribution over possible senses related to that word. The architecture of our model, depicted in Fig. FIGREF4 , consist of 6 layers which are a sigmoid layer (at the top), a fully-connected layer, a concatenation layer, a BLSTM layer, a cosine layer, and a sense and word embeddings layer (on the bottom).\n\nIn contrast to other supervised neural WSD networks in which generally a softmax layer - with a cross entropy or hinge loss - is parameterized by the context words and selects the corresponding weight matrix and bias vector for each ambiguous word's senses BIBREF15 BIBREF16 , our network shares parameters over all words' senses. While remaining computationally efficient, this structure aims to encode statistical information across different words enabling the network to select the true sense (or even a proper word) in a blank space within a context.\n\nDue to the replacement of their softmax layers with a sigmoid layer in our network, we need to impose a modification in the input of the model. For this purpose, not only the contextual features are going to make the input of the network, but also, the sense for which we are interested to find out whether that given context makes sense or not (no pun intended) would be provided to the network. Next, the context words would be transferred to a sequence of word embeddings while the sense would be represented as a sense embedding (the shaded embeddings in Fig. FIGREF4 ). For a set of candidate senses (i.e. \n\n[Passage 4 | Results]\nWithin-our-model comparisons - Besides several internal experiments to examine the importance of some hyper-parameters to our network, we investigated if the sequential follow of cosine similarities computed between a true sense and its preceding and succeeding context words carries a pattern-like information that can be encoded with BLSTM. Table TABREF20 presents the results of these experiments.\n\nThe first row shows the best result of the network that we described above (and depicted in Fig. FIGREF4 ). Each of the other rows shows one change that we applied to the network to see the behavior of the network in terms of F-measure. In the middle part, we are specifically concerned about the importance of the presence of a BLSTM layer in our network. So, we introduced some fundamental changes in the input or in the structure of the network. Generally, it is expected that the cosine similarities of closer words (in the context) to the true sense\n\n[Passage 5 | Discussion]\nFrom the results of Table TABREF19 , we notice our single WSD network, despite eliminating the problem of having a large number of WSD classifiers, still falls short when is compared with the state-of-the-art WSD algorithms. Based on our intuition and supported by some of our preliminary experiments, this deficiency stems from an important factor in our BLSTM network. Since no sense embedding is made publicly available for use, the sense embeddings are initialized randomly; yet, word embeddings are initialized by pre-trained GloVe vectors in order to benefit from the semantic and syntactic properties of the context words conveyed by these embeddings. That is to say, the separate spaces that the sense embeddings and the (context) word embeddings come from enforces some delay for the alignment of these spaces which in turn demands more training data. Furthermore, this early misalignment does not allow the BLSTM fully take advantage of larger context sizes which can be helpful. Our first attempt to deal with such problem was to pre-train the sense embeddings by some techniques - such as taking the average of the GloVe embeddings of the (informative) definition content words of senses, or taking the average of the GloVe embeddings of the (informative) context words in their training samples - did not give us a better result than our random initialization. Our preliminary experiments though in which we replaced all GloVe embeddings in the network with sense embeddings (using a method proposed by Chen et al. BIBREF11 ), showed considerable improvements in the results of some ambiguous words. That means both senses and context words (while they can be ambiguous by themselves) come from one vector space. \n\n[Passage 6 | Conclusion]\nIn contrast to common one-classifier-per-each-word supervised WSD algorithms, we developed our single network of BLSTM that is able to effectively exploit word orders and achieve comparable results with the best-performing supervised algorithms. This single WSD BLSTM network is language and domain independent and can be applied to resource-poor languages (or domains) as well. As an ongoing project, we also provided a direction which can lead us to the improvement of the results of the current network using pre-trained sense embeddings.\n\nFor future work, besides following the discussed direction in order to resolve the inadequacy of the network regarding having two non-overlapping vector spaces of the embeddings, we plan to examine the network on technical domains such as biomedicine as well. In this case, our model will be evaluated on MSH WSD dataset prepared by National Library of Medicine (NLM). Also, construction of sense embeddings using (extended) definitions of senses BIBREF25 BIBREF26 can be tested. Moreover, considering that for many senses we have at least one (lexically) unambiguous word representing that sense, we also aim to experiment with unsupervised (pre-)training of our network which benefits form quarry management by which more training data will be automatically collected from the web.\n\nQuestion: Do they use pretrained word embeddings?\nAnswer:",
+ "references": [
+  "No",
+  "Yes",
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1802.09059:2:0",
+  "agentic:1802.09059:11:0",
+  "agentic:1802.09059:0:399",
+  "agentic:1802.09059:12:0",
+  "agentic:1802.09059:4:0",
+  "agentic:1802.09059:10:510",
+  "agentic:1802.09059:4:347",
+  "agentic:1802.09059:10:0",
+  "agentic:1802.09059:10:376",
+  "agentic:1802.09059:9:0",
+  "agentic:1802.09059:5:379",
+  "agentic:1802.09059:11:371",
+  "agentic:1802.09059:5:0",
+  "agentic:1802.09059:7:0",
+  "agentic:1802.09059:0:0",
+  "agentic:1802.09059:8:0",
+  "agentic:1802.09059:3:0",
+  "agentic:1802.09059:1:0",
+  "agentic:1802.09059:6:0",
+  "agentic:1802.09059:5:476",
+  "agentic:1802.09059:5:666",
+  "agentic:1802.09059:0:339"
+ ],
+ "packed": [
+  {
+   "start": 1707,
+   "end": 2433,
+   "chunk_id": "agentic:1802.09059:0:399"
+  },
+  {
+   "start": 3020,
+   "end": 4228,
+   "chunk_id": "agentic:1802.09059:2:0"
+  },
+  {
+   "start": 4849,
+   "end": 6411,
+   "chunk_id": "agentic:1802.09059:4:0"
+  },
+  {
+   "start": 15350,
+   "end": 16306,
+   "chunk_id": "agentic:1802.09059:10:510"
+  },
+  {
+   "start": 17115,
+   "end": 18841,
+   "chunk_id": "agentic:1802.09059:11:0"
+  },
+  {
+   "start": 19156,
+   "end": 20482,
+   "chunk_id": "agentic:1802.09059:12:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Yes.",
+ "f1": 1.0,
+ "seconds": 0.541185927000015,
+ "status": "ok"
+}

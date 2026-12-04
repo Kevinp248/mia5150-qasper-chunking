@@ -1,0 +1,101 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1909.00369",
+ "qid": "361f330d3232681f1a13c6d59abb6c18246e7b35",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Do they use multitask learning?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nTwo technological advances in the field of ZP and MT, have seen vast progress over the last decades, but they have been developed very much in isolation. Early studies BIBREF1 , BIBREF2 , BIBREF3 fed MT systems with the results of ZP prediction models, which are trained on a small-scale and non-homologous data compared to MT models. To narrow the data-level gap, Wang:2016:NAACL proposed an automatic method to annotate ZPs by utilizing the parallel corpus of MT. The homologous data for both ZP prediction and translation leads to significant improvements on translation performances for both statistical MT BIBREF4 and neural MT models BIBREF5 . However, such approaches still require external ZP prediction models, which have a low accuracy of 66%. The numerous errors of ZP prediction errors will be propagated to translation models, which leads to new translation problems. In addition, relying on external ZP prediction models in decoding makes these approaches unwieldy in practice, due to introducing more computation cost and pipeline complexity.\n\n\n\n[Passage 2 | Discourse-Aware ZP Prediction]\nDiscourse information have proven useful for predicting antecedents, which may occur in previous sentences BIBREF8 , BIBREF9 . Therefore, we further improve ZP prediction with discourse-level context, which is learned together with the joint model.\n\n\n\n[Passage 3 | Setup]\nTo make fair comparison with Wang:2018:AAAI, we also implemented our approach on top of the RNN-based NMT model, which incorporates dropout BIBREF21 on the output layer and improves the attention model by feeding the most recently generated word. For training the models, we limited the source and target vocabularies to the most frequent 30K words for Chinese $\\Rightarrow $ English and 20K for Japanese $\\Rightarrow $ English. Each model was trained on sentences of length up to a maximum of 20 words with early stopping. Mini-batches were shuffled during processing with a mini-batch size of 80. The dimension of word embedding was 620 and the hidden layer size was 1,000. We trained for 20 epochs using Adadelta BIBREF22 , and selected the model that yielded best performances on validation sets. For training the proposed models, the hidden layer sizes of hierarchical model and reconstruction model are 1,000 and 2,000, respectively. We modeled previous three sentences as discourse-level context.\n\n[Passage 4 | Results on Chinese⇒\\Rightarrow English Task]\nTable 2 lists the performance of ZP translation and prediction on Chinese $\\Rightarrow $ English data.\n\nThe baseline (Row 1) is trained on the standard NMT model using the original parallel data ( $\\bf x$ , $\\bf y$ ). In addition, we implemented two comparative models (Row 2-3), which differ with respect to the training data used. The “+ ZP-Annotated Data” model was still trained on standard NMT model but using new training instances ( $\\bf \\hat{x}$ , $\\bf y$ ) whose source-side sentences are auto-annotated with ZPs. The “+ Reconstruction” is the best model reported in Wang:2018:AAAI, which employs two reconstructors to reconstruct the $\\bf \\hat{x}$ from hidden representations of encoder and decoder. At decoding time, ZPs can not be annotated by alignment method since target sentences are not available. Thus, source sentences are annotated by an external ZP prediction model, which is trained on monolingual training instances $\\bf \\hat{x}$ . Finally, we evaluated two proposed models (Row 4-5) which are introduced in Section \"Joint ZP Prediction and Translation\" and\n\n[Passage 5 | Results on Chinese⇒\\Rightarrow English Task]\nThe joint model improves prediction accuracy as expected, which we attribute to the leverage of useful translation information. Incorporating the discourse-level context further improves ZP prediction, and the best performance is 11% higher than external ZP prediction model. These results confirm our claim that joint learning of ZP prediction and translation can benefit both components by allowing them to interact with each other.\n\n[Passage 6 | Analysis]\nIn addition, we found that subjective ZPs are more difficult to predict and translate since they usually occur in imperative sentences, and ZP prediction needs to understand intention of speakers. The “Exte.” model only fixes 45% of subjective ZP errors but made 10% new errors by predicting wrong ZPs. However, the proposed joint model works better, which fixes 54% error with only introducing 7% new errors. Predicting objective ZPs needs inter-sentential context, thus our “+Dis.” model is able to fix more objective ZP errors (95% vs. 82%) by introducing less new errors (22% vs. 34%) than “Exte.”.\n\nUTF8gbsn\n\n\n\n[Passage 7 | Analysis]\nUTF8gbsn Table 7 shows two typical examples, of which pronouns are mistakenly translated by the strong baseline (“External ZP Prediction”) model BIBREF5 while fixed by our model and failed to be fix. In “Fixed Error” case, the dropped word “它 (it)” is an anaphoric ZP whose antecedent is the noun “电视 (television)” in previous sentence while the dropped word “你 (you)” is a non-anaphoric ZP that depends upon speaker or listener. As seen, our “Join.” model performs better than the “Exte.” model because two ZP positions are syntactically recalled in the target side, showing that the joint approach have better capability of utilizing intra-sentential information for identifying ZPs. Besides, our “+Dis.” model can semantically fix the error by predicting correct ZP words, demonstrating that inter-sentential context can aid to recovering such complex ZPs. However, as shown in “Non-Fixed Error” case, there are still some ZPs can not be precisely predicted due to the misunderstanding of intentions of utterances. Thus, exploiting dialogue focus for ZP translation is our future work BIBREF26 .\n\n[Passage 8 | Conclusion]\nIn this work, we proposed a unified model to learn jointly predict and translate ZPs by leveraging multi-task learning. We also employed hierarchical neural networks to exploit discourse-level information for better ZP prediction. Experimental results on both Chinese $\\Rightarrow $ English and Japanese $\\Rightarrow $ English data show that the two proposed approaches accumulatively improve both the translation performance and ZP prediction accuracy. Our models also outperform the existing ZP translation models in previous work, and achieve a new state-of-the-art on the widely-used subtitle corpus. Manual evaluation confirms that the performance improvement comes from the alleviation of translation errors, which are mainly caused by subjective, objective as well as discourse-aware ZPs.\n\nThere are two potential extensions to our work. First, we will evaluate our method on other implication phenomena (or called unaligned words BIBREF33 ) such as tenses and article words for NMT. Second, we will investigate the impact of different context-aware models on ZP translation, including multi-attention BIBREF23 and context-aware Transformer BIBREF25 .\n\nQuestion: Do they use multitask learning?\nAnswer:",
+ "references": [
+  "Yes",
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1909.00369:10:0",
+  "agentic:1909.00369:6:212",
+  "agentic:1909.00369:7:777",
+  "agentic:1909.00369:5:0",
+  "agentic:1909.00369:9:898",
+  "agentic:1909.00369:0:134",
+  "agentic:1909.00369:9:748",
+  "agentic:1909.00369:7:0",
+  "agentic:1909.00369:8:0",
+  "agentic:1909.00369:4:1055",
+  "agentic:1909.00369:4:352",
+  "agentic:1909.00369:6:0",
+  "agentic:1909.00369:2:373",
+  "agentic:1909.00369:9:576",
+  "agentic:1909.00369:7:615",
+  "agentic:1909.00369:0:535",
+  "agentic:1909.00369:2:50",
+  "agentic:1909.00369:5:403",
+  "agentic:1909.00369:3:0",
+  "agentic:1909.00369:9:38",
+  "agentic:1909.00369:7:283",
+  "agentic:1909.00369:5:50",
+  "agentic:1909.00369:7:428",
+  "agentic:1909.00369:0:360",
+  "agentic:1909.00369:0:645",
+  "agentic:1909.00369:4:607",
+  "agentic:1909.00369:9:262",
+  "agentic:1909.00369:9:0",
+  "agentic:1909.00369:5:542",
+  "agentic:1909.00369:4:887",
+  "agentic:1909.00369:2:0",
+  "agentic:1909.00369:0:0",
+  "agentic:1909.00369:4:0",
+  "agentic:1909.00369:1:6",
+  "agentic:1909.00369:0:778",
+  "agentic:1909.00369:1:0"
+ ],
+ "packed": [
+  {
+   "start": 656,
+   "end": 1715,
+   "chunk_id": "agentic:1909.00369:0:134"
+  },
+  {
+   "start": 11844,
+   "end": 12094,
+   "chunk_id": "agentic:1909.00369:5:0"
+  },
+  {
+   "start": 15026,
+   "end": 16029,
+   "chunk_id": "agentic:1909.00369:6:212"
+  },
+  {
+   "start": 16031,
+   "end": 17111,
+   "chunk_id": "agentic:1909.00369:7:0"
+  },
+  {
+   "start": 19448,
+   "end": 19882,
+   "chunk_id": "agentic:1909.00369:7:777"
+  },
+  {
+   "start": 24056,
+   "end": 24670,
+   "chunk_id": "agentic:1909.00369:9:748"
+  },
+  {
+   "start": 24670,
+   "end": 25768,
+   "chunk_id": "agentic:1909.00369:9:898"
+  },
+  {
+   "start": 25770,
+   "end": 26928,
+   "chunk_id": "agentic:1909.00369:10:0"
+  }
+ ],
+ "context_tokens": 1532,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Yes",
+ "f1": 1.0,
+ "seconds": 0.7327053853749703,
+ "status": "ok"
+}

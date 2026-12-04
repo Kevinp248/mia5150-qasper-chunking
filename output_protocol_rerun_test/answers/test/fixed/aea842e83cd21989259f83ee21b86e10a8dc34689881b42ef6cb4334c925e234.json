@@ -1,0 +1,80 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1903.00384",
+ "qid": "2ae66798333b905172e2c0954e9808662ab7f221",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What measures of quality do they use for a Q&A platform?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nKnowledge sharing platforms such as Quora and Zhihu emerge as very convenient tools for acquiring knowledge. These question and answer (Q&A) platforms are newly emerged communities about knowledge acquisition, experience sharing and social networks services (SNS).\n\nUnlike many other Q&A platforms, Zhihu platform resembles a social network community. Users can follow other people, post ideas, up-vote or down-vote answers, and write their own answers. Zhihu allows users to keep track of specific fields by following related topics, such as “Education”, “Movie”, “Technology” and “Music”. Once a Zhihu user starts to follow a specific topic or a person, the related updates are automatically pushed to the user's feed timeline.\n\nAlthough these platforms have exploded in popularity, they face some potential problems. The key problem is that as the number of users grows, a large volume of low-quality questions and answers emerge and overwhelm users, which make users hard to find relevant and helpful information.\n\nZhihu Live is a real-time voice-answering product on the Zhihu platform, which enables the speakers to share knowledge, experience, and opinions on a subject. The audience can ask questions and get answers from the speakers \n\n[Passage 2 | Introduction]\nas well. It allows communication with the speakers easily and efficiently through the Internet. Zhihu Live provides an extremely useful reward mechanism (like up-votes, following growth and economic returns), to encourage high-quality content providers to generate high-level information on Zhihu platform.\n\nHowever, due to the lack of efficient filter mechanism and evaluation schemes, many users suffer from lots of low-quality contents, which affects the service negatively. Recently, studies on social Q&A platforms and knowledge sharing are rising and have achieved many promising results. Shah et al. BIBREF0 propose a data-driven approach with logistic regression and carefully designed hand-crafted features to predict the answer quality on Yahoo! Answers. Wang et al. BIBREF1 illustrate that heterogeneity in the user and question graphs are important contributors to the quality of Quora's knowledge base. Paul et al. BIBREF2 explore reputation mechanism in quora through detailed data analysis, their experiments indicate that social voting helps users identify and promote good content but is prone to preferential attachment. Patil et al. BIBREF3 propose a method to detect experts on Quora by their activity, quality of answers, linguistic characteristics and temporal behaviors, and achieves 97\n\n[Passage 3 | Introduction]\n% accuracy and 0.987 AUC. Rughinis et al. BIBREF4 indicate that there are different regimes of engagement at the intersection of the technological infrastructure and users' participation in Quora.\n\nAll of these works are mainly focused on answer ranking and answer quality evaluation. But there is little research achievement about quality evaluation in voice-answering areas. In this work, we present a data-driven approach for quality evaluation about Zhihu Live, by consuming the dataset we collected to gather knowledge and insightful conclusion. The proposed data-driven approach includes data collection, storage, preprocessing, data analysis, and predictive analysis via machine learning. The architecture of our data-driven method is shown in Fig. FIGREF3 . The records are crawled from Zhihu Live official website and stored in MongoDB. Data preprocessing methods include cleaning and data normalization to make the dataset satisfy our target problem. Descriptive data analysis and predictive analysis are also conducted for deeper analysis about this dataset.\n\nThe main contributions of this paper are as follows: (1) We release a public benchmark dataset which contains 7242 records and 286,938 text comments about Zhihu Live. Detailed analysis about the data\n\n[Passage 4 | Statistical Analysis]\nThe rating scores are within a range of INLINEFORM0 . We calculate min, Q1, median, Q3, max, mean, and mode about review count (see Table TABREF8 ). Because the number of received review may greatly influence the reliability of the review score. From Table TABREF8 we can see that many responses on Zhihu Live receive no review at all, which are useless for quality evaluation.\n\nOne of the most challenging problems is no unique standard to evaluate a Zhihu Live as a low-quality or high-quality one. A collection of people may highly praise a Zhihu Live while others may not. In order to remove the sample bias, we delete those records whose review count is less than Q1 (11). So we get 5477 records which belong to 18 different fields.\n\nThe statistics of review scores after deletion are shown in Table TABREF9 . The mean score of 5477 records is 4.51, and the variance is 0.16. It indicates that the majority of Zhihu Lives are of high quality, and the users' scores are relatively stable.\n\nBadge in Zhihu represents identity authentication of public figures and high-quality answerers. Only those who \n\n[Passage 5 | Statistical Analysis]\nhold a Ph.D. degree or experts in a specific domain can be granted a badge. Hence, these speakers tend to host high-quality Zhihu Lives theoretically. Table TABREF10 shows that 3286 speakers hold no badge, 1475 speakers hold 1 badge, and 446 speakers\n\n[Passage 6 | Performance Metric]\nWe define the quality evaluation problem as a standard regression task since the scores we aim to predict are continuous values. Hence we use Mean Absolute Error (MAE) and Root Mean Square Error (RMSE) to estimate the performance of diverse learning algorithms. MAE and RMSE are used to evaluate the fit quality of the learning algorithms, if they are close to zero, it means the learning algorithm fits the dataset well. DISPLAYFORM0 DISPLAYFORM1 \n\nwhere INLINEFORM0 denotes the number of samples, INLINEFORM1 denotes the input feature vector of a sample INLINEFORM2 , INLINEFORM3 denotes the learning algorithm, INLINEFORM4 denotes the groundtruth score of a Zhihu Live response INLINEFORM5 .\n\nThe results are calculated by randomly selecting 80% in the dataset as training set, and the remaining records as test set.\n\n[Passage 7 | Conclusion]\nIn this paper, we adopt a data-driven approach which includes data collection, data cleaning, data normalization, descriptive analysis and predictive analysis, to evaluate the quality on Zhihu Live platform. To the best of our knowledge, we are the first to research quality evaluation of voice-answering products. We publicize a dataset named ZhihuLive-DB, which contains 7242 records and 286,938 comments text for researchers to evaluate Zhihu Lives' quality. We also make a detailed analysis to reveal inner insights about Zhihu Live. In addition, we propose MTNet to accurately predict Zhihu Lives' quality. Our proposed method achieves best performance compared with the baselines.\n\nAs knowledge sharing and Q&A platforms continue to gain a greater popularity, the released dataset ZhihuLive-DB could greatly help researchers in related fields. However, current data and attributes are relatively unitary in ZhihuLive-DB. The malicious comment and assessment on SNS platforms are also very important issues to be taken into consideration. In our future work, we will gather richer dataset, and integrate malicious comments detector into our data-driven approach.\n\nQuestion: What measures of quality do they use for a Q&A platform?\nAnswer:",
+ "references": [
+  "Rating scores given by users",
+  "MAE and RMSE "
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1903.00384:0:256",
+  "fixed:1903.00384:0:512",
+  "fixed:1903.00384:0:0",
+  "fixed:1903.00384:12:0",
+  "fixed:1903.00384:2:0",
+  "fixed:1903.00384:4:0",
+  "fixed:1903.00384:2:256",
+  "fixed:1903.00384:6:0",
+  "fixed:1903.00384:3:0",
+  "fixed:1903.00384:5:0",
+  "fixed:1903.00384:9:0",
+  "fixed:1903.00384:0:768",
+  "fixed:1903.00384:7:256",
+  "fixed:1903.00384:1:0",
+  "fixed:1903.00384:10:0",
+  "fixed:1903.00384:7:0",
+  "fixed:1903.00384:11:0",
+  "fixed:1903.00384:10:256",
+  "fixed:1903.00384:8:0",
+  "fixed:1903.00384:13:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1243,
+   "chunk_id": "fixed:1903.00384:0:0"
+  },
+  {
+   "start": 1243,
+   "end": 2552,
+   "chunk_id": "fixed:1903.00384:0:256"
+  },
+  {
+   "start": 2552,
+   "end": 3822,
+   "chunk_id": "fixed:1903.00384:0:512"
+  },
+  {
+   "start": 5455,
+   "end": 6560,
+   "chunk_id": "fixed:1903.00384:2:0"
+  },
+  {
+   "start": 6560,
+   "end": 6810,
+   "chunk_id": "fixed:1903.00384:2:256"
+  },
+  {
+   "start": 8095,
+   "end": 8914,
+   "chunk_id": "fixed:1903.00384:4:0"
+  },
+  {
+   "start": 14699,
+   "end": 15866,
+   "chunk_id": "fixed:1903.00384:12:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.5462184873949579,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Mean Absolute Error (MAE) and Root Mean Square Error (RMSE)",
+ "f1": 0.46153846153846156,
+ "seconds": 0.7928962256249861,
+ "status": "ok"
+}

@@ -1,0 +1,89 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "2003.07459",
+ "qid": "de689a17b0b9fb6bbb80e9b85fb44b36b56de2fd",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How many annotators did they have?",
+ "prompt": "Passages:\n[Passage 1 | The OGTD Dataset ::: Pre-processing and annotation]\nWe collected a set of 49,154 tweets. URLs, Emojis and Emoticons were removed, while usernames and user mentions were filtered as @USER following the same methodology described in OLID BIBREF5. Duplicate punctuation such as question and exclamation marks was normalized. After removing duplicate tweets, the dataset was comprised of 46,218 tweets of which 5,000 were randomly sampled for annotation. We used LightTag to annotate the dataset due to its simple and straightforward user interface and limitless annotations, provided by the software creators.\n\nBased on explicit annotation guidelines written in Greek and our proposal of the definition of offensive language, a team of three volunteers were asked to classify each tweet found in the dataset with one of the following tags: Offensive, Not Offensive and Spam, which was introduced to filter out spam from the dataset. Inter-annotator agreement was subsequently calculated and labels with 100% agreement were deemed acceptable annotations. \n\n[Passage 2 | The OGTD Dataset ::: Pre-processing and annotation]\nIn cases of disagreement, labels with majority agreement above 66% were selected as the actual annotations of the tweets in question. For labels with complete disagreement between annotators, one of the authors of this paper reviewed the tweets with two extra human judges, to get the desired majority agreement above 66%. Figure FIGREF6 is a confusion matrix that shows the inter-annotator agreement or reliability, statistically measured by Cohen's kappa coefficient. The benchmark annotated dataset produced contained 4,779 tweets, containing over 29% offensive content. The final distribution of labels in the new Offensive Greek Tweet Dataset (OGTD), along with the breakdown of the data into training and testing, is showing in Table TABREF5.\n\n[Passage 3 | Methods]\nTF/IDF unigrams, bigrams, POS and dependency relation tags) to train machine learning models. These features were selected based on previous methodology used by researchers and taking the dataset size into consideration. The TF-IDF weighted features are often used for text classification and are useful for determining how important a word is to a post in a corpus. The\n\n[Passage 4 | Methods ::: Models ::: Deep Learning Models]\nSix different deep learning models were considered. All of these models have been used in an aggression detection task. The models are Pooled GRU BIBREF25, Stacked LSTM with Attention BIBREF25, LSTM and GRU with Attention BIBREF25, 2D Convolution with Pooling BIBREF26, GRU with Capsule BIBREF27, LSTM with Capsule and Attention BIBREF26 and BERT BIBREF24. These models has been used in HASOC 2019 and achieved a third place finish in English task and a eighth place finish in German and Hindi subtasks BIBREF26. Parameters described in BIBREF26 were used as the default parameters in order to ease the training process. The code for the deep learning has been made available on Github .\n\n[Passage 5 | Methods ::: Results]\nThe full results are reported in table TABREF9 below. Three other approaches were opted for training the models with the implementation of POS and dependency relation tags via a transformation pipeline, also including TF/IDF unigram features, performing better than the addition of bigrams.\n\nExperiments with linguistic features were conducted, to inspect their efficiency for this task. For these experiments, the RBF SVM was not used due to data handling problems by the model in the scikit-learn library. In the first experiment, TF/IDF unigram features were combined with POS and dependency relation tags. The results of implementing all three features are shown in table TABREF10 below. While the Linear SVM model improved the recall score on the previous model trained with bigrams, the other models show a significant drop in their performance.\n\nIn the next experiment, POS tags were used in conjunction with TF/IDF unigram features. Surprisingly, the addition of POS tags in the Linear SVM yields the same F1-score as the first model trained on TF/IDF unigram features, yielding lower precision scores for both classes, while the recall score for the Offensive class improved marginally. The Naïve Bayes models show a marginal decrease in their performance. On the other hand, the performance of SGDC significantly decreases with POS tags only and, interestingly enough, its recall score for the Offensive class is the worst among classifiers. The complete results are presented in table TABREF11 below.\n\n\n\n[Passage 6 | Methods ::: Results]\nThe complete results are shown in table TABREF12 below.\n\nThe performance of the deep learning models is presented in table TABREF18. As we can see LSTM and GRU with Attention outperformed all the other models in-terms of macro-f1. Notably it outperformed all other classifical models and deep learning models in precision, recall and f1 for Offensive class as well as the Not Offensive class. However, fine tuning BERT-Base Multilingual Cased model did not achieve good results. For this task monolingual Greek word embeddings perform significantly better than the multilingual bert embeddings. LSTM and GRU with Attention can be considered as the best model trained for OGTD.\n\n[Passage 7 | Conclusion ::: Ongoing - OGTD v2.0 and OffensEval 2020]\nWe have recently released OGTD v2.0 as training data for OffensEval 2020 (SemEval-2020 Task 12) BIBREF28. The reasoning behind the expansion of the dataset was to have a larger Greek dataset for the competition. New posts were collected in November 2019 following the same approach we used to compile v1.0 described in this paper. This second batch of tweets included tweets with trending hashtags, shows and topics from Greece at the time. Additionally, keywords that proved to retrieve interesting tweets in the first version were once again used in the search, along with new keywords like pejorative terms. When the collection was finished, 5,508 tweets were randomly sampled to be then annotated by a team of volunteers. The annotation guidelines were the same ones we used for v1.0. OGTD v2.0 combines the existing with the newly annotated tweets in a larger dataset of 10,287 instances.\n\nFinally, both OGTD v1.0 and v2.0 provide the opportunity for researchers to test cross-lingual learning methods as it can be used in conjunction with the English OLID and other datasets annotated using the same guidelines such as the one by sigurbergsson2019offensive for Danish and by coltekikin2020 for Turkish while simultaneously facilitating the development of language resources for NLP in Greek.\n\n[Passage 8 | Acknowledgements]\nWe would like to acknowledge Maria, Raphael and Anastasia, the team of volunteer annotators that provided their free time and efforts to help us produce v1.0 of the dataset of Greek tweets for offensive language detection, as well as Fotini and that helped review tweets with ambivalent labels. Additionally, we would like to express our sincere gratitude to the LightTag team and especially to Tal Perry for granting us free use for their annotation platform.\n\nQuestion: How many annotators did they have?\nAnswer:",
+ "references": [
+  "Three, plus 2 in case of disagreement below 66%.",
+  "three",
+  "three volunteers "
+ ],
+ "ranked_chunk_ids": [
+  "semantic:2003.07459:12:0",
+  "semantic:2003.07459:4:0",
+  "semantic:2003.07459:4:219",
+  "semantic:2003.07459:11:0",
+  "semantic:2003.07459:8:282",
+  "semantic:2003.07459:7:0",
+  "semantic:2003.07459:8:774",
+  "semantic:2003.07459:5:131",
+  "semantic:2003.07459:2:0",
+  "semantic:2003.07459:1:0",
+  "semantic:2003.07459:9:137",
+  "semantic:2003.07459:8:593",
+  "semantic:2003.07459:9:0",
+  "semantic:2003.07459:0:150",
+  "semantic:2003.07459:10:0",
+  "semantic:2003.07459:8:0",
+  "semantic:2003.07459:6:0",
+  "semantic:2003.07459:3:83",
+  "semantic:2003.07459:1:371",
+  "semantic:2003.07459:3:399",
+  "semantic:2003.07459:0:0",
+  "semantic:2003.07459:5:0",
+  "semantic:2003.07459:3:0"
+ ],
+ "packed": [
+  {
+   "start": 8058,
+   "end": 9057,
+   "chunk_id": "semantic:2003.07459:4:0"
+  },
+  {
+   "start": 9057,
+   "end": 9805,
+   "chunk_id": "semantic:2003.07459:4:219"
+  },
+  {
+   "start": 10390,
+   "end": 10760,
+   "chunk_id": "semantic:2003.07459:5:131"
+  },
+  {
+   "start": 13247,
+   "end": 13934,
+   "chunk_id": "semantic:2003.07459:7:0"
+  },
+  {
+   "start": 15315,
+   "end": 16828,
+   "chunk_id": "semantic:2003.07459:8:282"
+  },
+  {
+   "start": 17731,
+   "end": 18407,
+   "chunk_id": "semantic:2003.07459:8:774"
+  },
+  {
+   "start": 20602,
+   "end": 21899,
+   "chunk_id": "semantic:2003.07459:11:0"
+  },
+  {
+   "start": 21901,
+   "end": 22361,
+   "chunk_id": "semantic:2003.07459:12:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Three",
+ "f1": 1.0,
+ "seconds": 0.6091065993750817,
+ "status": "ok"
+}

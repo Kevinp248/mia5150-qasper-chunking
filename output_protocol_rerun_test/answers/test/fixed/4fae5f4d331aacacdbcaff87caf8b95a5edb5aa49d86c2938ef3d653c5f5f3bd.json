@@ -1,0 +1,88 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "2004.04060",
+ "qid": "ec39120fb879ae10452d3f244e1e32237047005a",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they build gazetter resources from Wikipedia knowlege base?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nNamed-entity recognition (NER) is the task of tagging relevant entities such as person, location and organization in unstructured text. Modern NER has been dominated by neural models BIBREF0, BIBREF1 combined with contextual embeddings from language models (LMs) BIBREF2, BIBREF3, BIBREF4. The LMs are pre-trained on large amounts of unlabeled text which allows the NER model to use the syntactic and semantic information captured by the LM embeddings. On the popular benchmark datasets CoNLL-03 BIBREF5 and Ontonotes 5 BIBREF6, neural models with LMs achieved state-of-the-art results without gazetteers features, unlike earlier approaches that heavily relied on them BIBREF7. Gazetteers are lists that contain entities such as cities, countries, and person names. The gazetteers are matched against unstructured text to provide additional features to the model. Data for building gazetteers is available for multiple language from structured data resources such as\n\n[Passage 2 | Introduction]\nn, a novel gazetteer embedding approach that uses self-attention and match span encoding to build enhanced gazetteer representation. GazSelfAttn embeddings are concatenated with the input to a LSTM BIBREF10 or CNN BIBREF11 sequence layer and are trained end-to-end with the model. In addition, we show how to extract general gazetteers from the Wikidata, a structured knowledge-base which is part of the Wikipedia project.\n\nOur contributions are the following:\n\n[topsep=1pt, leftmargin=15pt, itemsep=-1pt]\n\nWe propose novel gazetteer embeddings that use self-attention combined with match span encoding.\n\nWe enhance gazetteer matching with multi-token and single-token matches in the same representation.\n\nWe demonstrate how to use Wikidata with entity popularity filtering as a resource for building gazetteers.\n\nGazSelfAttn evaluations on CoNLL-03 and Ontonotes 5 datasets show F$_1$ score improvement over baseline model from 92.34 to 92.86 and from 89.11 to 89.32 respectively. Moreover, we perform ablation experiments to study the contribution of the different model components\n\n[Passage 3 | Related Work]\nRecently, researchers added gazetteers to neural sequence models. BIBREF12 demonstrated small improvements on large datasets and bigger improvements on small datasets. BIBREF13 proposed to train a gazetteer attentive network to learn name regularities and spans of NER entities. BIBREF14 demonstrated that trained gazetteers scoring models combined with hybrid semi-Markov conditional random field (HSCRF) layer improve overall performance. The HSCRF layer predicts a set of candidate spans that are rescored using a gazetteer classifier model. The HSCRF approach differs from the common approach of including gazetteers as an embedding in the model. Unlike the work of BIBREF14, our GazSelfAttn does not require training a separate gazetteer classifier and the HSCRF layer, thus our approach works with any standard output layer such as conditional random field (CRF) BIBREF15.\n\nBIBREF16 proposed an auto-encoding loss with hand-crafted features, including gazetteers, to improve accuracy. However, they did not find that gazetteer features significantly improve accuracy.\n\nExtracting gazetteers from structure knowledge sources was investigated by BIBREF17 and BIBREF18. They used Wikipedia'\n\n[Passage 4 | Related Work]\ns instance of relationship as a resource for building gazetteers with classical machine learning models. Compared to Wikidata, the data extracted from Wikipedia is smaller and noisier.\n\nSimilar to this paper, BIBREF19 used Wikidata as a gazetteer resource. However, they did not use entity popularity to filter ambiguous entities and their gazetteer model features use simple one-hot encoding.\n\n[Passage 5 | Approach ::: Gazetteers]\nIn this section, we address the issue of building a high-quality gazetteer dictionary $M$ that maps entities to types, e.g., $M$[Andy Murray] $\\rightarrow $ Person. In this work, we use Wikidata, an open source structured knowledge-base, as the source of gazetteers. Although, Wikidata and DBpedia are similar knowledge bases, we choose Wikidata because, as of 2019, it provides data on around 45 million entities compared to around 5 million in DBpedia.\n\nWikidata is organized as entities and properties. Entities can be concrete (Boston, NATO, Michael Jordan) and abstract (City, Organization, Person). Properties describe an entity relations. For example, Boston instance_of City and Boston part_of Massachusetts; both instance_of and part_of are properties. Also, each entity is associated with sitelink count which tacks mentions of the entity on Wikimedia website and can be used as proxy for popularity.\n\nTo extract gazetteers from Wikidata, we process the official dumps into tuples of entity and type based only on the left and right part of the instance_of triplet, example resulting tu\n\n[Passage 6 | Approach ::: Gazetteers]\nples are Boston $\\rightarrow $ City and Massachusetts $\\rightarrow $ State. Each entity is associated with a set of aliases, we keep only the aliases that are less than seven tokens long. Example aliases for Boston are “Beantown” and “The Cradle of Liberty”. If there are multiple types per alias, we use the sitelink count to keep the six most popular types. The sitelink filtering is important to reduce the infrequent meanings of an entity in the gazetteer data.\n\nThe Wikidata types that we obtain after processing the Wikidata dumps are fine-grained. However, certain NER tasks require coarse-grained types. For instance, CoNLL-03 task has a single Location label that consists of cities, states, countries, and other geographic location. To move from fine-grained to coarse-grained types, we use the Wikidata hierarchical structure induced by the subclass_of property. Examples of subclass_of hierarchies in Wikidata are: City $\\rightarrow $ Human Settlement $\\rightarrow $ Geographic Location, and Artist $\\rightarrow $ Creator $\\rightarrow $ Person\n\n[Passage 7 | Approach ::: Gazetteer Embeddings]\ner embeddings. The attention contextualizes the embeddings with multiple gazetteer matches per token $t_i$.\n\nEquation . To add model flexibility, we compute $\\mathbf {H}_i$ with a position-wise feed-forward layer and GELU activation BIBREF24.\n\nEquation . Finally, we perform max pooling across the embeddings $\\mathbf {H}_i$ to obtain the final gazetteer embedding $\\mathbf {g}_i$.\n\n[Passage 8 | Conclusion]\nWe presented GazSelfAttn, a novel approach for gazetteer embeddings that uses self-attention and match span positions. Evaluation results of GazSelfAttn show improvement compared to competitive baselines and state-of-the-art models on multiple datasets.\n\nFor future work we would like to evaluate GazSelfAttn on non-English language datasets and improve the multi-token gazetteer matching with fuzzy string matching. Also, we would like to explore transfer learning of gazetteer embeddings from high-resource to low-resource setting.\n\nQuestion: How do they build gazetter resources from Wikipedia knowlege base?\nAnswer:",
+ "references": [
+  "process the official dumps into tuples of entity and type based only on the left and right part of the instance_of triplet, Each entity is associated with a set of aliases, we keep only the aliases that are less than seven tokens long, we use the sitelink count to keep the six most popular types, To move from fine-grained to coarse-grained types, we use the Wikidata hierarchical structure",
+  "Extract entity type tuples at appropriate level of granularity depending on the NER task.",
+  "To extract gazetteers from Wikidata, we process the official dumps into tuples of entity and type based only on the left and right part of the instance_of triplet, example resulting tuples are Boston $\\rightarrow $ City and Massachusetts $\\rightarrow $ State."
+ ],
+ "ranked_chunk_ids": [
+  "fixed:2004.04060:3:0",
+  "fixed:2004.04060:1:256",
+  "fixed:2004.04060:0:256",
+  "fixed:2004.04060:1:0",
+  "fixed:2004.04060:3:256",
+  "fixed:2004.04060:5:256",
+  "fixed:2004.04060:10:0",
+  "fixed:2004.04060:0:0",
+  "fixed:2004.04060:7:0",
+  "fixed:2004.04060:6:0",
+  "fixed:2004.04060:4:0",
+  "fixed:2004.04060:9:0",
+  "fixed:2004.04060:8:0",
+  "fixed:2004.04060:5:0",
+  "fixed:2004.04060:7:256",
+  "fixed:2004.04060:4:512",
+  "fixed:2004.04060:2:0",
+  "fixed:2004.04060:8:256",
+  "fixed:2004.04060:4:256",
+  "fixed:2004.04060:3:512",
+  "fixed:2004.04060:7:512",
+  "fixed:2004.04060:0:512"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 966,
+   "chunk_id": "fixed:2004.04060:0:0"
+  },
+  {
+   "start": 1053,
+   "end": 2136,
+   "chunk_id": "fixed:2004.04060:0:256"
+  },
+  {
+   "start": 2139,
+   "end": 3332,
+   "chunk_id": "fixed:2004.04060:1:0"
+  },
+  {
+   "start": 3332,
+   "end": 3725,
+   "chunk_id": "fixed:2004.04060:1:256"
+  },
+  {
+   "start": 4147,
+   "end": 5243,
+   "chunk_id": "fixed:2004.04060:3:0"
+  },
+  {
+   "start": 5243,
+   "end": 6298,
+   "chunk_id": "fixed:2004.04060:3:256"
+  },
+  {
+   "start": 9674,
+   "end": 10055,
+   "chunk_id": "fixed:2004.04060:5:256"
+  },
+  {
+   "start": 14788,
+   "end": 15321,
+   "chunk_id": "fixed:2004.04060:10:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.8217391304347826,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "They use Wikipedia's instances of relationships as a resource for building gazetteers with classical machine learning models.",
+ "f1": 0.07894736842105263,
+ "seconds": 0.9346797224999364,
+ "status": "ok"
+}

@@ -1,0 +1,74 @@
+{
+ "split": "dev",
+ "condition": "agentic",
+ "pid": "2004.01862",
+ "qid": "a2015f02dfb376bf9b218d1c897018f4e70424d7",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How large is the collection of COVID-19 literature?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nCoronavirus disease 2019 (COVID-19) is an infectious disease that has affected more than one million individuals all over the world and caused more than 55,000 deaths, as of April 3 in 2020. The science community has been working very actively to understand this new disease and make diagnosis and treatment guidelines based on the findings. One major stream of efforts are focused on discovering the correlation between radiological findings in the lung areas and COVID-19. There have been several works BIBREF0, BIBREF1 publishing such results. However, existing studies are mostly conducted separately by different hospitals and medical institutes. Due to geographic affinity, the populations served by different hospitals have different genetic, social, and ethnic characteristics. As a result, the radiological findings from COVID-19 patient cases in different populations are different. This population bias incurs inconsistent or even conflicting conclusions regarding the correlation between radiological findings and COVID-19. As a result, medical professionals cannot make informed decisions on how to use radiological findings to guide diagnosis and treatment of COVID-19.\n\n\n\n[Passage 2 | Introduction]\nWe aim to address this issue. Our research goal is to develop natural language processing methods to collectively analyze the study results reported by many hospitals and medical institutes all over the world, reconcile these results, and make a holistic and unbiased conclusion regarding the correlation between radiological findings and COVID-19. Specifically, we take the CORD-19 dataset BIBREF2, which contains over 45,000 scholarly articles, including over 33,000 with full text, about COVID-19, SARS-CoV-2, and related coronaviruses. We develop sentence classification methods to identify all sentences narrating radiological findings from COVID-19. Then constituent parsing is utilized to identify all noun phrases from these sentences and these noun phrases contain abnormalities, lesions, diseases identified by radiology imaging such as X-ray and computed tomography (CT). We calculate the frequency of these noun phrases and select those with top frequencies for medical professionals to further investigate. Since these clinical entities are aggregated from a number of hospitals all over the world, the population bias is largely mitigated and the conclusions are more objective and universally informative. From the CORD-19 dataset, our method successfully discovers a set of clinical findings that are closely related with COVID-19.\n\nThe major contributions of this paper include:\n\nWe develop natural language processing methods to perform unbiased study of the correlation between radiological findings and COVID-19.\n\nWe develop a bootstrapping approach to effectively train a sentence classifier with light-weight manual annotation effort. The sentence classifier is used to extract radiological findings from a vast amount of literature.\n\nWe conduct experiments to verify the effectiveness of our method. From the CORD-19 dataset, our method successfully discovers a set of clinical findings that are closely related with COVID-19.\n\n\n\n[Passage 3 | Dataset]\nWe used the COVID-19 Open Research Dataset (CORD-19) BIBREF2 for our study. In response to the COVID-19 pandemic, the White House and a coalition of research groups prepared the CORD-19 dataset. It contains over 45,000 scholarly articles, including over 33,000 with full text, about COVID-19, SARS-CoV-2, and related coronaviruses. These articles are contributed by hospitals and medical institutes all over the world. Since the outbreak of COVID-19 is after November 2019, we select articles published after November 2019 to study, which include a total of 2081 articles and about 360000 sentences. Many articles report the radiological findings related to COVID-19. Table TABREF4 shows some examples.\n\n[Passage 4 | Methods]\nOur goal is to develop natural language processing (NLP) methods to analyze a large collection of COVID-19 literature and discover unbiased and universally informative correlation between radiological findings and COVID-19. To achieve this goal, we need to address two technical challenges. First, in the large collection of COVID-19 literature, only a small part of sentences are about radiological findings. It is time-consuming to manually identify these sentences. Simple methods such as keyword-based retrieval will falsely retrieve sentences that are not about radiological findings and miss sentences that are about radiological findings. How can we develop NLP methods to precisely and comprehensively extract sentences containing radiological findings with minimum human annotation? Second, given the extracted sentences, they are still highly unstructured, which are difficult for medical professionals to digest and index. How can we further process these sentences into structured information that is more concise and easy to use?\n\nTo address the first challenge, we develop a sentence classifier to judge whether a sentence contains radiological findings. To minimize manual-labeling overhead, we propose easy ways of constructing positive and negative training examples, develop a bootstrapping approach to mine hard examples, and use hard examples to re-train the classifier for reducing false positives. To address the second challenge, we use constituent parsing to recognize noun phrases which contain critical medical information (e.g., lesions, abnormalities, diseases) and are easy to index and digest. We select noun phrases with top frequencies for medical professionals to further investigate.\n\n[Passage 5 | Methods ::: Extracting Noun Phrases]\nThe extracted sentences containing radiological findings of COVID-19 are highly unstructured, which are still difficult to digest for medical professionals. To solve this problem, from these unstructured sentences, we extract structured information that is both clinically important and easy to use. We notice that important information, such as lesions, abnormalities, diseases, is mostly contained in noun phrases. Therefore, we use NLP to extract noun phrases and perform further analysis therefrom. First, we perform part-of-speech (POS) tagging to label each word in a sentence as being a noun, verb, adjective, etc. Then on top of these words and their POS tags, we perform constituent parsing to obtain the syntax tree of the sentence. An example is shown in Figure FIGREF9. From bottom to top of the tree, fine-grained linguistic units such as words are composed into coarse-grained units such as phrases, including noun phrases. We obtain the noun phrases by reading the node labels in the tree.\n\nGiven the extracted noun phrases, we remove stop words in them and perform lemmatization to eliminate non-essential linguistic variations. We count the frequency of each noun phrase and rank them in descending frequency. Then we select the noun phrases with top frequencies and present them to medical professionals for further investigation.\n\n[Passage 6 | Experiment ::: Results of Noun Phrase Extraction]\nTable TABREF15 shows the extracted noun phrases\n\n[Passage 7 | Conclusions]\nIn this paper, we develop natural language processing methods to automatically extract unbiased radiological findings of COVID-19. We develop a BERT-based classifier to select sentences that contain COVID-related radiological findings and use bootstrapping to mine hard examples for reducing false positives. Constituent parsing is used to extract noun phrases from the positive sentences and those with top frequencies are selected for medical professionals to further investigate. From the CORD-19 dataset, our method successfully discovers radiological findings that are closely related with COVID-19.\n\nQuestion: How large is the collection of COVID-19 literature?\nAnswer:",
+ "references": [
+  "45,000 scholarly articles, including over 33,000 with full text"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:2004.01862:1:0",
+  "agentic:2004.01862:2:0",
+  "agentic:2004.01862:0:217",
+  "agentic:2004.01862:8:0",
+  "agentic:2004.01862:0:0",
+  "agentic:2004.01862:4:0",
+  "agentic:2004.01862:7:0",
+  "agentic:2004.01862:7:118",
+  "agentic:2004.01862:3:443",
+  "agentic:2004.01862:3:198",
+  "agentic:2004.01862:3:0",
+  "agentic:2004.01862:7:478",
+  "agentic:2004.01862:0:592",
+  "agentic:2004.01862:5:0",
+  "agentic:2004.01862:6:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1185,
+   "chunk_id": "agentic:2004.01862:0:0"
+  },
+  {
+   "start": 1185,
+   "end": 3136,
+   "chunk_id": "agentic:2004.01862:0:217"
+  },
+  {
+   "start": 3321,
+   "end": 4023,
+   "chunk_id": "agentic:2004.01862:1:0"
+  },
+  {
+   "start": 4025,
+   "end": 5742,
+   "chunk_id": "agentic:2004.01862:2:0"
+  },
+  {
+   "start": 9063,
+   "end": 10411,
+   "chunk_id": "agentic:2004.01862:4:0"
+  },
+  {
+   "start": 11740,
+   "end": 11787,
+   "chunk_id": "agentic:2004.01862:7:0"
+  },
+  {
+   "start": 13818,
+   "end": 14422,
+   "chunk_id": "agentic:2004.01862:8:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "over 45,000 scholarly articles",
+ "f1": 0.6153846153846154,
+ "seconds": 1.0449818069999992,
+ "status": "ok"
+}

@@ -1,0 +1,101 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1611.06322",
+ "qid": "2974237446d04da33b78ce6d22a477cdf80877b7",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they define rumors?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nSocial Media has evolved from friendship based networks to become a major source for the consumption of news (NIST, 2008). On social media, news is decentralised as it provides everyone the means to efficiently report and spread information. In contrast to traditional news wire, information on social media is spread without intensive investigation, fact and background checking. The combination of ease and fast pace of sharing information provides a fertile breeding ground for rumours, false- and disinformation. Social media users tend to share controversial information in-order to verify it, while asking about for the opinions of their followers (Zhao et. al, 2015). This further amplifies the pace of a rumour's spread and reach. Rumours and deliberate disinformation have already caused panic and influenced public opinion.\n\nThe cases in Germany and Austria in 2016, show how misleading and false information about crimes committed by refugees negatively influenced the opinion of citizens.\n\nDetecting these rumours allows debunking them to prevent them from further spreading and causing harm. The further a rumour has spread, the more likely it is to be debunked by users or traditional media (Liu et. al, 2015). However, by then rumours might have already caused harm. This highlights the importance and \n\n[Passage 2 | Introduction]\nnecessity of recognizing rumours as early as possible - preferably instantaneously.\n\nRumour detection on social media is challenging due to the short texts, creative lexical variations and high volume of the streams. The task becomes even harder if we attempt to perform rumour detection on-the-fly, without looking into the future. We provide an effective and highly scalable approach to detect rumours instantly after they were posted with zero delay. We introduce a new features category called novelty based features. Novelty based features compensate the absence of repeated information by consulting additional data sources - news wire articles. We hypothesize that information not confirmed by official news is an indication of rumours. Additionally we introduce pseudo feedback for classification. In a nutshell, documents that are similar to previously detected rumours are considered to be more likely to also be a rumour. The proposed features can be computed in constant time and space allowing us to process high-volume streams in real-time (Muthukrishnan, 2005). Our experiments reveal that novelty based features and pseudo feedback significantly increases detection performance for early rumour detection.\n\nThe contributions of this paper include:\n\nNovelty based Features\n\nWe introduced a new category of features for instant rumour detection that harnesses trusted resources. Unconfirmed (novel) \n\n[Passage 3 | Introduction]\ninformation with respect to trusted resources is considered as an indication of rumours.\n\nPseudo Feedback for Detection/Classification\n\nPseudo feedback increases detection accuracy by harnessing repeated signals, without the need of retrospective operation.\n\n[Passage 4 | Related Work]\nassessment widely influenced recent research on rumour detection, whose main focuses lies upon improving detection quality.\n\nWhile studying the trustworthiness of tweets during crises, Mendoza et. al (2010) found that the topology of a distrustful tweet's propagation pattern differs from those of news and normal tweets. These findings along with the fact that rumours tend to more likely be questioned by responses than news paved the way for future research examining propagation graphs and clustering methods (Cai et. al, 2014; Zhao et. al, 2015). The majority of current research focuses on improving the accuracy of classifiers through new features based on clustering (Cai et. al, 2014; Zhao et. al, 2015), sentiment analysis (Qazvinian et. al, 2011;\n\n[Passage 5 | Related Work]\nmanner, meaning they detect rumours long after they have spread. The most accurate systems rely on features based on propagation graphs and clustering techniques. These features can only detect rumours after the rumours have spread and already caused harm.\n\nTherefore, researchers like Liu et. al (2015), Wu et. al (2015), Zhao et. al (2015) and Zhou et. al (2015) focus on 'early rumour-detection' while allowing a delay up to 24 hours. Their focus on latency aware rumour detection makes their approaches conceptually related to ours. Zhao et. al (1015) found clustering tweets containing enquiry patterns as an indication of rumours. Also clustering tweets by keywords and subsequently judging rumours using an ensemble model that combine user, propagation and content-based features proved to be effective (Zhou et. al, 2015). Although the computation of their features is efficient, the need for repeated mentions in the form of response by other users results in increased latency between publication and detection. The approach with the lowest latency banks on the 'wisdom of the crowd' (Liu et. al, 2015). In addition to traditional context and user based features they also rely on clustering micro-blogs by \n\n[Passage 6 | Related Work]\ntheir topicality to identify conflicting claims, which indicate increased likelihood of rumours. Although they claim to operate in real-time, they require a cluster of at least 5 messages to detect a rumour.\n\nIn contrast, we introduce new features to detect rumours as early as possible - preferably instantly, allowing them to be debunked before they spread and cause harm.\n\n[Passage 7 | Rumour Detection]\nRumour detection is a challenging task, as it requires determining the truth of information (Zhao et. al, 2015). The Cambridge dictionary, defines a rumour as information of doubtful or unconfirmed truth. We rely on classification using an SVM, which is the state-of-the-art approach for novelty detection. Numerous features have been proposed for rumour detection on social media, many of which originate from an original study on information credibility by Castillo et. al (2011). Unfortunately, the currently most successful features rely on information based on graph propagation and clustering, which can only be computed retrospectively. This renders them close to useless when detecting rumours early on. We introduce two new classes of features, one based on novelty, the other on pseudo feedback. Both feature categories improve detection accuracy early on, when information is limited.\n\n[Passage 8 | Novelty-based Features]\nTo increase instantaneous detection performance, we compensate for the absence of future information by consulting additional data sources. In particular, we make use of news wire articles, which are considered to be of high credibility. This is reasonable as according to Petrovic et. al (2013), in the majority of cases, news wires lead social media for reporting news. When a message arrives from a social media stream, we build features based on its novelty with respect to the confirmed information in the trusted sources. In a nutshell, the presence of information unconfirmed by the official media is construed as an indication of being a rumour. Note that this closely resembles the definition of what a rumour is.\n\n[Passage 9 | Detecting unpopular rumours]\nPrevious approaches to rumour detection rely on repeated signals to form propagation graphs or clustering methods. Beside causing a detection delay these methods are also blind to less popular rumours that don't go viral. In contrast, novelty based feature require only a single message enabling them to detect even the smallest rumours. Examples for such small rumours are shown in table 3 .\n\nQuestion: How do they define rumors?\nAnswer:",
+ "references": [
+  "the presence of information unconfirmed by the official media is construed as an indication of being a rumour. ",
+  "information of doubtful or unconfirmed truth",
+  "information that is not fact- and background-checked and thoroughly investigated for authenticity",
+  "Information of doubtful or unconfirmed truth"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1611.06322:1:768",
+  "fixed:1611.06322:2:0",
+  "fixed:1611.06322:12:0",
+  "fixed:1611.06322:1:512",
+  "fixed:1611.06322:0:256",
+  "fixed:1611.06322:4:0",
+  "fixed:1611.06322:0:0",
+  "fixed:1611.06322:0:512",
+  "fixed:1611.06322:1:256",
+  "fixed:1611.06322:9:0",
+  "fixed:1611.06322:7:0",
+  "fixed:1611.06322:1:0",
+  "fixed:1611.06322:10:0",
+  "fixed:1611.06322:10:256",
+  "fixed:1611.06322:14:0",
+  "fixed:1611.06322:13:256",
+  "fixed:1611.06322:9:256",
+  "fixed:1611.06322:6:256",
+  "fixed:1611.06322:6:0",
+  "fixed:1611.06322:3:0",
+  "fixed:1611.06322:11:0",
+  "fixed:1611.06322:10:512",
+  "fixed:1611.06322:5:512",
+  "fixed:1611.06322:13:0",
+  "fixed:1611.06322:5:256",
+  "fixed:1611.06322:5:0",
+  "fixed:1611.06322:11:256",
+  "fixed:1611.06322:8:0",
+  "fixed:1611.06322:3:256"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1317,
+   "chunk_id": "fixed:1611.06322:0:0"
+  },
+  {
+   "start": 1317,
+   "end": 2730,
+   "chunk_id": "fixed:1611.06322:0:256"
+  },
+  {
+   "start": 2730,
+   "end": 2987,
+   "chunk_id": "fixed:1611.06322:0:512"
+  },
+  {
+   "start": 4243,
+   "end": 5000,
+   "chunk_id": "fixed:1611.06322:1:256"
+  },
+  {
+   "start": 5438,
+   "end": 6655,
+   "chunk_id": "fixed:1611.06322:1:512"
+  },
+  {
+   "start": 6655,
+   "end": 7029,
+   "chunk_id": "fixed:1611.06322:1:768"
+  },
+  {
+   "start": 7031,
+   "end": 7926,
+   "chunk_id": "fixed:1611.06322:2:0"
+  },
+  {
+   "start": 8976,
+   "end": 9698,
+   "chunk_id": "fixed:1611.06322:4:0"
+  },
+  {
+   "start": 24700,
+   "end": 25092,
+   "chunk_id": "fixed:1611.06322:12:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Information of doubtful or unconfirmed truth.",
+ "f1": 1.0,
+ "seconds": 0.7251574853750071,
+ "status": "ok"
+}

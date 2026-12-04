@@ -1,0 +1,92 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1908.11053",
+ "qid": "8d683d2e1f46626ceab60ee4ab833b50b346c29e",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What datasets do they evaluate on?",
+ "prompt": "Passages:\n[Passage 1 | Framework]\nSeveral query structures (including the merged results and the existing query structures) for the example question are shown in the middle of Figure FIGREF12 .\n\n4. Grounding and validation. We leverage the query structure ranking result, alongside with the entity/relation linking result from some existing black box systems BIBREF6 to generate executable formal query for the input question. For each query structure, we try all possible combinations of the linking results according to the descending order of the overall linking score, and perform validation including grammar check, domain/range check and empty query check. The first non-empty query passing all validations is considered as the output for SubQG. The grounding and validation results for the example question are shown in the bottom of Figure FIGREF12 .\n\n[Passage 2 | Experiments and Results]\nIn this section, we introduce the query generation datasets and state-of-the-art systems that we compare. We first show the end-to-end results of the query generation task, and then perform detailed analysis to show the effectiveness of each module. Question sets, source code and experimental results are available online.\n\n[Passage 3 | Experimental Setup]\nWe employed the same datasets as BIBREF3 ( BIBREF3 ) and BIBREF4 ( BIBREF4 ): (i) the large-scale complex question answering dataset (LC-QuAD) BIBREF8 , containing 3,253 questions with non-empty results on DBpedia (2016-04), and (ii) the fifth edition of question answering over linked data (QALD-5) dataset BIBREF9 , containing 311 questions with non-empty results on DBpedia (2015-10). Both datasets are widely used in KBQA studies BIBREF10 , BIBREF6 , and have become benchmarks for some annual KBQA competitions. We did not employ the WebQuestions BIBREF11 dataset, since approximately 85% of its questions are simple. Also, we did not employ the ComplexQuestions BIBREF0 and ComplexWebQuestions BIBREF12 dataset, since the existing works on these datasets have not reported the formal query generation result, and it is difficult to separate the formal query generation component from the end-to-end KBQA systems in these works.\n\nAll the experiments were carried out on a machine with an Intel Xeon E3-1225 3.2GHz processor, 32 GB of RAM, and an NVIDIA GTX1080Ti GPU. \n\n[Passage 4 | Experimental Setup]\nFor the embedding layer, we used random embedding. For each dataset, we performed 5-fold cross-validation with the train set (70%), development set (10%), and test set (20%). The threshold INLINEFORM0 for frequent query substructures is set to 30, the maximum iteration number INLINEFORM1 for merging is set to 2, INLINEFORM2 in Algorithm SECREF22 is set to INLINEFORM3 , the maximum triple number INLINEFORM4 for merged results is set to 5, and the maximum aggregation number INLINEFORM5 is set to 2. Other detailed statistics are shown in Table TABREF33 .\n\n[Passage 5 | End-to-End Results]\nWe compared SubQG with several existing approaches. SINA BIBREF13 and NLIWOD conduct query generation by predefined rules and existing templates. SQG BIBREF4 firstly generates candidate queries by finding valid walks containing all of entities and properties mentioned in questions, and then ranks them based on Tree-LSTM similarity. CompQA BIBREF2 is a KBQA system which achieved state-of-the-art performance on WebQuesions and ComplexQuestions over Freebase. We re-implemented its query generation component for DBpedia, which generates candidate queries by staged query generation, and ranks them using an encode-and-compare network.\n\nThe average F1-scores for the end-to-end query generation task are reported in Table TABREF35 . All these results are based on the gold standard entity/relation linking result as input. Our approach SubQG outperformed all the comparative approaches on both datasets. Furthermore, as the results shown in Table TABREF36 , it gained a more significant improvement on complex questions compared with CompQA.\n\n\n\n[Passage 6 | End-to-End Results]\nhttps://github.com/dice-group/NLIWOD\n\nBoth SINA and NLIWOD did not employ a query ranking mechanism, i.e., their accuracy and coverage are limited by the rules and templates. Although both CompQA and SQG have a strong ability of generating candidate queries, they perform not quite well in query ranking. According to our observation, the main reason is that these approaches tried to learn entire representations for questions with different query structures (from simple to complex) using a single network, thus, they may suffer from the lack of training data, especially for the questions with rarely appeared structures. As a contrast, our approach leveraged multiple networks to learn predictors for different query substructures, and ranked query structures using combinational function, which gained a better performance.\n\nThe results on QALD-5 dataset is not as high as the result on LC-QuAD. This is because QALD-5 contains 11% of very difficult questions, requiring complex filtering conditions such as Regex and numerical comparison. These questions are currently beyond our approach's ability. Also, the size of training data is significant smaller.\n\n[Passage 7 | Detailed Analysis]\nWe compared the following settings of SubQG:\n\nRank w/o substructures. We replaced the query substructure prediction and query structure ranking module, by choosing an existing query structure in the training data for the input question, using a BiLSTM multiple classification network.\n\nRank w/ substructures We removed the merging module described in Section SECREF22 . This setting assumes that the appropriate query structure for an input question exists in the training data.\n\nMerge query substructures This setting ignored existing query structures in the training data, and only considered the merged results of query substructures.\n\nAs the results shown in Table TABREF39 , the full version of SubQG achieved the best results on both datasets. Rank w/o substructures gained a comparatively low performance, especially when there is inadequate training data (on QALD-5). Compared with Rank w/ substructures, SubQG gained a further improvement, which indicates that the merging method successfully handled questions with unseen query structures.\n\nTable TABREF40 shows the accuracy of some alternative networks for query substructure prediction (Section SECREF13 ). By removing the attention mechanism (replaced by unweighted average), the accuracy declined approximately 3%. \n\n[Passage 8 | Detailed Analysis]\nAlthough the precision for first output declined 11.4%, in 85% cases we still can generate correct answer in top-5. This is because SubQG ranked query structures first and considered linking results in the last step. Many error linking results can be filtered out by the empty query check or domain/range check.\n\nWe also test the performance of our approach only using the EARL linking results. The performance dropped dramatically in comparison to the first two rows. The main reason is that, for 82.8% of the questions, EARL provided partially correct results. If we consider the remaining questions, our system again have 73.2% and\n\nQuestion: What datasets do they evaluate on?\nAnswer:",
+ "references": [
+  "LC-QuAD, QALD-5",
+  "(LC-QuAD) BIBREF8, (QALD-5) dataset BIBREF9"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1908.11053:7:0",
+  "semantic:1908.11053:8:0",
+  "semantic:1908.11053:3:600",
+  "semantic:1908.11053:9:230",
+  "semantic:1908.11053:10:0",
+  "semantic:1908.11053:9:0",
+  "semantic:1908.11053:8:288",
+  "semantic:1908.11053:10:419",
+  "semantic:1908.11053:5:0",
+  "semantic:1908.11053:0:0",
+  "semantic:1908.11053:3:0",
+  "semantic:1908.11053:3:286",
+  "semantic:1908.11053:1:285",
+  "semantic:1908.11053:10:269",
+  "semantic:1908.11053:11:0",
+  "semantic:1908.11053:11:325",
+  "semantic:1908.11053:4:0",
+  "semantic:1908.11053:6:0",
+  "semantic:1908.11053:1:623",
+  "semantic:1908.11053:4:229",
+  "semantic:1908.11053:0:383",
+  "semantic:1908.11053:3:462",
+  "semantic:1908.11053:1:0",
+  "semantic:1908.11053:10:702",
+  "semantic:1908.11053:2:0",
+  "semantic:1908.11053:13:0",
+  "semantic:1908.11053:12:0"
+ ],
+ "packed": [
+  {
+   "start": 9279,
+   "end": 10103,
+   "chunk_id": "semantic:1908.11053:3:600"
+  },
+  {
+   "start": 14120,
+   "end": 14443,
+   "chunk_id": "semantic:1908.11053:7:0"
+  },
+  {
+   "start": 14445,
+   "end": 15518,
+   "chunk_id": "semantic:1908.11053:8:0"
+  },
+  {
+   "start": 15518,
+   "end": 16075,
+   "chunk_id": "semantic:1908.11053:8:288"
+  },
+  {
+   "start": 16077,
+   "end": 17121,
+   "chunk_id": "semantic:1908.11053:9:0"
+  },
+  {
+   "start": 17121,
+   "end": 18282,
+   "chunk_id": "semantic:1908.11053:9:230"
+  },
+  {
+   "start": 18284,
+   "end": 19563,
+   "chunk_id": "semantic:1908.11053:10:0"
+  },
+  {
+   "start": 20279,
+   "end": 20913,
+   "chunk_id": "semantic:1908.11053:10:419"
+  }
+ ],
+ "context_tokens": 1531,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "They evaluate on the large-scale complex question answering dataset (LC-QuAD) and the fifth edition of question answering over linked data (QALD-5) dataset.",
+ "f1": 0.24,
+ "seconds": 1.2681974070000024,
+ "status": "ok"
+}

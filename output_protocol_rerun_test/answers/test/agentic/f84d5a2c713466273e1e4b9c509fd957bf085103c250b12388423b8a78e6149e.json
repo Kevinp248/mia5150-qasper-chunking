@@ -1,0 +1,85 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1906.01010",
+ "qid": "c17ece1dad42d92c78fca2e3d8afa9a20ff19598",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How are the individuals with bipolar disorder identified?",
+ "prompt": "Passages:\n[Passage 1 | Introduction and background]\nConcurrently, it has been argued for mental health research that it would constitute a `valuable critical step' BIBREF10 to analyse first-hand accounts by individuals with lived experience of severe mental health issues in blog posts, tweets, and discussion forums. Several severe mental health difficulties, e.g., bipolar disorder (BD) and schizophrenia are considered as chronic and clinical recovery, defined as being relapse and symptom free for a sustained period of time BIBREF11 , is considered difficult to achieve BIBREF12 , BIBREF13 , BIBREF14 . Moreover, clinically recovered individuals often do not regain full social and educational/vocational functioning BIBREF15 , BIBREF16 . Therefore, research originating from initiatives by people with lived experience of mental health issues has been advocating emphasis on the individual's goals in recovery BIBREF17 , BIBREF18 . This movement gave rise to the concept of personal recovery BIBREF19 , BIBREF20 , loosely defined as a `way of living a satisfying, hopeful, and contributing life even with limitations caused by illness' BIBREF18 . The aspects of personal recovery have been conceptualised in various ways BIBREF21 , BIBREF22 , BIBREF23 . According to the frequently used CHIME model BIBREF24 , its main components are Connectedness, Hope and optimism, Identity, Meaning and purpose, and Empowerment. Here, we focus on BD, which is characterised by recurring episodes of depressed and elated (hypomanic or manic) mood BIBREF25 , BIBREF12 . Bipolar spectrum disorders were estimated to affect approximately 2% of the UK population BIBREF13 with rates ranging from 0.1%-4.4% across 11 other European, American and Asian countries BIBREF26 . \n\n[Passage 2 | Introduction and background]\nMoreover, BD is associated with a high risk of suicide BIBREF27 , making its prevention and treatment important tasks for society. BD-specific personal recovery research is motivated by mainly two facts: First, the pole of positive/elevated mood and ongoing mood instability constitute core features of BD and pose special challenges compared to other mental health issues, such as unipolar depression BIBREF25 . Second, unlike for some other severe mental health difficulties, return to normal functioning is achievable given appropriate treatment BIBREF28 , BIBREF16 , BIBREF29 .\n\n\n\n[Passage 3 | Introduction and background]\nA substantial body of qualitative and quantitative research has shown the importance of personal recovery for individuals diagnosed with BD BIBREF22 , BIBREF25 , BIBREF30 , BIBREF31 , BIBREF23 . Qualitative evidence mainly comes from (semi-)structured interviews and focus groups and has been criticised for small numbers of participants BIBREF10 , lacking complementary quantitative evidence from larger samples BIBREF32 . Some quantitative evidence stems from the standardised bipolar recovery questionnaire BIBREF30 and a randomised control trial for recovery-focused cognitive-behavioural therapy BIBREF31 . Critically, previous research has taken place only in structured settings. What is more, the recovery concept emerged from research primarily conducted in English-speaking countries, mainly involving researchers and participants of Western ethnicity. This might have led to a lack of non-Western notions of wellbeing in the concept, such as those found in indigenous peoples BIBREF32 , limiting its the applicability to a general population. Indeed, the variation in BD prevalence rates from 0.1% in India to 4.4% in the US is striking. It has been shown that culture is an important factor in the diagnosis of BD BIBREF33 , as well as on the causes attributed to mental health difficulties in general and treatments considered appropriate BIBREF34 , BIBREF35 . While approaches to mental health classification from texts have long ignored the cultural dimension BIBREF36 , first studies show that online language of individuals affected by depression or related mental health difficulties differs significantly across cultures BIBREF37 , BIBREF36 .\n\n\n\n[Passage 4 | Data]\nWe plan to collect data relevant for BD in general as well as for personal recovery in BD from three sources varying in their available amount versus depth of the accounts we expect to find: 1) Twitter, 2) Reddit (focusing on mental health-related content unlike previous work), 3) blogs authored by affected individuals. Twitter and Reddit users with a BD diagnosis will be identified automatically via self-reported diagnosis statements, such as `I was diagnosed with BD-I last week'. To do so, we will extend on the diagnosis patterns and terms for BD provided by BIBREF47 . Implicit consent is assumed from users on these platforms to use their public tweets and posts. SECREF3 Relevant blogs will be manually identified, and their authors will be contacted to obtain informed consent for using their texts.\n\n\n\n[Passage 5 | Methodology and Resources]\nAs explained in the introduction, the overarching aim of this project is to investigate in how far information conveyed in social media posts can complement more traditional research methods in clinical psychology to get insights into the recovery experience of individuals with a BD diagnosis. Therefore, we will first conduct a systematic literature review of qualitative evidence to establish a solid base of what is already known about personal recovery experiences in BD for the subsequent social media studies.\n\nOur research questions, which regard the experiences of different populations, lend themselves to several subprojects. First, we will collect and analyse English-language data from westerners. Then, we will address ethnically diverse English-speaking populations and finally multilingual accounts. This has the advantage that we can build data processing and methodological workflows along an increase in complexity of the data collection and analysis throughout the project.\n\n\n\n[Passage 6 | Ethical considerations]\nLastly, most research, even when conducted with the best intentions, suffers from the dual-use problem BIBREF74 , in that it can be misused or have consequences that affect people's life negatively. For this reason,\n\n[Passage 7 | Impact and conclusion]\nThe importance of the recovery concept in the design of mental health services has recently been prominently reinforced, suggesting ‘recovery-oriented social enterprises as key component of the integrated service’ BIBREF20 . We think that a recovery approach as leading principle for national or global health service strategies, should be informed by voices of individuals as diverse as those it is supposed to serve. Therefore, we expect the proposed investigations of views on recovery by previously under-researched ethnic, language, and cultural groups to yield valuable insights on the appropriateness of the recovery approach for a wider population. The datasets collected in this project can serve as useful resources for future research. More generally, our social-media data-driven approach could be applied to investigate other areas of mental health if it proves successful in leading to relevant new insights.\n\nFinally, this project is an interdisciplinary endeavour, combining clinical psychology, input from individuals with lived experience of BD, and computational linguistics. While this comes with the challenges of cross-disciplinary research, it has the potential to apply and develop state-of-the-art NLP methods in a way that is psychologically and ethically sound as well as informed and approved by affected people to increase our knowledge of severe mental illnesses such as BD.\n\nQuestion: How are the individuals with bipolar disorder identified?\nAnswer:",
+ "references": [
+  "characterised by recurring episodes of depressed and elated (hypomanic or manic) mood BIBREF25 , BIBREF12",
+  " Twitter and Reddit users with a BD diagnosis will be identified automatically via self-reported diagnosis statements, such as `I was diagnosed with BD-I last week'.",
+  "Twitter and Reddit users  are identified automatically  via self-reported diagnosis statements. Blog users are identified manually."
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1906.01010:0:114",
+  "agentic:1906.01010:1:164",
+  "agentic:1906.01010:0:612",
+  "agentic:1906.01010:0:492",
+  "agentic:1906.01010:2:0",
+  "agentic:1906.01010:4:0",
+  "agentic:1906.01010:3:355",
+  "agentic:1906.01010:3:805",
+  "agentic:1906.01010:3:950",
+  "agentic:1906.01010:0:944",
+  "agentic:1906.01010:1:0",
+  "agentic:1906.01010:0:1108",
+  "agentic:1906.01010:3:120",
+  "agentic:1906.01010:5:0",
+  "agentic:1906.01010:2:375",
+  "agentic:1906.01010:3:649",
+  "agentic:1906.01010:1:335",
+  "agentic:1906.01010:2:176",
+  "agentic:1906.01010:2:590",
+  "agentic:1906.01010:2:1184",
+  "agentic:1906.01010:3:0",
+  "agentic:1906.01010:2:920",
+  "agentic:1906.01010:3:437",
+  "agentic:1906.01010:0:0"
+ ],
+ "packed": [
+  {
+   "start": 508,
+   "end": 2216,
+   "chunk_id": "agentic:1906.01010:0:114"
+  },
+  {
+   "start": 2216,
+   "end": 2799,
+   "chunk_id": "agentic:1906.01010:0:492"
+  },
+  {
+   "start": 2799,
+   "end": 4462,
+   "chunk_id": "agentic:1906.01010:0:612"
+  },
+  {
+   "start": 6576,
+   "end": 7389,
+   "chunk_id": "agentic:1906.01010:1:164"
+  },
+  {
+   "start": 9066,
+   "end": 10061,
+   "chunk_id": "agentic:1906.01010:2:0"
+  },
+  {
+   "start": 17630,
+   "end": 17845,
+   "chunk_id": "agentic:1906.01010:3:355"
+  },
+  {
+   "start": 21227,
+   "end": 22631,
+   "chunk_id": "agentic:1906.01010:4:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Twitter and Reddit users with a BD diagnosis will be identified automatically via self-reported diagnosis statements, such as \"I was diagnosed with BD-I last week\".",
+ "f1": 1.0,
+ "seconds": 0.638727853500086,
+ "status": "ok"
+}

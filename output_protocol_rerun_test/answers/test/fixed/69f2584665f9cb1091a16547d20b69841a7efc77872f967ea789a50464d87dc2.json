@@ -1,0 +1,85 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1901.09501",
+ "qid": "0ef114d24a7a32821967e912dff23c016c4eab41",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which prior approaches for style transfer do they test with?",
+ "prompt": "Passages:\n[Passage 1 | Model]\nWe next develop methods to tackle the problem. As shown in the empirical study (section SECREF5 ), a simple rule-based method that matches INLINEFORM0 with INLINEFORM1 and performs text replacement would fail in terms of content fidelity due to the different structures between INLINEFORM2 and INLINEFORM3 . Previous approaches for (multi-attribute) style transfer do not apply well either, because of the different underlying task assumptions and the rich content structures of records with varying lengths.\n\nIn the following, we present a new neural approach that addresses the challenges of text content manipulation. We first describe the model architecture, then develop unsupervised learning objectives, and finally add a content coverage constraint to improve learning. Figure FIGREF7 provides an illustration of the proposed approach.\n\nLet INLINEFORM0 denote the model that takes in a record INLINEFORM1 and a reference sentence INLINEFORM2 , and generates an output sentence INLINEFORM3 . Here INLINEFORM4 is the model parameter.\n\n[Passage 2 | Experimental Setup]\nthe reference sentence. The output, however, tends to miss or contain extra content compared to the content record of interest.\n\nMulti-Attribute Style Transfer (MAST) BIBREF11 . We compare with the most recent style transfer approach that models multiple attributes. To apply to our setting, we treat content record INLINEFORM0 as the attributes. The method is based on back-translation BIBREF23 that first generates a target sentence INLINEFORM1 conditioning on INLINEFORM2 , and then treat it as the reference to reconstruct INLINEFORM3 conditioning on INLINEFORM4 . Auxiliary sentence INLINEFORM5 is used in an extra auto-encoding loss.\n\nAdversarial Style Transfer (AdvST) BIBREF12 . As another latest style transfer approach capable of handling more than one attributes, the model also mixes back-translation with auto-encoding as the above method, and additionally uses adversarial training to disentangle content and style representations.\n\nOurs w/o Coverage. For ablation study, we compare with a model variant that omits the content coverage constraint. That is, the model is trained by maximizing only Eq.( EQREF13 ).\n\nWe use single-layer LSTM RNNs in all encoders and \n\n[Passage 3 | Automatic Evaluation]\nAs no ground truth annotations are available, we first set up automatic metrics for quantitatively measuring the key aspects of model performance.\n\nWe use separate metrics to evaluate in terms of the two primary goals of the task, namely content fidelity and style preservation, respectively. A desired solution should balance and excel on both metrics.\n\n[leftmargin=*]\n\nContent fidelity. Following the table-to-document task BIBREF0 where our dataset is derived from, we use an information extraction (IE) approach to measure content fidelity. That is, given a generated sentence INLINEFORM0 and the conditioning content record INLINEFORM1 , we extract data tuples from INLINEFORM2 with an IE tool, and compute the precision and recall against INLINEFORM3 . We use the IE model provided\n\n[Passage 4 | Automatic Evaluation]\nsignificantly higher precision/recall, while keeping a high BLEU score. The two style transfer methods (MAST and AdvST) fail the expectation, as their content fidelity performance is greatly inferior or merely comparable to the rule-based method. This is partially because these models are built on a different task assumption (i.e., modifying independent textual attributes) and cannot manipulate content well. In comparison, our proposed model achieves better content precision/recall, substantially improving over other methods (e.g., with a 15-point precision boost in comparison with the rule-based baseline) except for AttnCopy-S2S which has failed in style control. Our method also manages to preserve a high BLEU score of over 80. The superior performance of the full model compared to the variant Ours-w/o-Coverage demonstrates the usefulness of the content coverage constraint (Eq. EQREF15 ). By explicitly encouraging the model to mention each of the data tuples exactly once—a common pattern of human-written descriptions—the model achieves higher content fidelity with less style-preservation ability “sacrificed”.\n\n[Passage 5 | Human Evaluation]\nWe also carried out human evaluation for a more thorough and accurate comparison. Following the experimental settings in prior work BIBREF11 , BIBREF12 , BIBREF10 , we undertook two types of human studies: (1) We asked human turkers to score generated sentences in three aspects, namely content fidelity, style preservation, and sentence fluency. Each score is from 1 (strongly bad) to 5 (strongly good); (2) We present to annotators a pair of generated sentences, one from our model and the other from a comparison method. We then ask the annotators to rank the two sentences by considering all the criteria. Annotators can also choose “no preference” if the sentences are equally good or bad. For each study, we evaluate on 80 test instances, and compare our model with the rule-based method, AdvST style transfer model (which has shown better performance on the task than the other style transfer model MAST), and the model variant without coverage constraint.\n\nTable TABREF31 shows the human evaluation results. From the top block of the table, as expected and discussed above, the rule-based method sets the records of style preservation and fluency scores, as it only conducts lightweight token replacement on reference \n\n[Passage 6 | Human Evaluation]\nsentences. However, its content fidelity score is very low. In contrast, our model achieves a reasonably high content score of 3.88, which is much higher than those of other methods. The model is also more balanced across the three criteria, achieving reasonably high scores in both style preservation and language fluency. The fluency of the full model is slightly inferior to the variant without coverage constraint, which is not unexpected since the full model has modified more portions of reference sentence in order to better describe the desired content, which would tend to introduce more language mistakes as well.\n\nThe bottom block of Table TABREF31 shows the results of ranking sentence pairs. We can see that our model consistently outperforms the comparison methods with over 50% wins.\n\n[Passage 7 | Qualitative Study]\nWe take a closer look at the model performance by studying generated sentences from different models.\n\nTable TABREF33 shows example outputs on three test cases given content record INLINEFORM0 and reference sentence INLINEFORM1 . We can see that, in general, the proposed full model can manipulate the reference sentence more accurately to express the new content. For example, in the first case, the rule-based method was confused between the winning and losing teams, due to its incapacity of understanding the semantics of text such as “held off”. The style transfer model AdvST failed to comprehend the content record well and generated irrelevant data “100 - 100”. The simplified variant without explicit coverage constraint copied the content of Bulls twice. In contrast, the full model successfully generates the desired sentence. Similarly, in the second and third cases, other methods tend to keep irrelevant content originally in the reference sentence (e.g., “and 5 rebounds” in the second case), or miss necessary information in the record (e.g., one of the player names was missed in the third case). The proposed model performs better in properly adding or deleting text portions for accurate content descriptions, though sometimes it can yield sentences of lower language quality (e.g.\n\nQuestion: Which prior approaches for style transfer do they test with?\nAnswer:",
+ "references": [
+  "Multi-Attribute Style Transfer, Adversarial Style Transfer ",
+  "AttnCopy-S2S, Rule-based Method, Multi-Attribute Style Transfer (MAST) BIBREF11, Adversarial Style Transfer (AdvST) BIBREF12",
+  "Multi-Attribute Style Transfer, Adversarial Style Transfer"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1901.09501:8:512",
+  "fixed:1901.09501:7:256",
+  "fixed:1901.09501:5:0",
+  "fixed:1901.09501:9:0",
+  "fixed:1901.09501:10:0",
+  "fixed:1901.09501:9:256",
+  "fixed:1901.09501:8:0",
+  "fixed:1901.09501:6:0",
+  "fixed:1901.09501:0:256",
+  "fixed:1901.09501:0:768",
+  "fixed:1901.09501:7:0",
+  "fixed:1901.09501:0:512",
+  "fixed:1901.09501:11:0",
+  "fixed:1901.09501:1:0",
+  "fixed:1901.09501:3:256",
+  "fixed:1901.09501:0:0",
+  "fixed:1901.09501:8:256",
+  "fixed:1901.09501:1:256",
+  "fixed:1901.09501:10:256",
+  "fixed:1901.09501:4:256",
+  "fixed:1901.09501:4:0",
+  "fixed:1901.09501:7:512",
+  "fixed:1901.09501:3:0",
+  "fixed:1901.09501:2:0"
+ ],
+ "packed": [
+  {
+   "start": 11727,
+   "end": 12765,
+   "chunk_id": "fixed:1901.09501:5:0"
+  },
+  {
+   "start": 14310,
+   "end": 15488,
+   "chunk_id": "fixed:1901.09501:7:256"
+  },
+  {
+   "start": 16012,
+   "end": 16799,
+   "chunk_id": "fixed:1901.09501:8:0"
+  },
+  {
+   "start": 18440,
+   "end": 19567,
+   "chunk_id": "fixed:1901.09501:8:512"
+  },
+  {
+   "start": 19569,
+   "end": 20795,
+   "chunk_id": "fixed:1901.09501:9:0"
+  },
+  {
+   "start": 20795,
+   "end": 21593,
+   "chunk_id": "fixed:1901.09501:9:256"
+  },
+  {
+   "start": 21595,
+   "end": 22895,
+   "chunk_id": "fixed:1901.09501:10:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "Previous approaches for (multi-attribute) style transfer do not apply well either, because of the different underlying task assumptions and the rich content structures of records with varying lengths.",
+ "f1": 0.1875,
+ "seconds": 0.7005058326249127,
+ "status": "ok"
+}

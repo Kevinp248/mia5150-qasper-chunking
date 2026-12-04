@@ -1,0 +1,101 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1909.00871",
+ "qid": "9ce90f4132b34a328fa49a63e897f376a3ad3ca8",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which tasks quantify embedding quality?",
+ "prompt": "Passages:\n[Passage 1 | Improvements to CDA ::: Counterfactual Data Substitution]\nThe duplication of text which lies at the heart of CDA will produce debiased corpora with peculiar statistical properties unlike those of naturally occurring text. Almost all observed word frequencies will be even, with a notable jump from 2 directly to 0, and a type–token ratio far lower than predicted by Heaps' Law for text of this length. The precise effect this will have on the resulting embedding space is hard to predict, but we assume that it is preferable not to violate the fundamental assumptions of the algorithms used to create embeddings. As such,\n\n[Passage 2 | Experimental Setup]\nEmbeddings are created using Word2Vec. We use the original complex lexical input (gender-word pairs and the like) for each algorithm as we assume that this benefits each algorithm most. [author=simone,color=blue!40,size=,fancyline,caption=,]I am not 100% sure of which \"expansion\" you are talking about here. The classifier Bolucbasi use maybe?[author=rowan,color=green!40,size=,fancyline,caption=,]yup - clarified Expanding the set of gender-specific words for WED (following BIBREF1, using a linear classifier) on Gigaword resulted in 2141 such words, 7146 for Wikipedia.\n\nIn our experiments, we test the degree to which the spaces are successful at mitigating direct and indirect bias, as well as the degree to which they can still be used in two NLP tasks standardly performed with embeddings, word similarity and sentiment classification. We also introduce one further, novel task, which is designed to quantify how well the embedding spaces capture an understanding of gender using non-biased analogies. Our evaluation matrix and methodology is expanded below.\n\n[Passage 3 | Experimental Setup ::: Direct bias]\nBIBREF0 introduce the Word Embedding Association Test (WEAT), which provides results analogous to earlier psychological work by BIBREF12 by measuring the difference in relative similarity between two sets of target words $X$ and $Y$ and two sets of attribute words $A$ and $B$. We compute Cohen's $d$ (a measure of the difference in relative similarity of the word sets within each embedding; higher is more biased), and a one-sided $p$-value which indicates whether the bias detected by WEAT within each embedding is significant (the best outcome being that no such bias is detectable). We do this for three tests proposed by BIBREF13 which measure the strength of various gender stereotypes: art–maths, arts–sciences, and careers–family.\n\n[Passage 4 | Experimental Setup ::: Word similarity]\nThe quality of a space is traditionally measured by how well it replicates human judgements of word similarity. The SimLex-999 dataset BIBREF17 provides a ground-truth measure of similarity produced by 500 native English speakers. Similarity scores in an embedding are computed as the cosine angle between word-vector pairs, and Spearman correlation between embedding and human judgements are reported. We measure correlative significance at $\\alpha = 0.01$.\n\n[Passage 5 | Experimental Setup ::: Sentiment classification]\nFollowing BIBREF6, we use a standard sentiment classification task to quantify the downstream performance of the embedding spaces when they are used as a pretrained word embedding input BIBREF18 to Doc2Vec on the Stanford Large Movie Review dataset. The classification is performed by an SVM classifier using the document embeddings as features, trained on 40,000 labelled reviews and tested on the remaining 10,000 documents, reported as error percentage.\n\n[Passage 6 | Results ::: Indirect bias]\nFigure FIGREF30 shows the V-measures of the clusters of the most biased words in Wikipedia for each embedding. Gigaword patterns similarly (see appendix). Figure FIGREF31 shows example tSNE projections for the Gigaword embeddings (“$\\mathrm {V}$” refers to their V-measures; these examples were chosen as they represent the best results achieved by BIBREF1's (BIBREF1) method, BIBREF5's (BIBREF5) method, and our new names variant). On both corpora, the new nCDA and nCDS techniques have significantly lower purity of biased-word cluster than all other evaluated mitigation techniques (0.420 for nCDS on Gigaword, which corresponds to a reduction of purity by 58% compared to the unmitigated embedding, and 0.609 (39%) on Wikipedia). nWED70's V-Measure is significantly higher than either of the other Names variants (reduction of 11% on Gigaword, only 1% on Wikipedia), suggesting that the success of nCDS and nCDA is not merely due to their larger list of gender-words.\n\nFigure FIGREF33 shows the results of the second test of indirect bias, and reports the accuracy of a classifier trained to reclassify previously gender biased words on the Wikipedia embeddings (Gigaword patterns similarly). These results reinforce the finding of the clustering experiment: once again, nCDS outperforms all other methods significantly on both corpora ($p<0.01$), although it should be noted that the successful reclassification rate remains relatively high (e.g. 88.9% on Wikipedia).\n\n\n\n[Passage 7 | Results ::: Word similarity]\nTable TABREF35 reports the SimLex-999 Spearman rank-order correlation coefficients $r_s$ (all are significant, $p<0.01$). Surprisingly, the WED40 and 70 methods outperform the unmitigated embedding, although the difference in result is small (0.386 and 0.395 vs. 0.385 on Gigaword, 0.371 and 0.367 vs. 0.368 on Wikipedia). nWED70, on the other hand, performs worse than the unmitigated embedding (0.384 vs. 0.385 on Gigaword, 0.367 vs. 0.368 on Wikipedia). CDA and CDS methods do not match the quality of the unmitigated space, but once again the difference is small. [author=simone,color=blue!40,size=,fancyline,caption=,]Second Part of Reaction to Reviewer 4.It should be noted that since SimLex-999 was produced by human raters, it will reflect the human biases these methods were designed to remove, so worse performance might result from successful bias mitigation.\n\n[Passage 8 | Results ::: Sentiment classification]\nFigure FIGREF37 shows the sentiment classification error rates for Wikipedia (Gigaword patterns similarly). Results are somewhat inconclusive. While WED70 significantly improves the performance of the sentiment classifier from the unmitigated embedding on both corpora ($p<0.05$), the improvement is small (never more than 1.1%). On both corpora, nothing outperforms WED70 or the Names Intervention variants.\n\nQuestion: Which tasks quantify embedding quality?\nAnswer:",
+ "references": [
+  "word similarity, sentiment classification",
+  "word similarity, sentiment classification, understanding of gender using non-biased analogies"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1909.00871:10:0",
+  "semantic:1909.00871:11:0",
+  "semantic:1909.00871:7:362",
+  "semantic:1909.00871:14:0",
+  "semantic:1909.00871:8:0",
+  "semantic:1909.00871:16:0",
+  "semantic:1909.00871:15:0",
+  "semantic:1909.00871:5:0",
+  "semantic:1909.00871:0:0",
+  "semantic:1909.00871:7:203",
+  "semantic:1909.00871:9:0",
+  "semantic:1909.00871:2:750",
+  "semantic:1909.00871:0:343",
+  "semantic:1909.00871:12:0",
+  "semantic:1909.00871:18:0",
+  "semantic:1909.00871:17:0",
+  "semantic:1909.00871:2:0",
+  "semantic:1909.00871:6:0",
+  "semantic:1909.00871:3:0",
+  "semantic:1909.00871:18:411",
+  "semantic:1909.00871:2:394",
+  "semantic:1909.00871:6:211",
+  "semantic:1909.00871:7:0",
+  "semantic:1909.00871:13:0",
+  "semantic:1909.00871:24:0",
+  "semantic:1909.00871:20:0",
+  "semantic:1909.00871:6:374",
+  "semantic:1909.00871:22:0",
+  "semantic:1909.00871:21:0",
+  "semantic:1909.00871:19:0",
+  "semantic:1909.00871:1:0",
+  "semantic:1909.00871:14:367",
+  "semantic:1909.00871:23:0",
+  "semantic:1909.00871:18:239",
+  "semantic:1909.00871:2:345",
+  "semantic:1909.00871:4:0"
+ ],
+ "packed": [
+  {
+   "start": 7203,
+   "end": 7766,
+   "chunk_id": "semantic:1909.00871:5:0"
+  },
+  {
+   "start": 12889,
+   "end": 13955,
+   "chunk_id": "semantic:1909.00871:7:362"
+  },
+  {
+   "start": 13957,
+   "end": 14696,
+   "chunk_id": "semantic:1909.00871:8:0"
+  },
+  {
+   "start": 15953,
+   "end": 16411,
+   "chunk_id": "semantic:1909.00871:10:0"
+  },
+  {
+   "start": 16413,
+   "end": 16869,
+   "chunk_id": "semantic:1909.00871:11:0"
+  },
+  {
+   "start": 18744,
+   "end": 20218,
+   "chunk_id": "semantic:1909.00871:14:0"
+  },
+  {
+   "start": 20663,
+   "end": 21533,
+   "chunk_id": "semantic:1909.00871:15:0"
+  },
+  {
+   "start": 21535,
+   "end": 21943,
+   "chunk_id": "semantic:1909.00871:16:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Word similarity and sentiment classification.",
+ "f1": 0.8888888888888888,
+ "seconds": 0.7378921727499801,
+ "status": "ok"
+}

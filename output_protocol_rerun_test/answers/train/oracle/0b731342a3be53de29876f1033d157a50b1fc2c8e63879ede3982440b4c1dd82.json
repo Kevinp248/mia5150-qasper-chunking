@@ -1,0 +1,29 @@
+{
+ "split": "train",
+ "condition": "oracle",
+ "pid": "1808.00265",
+ "qid": "17f5f4a5d943c91d46552fb75940b67a72144697",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "By how much do they outperform existing state-of-the-art VQA models?",
+ "prompt": "Passages:\n[Passage 1 | Results]\nTable TABREF10 reports our main results. Our models are built on top of prior works with the additional Attention Supervision Module as described in Section SECREF3 . Specifically, we denote by Attn-* our adaptation of the respective model by including our Attention Supervision Module. We highlight that MCB model is the winner of VQA challenge 2016 and MFH model is the best single model in VQA challenge 2017. In Table TABREF10 , we can observe that our proposed model achieves a significantly boost on rank-correlation with respect to human attention. Furthermore, our model outperforms alternative state-of-art techniques in terms of accuracy in answer prediction. Specifically, the rank-correlation for MFH model increases by 36.4% when is evaluated in VQA-HAT dataset and 7.7% when is evaluated in VQA-X. This indicates that our proposed methods enable VQA models to provide more meaningful and interpretable results by generating more accurate visual grounding.\n\nQuestion: By how much do they outperform existing state-of-the-art VQA models?\nAnswer:",
+ "references": [
+  "the rank-correlation for MFH model increases by 36.4% when is evaluated in VQA-HAT dataset and 7.7% when is evaluated in VQA-X"
+ ],
+ "ranked_chunk_ids": [
+  null
+ ],
+ "packed": [
+  {
+   "start": 22504,
+   "end": 23473
+  }
+ ],
+ "context_tokens": 215,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.40509736537495655,
+ "status": "ok"
+}

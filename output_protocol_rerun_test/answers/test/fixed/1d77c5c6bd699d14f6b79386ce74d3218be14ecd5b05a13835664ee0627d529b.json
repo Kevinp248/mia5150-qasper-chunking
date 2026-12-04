@@ -1,0 +1,94 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1605.05195",
+ "qid": "bba677d1a1fe38a41f61274648b386bdb44f1851",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is the relationship between time and emotional valence?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nwords, many of them with irregular form BIBREF3 .\n\nOn the other hand, what tweets lack in structure they make up with sheer volume and rich metadata. This metadata includes geolocation, temporal and author information. We hypothesize that sentiment is dependent on all these contextual factors. Different locations, times and authors have different emotional valences. For instance, people are generally happier on weekends and certain hours of the day, more depressed at the end of summer holidays, and happier in certain states in the United States. Moreover, people have different baseline emotional valences from one another. These claims are supported for example by the annual Gallup poll that ranks states from most happy to least happy BIBREF4 , or the work by Csikszentmihalyi and Hunter BIBREF5 that showed reported happiness varies significantly by day of week and time of day. We believe these factors manifest themselves in sentiments expressed in tweets and that by accounting for these factors, we can improve sentiment classification on Twitter.\n\nIn this work, we explored this hypothesis by utilizing distant supervision BIBREF6 to collect millions of labelled tweets from different locations (within the USA), times of day, days of the week, months \n\n[Passage 2 | Related Work]\nSentiment analysis and classification of text is a problem that has been well studied across many different domains, such as blogs, movie reviews, and product reviews (e.g., BIBREF7 , BIBREF8 , BIBREF9 ). There is also extensive work on sentiment analysis for Twitter. Most of the work on Twitter sentiment classification either focuses on different machine learning techniques (e.g., BIBREF10 , BIBREF11 ), novel features (e.g., BIBREF12 , BIBREF13 , BIBREF3 ), new data collection and labelling techniques (e.g., BIBREF6 ) or the application of sentiment classification to analyse the attitude of people about certain topics on Twitter (e.g., BIBREF14 , BIBREF15 ). These are just some examples of the extensive research already done on Twitter sentiment classification and analysis.\n\nThere has also been previous work on measuring the happiness of people in different contexts (location, time, etc). This has been done mostly through traditional land-line polling BIBREF5 , BIBREF4 , with Gallup's annual happiness index being a prime example BIBREF4 . More recently, some have utilized \n\n[Passage 3 | Approach]\nThe main hypothesis behind this work is that the average sentiment of messages on Twitter is different in different contexts. Specifically, tweets in different spatial, temporal and authorial contexts have on average different sentiments. Basically, these factors (many of which are environmental) have an affect on the emotional states of people which in turn have an effect on the sentiments people express on Twitter and elsewhere. In this paper, we used this contextual information to better predict the sentiment of tweets.\n\nLuckily, tweets are tagged with very rich metadata, including location, timestamp, and author information. By analysing labelled data collected from these different contexts, we calculated prior probabilities of negative and positive sentiments for each of the contextual categories shown below:\n\nThis means that for every item in each of these categories, we calculated a probability of sentiment being positive or negative based on historical tweets. For example, if seven out of ten historical tweets made on Friday were positive then the prior probability of a sentiment being positive for tweets sent out on Friday is INLINEFORM0 and the prior probability of a sentiment being negative is INLINEFORM1 . We then trained a Bayesian sentiment classifier using a combination of these prior probabilities and standard n-\n\n[Passage 4 | Approach]\ntable TABREF7 ). We identified more than 120 positive and negative ASCII emoticons and unicode emojis, but we decided to only use the six most common emoticons in order to avoid possible selection biases. For example, people who use obscure emoticons and emojis might have a different base sentiment from those who do not. Using the six most commonly used emoticons limits this bias. Since there are no \"neutral\" emoticons, our dataset is limited to tweets with positive or negative sentiments. Accordingly, in this work we are only concerned with analysing and classifying the polarity of tweets (negative vs. positive) and not their subjectivity (neutral vs. non-neutral). Below we will explain our data collection\n\n[Passage 5 | Sentiment in Context]\nWe considered five contextual categories: one spatial, three temporal and one authorial. Here is the list of the five categories:\n\nWe used our massive emoticon labelled dataset to calculate the average sentiment for all of these five categories. A tweet was given a score of INLINEFORM0 if it was labelled as negative and a score 1 if it was labelled as positive, so an average sentiment of 0 for a contextual category would mean that tweets in that category were evenly labelled as positive and negative.\n\n[Passage 6 | Temporal]\nWe looked at three temporal variables: time of day, day of the week and month. All tweets are tagged with timestamp data, which we used to extract these three variables. Since all timestamps in the Twitter historical archives (and public API) are in the UTC time zone, we first converted the timestamp to the local time of the location where the tweet was sent from. We then calculated the sentiment for each day of week (figure FIGREF29 ), hour (figure FIGREF30 ) and month (figure FIGREF31 ), averaged across all 18 million tweets over three years. The 18 million tweets were divided evenly between each month, with INLINEFORM0 million tweets per month. The tweets were also more or less evenly divided between each day of week, with each day having somewhere between INLINEFORM1 and INLINEFORM2 of the tweets. Similarly, the tweets were almost evenly divided between each hour, with each having somewhere between INLINEFORM3 and INLINEFORM4 of the tweets.\n\nSome of these results make intuitive sense. For example, the closer the day of week is to Friday and Saturday, the more positive the sentiment, with a drop \n\n[Passage 7 | Temporal]\non Sunday. As with spatial, the average sentiment of all the hours, days and months lean more towards the positive side.\n\n[Passage 8 | Authorial]\nThe last contextual variable we looked at was authorial. People have different baseline attitudes, some are optimistic and positive, some are pessimistic and negative, and some are in between. This difference in personalities can manifest itself in the sentiment of tweets. We attempted to capture this difference by looking at the history of tweets made by users. The 18 million labelled tweets in our dataset come from INLINEFORM0 authors.\n\nIn order to calculate a statistically significant average sentiment for each author, we need our sample size to not be too small. However, a large number of the users in our dataset only tweeted once or twice during the three years. Figure FIGREF33 shows the number of users in bins of 50 tweets. (So the first bin corresponds to the number of users that have less than 50 tweets throughout the three year.) The number of users in the first few bins were so large that the graph needed to be logarithmic in order to be legible. We decided to calculate the prior sentiment for users with at least 50 tweets. This corresponded to less than INLINEFORM0 of the users ( INLINEFORM1 out of INLINEFORM2 total users). Note \n\nQuestion: What is the relationship between time and emotional valence?\nAnswer:",
+ "references": [
+  "people are generally happier on weekends and certain hours of the day, more depressed at the end of summer holidays",
+  "The closer the day of the week to Friday and Saturday, the more positive the sentiment; tweets made between 10 a.m. 12 noon are most positive, while those made around 3 a.m. and 20 p.m. are least positive; tweets made in April and May are most positive, while those made in August and September are least positive."
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1605.05195:0:256",
+  "fixed:1605.05195:11:0",
+  "fixed:1605.05195:11:256",
+  "fixed:1605.05195:2:0",
+  "fixed:1605.05195:12:0",
+  "fixed:1605.05195:1:0",
+  "fixed:1605.05195:9:0",
+  "fixed:1605.05195:2:512",
+  "fixed:1605.05195:1:256",
+  "fixed:1605.05195:2:256",
+  "fixed:1605.05195:5:0",
+  "fixed:1605.05195:10:256",
+  "fixed:1605.05195:0:0",
+  "fixed:1605.05195:3:0",
+  "fixed:1605.05195:7:0",
+  "fixed:1605.05195:0:512",
+  "fixed:1605.05195:15:0",
+  "fixed:1605.05195:14:0",
+  "fixed:1605.05195:8:0",
+  "fixed:1605.05195:5:256",
+  "fixed:1605.05195:10:0",
+  "fixed:1605.05195:12:256",
+  "fixed:1605.05195:6:0",
+  "fixed:1605.05195:13:0",
+  "fixed:1605.05195:4:0",
+  "fixed:1605.05195:7:256",
+  "fixed:1605.05195:16:0",
+  "fixed:1605.05195:15:256",
+  "fixed:1605.05195:1:512"
+ ],
+ "packed": [
+  {
+   "start": 1319,
+   "end": 2586,
+   "chunk_id": "fixed:1605.05195:0:256"
+  },
+  {
+   "start": 3502,
+   "end": 4592,
+   "chunk_id": "fixed:1605.05195:1:0"
+  },
+  {
+   "start": 5993,
+   "end": 7343,
+   "chunk_id": "fixed:1605.05195:2:0"
+  },
+  {
+   "start": 8480,
+   "end": 9196,
+   "chunk_id": "fixed:1605.05195:2:512"
+  },
+  {
+   "start": 15483,
+   "end": 15988,
+   "chunk_id": "fixed:1605.05195:9:0"
+  },
+  {
+   "start": 17689,
+   "end": 18805,
+   "chunk_id": "fixed:1605.05195:11:0"
+  },
+  {
+   "start": 18805,
+   "end": 18925,
+   "chunk_id": "fixed:1605.05195:11:256"
+  },
+  {
+   "start": 18927,
+   "end": 20085,
+   "chunk_id": "fixed:1605.05195:12:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "As with spatial, the average sentiment of all the hours, days and months lean more towards the positive side.",
+ "f1": 0.23529411764705882,
+ "seconds": 0.9346797224999364,
+ "status": "ok"
+}

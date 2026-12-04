@@ -1,0 +1,78 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1907.00168",
+ "qid": "94d794df4a3109522c2ea09dad5d40e55d35df51",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which neural machine translation model was used?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nreport substantial gains by applying back-translation BIBREF5 to GEC – a data augmentation technique common in machine translation. Furthermore, we noticed that large parts of the training data do not match the target domain. We mitigated the domain gap by over-sampling the in-domain training corpus, and by fine-tuning through continued training. Our final model is an ensemble of four neural machine translation (NMT) models and two neural language models (LMs) with Transformer architecture BIBREF6 . Our purely neural system was also part of the joint submission with the Cambridge University Computer Lab described by BIBREF7 .\n\n[Passage 2 | Experimental Setup]\nOur LMs are Transformer BIBREF6 decoders (transformer_big) trained using the Tensor2Tensor library BIBREF19 . We delay SGD updates BIBREF20 , BIBREF21 with factor 2 to simulate 500K training steps with 8 GPUs on 4 physical GPUs. Training batches contain about 4K source and target tokens. Our LM training set comprises the monolingual news2015-news2018 English training sets from the WMT evaluation campaigns BIBREF22 after language detection BIBREF23 (138M sentences) and subword segmentation using byte pair encoding BIBREF12 with 32K merge operations. For decoding, we use our SGNMT tool BIBREF13 , BIBREF14 with OpenFST backend BIBREF8 .\n\nWe use neural LMs and neural machine translation (NMT) models in our restricted track entry. Our neural LM is as described in Sec. SECREF15 . Our LMs and NMT models share the same subword segmentation. We perform exploratory NMT experiments with the Base setup, but switch to the Big setup for our final models. Tab. TABREF21 shows the differences between both setup\n\n[Passage 3 | Experimental Setup]\nin all subsequent experiments.\n\nPrevious works often suggested to remove unchanged sentences (i.e. source and target sentences are equal) from the training corpora BIBREF3 , BIBREF27 , BIBREF28 . We note that removing these identity mappings can be seen as measure to control the balance between precision and recall. As shown in Tab. TABREF26 , removing identities encourages the model to make more corrections and thus leads to higher recall but lower precision. It depends on the test set whether this results in an improvement in INLINEFORM0 score. For the subsequent experiments we found that removing identities in the parallel training corpora but not in the back-translated synthetic data works well in practice.\n\nBack-translation BIBREF5 has become the most widely used technique to use monolingual data in neural machine translation. Back-translation extends the existing parallel training set by additional training samples with real English target sentences but synthetic source sentences. Different methods have been proposed to synthesize the source sentence such as using dummy tokens BIBREF5 , copying the target sentence BIBREF29 , or sampling from or decoding with a reverse sequence-to-sequence model BIBREF5 , BIBREF30 , BIBREF4 . The most popular \n\n[Passage 4 | Experimental Setup]\napproach is to generate the synthetic source sentences with a reverse model that is trained to transform target to source sentences using beam search. In GEC, this means that the reverse model learns to introduce errors into a correct English sentence. Back-translation has been applied successfully to GEC by BIBREF4 . We confirm the effectiveness of back-translation in GEC and discuss some of the differences between applying this technique to grammatical error correction and machine translation.\n\nOur experiments with back-translation are summarized in Tab. TABREF28 . Adding 1M synthetic sentences to the training data already yields very substantial gains on both test sets. We achieve our best results with 5M synthetic sentences (+8.44 on BEA-2019 Dev). In machine translation, it is important to maintain a balance between authentic and synthetic data BIBREF5 , BIBREF31 , BIBREF32 . Over-sampling the real data is a common practice to rectify that ratio if large amounts of synthetic data are available. Interestingly, over-sampling real data in GEC hurts performance (row 3 vs. 5 in Tab. TABREF28 ), and it is possible to mix real and synthetic sentences at a ratio of 1:7.9 (last three rows in Tab. \n\n[Passage 5 | Experimental Setup]\nwith 5M sentences, and fine-tuning with checkpoint averaging, we report further gains by adding the language models from our low-resource system (Sec. SECREF15 ) and ensembling. Our best system (4 NMT models, 2 language models) achieves 58.9 M2 on CoNLL-2014, which is slightly (2.25 points) worse than the best published result on that test set BIBREF27 . However, we note that we have tailored our system towards the BEA-2019 dev set and not the CoNLL-2013 or CoNLL-2014 test sets. As we argued in Sec. SECREF18 , our results throughout this work suggest strongly that the optimal system parameters for these test sets are very different from each other, and that our final system settings are not optimal for CoNLL-2014. We also note that unlike the system of\n\n[Passage 6 | Restricted Track Submission]\nIn contrast to our low-resource submission, our restricted system entirely relies on neural models and does not use any external NLP tools, spell checkers, or hand-crafted confusion sets. For simplicity, we also chose to use standard implementations BIBREF19 of standard Transformer BIBREF6 models with standard hyper-parameters. This makes our final system easy to deploy as it is a simple ensemble of standard neural models with minimal preprocessing (subword segmentation). Our contributions on this track focus on NMT training techniques such as over-sampling, back-translation, and fine-tuning. We show that over-sampling effectively reduces domain mismatch. We found back-translation BIBREF5 to be a very effective technique to utilize unannotated training data. However, while over-sampling is commonly used in machine translation to balance the number of real and back-translated training sentences, we report that using over-sampling this way for GEC hurts performance. Finally, we propose a combination of checkpoint averaging BIBREF26 and continued training to adapt our NMT models to the target domain.\n\n[Passage 7 | Conclusion]\nWe participated in the BEA 2019 Shared Task on grammatical error correction with submissions to the low-resource and the restricted track. Our low-resource system is an extension of prior work on FST-based GEC BIBREF3 to allow insertions and deletions. Our restricted track submission is a purely neural system based on standard NMT and LM architectures. We pointed out the similarity between GEC and machine translation, and demonstrated that several techniques which originate from MT research such as over-sampling, back-translation, and fine-tuning, are also useful for GEC. Our models have been used in a joint submission with the Cambridge University Computer Lab BIBREF7 .\n\nQuestion: Which neural machine translation model was used?\nAnswer:",
+ "references": [
+  "SGNMT tool BIBREF13 , BIBREF14 with OpenFST backend BIBREF8",
+  "Unanswerable",
+  "SGNMT"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1907.00168:0:256",
+  "fixed:1907.00168:5:0",
+  "fixed:1907.00168:2:0",
+  "fixed:1907.00168:6:0",
+  "fixed:1907.00168:2:768",
+  "fixed:1907.00168:2:512",
+  "fixed:1907.00168:2:1280",
+  "fixed:1907.00168:1:0",
+  "fixed:1907.00168:1:512",
+  "fixed:1907.00168:0:0",
+  "fixed:1907.00168:2:256",
+  "fixed:1907.00168:1:768",
+  "fixed:1907.00168:1:256",
+  "fixed:1907.00168:2:1024",
+  "fixed:1907.00168:3:0",
+  "fixed:1907.00168:4:0",
+  "fixed:1907.00168:7:0"
+ ],
+ "packed": [
+  {
+   "start": 1231,
+   "end": 1864,
+   "chunk_id": "fixed:1907.00168:0:256"
+  },
+  {
+   "start": 5215,
+   "end": 6224,
+   "chunk_id": "fixed:1907.00168:2:0"
+  },
+  {
+   "start": 7238,
+   "end": 8506,
+   "chunk_id": "fixed:1907.00168:2:512"
+  },
+  {
+   "start": 8506,
+   "end": 9718,
+   "chunk_id": "fixed:1907.00168:2:768"
+  },
+  {
+   "start": 10783,
+   "end": 11545,
+   "chunk_id": "fixed:1907.00168:2:1280"
+  },
+  {
+   "start": 13221,
+   "end": 14335,
+   "chunk_id": "fixed:1907.00168:5:0"
+  },
+  {
+   "start": 14337,
+   "end": 15016,
+   "chunk_id": "fixed:1907.00168:6:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "our purely neural system was an ensemble of four neural machine translation (NMT) models and two neural language models (LMs) with Transformer architecture BIBREF6 .",
+ "f1": 0.06451612903225806,
+ "seconds": 1.008109771500017,
+ "status": "ok"
+}

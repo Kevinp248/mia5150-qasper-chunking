@@ -1,0 +1,86 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1605.05166",
+ "qid": "f5513f9314b9d7b41518f98c6bc6d42b8555258d",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How is the gold standard defined?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nStylometry is defined as, \"the statistical analysis of variations in literary style between one writer or genre and another\". It is a centuries-old practice, dating back the early Renaissance. It is most often used to attribute authorship to disputed or anonymous documents. Stylometry techniques have also successfully been applied to other, non-linguistic fields, such as paintings and music. The main principles of stylometry were compiled and laid out by the philosopher Wincenty Lutosławski in 1890 in his work \"Principes de stylométrie\" BIBREF0 .\n\nToday, there are millions of users with accounts and profiles on many different social media and networking sites. \n\n[Passage 2 | Linguistic Models]\nwhere $H(p,q)$ is the cross-entropy BIBREF22 between distributions of the two accounts $p$ and $q$ . More similar models lead to smaller perplexity. As with KL-divergence, we can make perplexity symmetric: $PP_{2}(p,q) = PP(p,q)+PP(q,p)$ \n\nThis method outperformed the KL-divergence method in terms of average rank but not accuracy (see Table 2 ).\n\nPerhaps the relatively low accuracies of perplexity and KL-divergence measures should not be too surprising. These measures are most sensitive to the variations in frequencies of most common words. For instance, in its most straightforward implementation, the KL-divergence measure would be highly sensitive to the frequency of the word “the\". Although this problem might be mitigated by the removal of stop words and applying topic modelling to the texts, we believe that this issue is more nuanced than that.\n\nDifferent social media (such as Twitter and Facebook) are used by people for different purposes, and thus Twitter and Facebook entries by the same person are\n\n[Passage 3 | Linguistic Models]\nTF-IDF is a method of converting text into numbers so that it can be represented meaningfully by a vector BIBREF23 . TF-IDF is the product of two statistics, TF or Term Frequency and IDF or Inverse Document Frequency. Term Frequency measures the number of times a term (word) occurs in a document. Since each document will be of different size, we need to normalize the document based on its size. We do this by dividing the Term Frequency by the total number of terms.\n\nTF considers all terms as equally important, however, certain terms that occur too frequently should have little effect (for example, the term “the\"). And conversely, terms that occur less in a document can be more relevant. Therefore, in order to weigh down the effects of the terms that occur too frequently and weigh up the effects of less frequently occurring terms, an Inverse Document Frequency factor is incorporated which diminishes the weight of terms that occur very frequently in the document set and increases the weight of terms that occur rarely. Generally speaking, the Inverse Document Frequency is a measure of how much information a word provides, that is, whether the term is common or rare across all documents.\n\nUsing TF-IDF, we derive a vector from the corpus of each account. \n\n[Passage 4 | Linguistic Models]\nWe measure the similarity between two accounts using cosine similarity: $Similarity(d1,d2) = \\frac{d1 \\cdot d2}{||d1||\\times ||d2||}$ \n\nHere, $d1 \\cdot d2$ is the dot product of two documents, and $||d1||\\times ||d2||$ is the product of the magnitude of the two documents. Using TD-IDF and cosine similarity, we achieved significantly better results than the last two methods, with an accuracy of $0.21$ and average rank of 999.\n\nTF-IDF can be thought of as a heuristic measure of the extent to which different words are characteristic of a user. We came up with a new, theoretically motivated measure of “being characteristic\" for words. We considered the following setup :\n\nThe whole corpus of the $11,224$ Twitter and Facebook accounts was treated as one long string;\n\nFor each token in the string, we know the user who produced it. \n\n[Passage 5 | Linguistic Models]\nNote that if $U_{1}=U_{2}$ , the words contributing most to the sum will be ordered by their “degree of being characteristic\". The values, $p(w)$ and $p(u|w)$ have to be estimated from the corpus. To do that, we assumed that the corpus was produced using the following auxiliary model:\n\nFor each token, a user is selected from a set of users by multinomial distribution;\n\nA word is selected from a multinomial distribution of words for this user to produce the token.\n\nWe used Dirichlet distributions BIBREF24 as priors over multinomials. This method outperforms all other methods with an accuracy of $0.27$ and average rank of 859.\n\n[Passage 6 | Combined Models]\nThis is shown in Figure 2 . The figure shows the distribution of the ranks of the $5,612$ users for different combined models. The x-axis is the rank percentile (divided into bins of $5\\%$ ), the y-axis is the percentage of the users that fall in each bin. For example, for the confusion model, $69\\%$ (3880) of the $5,612$ users were correctly linked between Twitter and Facebook when looking at the top $5\\%$ (281) of the predictions by the model. From the figure, you can clearly see that the confusion model is superior to the other models, with TF-IDF a close second. You can also see from the figure that the rank plot for the random baseline is a horizontal line, with each rank percentile bin having $5\\%$ of the users ( $5\\%$ because the rank percentiles were divided into bins of $5\\%$ ).\n\n[Passage 7 | Evaluation Against Humans]\nWe had our model do the exact same task with the same dataset. A random baseline model would have a one in ten chance of getting the correct answer, giving it an accuracy of $0.10$ .\n\nWe had a total of 3 English speaking human judges from Amazon Mechanical Turk (which is an tool for crowd-sourcing of human annotation tasks) . For each task, the judges were shown the link to one of the 100 account, and its 10 corresponding candidate account links. The judges were allowed to explore each of the accounts as much as they wanted to make their decision (since all these accounts were public, there were no privacy concerns).\n\nTable 5 shows the performance of each of the three human judges, our model and the random baseline. Since the task is so much simpler than pairing $11,224$ accounts, our combined confusion model had a much greater accuracy than reported in the last section. With an accuracy of $0.86$ , our model vastly outperformed even the best human judge, at $0.69$ . Overall, our model beat the average human performance by $0.26$ ( $0.86$ to $0.60$ respectively) which is a $43\\%$ relative (and $26\\%$ absolute) improvement.\n\nQuestion: How is the gold standard defined?\nAnswer:",
+ "references": [
+  "We used a third party social media site (i.e., Google Plus), one that was not used in our analysis to compile our ground truth, We discarded all users who did not link to an account for both Twitter and Facebook",
+  "We used a third party social media site (i.e., Google Plus)"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1605.05166:0:0",
+  "semantic:1605.05166:6:198",
+  "semantic:1605.05166:4:2221",
+  "semantic:1605.05166:4:1385",
+  "semantic:1605.05166:7:291",
+  "semantic:1605.05166:4:1646",
+  "semantic:1605.05166:4:1026",
+  "semantic:1605.05166:4:494",
+  "semantic:1605.05166:7:130",
+  "semantic:1605.05166:4:1868",
+  "semantic:1605.05166:8:247",
+  "semantic:1605.05166:2:0",
+  "semantic:1605.05166:0:453",
+  "semantic:1605.05166:4:335",
+  "semantic:1605.05166:7:0",
+  "semantic:1605.05166:5:374",
+  "semantic:1605.05166:5:0",
+  "semantic:1605.05166:4:0",
+  "semantic:1605.05166:4:674",
+  "semantic:1605.05166:1:373",
+  "semantic:1605.05166:0:141",
+  "semantic:1605.05166:3:0",
+  "semantic:1605.05166:8:0",
+  "semantic:1605.05166:2:208",
+  "semantic:1605.05166:1:0",
+  "semantic:1605.05166:6:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 669,
+   "chunk_id": "semantic:1605.05166:0:0"
+  },
+  {
+   "start": 12272,
+   "end": 13290,
+   "chunk_id": "semantic:1605.05166:4:1026"
+  },
+  {
+   "start": 13901,
+   "end": 15171,
+   "chunk_id": "semantic:1605.05166:4:1385"
+  },
+  {
+   "start": 15171,
+   "end": 16007,
+   "chunk_id": "semantic:1605.05166:4:1646"
+  },
+  {
+   "start": 17236,
+   "end": 17868,
+   "chunk_id": "semantic:1605.05166:4:2221"
+  },
+  {
+   "start": 21242,
+   "end": 22040,
+   "chunk_id": "semantic:1605.05166:6:198"
+  },
+  {
+   "start": 23467,
+   "end": 24607,
+   "chunk_id": "semantic:1605.05166:7:291"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.6869275236250587,
+ "status": "ok"
+}

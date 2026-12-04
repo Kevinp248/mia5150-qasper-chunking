@@ -1,0 +1,73 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1706.00188",
+ "qid": "380e71848d4b0d1e983d504b1249119612f00bcb",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What deep learning methods do they look at?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nWith the massive increase in social interactions on online social networks, there has also been an increase of hateful activities that exploit such infrastructure. On Twitter, hateful tweets are those that contain abusive speech targeting individuals (cyber-bullying, a politician, a celebrity, a product) or particular groups (a country, LGBT, a religion, gender, an organization, etc.). Detecting such hateful speech is important for analyzing public sentiment of a group of users towards another group, and for discouraging associated wrongful activities.\n\n[Passage 2 | Introduction]\nIn this paper, we experiment with multiple classifiers such as Logistic Regression, Random Forest, SVMs, Gradient Boosted Decision Trees (GBDTs) and Deep Neural Networks(DNNs). The feature spaces for these classifiers are in turn defined by task-specific embeddings learned using three deep learning architectures: FastText, Convolutional Neural Networks (CNNs), Long Short-Term Memory Networks (LSTMs). As baselines, we compare with feature spaces comprising of char n-grams BIBREF0 , TF-IDF vectors, and Bag of Words vectors (BoWV).\n\nMain contributions of our paper are as follows: (1) We investigate the application of deep learning methods for the task of hate speech detection. (2) We explore various tweet semantic embeddings like char n-grams, word Term Frequency-Inverse Document Frequency (TF-IDF) values, Bag of Words Vectors (BoWV) over Global Vectors for Word Representation (GloVe), and task-specific embeddings learned using FastText, CNNs and LSTMs. (3) Our methods beat state-of-the-art methods by a large margin ( INLINEFORM0 18 F1 points better).\n\n[Passage 3 | Proposed Approach]\nWe first discuss a few baseline methods and then discuss the proposed approach. In all these methods, an embedding is generated for a tweet and is used as its feature representation with a classifier.\n\nBaseline Methods: As baselines, we experiment with three broad representations. (1) Char n-grams: It is the state-of-the-art method BIBREF0 which uses character n-grams for hate speech detection. (2) TF-IDF: TF-IDF are typical features used for text classification. (3) BoWV: Bag of Words Vector approach uses the average of the word (GloVe) embeddings to represent a sentence. We experiment with multiple classifiers for both the TF-IDF and the BoWV approaches.\n\nProposed Methods: We investigate three neural network architectures for the task, described as follows. For each of the three methods, we initialize the word embeddings with either random embeddings or GloVe embeddings. (1) CNN: Inspired by Kim et. al BIBREF3 's work on using CNNs for sentiment classification, we leverage CNNs for hate speech detection. We use the same settings for the CNN as described in BIBREF3 . (2) LSTM: Unlike feed-forward neural networks, recurrent neural networks like LSTMs can use their internal memory to process arbitrary sequences of inputs. Hence, we use LSTMs to capture long range dependencies in tweets, which may play a role in hate speech detection. \n\n[Passage 4 | Proposed Approach]\n(3) FastText: FastText BIBREF4 represents a document by average of word vectors similar to the BoWV model, but allows update of word vectors through Back-propagation during training as opposed to the static word representation in the BoWV model, allowing the model to fine-tune the word representations according to the task.\n\nAll of these networks are trained (fine-tuned) using labeled data with back-propagation. Once the network is learned, a new tweet is tested against the network which classifies it as racist, sexist or neither. Besides learning the network weights, these methods also learn task-specific word embeddings tuned towards the hate speech labels. Therefore, for each of the networks, we also experiment by using these embeddings as features and various other classifiers like SVMs and GBDTs as the learning method.\n\n[Passage 5 | Dataset and Experimental Settings]\nWe experimented with a dataset of 16K annotated tweets made available by the authors of BIBREF0 . Of the 16K tweets, 3383 are labeled as sexist, 1972 as racist, and the remaining are marked as neither sexist nor racist. For the embedding based methods, we used the GloVe BIBREF5 pre-trained word embeddings. GloVe embeddings have been trained on a large tweet corpus (2B tweets, 27B tokens, 1.2M vocab, uncased). We experimented with multiple word embedding sizes for our task. We observed similar results with different sizes, and hence due to lack of space we report results using embedding size=200. We performed 10-Fold Cross Validation and calculated weighted macro precision, recall and F1-scores.\n\nWe use `adam' for CNN and LSTM, and `RMS-Prop' for FastText as our optimizer. We perform training in batches of size 128 for CNN & LSTM and 64 for FastText. More details on the experimental setup can be found from our publicly available source code.\n\n[Passage 6 | Results and Analysis]\nTable TABREF5 shows the results of various methods on the hate speech detection task. Part A shows results for baseline methods. Parts B and C focus on the proposed methods where part B contains methods using neural networks only, while part C uses average of word embeddings learned by DNNs as features for GBDTs. We experimented with multiple classifiers but report results mostly for GBDTs only, due to lack of space.\n\nAs the table shows, our proposed methods in part B are significantly better than the baseline methods in part A. Among the baseline methods, the word TF-IDF method is better than the character n-gram method. Among part B methods, CNN performed better than LSTM which was better than FastText. Surprisingly, initialization with random embeddings is slightly better than initialization with GloVe embeddings when used along with GBDT. Finally, part C methods are better than part B methods. The best method is “LSTM + Random Embedding + GBDT” where tweet embeddings were initialized to random vectors, LSTM was trained using back-propagation, and then learned embeddings were used to train a GBDT classifier. Combinations of CNN, LSTM, FastText embeddings as features for GBDTs did not lead to better results. Also note that the standard deviation for all these methods varies from 0.01 to 0.025.\n\n\n\n[Passage 7 | Results and Analysis]\nTo verify the task-specific nature of the embeddings, we show top few similar words for a few chosen words in Table TABREF7 using the original GloVe embeddings and also embeddings learned using DNNs. The similar words obtained using deep neural network learned embeddings clearly show the “hatred” towards the target words, which is in general not visible at all in similar words obtained using GloVe.\n\n[Passage 8 | Conclusions]\nIn this paper, we investigated the application of deep neural network architectures for the task of hate speech detection. We found them to significantly outperform the existing methods. Embeddings learned from deep neural network models when combined with gradient boosted decision trees led to best accuracy values. In the future, we plan to explore the importance of the user network features for the task.\n\nQuestion: What deep learning methods do they look at?\nAnswer:",
+ "references": [
+  "CNN, LSTM, FastText",
+  "FastText, Convolutional Neural Networks (CNNs), Long Short-Term Memory Networks (LSTMs)"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1706.00188:0:301",
+  "agentic:1706.00188:3:0",
+  "agentic:1706.00188:1:0",
+  "agentic:1706.00188:4:0",
+  "agentic:1706.00188:3:301",
+  "agentic:1706.00188:1:319",
+  "agentic:1706.00188:2:0",
+  "agentic:1706.00188:0:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 558,
+   "chunk_id": "agentic:1706.00188:0:0"
+  },
+  {
+   "start": 1534,
+   "end": 2598,
+   "chunk_id": "agentic:1706.00188:0:301"
+  },
+  {
+   "start": 2600,
+   "end": 3955,
+   "chunk_id": "agentic:1706.00188:1:0"
+  },
+  {
+   "start": 3955,
+   "end": 4790,
+   "chunk_id": "agentic:1706.00188:1:319"
+  },
+  {
+   "start": 4792,
+   "end": 5746,
+   "chunk_id": "agentic:1706.00188:2:0"
+  },
+  {
+   "start": 5748,
+   "end": 7066,
+   "chunk_id": "agentic:1706.00188:3:0"
+  },
+  {
+   "start": 7066,
+   "end": 7467,
+   "chunk_id": "agentic:1706.00188:3:301"
+  },
+  {
+   "start": 7469,
+   "end": 7878,
+   "chunk_id": "agentic:1706.00188:4:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "They look at FastText, CNNs, and LSTMs.",
+ "f1": 0.35294117647058826,
+ "seconds": 0.5303438541250216,
+ "status": "ok"
+}

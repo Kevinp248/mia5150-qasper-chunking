@@ -1,0 +1,83 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1908.10001",
+ "qid": "25a8d432bf94af1662837877bc6c284e2fc3fbe2",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How is their NER model trained?",
+ "prompt": "Passages:\n[Passage 1 | Chatbot architecture ::: Data labelling]\nWe collect labelled training data from two sources. First, data for the intent model is extracted from conversations between users and customer support agents. To save time, the model suggests a pre-written response to the user, which the agent either accepts by clicking a button, or composes a response from scratch. This action is logged, and after being checked by a professional annotator, is added to our training data.\n\nSecond, we employ professional annotators to create training data for each of our models, using a custom-built interface. A pool of relevant messages is selected from past user conversations; each message is annotated once and checked again by a different annotator to minimize errors. We use the PyBossa framework to manage the annotation processes.\n\n[Passage 2 | Models]\nOur conversational AI uses machine learning for three separate, cascading tasks: intent classification, named entity recognition (NER), and information retrieval (IR). That is, the intent model is run on all messages, NER is run on only a subset of messages, and IR is run on a further subset of those. In this section, we give an overview of each task's model and evaluation metrics.\n\n[Passage 3 | Models ::: Intent model]\nThe intent model processes each incoming user message and classifies it as one of several intents. The most common intents are thanks, cancel, stop, search, and unknown (described in Table TABREF12); these intents were chosen for automation based on volume, ease of classification, and business impact. The result of the intent model is used to determine the bot's response, what further processing is necessary (in the case of search intent), and whether to direct the conversation to a human agent (in the case of unknown intent).\n\nWe use a two-stage model; the first stage is a set of keyword-matching rules that cover some unambiguous words. The second stage is a neural classification model. We use ELMo BIBREF7 to generate a sequence of 1024-dimensional embeddings from the text message; these embeddings are then processed with a bi-LSTM with 100-dimensional hidden layer. The hidden states produced by the bi-LSTM are then fed into a feedforward neural network, followed by a final softmax to generate a distribution over all possible output classes. If the confidence of the best prediction is below a threshold, then the message is classified as unknown\n\n[Passage 4 | Models ::: Intent model]\n. The preprocessing and training is implemented using AllenNLP BIBREF8.\n\nWe evaluate our methods using per-category precision, recall, and F1 scores. These are more informative metrics than accuracy because of the class imbalance, and also because some intent classes are easier to classify than others. In particular, it is especially important to accurately classify the search intent, because more downstream models depend on this output.\n\n[Passage 5 | Models ::: Named entity recognition]\nFor queries identified as search intent, we perform named entity recognition (NER) to extract spans from the query representing names of hotels and cities. Recently, neural architectures have shown to be successful for NER BIBREF9, BIBREF10. Typically, they are trained on the CoNLL-2003 Shared Task BIBREF11 which features four entity types (persons, organizations, locations, and miscellaneous).\n\nOur NER model instead identifies hotel and location names, for example:\n\n“double room in the cosmopolitan, las vegas for Aug 11-16”,\n\n“looking for a resort in Playa del carmen near the beach”.\n\nWe use SpaCy to train custom NER models. The model initialized with SpaCy's English NER model, then fine-tuned using our data, consisting of 21K messages labelled with hotel and location entities. Our first model treats hotels and locations as separate entities, while our second model merges them and considers both hotels and locations as a single combined entity type. All models are evaluated by their precision, recall, and F1 scores for each entity type. The results are shown in Table TABREF14.\n\nThe combined NER model achieves the best accuracy, significantly better than the model with separate entity types\n\n[Passage 6 | Models ::: Information retrieval]\nThe information retrieval (IR) system takes a user search query and matches it with the best location or hotel entry in our database. It is invoked when the intent model detects a search intent, and the NER model recognizes a hotel or location named entity. This is a non-trivial problem because the official name of a hotel often differs significantly from what a user typically searches. For example, a user looking for the hotel “Hyatt Regency Atlanta Downtown” might search for “hyatt hotel atlanta”.\n\nWe first apply NER to extract the relevant parts of the query. Then, we use ElasticSearch to quickly retrieve a list of potentially relevant matches from our large database of cities and hotels, using tf-idf weighted n-gram matching. Finally, we train a neural network to rank the ElasticSearch results for relevancy, given the user query and the official hotel name.\n\nDeep learning has been applied to short text ranking, for example, using LSTMs BIBREF13, or CNN-based architectures BIBREF14, BIBREF15. We experiment with several neural architectures, which take in the user query as one input and the hotel or city name as the second input. The model is trained to classify the \n\n[Passage 7 | Models ::: Information retrieval]\nmatch as relevant or irrelevant to the query. We compare the following models:\n\nAveraged GloVe + feedforward: We use 100-dimensional, trainable GloVe embeddings BIBREF16 trained on Common Crawl, and produce sentence embeddings for each of the two inputs by averaging across all tokens. The sentence embeddings are then given to a feedforward neural network to predict the label.\n\nBERT + fine-tuning: We follow the procedure for BERT sentence pair classification. That is, we feed the query as sentence A and the hotel name as sentence B into BERT, separated by a [SEP] token, then take the output corresponding to the [CLS] token into a final linear layer to predict the label. We initialize the weights with the pretrained checkpoint and fine-tune all layers for 3 epochs (Figure FIGREF19).\n\nThe models are trained on 9K search messages, with up to 10 results from ElasticSearch and annotations for which results are valid matches. Each training row is expanded into multiple message-result pairs, which are fed as instances to the network. For the BERT model, we use the uncased BERT-base, which requires significantly less memory than BERT-large. All models are trained end-\n\n[Passage 8 | Models ::: Information retrieval]\nto-end and implemented using AllenNLP BIBREF8.\n\nFor evaluation, the model predicts a relevance score for each entry returned by ElasticSearch, which gives a ranking of the results. Then, we evaluate the top-1 and top-3 recall: the proportion of queries for which a correct result appears as the top-scoring match, or among the top three scoring matches, respectively. The majority of our dataset has exactly one correct match. We use these metrics because depending on the confidence score, the chatbot either sends the top match directly, or sends a set of three potential matches and asks the user to disambiguate.\n\nWe also implement\n\nQuestion: How is their NER model trained?\nAnswer:",
+ "references": [
+  "Using SpaCy",
+  "Trained using SpaCy and fine-tuned with their data of hotel and location entities"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1908.10001:8:256",
+  "fixed:1908.10001:5:0",
+  "fixed:1908.10001:6:256",
+  "fixed:1908.10001:6:0",
+  "fixed:1908.10001:4:0",
+  "fixed:1908.10001:7:0",
+  "fixed:1908.10001:8:0",
+  "fixed:1908.10001:8:512",
+  "fixed:1908.10001:10:0",
+  "fixed:1908.10001:3:0",
+  "fixed:1908.10001:0:256",
+  "fixed:1908.10001:9:0",
+  "fixed:1908.10001:1:0",
+  "fixed:1908.10001:2:0",
+  "fixed:1908.10001:7:256",
+  "fixed:1908.10001:11:0",
+  "fixed:1908.10001:0:0",
+  "fixed:1908.10001:2:256"
+ ],
+ "packed": [
+  {
+   "start": 5195,
+   "end": 5972,
+   "chunk_id": "fixed:1908.10001:4:0"
+  },
+  {
+   "start": 5974,
+   "end": 6358,
+   "chunk_id": "fixed:1908.10001:5:0"
+  },
+  {
+   "start": 6360,
+   "end": 7523,
+   "chunk_id": "fixed:1908.10001:6:0"
+  },
+  {
+   "start": 7523,
+   "end": 7964,
+   "chunk_id": "fixed:1908.10001:6:256"
+  },
+  {
+   "start": 7966,
+   "end": 9175,
+   "chunk_id": "fixed:1908.10001:7:0"
+  },
+  {
+   "start": 9533,
+   "end": 10720,
+   "chunk_id": "fixed:1908.10001:8:0"
+  },
+  {
+   "start": 10720,
+   "end": 11897,
+   "chunk_id": "fixed:1908.10001:8:256"
+  },
+  {
+   "start": 11897,
+   "end": 12532,
+   "chunk_id": "fixed:1908.10001:8:512"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Our NER model instead identifies hotel and location names, for example: \"double room in the cosmopolitan, las vegas for Aug 11-16\", \"looking for a resort in Playa del carmen near the beach\". We use SpaCy to train custom NER models. The model initialized with SpaCy's English NER model, then fine-tuned using our data, consisting of 21K messages labelled with hotel and location entities.",
+ "f1": 0.3055555555555556,
+ "seconds": 1.008109771500017,
+ "status": "ok"
+}

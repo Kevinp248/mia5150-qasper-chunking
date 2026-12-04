@@ -1,0 +1,29 @@
+{
+ "split": "train",
+ "condition": "oracle",
+ "pid": "1905.11037",
+ "qid": "b9025c39838ccc2a79c545bec4a676f7cc4600eb",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Why do they think this task is hard?  What is the baseline performance?",
+ "prompt": "Passages:\n[Passage 1 | Models]\nAlthough not done in this work, an alternative (but also natural) way to address the task is as a special case of language modelling, where the output vocabulary is restricted to the size of the `action' vocabulary. Also, note that the performance for this task is not expected to achieve a perfect accuracy, as there may be situations where more than one action is reasonable, and also because writers tell a story playing with elements such as surprise or uncertainty.\n\nQuestion: Why do they think this task is hard?  What is the baseline performance?\nAnswer:",
+ "references": [
+  "1. there may be situations where more than one action is reasonable, and also because writers tell a story playing with elements such as surprise or uncertainty.\n2. Macro F1 = 14.6 (MLR, length 96 snippet)\nWeighted F1 = 31.1 (LSTM, length 128 snippet)"
+ ],
+ "ranked_chunk_ids": [
+  null
+ ],
+ "packed": [
+  {
+   "start": 5742,
+   "end": 6212
+  }
+ ],
+ "context_tokens": 99,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.40509736537495655,
+ "status": "ok"
+}

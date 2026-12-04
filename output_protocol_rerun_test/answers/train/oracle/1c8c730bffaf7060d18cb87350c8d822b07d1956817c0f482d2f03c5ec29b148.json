@@ -1,0 +1,29 @@
+{
+ "split": "train",
+ "condition": "oracle",
+ "pid": "1905.11037",
+ "qid": "19608e727b527562b750949e41e763908566b58e",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Do they literally just treat this as \"predict the next spell that appears in the text\"?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThis paper explores instead a new task: action prediction from natural language descriptions of scenes. The challenge is addressed as follows: given a natural language input sequence describing the scene, such as a piece of a story coming from a transcript, the goal is to infer which action is most likely to happen next.\n\nQuestion: Do they literally just treat this as \"predict the next spell that appears in the text\"?\nAnswer:",
+ "references": [
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  null
+ ],
+ "packed": [
+  {
+   "start": 1841,
+   "end": 2163
+  }
+ ],
+ "context_tokens": 68,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "No.",
+ "f1": 0.0,
+ "seconds": 0.40509736537495655,
+ "status": "ok"
+}

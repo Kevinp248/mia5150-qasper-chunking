@@ -1,0 +1,76 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1904.02954",
+ "qid": "9dd8ce48a2a59a63ae6366ab8b2b8828e5ae7f35",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which datasets are used for evaluation?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nIs the (rather complicated) learned weighted average proposed by Peters et al. needed to achieve optimal performance? Will a simpler method, like computing a fixed average, decrease the performance?\n\nIn this paper, we evaluate different schemes to combine the three ELMo vectors. We analyze the impact of these schemes for downstream NLP tasks. First, we study this for a BiLSTM-CRF architecture which only uses ELMo embeddings as input representation. Next, we study the different weighting schemes for the more complex models included in AllenNLP, which concatenate ELMo embeddings with other input representations like GloVe word embeddings.\n\nIn this paper we show that 1) the weighting scheme can have a significant impact on downstream NLP tasks, 2) that the learned weighted average proposed by Peters et al. does not yield the optimal performance for all datasets, and 3) that the second layer of the biLM yields in many cases a better performance than the third (last) layer.\n\nSurprisingly, using the output of the second layer of the biLM model yields a better performance than using the third (last) layer in many downstream NLP tasks. Using this insight, we present a weighting scheme that learns a weighted average of the first two layers of the biLM. This scheme outperforms the originally proposed weighting scheme by Peters et al. for several datasets. Further, it is computationally faster than the original method. For downstream tasks, we saw a training speed-up of 19-44%.\n\n[Passage 2 | Related Work]\nTo our knowledge, only Peters2018 evaluated different weighting schemes. They evaluated to use either the output of the last layer or to learn a task-specific weighted average of all three layer outputs. They compare these two options in their paper and show a slight advantage for learning a weighted average. However, the evaluation is in our opinion insufficient. First, they evaluate both options on the development set, so it remains unclear if there are changes for unseen data (test set). Further, they evaluate it only with a single random seed. As shown in BIBREF3 , the performance of a neural network can change significantly with a different random seed. For example, we observe test score differences of up to 1.5 percentage points when the same model is trained with a different random seed with the AllenNLP model for the Stanford Sentiment Treebank (SST-5). The differences Peters et al. report between using the last layer and learning a task-specific weighting are rather small (0.4 - 0.7 percentage points). It is not clear if these differences are due to the effect of different random seeds or due to the weighting scheme.\n\n[Passage 3 | Evaluation of Weighting Schemes]\nWe test the different weighting schemes with two experiments. For the first experiment, we evaluate a neural network that solely uses ELMo embeddings as a representation of the input. This experiment shows how suitable the schemes are when no other features are used. In the second experiment, we evaluate the schemes with the more advanced, state-of-the-art architectures from AllenNLP. These models often concatenate the ELMo embeddings with other input representations. For example, the NER model from AllenNLP concatenates the ELMo embedding with\n\n[Passage 4 | Evaluation of Weighting Schemes]\nDevelopment and test set were 80 randomly selected essays each. ACE Entities/Events: ACE 2005 dataset BIBREF8 consists of 599 annotated documents from six different domains (newswire, broadcast news, broadcast conversations, blogs, forums, and speeches). We train the architecture to either detect events or to detect entities in these documents. We used 90 randomly selected documents each for the development and test set. POS: We use the part-of-speech tags from Universal Dependencies v. 1.3 for English with the provided data splits. We reduced the training set to the first 500 sentences to increase the difficulty for the network. The development and test set were kept unchanged. \n\n[Passage 5 | Evaluation of Weighting Schemes]\nChunking: CoNLL 2000 shared task dataset on chunking. NER: CoNLL 2003 shared task on named entity recognition. GENIA NER: The Bio-Entity Recognition Task at JNLPBA BIBREF9 annotated Medline abstracts with information on bio-entities (like protein or DNA-names). The dataset consists of 2000 abstracts for training (we used 400 of those as development set) and the test set contains 404 abstracts. WNUT16: WNUT16 was a shared task on Named Entity Recognition over Twitter BIBREF10 . Training data are 2,394 annotated tweets, development data are 1,000 tweets, and test data are 3,856 tweets.\n\n\n\n[Passage 6 | Evaluation of Weighting Schemes]\nFor the second experiment, we use the existent AllenNLP models that reproduce the experiments of Peters et al. We use the CoNLL 2003 NER model, the Stanford Sentiment Treebank (SST-5) model, the constituency parsing model for the Penn TreeBank, and the Stanford Natural Language Inference Corpus (SNLI) model. The $F_1$ -score is computed for the NER tasks and parsing; accuracy is computed for the SST-task and the SNLI-task.\n\nNot all experiments from the paper of Peters et al. are reproducible with AllenNLP. AllenNLP currently has no model for the SQuAD task. For the Coref-task, the AllenNLP configuration is missing some features and does not use ELMo embeddings. For the SRL-task, AllenNLP uses a different metric that is not comparable to the official metric.\n\nFor both experiments, we use the pre-trained ELMo 5.5B model, which was trained on a dataset of 5.5 billion tokens. We trained each setup with ten different random seed and report average test scores.\n\n[Passage 7 | Results]\nThe results of the BiLSTM-CRF model, that uses only the ELMo embeddings as input representations, are shown in the upper part of Table 1 .\n\nWe observe that the output of the first layer yields in most cases the worst performance. This was expected, as the first layer is a CNN that computes a character-based word representation. It does not take the context of a word into account.\n\nIn our experiment, we don't observe a difference between the computation of an unweighted average and of learning a task-specific weighted average. For four datasets, the unweighted average yielded better performance, while for the other four other datasets, the learned weighted average yielded better performance. However, the differences are insignificant.\n\nTo our surprise, using the second layer of the biLM yields in most cases a better performance than using the third (last) layer of the biLM. For 7 out of 8 datasets it outperforms even the learned weighted average method proposed by Peters et al. Only for the GENIA dataset achieved the learned weighted average a significantly better performance than using the output of the second layer. However, for this dataset, it appears that context information is less critical, as the system achieves a high performance by using only the characters of a word (1. \n\nQuestion: Which datasets are used for evaluation?\nAnswer:",
+ "references": [
+  "Argument detection, ACE 2005, Universal Dependencies part-of-speech tags, CoNLL 2000 chunking shared task, CoNLL 2003 named entity recognition shared task, GENIA NER Bio-Entity Recognition, WNUT16 Twitter named entity recognition shared task, Stanford Sentiment Treebank, Penn TreeBank constituency parsing, Stanford Natural Language Inference corpus",
+  "Arguments, ACE 2005 dataset, part-of-speech tags from Universal Dependencies v. 1.3 for English, CoNLL 2000 shared task dataset on chunking, CoNLL 2003 shared task on named entity recognition, GENIA NER, WNUT16",
+  "For the first experiment, the datasets used were: argument component detection persuasive essays, ACE 2005 dataset of entities/essays, POS tags from Universal Dependencies, CoNLL 2000 shared task on chunking, CoNLL 2003\nshared task on named entity recognition, the Bio-Entity Recognition Task dataset, WNUT 16 dataset on NER over tweets. For the second experiment, they used the CoNLL 2003 NER\ndataset, the Stanford Sentiment Treebank (SST5) dataset, the constituency parsing model for the\nPenn TreeBank as dataset, and the Stanford Natural Language Inference Corpus (SNLI) dataset."
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1904.02954:3:329",
+  "semantic:1904.02954:1:0",
+  "semantic:1904.02954:3:622",
+  "semantic:1904.02954:3:469",
+  "semantic:1904.02954:4:0",
+  "semantic:1904.02954:0:524",
+  "semantic:1904.02954:3:0",
+  "semantic:1904.02954:3:159",
+  "semantic:1904.02954:5:287",
+  "semantic:1904.02954:5:0",
+  "semantic:1904.02954:4:272",
+  "semantic:1904.02954:2:0",
+  "semantic:1904.02954:0:0",
+  "semantic:1904.02954:0:228",
+  "semantic:1904.02954:6:0"
+ ],
+ "packed": [
+  {
+   "start": 2281,
+   "end": 3772,
+   "chunk_id": "semantic:1904.02954:0:524"
+  },
+  {
+   "start": 3774,
+   "end": 4917,
+   "chunk_id": "semantic:1904.02954:1:0"
+  },
+  {
+   "start": 5561,
+   "end": 6111,
+   "chunk_id": "semantic:1904.02954:3:0"
+  },
+  {
+   "start": 7022,
+   "end": 7710,
+   "chunk_id": "semantic:1904.02954:3:329"
+  },
+  {
+   "start": 7710,
+   "end": 8302,
+   "chunk_id": "semantic:1904.02954:3:469"
+  },
+  {
+   "start": 8302,
+   "end": 9271,
+   "chunk_id": "semantic:1904.02954:3:622"
+  },
+  {
+   "start": 9273,
+   "end": 10574,
+   "chunk_id": "semantic:1904.02954:4:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 0.9230769230769231,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "ACE Entities/Events, CoNLL 2000, WNUT16, CoNLL 2003, Stanford Sentiment Treebank (SST-5), Penn TreeBank, SNLI",
+ "f1": 0.38596491228070173,
+ "seconds": 0.6941318796249334,
+ "status": "ok"
+}

@@ -1,0 +1,101 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1911.09247",
+ "qid": "1e4f45c956dfb40fadb8e10d4c1bfafa8968be4d",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What did the human annotations consist of?",
+ "prompt": "Passages:\n[Passage 1 | Related Work ::: Text Normalization]\nText normalization BIBREF25 is the task of converting non-canonical language to “standard” writing. Non-canonical language frequently appears in informal domains such as social media postings or other conversational text, user-generated content, such as search queries or product reviews, speech transcriptions, and low-bandwidth input settings such as those found with mobile devices. Text normalization is difficult to define precisely and therefore difficult to provide gold standard annotations and evaluate systems for BIBREF26. In our setting, rewriting questions is defined implicitly through the choices made by the Stack Exchange community with the goals of helpfulness, clarity, and utility.\n\n[Passage 2 | MQR Dataset Construction and Analysis]\nTo ensure there are no sentences written in non-English languages, we keep questions that contain 80% or more of valid English characters, including punctuation.\n\nThis yields the MQR dataset. We use the following heuristic criteria to split MQR into TRAIN, DEV, and TEST sets:\n\nThe BLEU scores between well-formed and ill-formed questions (excluding punctuation) are lower than 0.3 in DEV and TEST to ensure large variations after rewriting.\n\nThe lists of verbs and nouns between well-formed and ill-formed questions have a Jaccard similarity greater than 0.8 in DEV and TEST. We split DEV and TEST randomly and equally. This yields 2,112 instances in DEV and 2,113 instances in TEST.\n\nThe rest of the question edit pairs (423,495 instances) are placed in the TRAIN set.\n\nExamples are shown in Table TABREF2. We release our TRAIN/DEV/TEST splits of the MQR dataset to encourage research in question rewriting.\n\n[Passage 3 | MQR Dataset Construction and Analysis ::: Dataset Quality]\nTo understand the quality of the question rewriting examples in the MQR dataset, we ask human annotators to judge the quality of the questions in the DEV and TEST splits (abbreviated as DEVTEST onward). Specifically, we take both ill-formed and well-formed questions in DEVTEST and ask human annotators to annotate the following three aspects regarding each question BIBREF0:\n\nIs the question grammatically correct?\n\nIs the spelling correct? Misuse of third person singular or past tense in verbs are considered grammatical errors instead of spelling errors. Missing question mark in the end of a question is also considered as spelling errors.\n\n\n\n[Passage 4 | MQR Dataset Construction and Analysis ::: Dataset Quality]\nIs the question an explicit question, rather than a search query, a command, or a statement?\n\nThe annotators were asked to annotate each aspect with a binary (0/1) answer. Examples of questions provided to the annotators are in Table TABREF13. We consider all “How to” questions (“How to unlock GT90 in Gran Turismo 2?”) as grammatical. Although it is not a complete sentence, this kind of question is quite common in our dataset and therefore we choose to treat it as grammatically correct.\n\nThe ill-formed and well-formed questions are shuffled so the annotators do not have any prior knowledge or bias regarding these questions during annotation. We randomly sample 300 questions from the shuffled DEVTEST questions, among which 145 examples are well-formed and 155 are ill-formed. Two annotators produce a judgment for each of the three aspects for all 300 questions.\n\n\n\n[Passage 5 | MQR Dataset Construction and Analysis ::: Dataset Quality]\nThe above annotation task considers a single question at a time. We also consider an annotation task related to the quality of a question pair, specifically whether the two questions in the pair are semantically equivalent. If rewriting introduces additional information, then the question rewriting task may require additional context to be performed, even for a human writer. This may happen when a user changes the question content or the question title is modified based on the additional description about the question. In the MQR dataset, we focus on question rewriting tasks that can be performed without extra information.\n\nWe randomly sample 100 question pairs from DEVTEST for annotation of semantic equivalence. Two annotators produced binary judgments for all 100 pairs. \n\n[Passage 6 | MQR Dataset Construction and Analysis ::: Dataset Quality]\nExample pairs are shown in Table TABREF14.\n\nTable TABREF15 summarizes the human annotations of the quality of the DEVTEST portion of the MQR dataset. We summed up the binary scores from two annotators. There are clear differences between ill-formed and well-formed questions. Ill-formed question are indeed ill-formed and well-formed questions are generally of high quality. The average score over three aspects improves by 45 points from ill-formed to well-formed questions. Over 90% of the question pairs possess semantic equivalence, i.e., they do not introduce or delete information. Therefore, the vast majority of rewrites can be performed without extra information.\n\nThe Cohen's Kappa inter-rater reliability scores BIBREF27 are 0.83, 0.77, and 0.89 respectively for the question quality annotations, and 0.86 for question semantic equivalence. These values show good inter-rater agreement on the annotations of the qualities and semantic equivalences of the MQR question pairs.\n\n[Passage 7 | Models and Experiments ::: Additional Training Data]\nAdding the identity pairs improves the ROUGE and METEOR scores, which are focused more on recall, while harming BLEU, which is focused on precision. We hypothesize that adding auto-encoding data improves semantic preservation, which is expected to help the recall-oriented metrics. Adding Quora Question Pairs improves performance on TEST but\n\n[Passage 8 | Models and Experiments ::: Human Evaluation]\nTo better evaluate model performance, we conduct a human evaluation on the model rewritten questions following the same guidelines from the “Dataset Quality” subsection. Among the 300 questions annotated earlier, we chose the ill-formed questions from the TEST split, which yields 75 questions. We evaluate questions rewritten by three methods (Transformer (MQR + Quora), GEC, and Transformer (MQR + Quora) $\\rightarrow $ GEC), and ask annotators to determine the qualities of the rewritten questions. To understand if question meanings change after rewriting, we also annotate whether a model rewritten question is semantically equivalent to the ill-formed question or equivalent to the well-formed one.\n\n\n\n[Passage 9 | Models and Experiments ::: Human Evaluation]\nTable TABREF33 shows the annotations from two annotators. When the two annotators disagree, a judge makes a final decision. Note that the examples annotated here are a subset of those annotated in Table TABREF15, so the first row is different from the ill-formed questions in Table TABREF15. According to the annotations, the GEC method slightly improves the question quality scores. Although Table TABREF30 shows that GEC improves the question quality by some automatic metrics, it simply corrects a few grammatical errors and the rewritten questions still do not meet the standards of human annotators. However, the GEC model is good at preserving question semantics.\n\nThe Transformer (MQR + Quora) model and Transformer (MQR + Quora) $\\rightarrow $ GEC excel at improving question quality in all three aspects, but they suffer from semantic drift. This suggests that future work should focus on solving the problem of semantic drift when building question rewriting models.\n\n\n\nQuestion: What did the human annotations consist of?\nAnswer:",
+ "references": [
+  "Is the question grammatically correct?, Is the spelling correct?, Is the question an explicit question,  annotators were asked to annotate each aspect with a binary (0/1) answer",
+  "annotate each aspect with a binary (0/1) answer. Examples of questions provided to the annotators are in Table TABREF13"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1911.09247:6:131",
+  "semantic:1911.09247:6:325",
+  "semantic:1911.09247:6:0",
+  "semantic:1911.09247:18:0",
+  "semantic:1911.09247:6:473",
+  "semantic:1911.09247:3:0",
+  "semantic:1911.09247:18:156",
+  "semantic:1911.09247:5:512",
+  "semantic:1911.09247:16:296",
+  "semantic:1911.09247:14:0",
+  "semantic:1911.09247:0:367",
+  "semantic:1911.09247:5:133",
+  "semantic:1911.09247:16:0",
+  "semantic:1911.09247:5:0",
+  "semantic:1911.09247:13:0",
+  "semantic:1911.09247:12:0",
+  "semantic:1911.09247:8:0",
+  "semantic:1911.09247:19:0",
+  "semantic:1911.09247:10:0",
+  "semantic:1911.09247:0:0",
+  "semantic:1911.09247:18:374",
+  "semantic:1911.09247:9:0",
+  "semantic:1911.09247:2:0",
+  "semantic:1911.09247:17:0",
+  "semantic:1911.09247:15:0",
+  "semantic:1911.09247:1:0",
+  "semantic:1911.09247:11:0",
+  "semantic:1911.09247:4:0",
+  "semantic:1911.09247:5:347",
+  "semantic:1911.09247:7:0",
+  "semantic:1911.09247:20:0"
+ ],
+ "packed": [
+  {
+   "start": 5184,
+   "end": 5885,
+   "chunk_id": "semantic:1911.09247:3:0"
+  },
+  {
+   "start": 8926,
+   "end": 9835,
+   "chunk_id": "semantic:1911.09247:5:512"
+  },
+  {
+   "start": 9837,
+   "end": 10483,
+   "chunk_id": "semantic:1911.09247:6:0"
+  },
+  {
+   "start": 10483,
+   "end": 11356,
+   "chunk_id": "semantic:1911.09247:6:131"
+  },
+  {
+   "start": 11356,
+   "end": 12139,
+   "chunk_id": "semantic:1911.09247:6:325"
+  },
+  {
+   "start": 12139,
+   "end": 13124,
+   "chunk_id": "semantic:1911.09247:6:473"
+  },
+  {
+   "start": 19390,
+   "end": 19732,
+   "chunk_id": "semantic:1911.09247:16:296"
+  },
+  {
+   "start": 20751,
+   "end": 21457,
+   "chunk_id": "semantic:1911.09247:18:0"
+  },
+  {
+   "start": 21457,
+   "end": 22435,
+   "chunk_id": "semantic:1911.09247:18:156"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "Human annotators judged the quality of the questions in the DEV and TEST splits according to three aspects: grammatical correctness, spelling correctness, and whether the question was an explicit question.",
+ "f1": 0.2553191489361702,
+ "seconds": 0.631812921000043,
+ "status": "ok"
+}

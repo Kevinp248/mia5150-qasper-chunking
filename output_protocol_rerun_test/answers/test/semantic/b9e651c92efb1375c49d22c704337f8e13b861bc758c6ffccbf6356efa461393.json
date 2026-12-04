@@ -1,0 +1,91 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1912.11980",
+ "qid": "a4cf0cf372f62b2dbc7f31c600c6c66246263328",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which baselines to they compare to?",
+ "prompt": "Passages:\n[Passage 1 | Experiments ::: Setup ::: Sentence Compression]\nTo evaluate the quality of our sentence compression model, we used the Annotated Gigaword corpus BIBREF21 as the benchmark BIBREF22. The data includes approximately 3.8 M training samples, 400 K validation samples, and 2 K test samples. The byte pair encoding (BPE) algorithm BIBREF23 was adopted for subword segmentation, and the vocabulary size was set at 40 K for our supervised, unsupervised and semi-supervised settings BIBREF24.\n\nBaseline systems include AllText and F8W BIBREF22, BIBREF25. F8W is simply the first 8 words of the input, and AllText uses the whole text as the compression output. The $F_1$ score of ROUGE-1 (R-1), ROUGE-2 (R-2), and ROUGE-L (R-L) was used to evaluate this task BIBREF26. \n\n[Passage 2 | Experiments ::: Setup ::: Machine Translation]\nThe proposed NMT model was evaluated on the WMT14 English-to-German (EN-DE) and English-to-French (EN-FR) tasks, which are both standard large-scale corpora for NMT evaluation. For the EN-DE translation task, 4.43 M bilingual sentence pairs from the WMT14 dataset were used as training data, including Common Crawl, News Commentary, and Europarl v7. The newstest2013 and newstest2014 datasets were used as the dev set and test set, respectively. For the EN-FR translation task, 36 M bilingual sentence pairs from the WMT14 dataset were were used as training data. Newstest12 and newstest13 were combined for validation and the newstest14 was the test set, following the setting of BIBREF29. The BPE algorithm BIBREF23 was also adopted, and the joint vocabulary size was set at 40 K. For the hyper-parameters of our Transformer (base/large) models, we followed the settings used in BIBREF0's work.\n\nIn addition, we also reported the state-of-the-art results in recent literatures, including modelling local dependencies (Localness) BIBREF30, fusing multiple-layer representations in SANs (Context-Aware) BIBREF31, and fusing all global context representations in SANs (global-deep context) BIBREF32. MultiBLEU was used to evaluate the translation task.\n\n[Passage 3 | Experiments ::: Main Results ::: Sentence Compression]\nTo evaluate the quality of our sentence compression model, we conducted a horizontal comparison between the proposed sentence compression model and other sentence compression models in different settings. Table TABREF34 shows the comparison results. We observed that the proposed unsupervised ESC model performed substantially better than Fevry and BIBREF17's unsupervised method. The proposed supervised ESC model also substantially outperformed the RNN-based Seq2seq and BIBREF11's baseline method. That is, our supervised model gave +2.0 improvements on R-1, R-2, and R-L scores over the RNN-based Seq2seq. This means that the proposed Transformer-based approaches can generate compressed sentences of high quality.\n\nWe further compared our semi-supervised model with the semi-supervised pretraining methods of MLM BIBREF27, DAE BIBREF28, and MASS BIBREF13. Our unsupervised pretrainining method outperformed the other unsupervised pretrainining ones on the sentence compression task consistently.\n\n[Passage 4 | Experiments ::: Main Results ::: Machine Translation]\nAccording to the results in Table TABREF34, we chose the semi-supervised ESC model (which performed\n\n[Passage 5 | Experiments ::: Main Results ::: Machine Translation]\nIn the EN-DE task, we made the following observations:\n\n1) The baseline Transformer (base) in this work achieved a performance comparable to the original Transformer (base) BIBREF0. This indicates that it is a strong baseline NMT system.\n\n2) All BSFNMT, BTFNMT, and BBFNMT significantly outperformed the baseline Transformer (base/big) and only introduces a very small amount of extra parameters. This indicates that the learned compressed backbone information was beneficial for the Transformer translation system.\n\n3) Among the proposed three methods, BTFNMT performed better than BSFNMT. This indicates that the backbone fusion at the target-side is better than at the source-side. In addition, BBFNMT (base/big) outperformed the comparison systems +Localness and +Context-Aware SANs. This indicates that the compression knowledge as an additional context can enhance NMT better.\n\n4) BBFNMT (based) is comparable to the +global-deep context, the best comparison system, while BBFNMT (big) slightly outperformed +global-deep context by $0.16$ BLEU scores. In particular, the parameters of BBFNMT (base/big) model, which just increased $12.1/7.9$M over the Transformer (base/big), were only 70% of the +global-deep context model. This denotes that the BBFNMT model is more efficient than the +global-deep context model. In addition, the training speed of the proposed models slightly decreased ($8\\%$), compared to the corresponding baselines.\n\n\n\n[Passage 6 | Experiments ::: Main Results ::: Machine Translation]\n5) The proposed BBFNMT (base) slightly outperformed the Transformer (big) which contains much more parameters than BBFNMT (base). This indicates that our improvement is not likely to be due to the increased number of parameters.\n\nFor the EN-FR translation task, the proposed models gave similar improvements over the baseline systems and comparing methods (except that the Transformer (big) performed much more better than Transformer (base)). These results show that our method is robust for improving the translation of other language pairs.\n\n[Passage 7 | Experiments ::: Ablation Study ::: Evaluating Compression Ratio]\nIn order to verify the impact of different compression ratios on translation quality, we conducted experiments on EN-DE translation task with semi-supervised sentence compression in BBFNMT model.\n\nWe controled the compression ratio $\\gamma $ from 0 to 1.0. Consider two boundary conditions, when the compression ratio $\\gamma = 0$, it means no compression sequence generated, which is the same as the vanilla Transformer. When the compression ratio $\\gamma = 1.0$, it is equivalent to re-paraphrasing the source sentence using the sentence compression model (maintaining the same length) as the additional input for BBFNMT.\n\nThe experimental results are shown in Fig. FIGREF43. As can be seen from the results, in our experiments, sentence compression (re-paraphrasing) can bring performance improvement, even when the compression ratio $\\gamma =1.0$ and the sentence length is not shortened, re-paraphrasing can still bring slight improvement of translation quality. On the wmt14 EN-DE translation task, the compression ratio $\\gamma $ was set to 0.6 to get the best results.\n\nQuestion: Which baselines to they compare to?\nAnswer:",
+ "references": [
+  "AllText, F8W",
+  "AllText, F8W",
+  "AllText, F8W"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1912.11980:14:62",
+  "semantic:1912.11980:14:412",
+  "semantic:1912.11980:17:0",
+  "semantic:1912.11980:12:0",
+  "semantic:1912.11980:11:0",
+  "semantic:1912.11980:13:0",
+  "semantic:1912.11980:14:0",
+  "semantic:1912.11980:9:0",
+  "semantic:1912.11980:16:0",
+  "semantic:1912.11980:5:0",
+  "semantic:1912.11980:20:0",
+  "semantic:1912.11980:11:194",
+  "semantic:1912.11980:15:0",
+  "semantic:1912.11980:10:0",
+  "semantic:1912.11980:0:159",
+  "semantic:1912.11980:7:0",
+  "semantic:1912.11980:5:295",
+  "semantic:1912.11980:6:0",
+  "semantic:1912.11980:8:0",
+  "semantic:1912.11980:7:511",
+  "semantic:1912.11980:18:0",
+  "semantic:1912.11980:0:0",
+  "semantic:1912.11980:18:136",
+  "semantic:1912.11980:3:268",
+  "semantic:1912.11980:4:0",
+  "semantic:1912.11980:2:0",
+  "semantic:1912.11980:7:272",
+  "semantic:1912.11980:19:0",
+  "semantic:1912.11980:1:0",
+  "semantic:1912.11980:3:0"
+ ],
+ "packed": [
+  {
+   "start": 15599,
+   "end": 16309,
+   "chunk_id": "semantic:1912.11980:11:0"
+  },
+  {
+   "start": 16900,
+   "end": 18151,
+   "chunk_id": "semantic:1912.11980:12:0"
+  },
+  {
+   "start": 18153,
+   "end": 19153,
+   "chunk_id": "semantic:1912.11980:13:0"
+  },
+  {
+   "start": 19155,
+   "end": 19254,
+   "chunk_id": "semantic:1912.11980:14:0"
+  },
+  {
+   "start": 19425,
+   "end": 20871,
+   "chunk_id": "semantic:1912.11980:14:62"
+  },
+  {
+   "start": 20871,
+   "end": 21414,
+   "chunk_id": "semantic:1912.11980:14:412"
+  },
+  {
+   "start": 23528,
+   "end": 24604,
+   "chunk_id": "semantic:1912.11980:17:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.835820895522388,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "AllText and F8W BIBREF22, BIBREF25.",
+ "f1": 0.5714285714285714,
+ "seconds": 0.5452968762499495,
+ "status": "ok"
+}

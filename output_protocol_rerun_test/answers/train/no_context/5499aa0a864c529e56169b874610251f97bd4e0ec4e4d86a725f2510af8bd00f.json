@@ -1,0 +1,22 @@
+{
+ "split": "train",
+ "condition": "no_context",
+ "pid": "1910.06061",
+ "qid": "439af1232a012fc4d94ef2ffe305dd405bee3888",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is baseline used?",
+ "prompt": "Question: What is baseline used?\nAnswer:",
+ "references": [
+  "Base , Base+Noise, Cleaning , Dynamic-CM ,  Global-CM,  Global-ID-CM, Brown-CM ,  K-Means-CM"
+ ],
+ "ranked_chunk_ids": [],
+ "packed": [],
+ "context_tokens": 0,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Baseline refers to an initial level of measurement or condition against which changes are compared.",
+ "f1": 0.0,
+ "seconds": 0.3320273314998303,
+ "status": "ok"
+}

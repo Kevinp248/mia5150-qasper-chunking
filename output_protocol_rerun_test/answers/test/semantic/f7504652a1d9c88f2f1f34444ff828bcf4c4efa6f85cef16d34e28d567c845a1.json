@@ -1,0 +1,80 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1707.07568",
+ "qid": "e0b8a2649e384bbdb17472f8da2c3df4134b1e57",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What data preparation steps were used to construct the dataset?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nTherefore, having resources and benchmarks in other languages is crucial for enabling information access worldwide.\n\nIn this paper, we propose a new benchmark for the problem of NER for tweets written in French. The tweets were collected using the publicly available Twitter API and annotated with 13 types of entities. The annotators were native speakers of French and had previous experience in the task of NER. Overall, the generated datasets consists of INLINEFORM0 tweets, split in training and test parts.\n\nThe paper is organized in two parts.\n\n[Passage 2 | Challenge Description]\nIn this section we describe the steps taken during the organisation of the challenge. We begin by introducing the general guidelines for participation and then proceed to the description of the dataset.\n\n[Passage 3 | Guidelines for Participation]\nFirst one needs to identify the boundaries of an entity (in the example PSG is a single word entity), and then to predict the type of the entity. In the CAp 2017 challenge one needs to identify among 13 types of entities: person, musicartist, organisation, geoloc, product, transportLine, media, sportsteam, event, tvshow, movie, facility, other in a given tweets. Importantly, we do not allow the entities to be hierarchical, that is contiguous words belong to an entity as a whole and a single entity type is associated per word. It is also to be noted that some of the tweets may not contain entities and therefore systems should not be biased towards predicting one or more entities for each tweet.\n\nLastly, in order to enable participants from various research domains to participate, we allowed the use of any external data or resources. On one hand, this choice would enable the participation of teams who would develop systems using the provided data or teams with previously developed systems capable of setting the state-of-the-art performance. On the other hand, our goal was to motivate approaches that would apply transfer learning or domain adaptation techniques on already existing systems to adapt them for the task of NER for French tweets.\n\n[Passage 4 | The Released Dataset]\nFor the purposes of the CAp 2017 challenge we constructed a dataset for NER of French tweets. Overall, the dataset comprises 6,685 annotated tweets with the 13 types of entities presented in the previous section. The data were released in two parts: first, a training part was released for development purposes (dubbed “Training” hereafter). Then, to evaluate the performance of the developed systems a “Test” dataset was released that consists of 3,685 tweets. For compatibility with previous research, the data were released tokenized using the CoNLL format and the BIO encoding.\n\nTo collect the tweets that were used to construct the dataset we relied on the Twitter streaming API. \n\n[Passage 5 | Annotation]\nThe annotator must therefore choose the most relevant category according to the semantics of the message. We can therefore find in the dataset an entity annotated with different labels. For instance, Facebook can be categorized as a media (“notre page Facebook\") as well as an organization (“Facebook acquires acquiert Nascent Objects\").\n\nEvent-named entities must include the type of the event. For example, colloque (colloquium) must be annotated in “le colloque du Réveil français est rejoint par\".\n\nAbbreviations must be annotated. For example, LMP is the abbreviation of “Le Meilleur Patissier\" which is a tvshow.\n\nAs shown in Figure 1, the training and the test set have a similar distribution in terms of named entity types. The training set contains 2,902 entities among 1,656 unique entities (i.e. 57,1%). The test set contains 3,660 entities among 2,264 unique entities (i.e. 61,8%). Only 15,7% of named entities are in both datasets (i.e. 307 named entities). Finally we notice that less than 2% of seen entities are ambiguous on the testset.\n\n[Passage 6 | Description of the Systems]\nOverall, the results of 8 systems were submitted for evaluation. Among them, 7 submitted a paper discussing their implementation details. The participants proposed a variety of approaches principally using Deep Neural Networks (DNN) and Conditional Random Fields (CRF). In the rest of the section we provide a short overview for the approaches used by each system and discuss the achieved scores.\n\nSubmission 1 BIBREF2 The system relies on a recurrent neural network (RNN). More precisely, a bi-directional GRU network is used and a CRF layer is adde on top of the network to improve label prediction given information from the context of a word, that is the previous and next tags.\n\nSubmission 2 BIBREF3 The system follows a state-of-the-art approach by using a CRF for to tag sentences with NER tags. The authors develop a set of features divided into six families (orthographic, morphosyntactic, lexical, syntactic, polysemic traits, and language-modeling traits).\n\nSubmission 3 BIBREF4 , ranked first, employ CRF as a learning model. In the feature engineering process they use morphosyntactic features, distributional ones as well as word clusters based on these learned representations.\n\nSubmission 4 BIBREF5 The system also relies on a CRF classifier operating on features extracted for each word of the tweet such as POS tags etc. In addition, they employ an existing pattertn mining NER system (mXS) which is not trained for tweets. \n\n[Passage 7 | Description of the Systems]\nThe addition of the system's results in improving the recall at the expense of precision.\n\nSubmission 5 BIBREF6 The authors propose a bidirectional LSTM neural network architecture embedding words, capitalization features and character embeddings learned with convolutional neural networks. This basic model is extended through a transfer learning approach in order to leverage English tweets and thus overcome data sparsity issues.\n\nSubmission 6 BIBREF7 The approach proposed here used adaptations for tailoring a generic NER system in the context of tweets. Specifically, the system is based on CRF and relies on features provided by context, POS tags, and lexicon. Training has been done using CAP data but also ESTER2 and DECODA available data. Among possible combinations, the best one used CAP data only and largely relied on a priori data.\n\nSubmission 7 Lastly, BIBREF8 uses a rule based system which performs several linguistic analysis like morphological and syntactic as well as the extraction of relations. The dictionaries used by the system was augmented with new entities from the Web. Finally, linguistics rules were applied in order to tag the detected entities.\n\n[Passage 8 | Results]\nTable TABREF22 presents the ranking of the systems with respect to their F1-score as well as the precision and recall scores.\n\nThe approach proposed by BIBREF4 topped the ranking showing how a standard CRF approach can benefit from high quality features. On the other hand, the second best approach does not require heavy feature engineering as it relies on DNNs BIBREF2 .\n\nWe also observe that the majority of the systems obtained good scores in terms of F1-score while having important differences in precision and recall. For example, the Lattice team achieved the highest precision score.\n\nQuestion: What data preparation steps were used to construct the dataset?\nAnswer:",
+ "references": [
+  "The tweets were gathered using Twitter API plus tweets provided by the French National Railway Corporation; the tweets were split into training and test sets, and then annotated.",
+  "collecting tweets both from the Twitter API and from SNCF to the identifying and annotating entities occurring in the tweets"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1707.07568:1:0",
+  "semantic:1707.07568:3:0",
+  "semantic:1707.07568:6:0",
+  "semantic:1707.07568:5:0",
+  "semantic:1707.07568:2:237",
+  "semantic:1707.07568:5:323",
+  "semantic:1707.07568:4:591",
+  "semantic:1707.07568:0:278",
+  "semantic:1707.07568:4:0",
+  "semantic:1707.07568:2:0",
+  "semantic:1707.07568:3:151",
+  "semantic:1707.07568:4:159",
+  "semantic:1707.07568:0:0",
+  "semantic:1707.07568:4:363",
+  "semantic:1707.07568:7:0"
+ ],
+ "packed": [
+  {
+   "start": 1382,
+   "end": 1931,
+   "chunk_id": "semantic:1707.07568:0:278"
+  },
+  {
+   "start": 2397,
+   "end": 2599,
+   "chunk_id": "semantic:1707.07568:1:0"
+  },
+  {
+   "start": 3695,
+   "end": 4952,
+   "chunk_id": "semantic:1707.07568:2:237"
+  },
+  {
+   "start": 4954,
+   "end": 5639,
+   "chunk_id": "semantic:1707.07568:3:0"
+  },
+  {
+   "start": 8914,
+   "end": 9967,
+   "chunk_id": "semantic:1707.07568:4:591"
+  },
+  {
+   "start": 9969,
+   "end": 11411,
+   "chunk_id": "semantic:1707.07568:5:0"
+  },
+  {
+   "start": 11411,
+   "end": 12589,
+   "chunk_id": "semantic:1707.07568:5:323"
+  },
+  {
+   "start": 12591,
+   "end": 13183,
+   "chunk_id": "semantic:1707.07568:6:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "For the purposes of the CAp 2017 challenge we constructed a dataset for NER of French tweets. Overall, the dataset comprises 6,685 annotated tweets with the 13 types of entities presented in the previous section. The data were released in two parts: first, a training part was released for development purposes (dubbed “Training” hereafter). Then, to evaluate the performance of the developed systems a “Test” dataset was released that consists of 3,685 tweets.",
+ "f1": 0.1839080459770115,
+ "seconds": 1.1351099333750199,
+ "status": "ok"
+}

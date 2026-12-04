@@ -1,0 +1,239 @@
+{
+ "source_sha256": "27b180ac170b9ff5567b85ce8a2d1865b5b7b0deb23da32f3f00b6db004e269c",
+ "paper_id": "1905.00840",
+ "method": "semantic",
+ "chunks": [
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 0,
+   "chunk_id": "semantic:1905.00840:0:0",
+   "start": 0,
+   "end": 1913,
+   "section": "Introduction",
+   "paragraph_ids": [
+    0,
+    1
+   ],
+   "text": "Knowledge representation and reasoning (KRR) is the process of representing the domain knowledge in formal languages (e.g., SPARQL, Prolog) such that it can be used by expert systems to execute querying and reasoning services. KRR have been applied in many fields including financial regulations, medical diagnosis, laws, and so on. One major obstacle in KRR is the creation of large-scale knowledge bases with high quality. For one thing, this requires the knowledge engineers (KEs) not only to have the background knowledge in a certain domain but have enough skills in knowledge representation as well. Unfortunately, qualified KEs are also in short supply. Therefore, it would be useful to build a tool that allows the domain experts without any background in logic to construct and query the knowledge base simply from text.\n\nControlled natural languages (CNLs) BIBREF0 were developed as a technology that achieves this goal. CNLs are designed based on natural languages (NLs) but with restricted syntax and interpretation rules that determine the unique meaning of the sentence. Representative CNLs include Attempto Controlled English BIBREF1 and PENG BIBREF2 . Each CNL is developed with a language parser which translates the English sentences into an intermediate structure, discourse representation structure (DRS) BIBREF3 . Based on the DRS structure, the language parsers further translate the DRS into the corresponding logical representations, e.g., Answer Set Programming (ASP) BIBREF4 programs. One main issue with the aforementioned CNLs is that the systems do not provide enough background knowledge to preserve semantic equivalences of sentences that represent the same meaning but are expressed via different linguistic structures. For instance, the sentences Mary buys a car and Mary makes a purchase of a car are translated into different logical representations by the current CNL parsers. ",
+   "tokens": 378,
+   "bge_token_count": 378,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 0,
+   "chunk_id": "semantic:1905.00840:0:378",
+   "start": 1913,
+   "end": 3105,
+   "section": "Introduction",
+   "paragraph_ids": [
+    1,
+    2,
+    3
+   ],
+   "text": "As a result, if the user ask a question who is a buyer of a car, these systems will fail to find the answer.\n\nIn this thesis proposal, I will present KALM BIBREF5 , BIBREF6 , a system for knowledge authoring and question answering. KALM is superior to the current CNL systems in that KALM has a complex frame-semantic parser which can standardize the semantics of the sentences that express the same meaning via different linguistic structures. The frame-semantic parser is built based on FrameNet BIBREF7 and BabelNet BIBREF8 where FrameNet is used to capture the meaning of the sentence and BabelNet BIBREF8 is used to disambiguate the meaning of the extracted entities from the sentence. Experiment results show that KALM achieves superior accuracy in knowledge authoring and question answering as compared to the state-of-the-art systems.\n\nThe rest parts are organized as follows: Section SECREF2 discusses the related works, Section SECREF3 presents the KALM architecture, Section SECREF4 presents KALM-QA, the question answering part of KALM, Section SECREF5 shows the evaluation results, Section SECREF6 shows the future work beyond the thesis, and Section SECREF7 concludes the paper.",
+   "tokens": 272,
+   "bge_token_count": 272,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 1,
+   "chunk_id": "semantic:1905.00840:1:0",
+   "start": 3107,
+   "end": 4641,
+   "section": "Related Works",
+   "paragraph_ids": [
+    4
+   ],
+   "text": "As is described in Section SECREF1 , CNL systems were proposed as the technology for knowledge representation and reasoning. Related works also include knowledge extraction tools, e.g., OpenIE BIBREF9 , SEMEFOR BIBREF10 , SLING BIBREF11 , and Standford KBP system BIBREF12 . These knowledge extraction tools are designed to extract semantic relations from English sentences that capture the meaning. The limitations of these tools are two-fold: first, they lack sufficient accuracy to extract the correct semantic relations and entities while KRR is very sensitive to incorrect data; second, these systems are not able to map the semantic relations to logical forms and therefore not capable of doing KRR. Other related works include the question answering frameworks, e.g., Memory Network BIBREF13 , Variational Reasoning Network BIBREF14 , ATHENA BIBREF15 , PowerAqua BIBREF16 . The first two belong to end-to-end learning approaches based on machine learning models. The last two systems have implemented semantic parsers which translate natural language sentences into intermediate query languages and then query the knowledge base to get the answers. For the machine learning based approaches, the results are not explainable. Besides, their accuracy is not high enough to provide correct answers. For ATHENA and PowerAqua, these systems perform question answering based on a priori knowledge bases. Therefore, they do not support knowledge authoring while KALM is able to support both knowledge authoring and question answering.",
+   "tokens": 309,
+   "bge_token_count": 309,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 2,
+   "chunk_id": "semantic:1905.00840:2:0",
+   "start": 4643,
+   "end": 5518,
+   "section": "The KALM Architecture",
+   "paragraph_ids": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "text": "Figure FIGREF1 shows the architecture of KALM which translates a CNL sentence to the corresponding logical representations, unique logical representations (ULR).\n\nAttempto Parsing Engine. The input sentences are CNL sentences based on ACE grammar. KALM starts with parsing the input sentence using ACE Parser and generates the DRS structure BIBREF17 which captures the syntactic information of the sentences.\n\nFrame Parser. KALM performs frame-based parsing based on the DRS and produces a set of frames that represent the semantic relations a sentence implies. A frame BIBREF18 represents a semantic relation of a set of entities where each plays a particular role in the frame relation. We have designed a frame ontology, called FrameOnt, which is based on the frames in FrameNet BIBREF7 and encoded as a Prolog fact. For instance, the Commerce_Buy frame is shown below:\n\n ",
+   "tokens": 186,
+   "bge_token_count": 186,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 2,
+   "chunk_id": "semantic:1905.00840:2:186",
+   "start": 5518,
+   "end": 6254,
+   "section": "The KALM Architecture",
+   "paragraph_ids": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "text": "fp(Commerce_Buy,[\n\n role(Buyer,[bn:00014332n],[]),\n\n role(Seller,[bn:00053479n],[]),\n\n role(Goods,[bn:00006126n,bn:00021045n],[]),\n\n role(Recipient,[bn:00066495n],[]),\n\n role(Money,[bn:00017803n],[currency])]).\n\n In each role-term, the first argument is the name of the role and the second is a list of role meanings represented via BabelNet synset IDs BIBREF8 . The third argument of a role-term is a list of constraints on that role. For instance, the sentence Mary buys a car implies the Commerce_Buy frame where Mary is the Buyer and car is the Goods. To extract a frame instance from a given CNL sentence, KALM uses logical valence patterns (lvps) which are learned via structural learning. An example of the lvp is shown below:\n\n ",
+   "tokens": 233,
+   "bge_token_count": 233,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 2,
+   "chunk_id": "semantic:1905.00840:2:419",
+   "start": 6254,
+   "end": 7563,
+   "section": "The KALM Architecture",
+   "paragraph_ids": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "text": "lvp(buy,v,Commerce_Buy, [\n\n pattern(Buyer,verb->subject,required),\n\n pattern(Goods,verb->object,required),\n\n pattern(Recipient,verb->pp(for)->dep,optnl),\n\n pattern(Money,verb->pp(for)->dep,optnl),\n\n pattern(Seller,verb->pp(from)->dep,optnl)]).\n\nThe first three arguments of an lvp-fact identify the lexical unit, its part of speech, and the frame. The fourth argument is a set of pattern-terms, each having three parts: the name of a role, a grammatical pattern, and the required/optional flag. The grammatical pattern determines the grammatical context in which the lexical unit, a role, and a role-filler word can appear in that frame. Each grammatical pattern is captured by a parsing rule (a Prolog rule) that can be used to extract appropriate role-filler words based on the APE parses.\n\nRole-filler Disambiguation. Based on the extracted frame instance, the role-filler disambiguation module disambiguates the meaning of each role-filler word for the corresponding frame role a BabelNet Synset ID. A complex algorithm BIBREF5 was proposed to measure the semantic similarity between a candidate BabelNet synset that contains the role-filler word and the frame-role synset. The algorithm also has optimizations that improve the efficiency of the algorithm e.g., priority-based search, caching, and so on. ",
+   "tokens": 346,
+   "bge_token_count": 346,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 2,
+   "chunk_id": "semantic:1905.00840:2:765",
+   "start": 7563,
+   "end": 7960,
+   "section": "The KALM Architecture",
+   "paragraph_ids": [
+    22,
+    23
+   ],
+   "text": "In addition to disambiguating the meaning of the role-fillers, this module is also used to prune the extracted frame instances where the role-filler word and the frame role are semantically incompatible.\n\nConstructing ULR. The extracted frame instances are translated into the corresponding logical representations, unique logical representation (ULR). Examples can be found in reference BIBREF5 .",
+   "tokens": 80,
+   "bge_token_count": 80,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 3,
+   "chunk_id": "semantic:1905.00840:3:0",
+   "start": 7962,
+   "end": 8309,
+   "section": "KALM-QA for Question Answering",
+   "paragraph_ids": [
+    24
+   ],
+   "text": "Based on KALM, KALM-QA BIBREF6 is developed for question answering. KALM-QA shares the same components with KALM for syntactic parsing, frame-based parsing and role-filler disambiguation. Different from KALM, KALM-QA translates the questions to unique logical representation for queries (ULRQ), which are used to query the authored knowledge base.",
+   "tokens": 91,
+   "bge_token_count": 91,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 4,
+   "chunk_id": "semantic:1905.00840:4:0",
+   "start": 8311,
+   "end": 8944,
+   "section": "Evaluations",
+   "paragraph_ids": [
+    25
+   ],
+   "text": "This section provides a summary of the evaluation of KALM and KALM-QA, where KALM is evaluated for knowledge authoring and KALM-QA is evaluated for question answering. We have created a total of 50 logical frames, mostly derived from FrameNet but also some that FrameNet is missing (like Restaurant, Human_Gender) for representing the meaning of English sentences. Based on the 50 frames, we have manually constructed 250 sentences that are adapted from FrameNet exemplar sentences and evaluate these sentences on KALM, SEMAFOR, SLING, and Stanford KBP system. KALM achieves an accuracy of 95.6%—much higher than the other systems.\n\n",
+   "tokens": 140,
+   "bge_token_count": 140,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 4,
+   "chunk_id": "semantic:1905.00840:4:140",
+   "start": 8944,
+   "end": 9457,
+   "section": "Evaluations",
+   "paragraph_ids": [
+    26
+   ],
+   "text": "For KALM-QA, we evaluate it on two datasets. The first dataset is manually constructed general questions based on the 50 logical frames. KALM-QA achieves an accuracy of 95% for parsing the queries. The second dataset we use is MetaQA dataset BIBREF14 , which contains contains almost 29,000 test questions and over 260,000 training questions. KALM-QA achieves 100% accuracy—much higher than the state-of-the-art machine learning approach BIBREF14 . Details of the evaluations can be found in BIBREF5 and BIBREF6 .",
+   "tokens": 133,
+   "bge_token_count": 133,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 5,
+   "chunk_id": "semantic:1905.00840:5:0",
+   "start": 9459,
+   "end": 10391,
+   "section": "Future Work Beyond The Thesis",
+   "paragraph_ids": [
+    27,
+    28
+   ],
+   "text": "This section discusses the future work beyond the thesis: (1) enhancing KALM to author rules, and (2) supporting time reasoning.\n\nAuthoring Rules from CNL. There are two research problems with rules. The first problem is the standardization of rules parses that express the same information but via different syntactic forms or using different expressions. Suppose the knowledge base contains sentences like: (1) if a person buys a car then the person owns the car, (2) every person who is a purchaser of a car is an owner of the car, (3) if a car is bought by a person then the person possesses the car. All the above sentences represent rules and express exactly the same meaning. However, KALM's current syntactic parser will represent them in different DRSs and therefore not being able to map them into the same logical form. The second problem involves the recognition and representation of different types of rules in logic. ",
+   "tokens": 194,
+   "bge_token_count": 194,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 5,
+   "chunk_id": "semantic:1905.00840:5:194",
+   "start": 10391,
+   "end": 11227,
+   "section": "Future Work Beyond The Thesis",
+   "paragraph_ids": [
+    28,
+    29
+   ],
+   "text": "For instance, defeasible rules are very common in text. However, this type of rules cannot be handled by first order logic. We believe defeasible logic BIBREF19 is a good fit.\n\nTime Reasoning. Time-related information is a crucial part of human knowledge, but semantic parsing that takes the time into account is rather hard. However, we can develop a CNL that would incorporate enough time related idioms to be useful in a number of domains of discourse (e.g., tax law). Time can then be added to DRSs and incorporated into our frame based approach down to the very level of the logical facts into which sentences will be translated. This time information can be represented either via special time-aware relations among events (e.g., before, after, causality, triggering) or using a reserved argument to represent time in each fluent.",
+   "tokens": 180,
+   "bge_token_count": 180,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1905.00840",
+   "section_id": 6,
+   "chunk_id": "semantic:1905.00840:6:0",
+   "start": 11229,
+   "end": 11510,
+   "section": "Conclusions",
+   "paragraph_ids": [
+    30
+   ],
+   "text": "This thesis proposal provides an overview of KALM, a system for knowledge authoring. In addition, it introduces KALM-QA, the question answering part of KALM. Experimental results show that both KALM and KALM-QA achieve superior accuracy as compared to the state-of-the-art systems.",
+   "tokens": 65,
+   "bge_token_count": 65,
+   "fallback_status": false
+  }
+ ],
+ "index_seconds": 1.2463361489999443
+}

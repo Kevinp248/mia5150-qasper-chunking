@@ -1,0 +1,91 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1709.05453",
+ "qid": "042800c3336ed5f4826203616a39747c61382ba6",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which commonsense knowledge base are they using?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nand the ability to use it when appropriate BIBREF3 , BIBREF4 , BIBREF5 . Due to the vastness of such kind of knowledge, we speculate that this goal is better suited by employing an external memory module containing commonsense knowledge rather than forcing the system to encode it in model parameters as in traditional methods.\n\nIn this paper, we investigate how to improve end-to-end dialogue systems by augmenting them with commonsense knowledge, integrated in the form of external memory. The remainder of this paper is as follows: next section proposes related work in the context of conversational models and commonsense knowledge; following, a section describes the proposed model in detail; later, a section illustrates experimental results; finally, the last section proposes concluding remarks and future work.\n\n[Passage 2 | Conversational Models]\nq framework. BIBREF15 incorporated the topic words of the message obtained from a pre-trained latent Dirichlet allocation (LDA) model into the context vector through a joint attention mechanism. BIBREF1 mined FoodSquare tips to be searched by an input message in the food domain and encoded such tips into the context vector through one-turn hop. The model we propose in this work shares similarities with BIBREF16 , which encoded unstructured textual knowledge with a recurrent neural network (RNN). Our work distinguishes itself from previous research in that we consider a large heterogeneous commonsense knowledge base in an open-domain retrieval-based dialogue setting.\n\n[Passage 3 | Commonsense Knowledge]\nSeveral commonsense knowledge bases have been constructed during the past decade, such as ConceptNet BIBREF17 and SenticNet BIBREF18 . The aim of commonsense knowledge representation and reasoning is to give a foundation of real-world knowledge to a variety of AI applications, e.g., sentiment analysis BIBREF19 , handwriting recognition BIBREF20 , e-health BIBREF21 , aspect extraction BIBREF22 , and many more. Typically, a commonsense knowledge base can be seen as a semantic network where concepts are nodes in the graph and relations are edges (Figure 2 ). Each $<concept1, relation, concept2 >$ triple is termed an assertion.\n\nBased on the Open Mind Common Sense project BIBREF23 , ConceptNet not only contains objective facts such as “Paris is the capital of France” that are constantly true, but also captures informal relations between common concepts that are part of everyday knowledge such as “A dog is a pet”. This feature of ConceptNet is desirable in our experiments, because the ability to recognize the informal relations between common concepts is necessary in the open-domain conversation setting we are considering in this paper.\n\n[Passage 4 | Task Definition]\nIn this work, we concentrate on integrating commonsense knowledge into retrieval-based conversational models, because they are easier to evaluate BIBREF24 , BIBREF7 and generally take a lot less data to train. We leave the generation-based scenario to future work.\n\nMessage (context) $x$ and response $y$ are a sequence of tokens from vocabulary $V$ . Given $x$ and a set of response candidates $[y_1,y_2,y_3...,y_K]\\in Y$ , the model chooses the most appropriate response $\\hat{y}$ according to: \n\n$$\\hat{y}=\\mathop {\\arg \\max }_{y\\in {Y}}f(x,y),$$   (Eq. 6) \n\nwhere $f(x,y)$ is a scoring function measuring the “compatibility” of $x$ and $y$ . The model is trained on $<message, response, label >$ triples with cross entropy loss, where $label$ is binary indicating whether the $<message, response >$ pair comes from real data or is randomly combined.\n\n[Passage 5 | Commonsense Knowledge Retrieval]\nIn this paper, we assume that a commonsense knowledge base is composed of assertions $A$ about concepts $C$ . Each assertion $a \\in A$ takes the form of a triple $<c_1,r,c_2 >$ , where $r \\in R$ is a relation between $c_1$ and $c_2$ , such as IsA, CapableOf, etc. $c_1,c_2$ are concepts in $C$ . The relation set $R$ is typically much smaller than $C$0 . $C$1 can either be a single word (e.g., “dog” and “book”) or a multi-word expression (e.g., “take_a_stand” and “go_shopping”). We build a dictionary $C$2 out of $C$3 where every concept $C$4 is a key and a list of all assertions in $C$5 concerning $C$6 , i.e., $C$7 or $C$8 , is the value. Our goal is to retrieve commonsense knowledge about every concept covered in the message.\n\nWe define $A_x$ as the set \n\n[Passage 6 | Twitter Dialogue Dataset]\n. For every message, at least one concept has to be found in the commonsense knowledge base. For each instance, we collect another 9 random responses from elsewhere to constitute the response candidates.\n\nPreprocessing of the dataset includes normalizing hashtags, “@User”, URLs, emoticons. Vocabulary $V$ is built out of the training set with 5 as minimum word frequency, containing 62535 words and an extra $<UNK >$ token representing all unknown words.\n\n[Passage 7 | ConceptNet]\nIn our experiment, ConceptNet is used as the commonsense knowledge base. Preprocessing of this knowledge base involves removing assertions containing non-English characters or any word outside vocabulary $V$ . 1.4M concepts remain. 0.8M concepts are unigrams, 0.43M are bi-grams and the other 0.17M are tri-grams or more. Each concept is associated with an average of 4.3 assertions. More than half of the concepts are associated with only one assertion.\n\nAn average of 2.8 concepts can be found in ConceptNet for each message in our Twitter Dialogue Dataset, yielding an average of 150 commonsense assertions (the size of $A_x$ ). Unsurprisingly, common concepts with more assertions associated are favored in actual human conversations.\n\nIt is worth noting that ConceptNet is also noisy due to uncertainties in the constructing process, where 15.5% of all assertions are considered “false” or “vague” by human evaluators BIBREF17 . Our max-pooling strategy used in Tri-LSTM encoder and supervised word embeddings is partly designed to alleviate this weakness.\n\n[Passage 8 | Conclusion and Future Work]\nIn this paper, we emphasized the role of memory in conversational models. In the open-domain chit-chat setting, we experimented with commonsense knowledge as external memory and proposed to exploit LSTM to encode commonsense assertions to enhance response selection.\n\nIn the other research line of response generation, such knowledge can potentially be used to condition the decoder in favor of more interesting and relevant responses. Although the gains presented by our new method is not spectacular according to Recall@ $k$ , our view represents a promising attempt at integrating a large heterogeneous knowledge base that potentially describes the world into conversational models as a memory component.\n\nQuestion: Which commonsense knowledge base are they using?\nAnswer:",
+ "references": [
+  "ConceptNet",
+  "ConceptNet",
+  "ConceptNet"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1709.05453:5:0",
+  "fixed:1709.05453:2:0",
+  "fixed:1709.05453:0:256",
+  "fixed:1709.05453:3:0",
+  "fixed:1709.05453:8:256",
+  "fixed:1709.05453:1:256",
+  "fixed:1709.05453:9:0",
+  "fixed:1709.05453:12:0",
+  "fixed:1709.05453:6:0",
+  "fixed:1709.05453:11:0",
+  "fixed:1709.05453:0:0",
+  "fixed:1709.05453:5:256",
+  "fixed:1709.05453:6:256",
+  "fixed:1709.05453:1:0",
+  "fixed:1709.05453:7:512",
+  "fixed:1709.05453:6:512",
+  "fixed:1709.05453:7:0",
+  "fixed:1709.05453:8:0",
+  "fixed:1709.05453:6:768",
+  "fixed:1709.05453:11:256",
+  "fixed:1709.05453:7:256",
+  "fixed:1709.05453:4:0",
+  "fixed:1709.05453:13:0",
+  "fixed:1709.05453:10:0",
+  "fixed:1709.05453:12:256"
+ ],
+ "packed": [
+  {
+   "start": 1332,
+   "end": 2151,
+   "chunk_id": "fixed:1709.05453:0:256"
+  },
+  {
+   "start": 3407,
+   "end": 4081,
+   "chunk_id": "fixed:1709.05453:1:256"
+  },
+  {
+   "start": 4083,
+   "end": 5232,
+   "chunk_id": "fixed:1709.05453:2:0"
+  },
+  {
+   "start": 5234,
+   "end": 6087,
+   "chunk_id": "fixed:1709.05453:3:0"
+  },
+  {
+   "start": 6672,
+   "end": 7435,
+   "chunk_id": "fixed:1709.05453:5:0"
+  },
+  {
+   "start": 14443,
+   "end": 14898,
+   "chunk_id": "fixed:1709.05453:8:256"
+  },
+  {
+   "start": 14900,
+   "end": 15961,
+   "chunk_id": "fixed:1709.05453:9:0"
+  },
+  {
+   "start": 18321,
+   "end": 19028,
+   "chunk_id": "fixed:1709.05453:12:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "ConceptNet",
+ "f1": 1.0,
+ "seconds": 1.1756637572500495,
+ "status": "ok"
+}

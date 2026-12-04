@@ -1,0 +1,79 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1910.13793",
+ "qid": "647f6e6b168ec38fcdb737d3b276f78402282f9d",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What corpus did they use?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThe prevalent use of emoji—and their text-based precursors—is mostly unaddressed in current natural language processing (NLP) tasks. The support of the Unicode Standard BIBREF0 for emoji characters in 2010 ushered in a wide-spread, international adoption of these graphical elements in casual contexts. Interpreting the meaning of these characters has been challenging however, since they take on multiple semantic roles BIBREF1.\n\nWhether or not emoji are used depends on the context of a text or conversation, with more formal settings generally being less tolerating. So is the popular aligned corpus Europarl BIBREF2 naturally devoid of emoji. Technical limitations, like no Unicode support, also limit its use. \n\n[Passage 2 | Introduction]\nThink of shifting conventions, different cultures, and newly added emoji to the Unicode list. Several applications also use their own custom emoji, like chat application Slack and streaming service Twitch. This becomes an issue for methods that leverage the Unicode description BIBREF8 or that rely on manual annotations BIBREF9.\n\nOur contribution with this paper is two-fold: firstly, we argue that the current use—or rather non-existing use—of emoji in the tokenizing, training, and the datasets themselves is insufficient. Secondly, we attempt to quantify the significance of incorporating emoji-based features by presenting a fine-tuned model. We then compare this model to a baseline, but without special attention to emoji.\n\nSection SECREF2 will start with an overview of work on emoji representations, emoji-based models and analysis of emoji usage. A brief introduction in conversational systems will also be given. Section SECREF3 will then look into popular datasets with and without emoji and then introduce the dataset we used.\n\nOur model will then be discussed in Section SECREF4, including the tokenization in Subsection SECREF4, training setup in Subsection SECREF6 and evaluation in Subsection SECREF10. This brings us to the results of our experiment, which is discussed in Section SECREF5 and finally our conclusion and future work are presented in Section SECREF6.\n\n[Passage 3 | Fine-tuning BERT with emoji support]\nWe continue training of a multilingual BERT model BIBREF5 with new tokens for emoji and fine-tune this model and a baseline on the dataset discussed in Section SECREF4. This approach is explained in Subsection SECREF4 and the training itself is discussed in Subsection SECREF6. At last, the evaluation is then discussed in Subsection SECREF10.\n\n[Passage 4 | Fine-tuning BERT with emoji support ::: evaluation metrics]\nFinally, our model is compared against the pre-trained version of BERT without special emoji tokens. We evaluate both this baseline and our model as a response selection task. In this case, the system has to select the most appropriate response out $N=100$ candidates. This is a more restricted problem, where the 1-of-100 accuracy BIBREF26 is a popular evaluation metric.\n\nNote that 1-in-100 accuracy gives a summary of the model performance for a particular dataset. Since not all 99 negative responses are necessarily bad choices, the resulting score is in part dependent on the prior distribution of a dataset. For example, BIBREF26 compares models for three datasets, where the best performing model has a score of 30.6 for OpenSubtitles BIBREF22 and 84.2 for AmazonQA BIBREF21.\n\nAside from the 1-of-100 accuracy, we also present the mean rank of the correct response. Since the Twitter dataset is focussed on customer service, the correct response is sometimes similar to others. The mean rank, also out of $N=100$, can differentiate whether or not the model is still selecting good responses. For each input sentence, a rank of 1 means the positive response is ranked highest and is thus correctly selected and a rank of $N$ signifies the positive response was—incorrectly—considered the worst-matching candidate.\n\n[Passage 5 | Emoji provide additional context to response selection models]\nAfter training of the language model with additional tokens for all Unicode emoji, we achieved a final perplexity of 2.0281. For comparison, the BERT model with 16 heads achieved a perplexity of 3.23 BIBREF5, but this is on a general dataset.\n\nFor the sentence prediction task, Table TABREF11 shows the results of the baseline and our model with additional emoji tokens. For each of the 600 utterance pairs of the held-out test set, we added 99 randomly selected negative candidates, as described in Subsection SECREF10. The 1-out-of-100 accuracy measures how often the true candidate was correctly selected and the mean rank gives an indication of how the model performs if it fails to correctly select the positive candidate.\n\n\n\n[Passage 6 | Emoji provide additional context to response selection models]\nThe baseline correctly picks 12.7% of all candidate responses, out of 100. Given that the dataset is focussed on support questions and multiple responses are likely to be relevant, this baseline already performs admirable. For reference, a BERT model on the OpenSubtitles dataset BIBREF22 achieves a 1-of-100 accuracy between 12.2% and 17.5%, depending on the model size BIBREF26.\n\nOur model improves on this baseline with a 1-of-100 accuracy of 17.8%. The mean rank remains almost the same. This indicates that the emoji tokens do help with with picking the correct response, but don't really aide when selecting alternative suitable candidates. One possible explanation is that when emoji are used (this is the case for 8.75% of all utterances), including those tokens helps matching those based on those emoji and their meaning. When there are no emoji present, our model might be just as clueless as the baseline.\n\n[Passage 7 | Conclusion and future work]\nIn this paper we discussed the current state of emoji usage for conversational systems, which mainly lacks large baseline datasets. When looking at public datasets, conversational AI makers have to choose between dataset size and emoji support, with some datasets at least containing a few textual emoticons. We argued that this duality results in systems that fail to capture some information encoded in those emoji and in turn fail to respond adequately.\n\nBased on this premise, we investigated how a response selection system based on BERT can be modified to support emoji. We proposed a format and tokenization method that's indifferent to current Unicode specifications, and thus also works for datasets containing custom emoji.\n\nEvaluation of this emoji-aware system increased the 1-of-100 accuracy from 12.7% for the baseline to 17.8%. Thus showing that supporting emoji correctly can help increasing performance for more casual systems, without having to rely on labeling or external descriptions for those emoji.\n\nHowever, the lack of high-quality, general datasets with emoji limits our conversational model. Working towards larger casual conversational datasets would help both for our model, and for the conversational NLP community in general.\n\nWe investigated the impact of emoji for conversational models and one could argue that these conclusions—or even the BERT model—can be generalized. We didn't investigate whether\n\nQuestion: What corpus did they use?\nAnswer:",
+ "references": [
+  "a customer support dataset",
+  "2000 tuples collected by BIBREF24 that are sourced from Twitter",
+  " customer support dataset with a relatively high usage of emoji"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1910.13793:0:0",
+  "semantic:1910.13793:8:165",
+  "semantic:1910.13793:0:475",
+  "semantic:1910.13793:8:0",
+  "semantic:1910.13793:7:0",
+  "semantic:1910.13793:4:0",
+  "semantic:1910.13793:9:0",
+  "semantic:1910.13793:2:0",
+  "semantic:1910.13793:3:0",
+  "semantic:1910.13793:6:0",
+  "semantic:1910.13793:6:139",
+  "semantic:1910.13793:1:88",
+  "semantic:1910.13793:0:150",
+  "semantic:1910.13793:1:433",
+  "semantic:1910.13793:5:0",
+  "semantic:1910.13793:1:0",
+  "semantic:1910.13793:9:360",
+  "semantic:1910.13793:10:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 715,
+   "chunk_id": "semantic:1910.13793:0:0"
+  },
+  {
+   "start": 1995,
+   "end": 3378,
+   "chunk_id": "semantic:1910.13793:0:475"
+  },
+  {
+   "start": 9022,
+   "end": 9365,
+   "chunk_id": "semantic:1910.13793:4:0"
+  },
+  {
+   "start": 11714,
+   "end": 13034,
+   "chunk_id": "semantic:1910.13793:7:0"
+  },
+  {
+   "start": 13036,
+   "end": 13765,
+   "chunk_id": "semantic:1910.13793:8:0"
+  },
+  {
+   "start": 13765,
+   "end": 14682,
+   "chunk_id": "semantic:1910.13793:8:165"
+  },
+  {
+   "start": 14684,
+   "end": 16119,
+   "chunk_id": "semantic:1910.13793:9:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.5113462508750217,
+ "status": "ok"
+}

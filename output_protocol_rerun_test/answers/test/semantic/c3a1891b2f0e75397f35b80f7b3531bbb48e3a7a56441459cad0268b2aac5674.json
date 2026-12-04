@@ -1,0 +1,75 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1911.11025",
+ "qid": "69a46a227269c3aac9bf9d7c3d698c787642f806",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Where do the supportive tweets about women come from? Are they automatically or manually generated?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nWomen are disproportionately harassed on this platform because of their gender BIBREF4.\n\nTo raise awareness of online abuse and shift the discourse surrounding women in politics, we designed, built, and deployed ParityBOT: a Twitter bot that classifies hateful tweets directed at women in politics and then posts “positivitweets”. This paper focuses on how ParityBOT improves discourse in politics.\n\nPrevious work that addressed online harassment focused on collecting tweets directed at women engaged in politics and journalism and determining if they were problematic or abusive BIBREF5, BIBREF3, BIBREF6. Inspired by these projects, we go one step further and develop a tool that directly engages in the discourse on Twitter in political communities. Our hypothesis is that by seeing “positivitweets” from ParityBOT in their Twitter feeds, knowing that each tweet is an anonymous response to a hateful tweet, women in politics will feel encouraged and included in digital political communitiesBIBREF7. This will reduce the barrier to fair engagement on Twitter for women in politics. It will also help achieve gender balance in Canadian politics and improve gender equality in our society.\n\n[Passage 2 | Methods ::: Technical Details for ParityBot]\nIn this section, we outline the technical details of ParityBot. The system consists of: 1) a Twitter listener that collects and classifies tweets directed at a known list of women candidates, and 2) a responder that sends out positivitweets when hateful tweets are detected.\n\nWe collect tweets from Twitter's real-time streaming API. The stream listener uses the open-source Python library Tweepy BIBREF8. The listener analyses tweets in real-time by firing an asynchronous tweet analysis and storage function for each English tweet mentioning one or more candidate usernames of interest. We limit the streaming to English as our text analysis models are trained on English language corpora. We do not track or store retweets to avoid biasing the analysis by counting the same content multiple times. \n\n[Passage 3 | Methods ::: Technical Details for ParityBot]\nTwitter data is collected and used in accordance with the acceptable terms of use BIBREF9.\n\nThe tweet analysis and storage function acts as follows: 1) parsing the tweet information to clean and extract the tweet text, 2) scoring the tweet using multiple text analysis models, and 3) storing the data in a database table. We clean tweet text with a variety of rules to ensure that the tweets are cleaned consistent with the expectations of the analysis models (see Appdx SECREF9).\n\nThe text analysis models classify a tweet by using, as features, the outputs from Perspective API from Jigsaw BIBREF10, HateSonar BIBREF11, and VADER sentiment models BIBREF12. Perspective API uses machine learning models to score the perceived impact a tweet might have BIBREF10. The outputs from these models (i.e. 17 from Perspective, 3 from HateSonar, and 4 from VADER) are combined into a single feature vector for each tweet (see Appdx SECREF10). No user features are included in the tweet analysis models. While these features may improve classification accuracy they can also lead to potential bias BIBREF13.\n\nWe measure the relative correlation of each feature with the hateful or not hateful labels. We found that Perspective API's TOXICITY probability was the most consistently predictive feature for classifying hateful tweets. Fig. FIGREF5 shows the relative frequencies of hateful and\n\n[Passage 4 | Methods ::: Collecting Twitter handles, predicting candidate gender, curating “positivitweets”]\nDeploying ParityBOT during the Alberta 2019 election required volunteers to use online resources to create a database of all the candidates running in the Alberta provincial election. Volunteers recorded each candidate's self-identifying gender and Twitter handle in this database. For the 2019 federal Canadian election, we scraped a Wikipedia page that lists candidates BIBREF16. We used the Python library gender-guesser BIBREF17 to predict the gender of each candidate based on their first names. As much as possible, we manually validated these predictions with corroborating evidence found in candidates' biographies on their party's websites and in their online presence.\n\nParityBOT sent positivitweets composed by volunteers. These tweets expressed encouragement, stated facts about women in politics, and aimed to inspire and uplift the community. Volunteers submitted many of these positivitweets through an online form. Volunteers were not screened and anyone could access the positivitweet submission form. However, we mitigate the impact of trolls submitting hateful content, submitter bias, and ill-equipped submitters by reviewing, copy editing, and fact checking each tweet. Asking for community contribution in this way served to maximize limited copywriting resources and engage the community in the project.\n\n[Passage 5 | Results and Outcomes ::: Values and Limitations]\nWe wrote guidelines and values for this to guide the ongoing development of the ParityBOT project. These values help us make decision and maintain focus on the goal of this project.\n\nWhile there is potential to misclassify tweets, the repercussions of doing so are limited. With ParityBOT, false negatives, hateful tweets classified as non-hateful, are not necessarily bad, since the bot is tweeting a positive message. False positives, non-hateful tweets classified as hateful, may result in tweeting too frequently, but this is mitigated by our choice of decision threshold.\n\nIn developing ParityBOT, we discussed the risks of using bots on social media and in politics. First, we included the word “bot” in the project title and Twitter handle to be clear that the Twitter account was tweeting automatically. We avoided automating any direct “at (@) mention” of Twitter users, only identifying individuals' Twitter handles manually when they had requested credit for their submitted positivitweet. We also acknowledge that we are limited in achieving certainty in assigning a gender to each candidate.\n\n[Passage 6 | Future Work and Conclusions]\nWe would like to run ParityBOT in more jurisdictions to expand the potential impact and feedback possibilities. In future iterations, the system might better match positive tweets to the specific type of negative tweet the bot is responding to. Qualitative analysis helps to support the interventions we explore in this paper. To that end, we plan to survey more women candidates to better understand how a tool like this impacts them. Additionally, we look forward to talking to more women interested in politics to better understand whether a tool like this would impact their decision to run for office. We would like to expand our hateful tweet classification validation study to include larger, more recent abusive tweet datasets BIBREF19, BIBREF20. We are also exploring plans to extend ParityBOT to invite dialogue: for example, asking people to actively engage with ParityBOT and analyse reply and comment tweet text using natural language-based discourse analysis methods.\n\nDuring the 2019 Alberta provincial and 2019 Canadian federal elections, ParityBOT highlighted that hate speech is prevalent and difficult to combat on our social media platforms as they currently exist, and it is impacting democratic health and gender equality in our communities BIBREF21. We strategically designed ParityBOT to inject hope and positivity into politics, to encourage more diverse candidates to participate. By using machine learning technology to address these systemic issues, we can help change the discourse an link progress in science to progress in humanity.\n\nQuestion: Where do the supportive tweets about women come from? Are they automatically or manually generated?\nAnswer:",
+ "references": [
+  "Manualy (volunteers composed them)",
+  "Volunteers submitted many of these positivitweets through an online form"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1911.11025:0:132",
+  "semantic:1911.11025:2:0",
+  "semantic:1911.11025:7:0",
+  "semantic:1911.11025:5:0",
+  "semantic:1911.11025:1:0",
+  "semantic:1911.11025:1:183",
+  "semantic:1911.11025:10:0",
+  "semantic:1911.11025:6:0",
+  "semantic:1911.11025:0:0",
+  "semantic:1911.11025:4:0",
+  "semantic:1911.11025:9:0",
+  "semantic:1911.11025:13:339",
+  "semantic:1911.11025:13:210",
+  "semantic:1911.11025:13:0",
+  "semantic:1911.11025:12:0",
+  "semantic:1911.11025:1:561",
+  "semantic:1911.11025:3:0",
+  "semantic:1911.11025:8:0",
+  "semantic:1911.11025:9:128",
+  "semantic:1911.11025:11:0"
+ ],
+ "packed": [
+  {
+   "start": 654,
+   "end": 1846,
+   "chunk_id": "semantic:1911.11025:0:132"
+  },
+  {
+   "start": 1848,
+   "end": 2649,
+   "chunk_id": "semantic:1911.11025:1:0"
+  },
+  {
+   "start": 2649,
+   "end": 4029,
+   "chunk_id": "semantic:1911.11025:1:183"
+  },
+  {
+   "start": 4504,
+   "end": 5830,
+   "chunk_id": "semantic:1911.11025:2:0"
+  },
+  {
+   "start": 7914,
+   "end": 9018,
+   "chunk_id": "semantic:1911.11025:5:0"
+  },
+  {
+   "start": 10147,
+   "end": 11710,
+   "chunk_id": "semantic:1911.11025:7:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Volunteers submitted many of these positivitweets through an online form.",
+ "f1": 1.0,
+ "seconds": 0.8871791582500919,
+ "status": "ok"
+}

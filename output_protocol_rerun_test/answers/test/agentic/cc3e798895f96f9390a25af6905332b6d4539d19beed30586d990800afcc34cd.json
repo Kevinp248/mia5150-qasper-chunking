@@ -1,0 +1,80 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1911.05652",
+ "qid": "044cb5ef850c0a2073682bb31d919d504667f907",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What IS versification?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nIn the first collection of William Shakespeare’s works published in 1623 (the so-called First Folio) a play appears entitled The Famous History of the Life of King Henry the Eight for the very first time. Nowadays it is widely recognized that along with Shakespeare, other authors were involved in the writing of this play, yet there are different opinions as to who these authors were and what the precise shares were of their authorial contributions. This article aims to contribute to the question of the play’s authorship using combined analysis of vocabulary and versification and modern machine learning techniques (as proposed in BIBREF0, BIBREF1).\n\n[Passage 2 | History and related works]\nWhile the stylistic dissimilarity of Henry VIII (henceforth H8) to Shakespeare’s other plays had been pointed out before BIBREF2, it was not until the mid-nineteenth century that Shakespeare’s sole authorship was called into question. In 1850 British scholar James Spedding published an article BIBREF3 attributing several scenes to John Fletcher. Spedding supported this with data from the domain of versification, namely the ratios of iambic lines ending with a stressed syllable (“The view of earthly glory: men might say”) to lines ending with an extra unstressed one (“Till this time pomp was single, but now married”), pointing out that the distribution of values across scenes is strongly bimodal.\n\nSince then many scholars have brought new evidence supporting Spedding’s division of the play based both on versification and linguistic features. This includes e.g. frequencies of enjambment BIBREF4, frequencies of particular types of unstressed line endings BIBREF5, BIBREF6, frequencies of contractions BIBREF7, vocabulary richness BIBREF8, phrase length measured by the number of words BIBREF9, or complex versification analysis BIBREF10, BIBREF11. From the very beginning, beside advocates of Shakespeare’s sole authorship (e.g. \n\n[Passage 3 | History and related works]\nMore recent articles usually fall in the last mentioned category and attribute the play to Shakespeare and Fletcher (although the shares proposed by them differ). Thomas Horton BIBREF24 employed discriminant analysis of three sets of function words and on this basis attributed most of the scenes to Shakespeare or left them undecided. Thomas Merriam proposed a modification to Spedding’s original attribution concerning re-attribution of several parts of supposedly Fletcher’s scenes back to Shakespeare and vice versa. This was based on measuring the confidence intervals and principal component analysis of frequencies of selected function words in Shakespeare’s and Fletcher’s plays BIBREF25, controversial CUSUM technique concerning the occurrences of another set of selected function words and lines ending with an extra unstressed syllable BIBREF26 or principal component analysis of 64 most frequent words BIBREF27. Eisen,\n\n[Passage 4 | Attribution of Particular Scenes]\nAs shown in Table TABREF14, the versification-based models yield a very high accuracy with the recognition of Shakespeare and Fletcher (0.97 to 1 with the exception of Valentinian), yet slightly lower accuracy with the recognition of Massinger (0.81 to 0.88). The accuracy of words-based models remains very high across all three authors (0.95 to 1); in three cases it is nevertheless outperformed by the combined model. We thus may conclude that combined models provide a reliable discriminator between Shakespeare’s, Fletcher’s and Massinger’s styles.\n\nTable TABREF19 gives the results of the classifiers when applied to the individual scenes of H8 on the basis of which we may conclude:\n\n\n\n[Passage 5 | Rolling attribution of the play]\nRolling attribution was originally introduced by Maciej Eder BIBREF31 as a technique designed for cases involving mixed authorship. Unlike common tasks, in rolling attribution neither the entire text nor its logical parts (chapters, scenes etc.) are being classified but instead its overlapping parts of fixed length. Assume a text which one supposes to be a result of a collaboration between two (or more) authors consisting of $n$ lines $l_1, l_2, l_3, \\ldots , l_{n}$. Let $k$ and $d$ be arbitrarily chosen values so that $k \\in \\mathbb {N}$, $k < n$ and $d \\in \\mathbb {N}$, $d < n - k$, $d \\le k$. For each $i; i \\in \\lbrace 0, d, 2d, 3d, \\ldots \\rbrace , i < n - k$ a battery of attributions is performed of all the sections s consisting of lines $l_{i+1}, l_{i+2}, l_{i+3}, \\ldots , l_{i+k}$. To achieve a better sensitivity to authorship transitions Eder suggests not to work with simple predictions (labeling the section as being written by a single author) but—if it’s possible with a given classifier—rather a probability distribution over candidate authors.\n\n\n\n[Passage 6 | Rolling attribution of the play]\nFor scenes 1.1 and 1.2 rhythmic types, words as well as the combined model indicate Shakespeare to be the author. All three sets of models indicate that the shift of authorship happened at the end of scene 1.2.\n\nFor scenes 1.3, 1.4, 2.1 and 2.2 all three sets of models indicate Fletcher to be the author. Rhythmic types indicate that the shift of authorship happened at the end of 2.2, while word-based models indicate that the shift happened before the end of the scene. (Recall that the shift of authorship within 2.2 is proposed also by Thomas Merriam (cf. Table TABREF3) even though a little bit further at line 1164.)\n\nScenes 2.3 and 2.4 are according to all sets of models authored by Shakespeare. All three sets of models indicate that the shift happened at the end of scene 2.4.\n\nAccording to all sets of models, scene 3.1 was written by Fletcher. All three sets of models indicate that the shift happened at the scene’s end.\n\n\n\n[Passage 7 | Conclusions]\nCombined versification-based and word-based models trained on 17th century English drama yield a high accuracy of authorship recognition. We can thus state with high reliability that H8 is a result of collaboration between William Shakespeare and John Fletcher, while the participation of Philip Massinger is rather unlikely.\n\nThe rolling attribution method suggests that particular scenes are indeed mostly a work of a single author and that their contributions roughly correspond to what has been proposed by James Spedding BIBREF3. The main differences between our results and Spedding’s attribution are the ambivalent outputs of models for both scenes of act 4. However, it is worth noting that Spedding himself expressed some doubts about the authorship of these scenes. Other differences are rather marginal and usually support the modifications of Spedding’s original attribution, as proposed by Thomas Merriam BIBREF25, BIBREF26, BIBREF27.\n\nQuestion: What IS versification?\nAnswer:",
+ "references": [
+  "the ratios of iambic lines ending with a stressed syllable (“The view of earthly glory: men might say”) to lines ending with an extra unstressed one (“Till this time pomp was single, but now married”)",
+  "the ratios of iambic lines ending with a stressed syllable (“The view of earthly glory: men might say”) to lines ending with an extra unstressed one (“Till this time pomp was single, but now married”), pointing out that the distribution of values across scenes is strongly bimodal.",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1911.05652:2:468",
+  "agentic:1911.05652:1:0",
+  "agentic:1911.05652:4:0",
+  "agentic:1911.05652:0:0",
+  "agentic:1911.05652:3:96",
+  "agentic:1911.05652:3:869",
+  "agentic:1911.05652:1:399",
+  "agentic:1911.05652:3:530",
+  "agentic:1911.05652:3:1089",
+  "agentic:1911.05652:3:0",
+  "agentic:1911.05652:3:774",
+  "agentic:1911.05652:3:1219",
+  "agentic:1911.05652:3:1304",
+  "agentic:1911.05652:3:409",
+  "agentic:1911.05652:2:182",
+  "agentic:1911.05652:2:0",
+  "agentic:1911.05652:2:624",
+  "agentic:1911.05652:1:286",
+  "agentic:1911.05652:1:666"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 655,
+   "chunk_id": "agentic:1911.05652:0:0"
+  },
+  {
+   "start": 657,
+   "end": 1897,
+   "chunk_id": "agentic:1911.05652:1:0"
+  },
+  {
+   "start": 2349,
+   "end": 3279,
+   "chunk_id": "agentic:1911.05652:1:399"
+  },
+  {
+   "start": 5940,
+   "end": 6631,
+   "chunk_id": "agentic:1911.05652:2:468"
+  },
+  {
+   "start": 7905,
+   "end": 8976,
+   "chunk_id": "agentic:1911.05652:3:96"
+  },
+  {
+   "start": 11154,
+   "end": 12090,
+   "chunk_id": "agentic:1911.05652:3:869"
+  },
+  {
+   "start": 13422,
+   "end": 14369,
+   "chunk_id": "agentic:1911.05652:4:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Versification refers to the study of poetic meter and rhythm in literature.",
+ "f1": 0.09302325581395349,
+ "seconds": 0.7493237029999591,
+ "status": "ok"
+}

@@ -1,0 +1,94 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1807.03674",
+ "qid": "8476d0bf5962f4ed619a7b87415ebe28c38ce296",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Do they use machine learning?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nIn this paper, we describe our approach and present the results for our participation in the task 1, i.e. multilingual information extraction, of the CLEF eHealth 2018 challenge BIBREF0 . More precisely, this task consists in automatically coding death certificates using the International Classification of Diseases, 10th revision (ICD-10) BIBREF1 .\n\nWe addressed the challenge by matching ICD-10 terminology entries to text phrases in death certificates. Matching text phrases to medical concepts automatically is important to facilitate tasks such as search, classification or organization of biomedical textual contents BIBREF2 . Many concept recognition systems already exist BIBREF2 , BIBREF3 . They use different approaches and some of them are open source. We developed a general purpose biomedical semantic annotation tool for our own needs. The algorithm was initially implemented to detect drugs in a social media corpora as part of the Drugs-Safe project BIBREF4 . We adapted the algorithm for the ICD-10 coding task. The main motivation in participating in the challenge was to evaluate and compare our system with others on a shared task.\n\n[Passage 2 | Methods]\nIn the following subsections, we describe the corpora, the terminology used, the steps of pre-processing and the matching algorithm.\n\n[Passage 3 | Dictionaries]\nWe constructed two dictionaries based on ICD-10. In practice, we selected all the terms in the \"Standard Text\" column of the training set to build the first one which was used in the second run. In the first run, we added to this previous set of terms the 2015 ICD-10 dictionary provided by the task organizers. This dictionary contained terms that were not present in the training corpus. When a term was associated with multiple ICD-10 codes in our dictionary, we kept the most frequent one (Table TABREF4 ).\n\nThe first dictionary contained 42439 terms and 3,539 ICD-10 codes (run2) and the second\n\n[Passage 4 | Matching algorithm]\nThe goal of our algorithm was to recognize one or many dictionary entries in a raw text. An example is given in Figure FIGREF8 . For each raw text entry, the same normalization steps described above were performed first. The raw text was then tokenized. For each token, the algorithm looked for an available dictionary token depending on where it currently was in the tree. For example, the token \"cardiaque\" was possible after the token \"insuffisance\" but was not available at the root of the tree.\n\nFor each token, the algorithm used three matching techniques : perfect match, abbreviation match and Levenshtein match. The abbreviation match technique used a dictionary of abbreviations. We manually added nine frequent abbreviations after looking at some examples. The Levenshtein matching technique used the Levenshtein distance. It corresponds to the minimum number of single-character edits (insertions, deletions or substitutions) required to change one token into the other. The Lucene™implementation of the Levenshtein distance was used.\n\nIn Figure FIGREF8 , the algorithm used these three techniques to match the tokens \"ins\", \"cardiaqu\", \"aigue\" to the dictionary term \"insuffisance cardiaque aigue\" whose ICD-10 code is I509. As the following token \"detresse\" was not a dictionary entry at this depth, the algorithm saved the previous and longest recognized term and restarted from the root of the tree. At this new level, \"detresse\" was detected but as no term was associated with this token alone, no ICD-10 code was saved. Finally, only one term was recognized in this example.\n\n\n\n[Passage 5 | Matching algorithm]\nBesides unigrams, bigrams were also indexed in Lucene™to resolve composed words. For example, \"meningoencephalite\" matched the dictionary entry \"meningoencephalite\" by a perfect match and \"meningo encephalite\" thanks to the Levensthein match (one deletion). Therefore, the algorithm entered two different paths in the tree (Figure FIGREF10 ). By combining these different matching methods for each token, the algorithm was able to detect multiple lexical variants. The program was implemented in Java and the source code is on Github.\n\n[Passage 6 | Results]\nWe submitted two runs on the CépiDC test set, one used all the terms entered by human coders in the training set only (run 2), the other (run 1) added the 2015 ICD-10 dictionary provided by the task organizers to the set the terms of run 1. We obtained our best precision (0.794) and recall (0.779) with run 2.\n\nTable TABREF11 shows the performance of our system with median and average scores of all participants in this task.\n\n[Passage 7 | Discussion]\nSurprisingly, adding more terms (run 1) did not improve the recall, which appears to be even slightly worse. The results were quite promising for our first participation in this task, using a general purpose annotation tool.\n\n\n\n[Passage 8 | Discussion]\nA limitation of the proposed algorithm that impacted recall was the absence of term detection when adjectives were isolated. For example, in the sentence \"metastase hepatique et renale\", \"metastase renale\" was not recognized even though the term existed. This situation seemed to be quite frequent.\n\nSome frequent abbreviations were manually added to improve the recall in this corpora. Improvement at this stage may be possible by automating the abbreviation detection or by adding more entries manually.\n\n\n\n[Passage 9 | Discussion]\nIn the past, other dictionary-based approaches performed better BIBREF6 . In 2016, the Erasmus system BIBREF7 achieved an F-score of 0.848 without spelling correction techniques. In 2017, the SIBM team BIBREF8 used a dictionary-based approach with fuzzy matching methods and phonetic matching algorithm to obtain an F-score of 0.804.\n\n\n\n[Passage 10 | Discussion]\nFurther improvement may be possible by using a better curated terminology. We are currently investigating frequent irrelevant codes that may have impacted the precision. A post-processing filtering phase could improve the precision.\n\nWe also plan to combine machine learning techniques with a dictionary-based approach. Our system can already detect and replace typos and abbreviations to help machine learning techniques increase their performance.\n\n[Passage 11 | Funding]\nThe present study is part of the Drugs Systematized Assessment in real-liFe Environment (DRUGS-SAFE) research platform that is funded by the French Medicines Agency (Agence Nationale de Sécurité du Médicament et des Produits de Santé, ANSM). This platform aims at providing an integrated system allowing the concomitant monitoring of drug use and safety in France. The funder had no role in the design and conduct of the studies ; collection, management, analysis, and interpretation of the data ; preparation, review, or approval of the manuscript ; and the decision to submit the manuscript for publication. This publication represents the views of the authors and does not necessarily represent the opinion of the French Medicines Agency.\n\nenglish\n\nQuestion: Do they use machine learning?\nAnswer:",
+ "references": [
+  "No",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1807.03674:7:223",
+  "agentic:1807.03674:7:45",
+  "agentic:1807.03674:5:0",
+  "agentic:1807.03674:5:359",
+  "agentic:1807.03674:7:0",
+  "agentic:1807.03674:9:0",
+  "agentic:1807.03674:0:0",
+  "agentic:1807.03674:6:0",
+  "agentic:1807.03674:1:0",
+  "agentic:1807.03674:7:145",
+  "agentic:1807.03674:3:0",
+  "agentic:1807.03674:4:0",
+  "agentic:1807.03674:2:0",
+  "agentic:1807.03674:8:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1152,
+   "chunk_id": "agentic:1807.03674:0:0"
+  },
+  {
+   "start": 1154,
+   "end": 1286,
+   "chunk_id": "agentic:1807.03674:1:0"
+  },
+  {
+   "start": 2004,
+   "end": 2603,
+   "chunk_id": "agentic:1807.03674:3:0"
+  },
+  {
+   "start": 3103,
+   "end": 4697,
+   "chunk_id": "agentic:1807.03674:5:0"
+  },
+  {
+   "start": 4697,
+   "end": 5231,
+   "chunk_id": "agentic:1807.03674:5:359"
+  },
+  {
+   "start": 5233,
+   "end": 5660,
+   "chunk_id": "agentic:1807.03674:6:0"
+  },
+  {
+   "start": 5662,
+   "end": 5888,
+   "chunk_id": "agentic:1807.03674:7:0"
+  },
+  {
+   "start": 5888,
+   "end": 6395,
+   "chunk_id": "agentic:1807.03674:7:45"
+  },
+  {
+   "start": 6395,
+   "end": 6730,
+   "chunk_id": "agentic:1807.03674:7:145"
+  },
+  {
+   "start": 6730,
+   "end": 7179,
+   "chunk_id": "agentic:1807.03674:7:223"
+  },
+  {
+   "start": 7243,
+   "end": 7993,
+   "chunk_id": "agentic:1807.03674:9:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Yes",
+ "f1": 0.0,
+ "seconds": 0.5303438541250216,
+ "status": "ok"
+}

@@ -1,0 +1,117 @@
+{
+ "split": "dev",
+ "condition": "agentic",
+ "pid": "1905.11268",
+ "qid": "8910ee2236a497c92324bbbc77c596dba39efe46",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What end tasks do they evaluate on?",
+ "prompt": "Passages:\n[Passage 1 | Related Work]\nSpelling correction BIBREF16 is often viewed as a sub-task of grammatical error correction BIBREF17 , BIBREF18 . Classic methods rely on a source language model and a noisy channel model to find the most likely correction for a given word BIBREF19 , BIBREF20 . Recently, neural techniques have been applied to the task BIBREF7 , BIBREF21 , which model the context and orthography of the input together. Our work extends the ScRNN model of BIBREF7 .\n\n[Passage 2 | Model Sensitivity]\nIn computer vision, an important factor determining the success of an adversary is the norm constraint on the perturbations allowed to an image ( $|| \\bf x - \\bf\n\n[Passage 3 | Model Sensitivity]\nWe can quantify this notion for a word recognition system $W$ as the expected number of unique outputs it assigns to a set of adversarial perturbations. Given a sentence $s$ from the set of sentences $\\mathcal {S}$ , let $A(s) = {s_1}^{\\prime } , {s_2}^{\\prime }, \\dots , {s_n}^{\\prime }$ denote the set of $n$ perturbations to it under attack type $A$ , and let $V$ be the function that maps strings to an input representation for the downstream classifier. For a word level model, $V$ would transform sentences to a sequence of word ids, mapping OOV words to the same UNK ID. Whereas, for a char (or word+char, word-piece) model, $V$ would map inputs to a sequence of character IDs. Formally, sensitivity is defined as \n\n$$S_{W,V}^A=\\mathbb {E}_{s}\\left[\\frac{\\#_{u}(V \\circ W({s_1}^{\\prime }), \\dots , V \\circ W({s_n}^{\\prime }))}{n}\\right] ,$$   (Eq. 12) \n\nwhere $V \\circ W (s_i)$ returns the input representation (of the downstream classifier) for the output string produced by the word-recognizer $W$ using $s_i$ and $\\#_{u}(\\cdot )$ counts the number of unique arguments.\n\n\n\n[Passage 4 | Synthesizing Adversarial Attacks]\nSuppose we are given a classifier $C: \\mathcal {S} \\rightarrow \\mathcal {Y}$ which maps natural language sentences $s \\in \\mathcal {S}$ to a label from a predefined set $y \\in \\mathcal {Y}$ . An adversary for this classifier is a function $A$ which maps a sentence $s$ to its perturbed versions $\\lbrace s^{\\prime }_1, s^{\\prime }_2, \\ldots , s^{\\prime }_{n}\\rbrace $ such that each $s^{\\prime }_i$ is close to $s$ under some notion of distance between sentences. We define the robustness of classifier $C$ to the adversary $A$ as: \n\n$$R_{C,A} = \\mathbb {E}_s \\left[\\min _{s^{\\prime } \\in A(s)} \\mathbb {1}[C(s^{\\prime }) = y]\\right],$$   (Eq. 14) \n\nwhere $y$ represents the ground truth label for $s$ . In practice, a real-world adversary may only be able to query the classifier a few times, hence $R_{C,A}$ represents the worst-case adversarial performance of $C$ . Methods for generating adversarial examples, such as HotFlip BIBREF8 , focus on efficient algorithms for searching the $\\min $ above. Improving $R_{C,A}$ would imply better robustness against all these methods.\n\n\n\n[Passage 5 | Experiments and Results]\nIn this section, we first discuss our experiments on the word recognition systems.\n\n[Passage 6 | Word Error Correction]\nData: We evaluate the spell correctors from § \"Robust Word Recognition\" on movie reviews from the Stanford Sentiment Treebank (SST) BIBREF24 . The SST dataset consists of 8544 movie reviews, with a vocabulary of over 16K words. As a background corpus, we use the IMDB movie reviews BIBREF25 , which contain 54K movie reviews, and a vocabulary of over 78K words. The two datasets do not share any reviews in common. The spell-correction models are evaluated on their ability to correct misspellings. The test setting consists of reviews where each word (with length $\\ge 4$ , barring stopwords) is attacked by one of the attack types (from swap, add, drop and keyboard attacks). In the all attack setting, we mix all attacks by randomly choosing one for each word. This most closely resembles a real world attack setting.\n\nIn addition to our word recognition models, we also compare to After The Deadline (ATD), an open-source spell corrector. We found ATD to be the best freely-available corrector. We refer the reader to BIBREF7 for comparisons of ScRNN to other anonymized commercial spell checkers.\n\n\n\n[Passage 7 | Robustness to adversarial attacks]\nWe use sentiment analysis and paraphrase detection as downstream tasks, as for these two tasks, 1-2 character edits do not change the output labels.\n\n\n\n[Passage 8 | Robustness to adversarial attacks]\nNext, we scrutinize the effectiveness of defense methods when faced against adversarially chosen attacks. Clearly from table 3 , DA and Adv are not effective in this case. We observed that despite a low training error, these models were not able to generalize to attacks on newer words at test time. ATD spell corrector is the most effective on keyboard attacks, but performs poorly on other attack types, particularly the add attack strategy.\n\n\n\n[Passage 9 | Understanding Model Sensitivity]\nTo study model sensitivity, for each sentence, we perturb one randomly-chosen word and replace it with all possible perturbations under a given attack type. The resulting set of perturbed sentences is then fed to the word recognizer (whose sensitivity is to be estimated). As described in equation 12 , we count the number of unique predictions from the output sentences. Two corrections are considered unique if they are mapped differently by the downstream classifier.\n\n\n\n[Passage 10 | Understanding Model Sensitivity]\nIdeally, a preferred defense is one with low sensitivity and word error rate. In practice, however, we see that a low error rate often comes at the cost of sensitivity. We see this trade-off in Figure 2 , where we plot WER and sensitivity on the two axes, and depict the robustness when using different backoff variants. Generally, sensitivity is the more dominant factor out of the two, as the error rates of the considered variants are reasonably low.\n\n\n\n[Passage 11 | Understanding Model Sensitivity]\nWe verify if the sentiment (of the reviews) is preserved with char-level attacks. In a human study with 50 attacked (and subsequently misclassified), and 50 unchanged reviews, it was noted that 48 and 49, respectively, preserved the sentiment.\n\nQuestion: What end tasks do they evaluate on?\nAnswer:",
+ "references": [
+  "Sentiment analysis and paraphrase detection under adversarial attacks"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1905.11268:8:0",
+  "agentic:1905.11268:8:817",
+  "agentic:1905.11268:9:353",
+  "agentic:1905.11268:7:0",
+  "agentic:1905.11268:4:305",
+  "agentic:1905.11268:9:0",
+  "agentic:1905.11268:1:300",
+  "agentic:1905.11268:9:259",
+  "agentic:1905.11268:5:0",
+  "agentic:1905.11268:6:0",
+  "agentic:1905.11268:4:0",
+  "agentic:1905.11268:5:357",
+  "agentic:1905.11268:9:93",
+  "agentic:1905.11268:11:0",
+  "agentic:1905.11268:8:1183",
+  "agentic:1905.11268:3:322",
+  "agentic:1905.11268:4:669",
+  "agentic:1905.11268:1:0",
+  "agentic:1905.11268:0:869",
+  "agentic:1905.11268:0:209",
+  "agentic:1905.11268:8:1036",
+  "agentic:1905.11268:8:32",
+  "agentic:1905.11268:5:501",
+  "agentic:1905.11268:7:381",
+  "agentic:1905.11268:3:614",
+  "agentic:1905.11268:3:23",
+  "agentic:1905.11268:0:301",
+  "agentic:1905.11268:0:651",
+  "agentic:1905.11268:8:487",
+  "agentic:1905.11268:0:0",
+  "agentic:1905.11268:8:337",
+  "agentic:1905.11268:8:638",
+  "agentic:1905.11268:7:255",
+  "agentic:1905.11268:0:559",
+  "agentic:1905.11268:2:0",
+  "agentic:1905.11268:10:0",
+  "agentic:1905.11268:8:908",
+  "agentic:1905.11268:3:0"
+ ],
+ "packed": [
+  {
+   "start": 5968,
+   "end": 6416,
+   "chunk_id": "agentic:1905.11268:1:300"
+  },
+  {
+   "start": 10214,
+   "end": 10375,
+   "chunk_id": "agentic:1905.11268:4:0"
+  },
+  {
+   "start": 11494,
+   "end": 12574,
+   "chunk_id": "agentic:1905.11268:4:305"
+  },
+  {
+   "start": 12977,
+   "end": 14058,
+   "chunk_id": "agentic:1905.11268:5:0"
+  },
+  {
+   "start": 15248,
+   "end": 15330,
+   "chunk_id": "agentic:1905.11268:6:0"
+  },
+  {
+   "start": 15332,
+   "end": 16435,
+   "chunk_id": "agentic:1905.11268:7:0"
+  },
+  {
+   "start": 17970,
+   "end": 18120,
+   "chunk_id": "agentic:1905.11268:8:0"
+  },
+  {
+   "start": 21462,
+   "end": 21907,
+   "chunk_id": "agentic:1905.11268:8:817"
+  },
+  {
+   "start": 23947,
+   "end": 24419,
+   "chunk_id": "agentic:1905.11268:9:0"
+  },
+  {
+   "start": 25189,
+   "end": 25644,
+   "chunk_id": "agentic:1905.11268:9:259"
+  },
+  {
+   "start": 25644,
+   "end": 25887,
+   "chunk_id": "agentic:1905.11268:9:353"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "They evaluate on data related to spelling correction and sentiment analysis.",
+ "f1": 0.3157894736842105,
+ "seconds": 0.5915926901249691,
+ "status": "ok"
+}

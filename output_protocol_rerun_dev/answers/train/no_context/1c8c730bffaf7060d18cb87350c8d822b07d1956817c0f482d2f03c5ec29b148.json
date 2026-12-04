@@ -1,0 +1,22 @@
+{
+ "split": "train",
+ "condition": "no_context",
+ "pid": "1905.11037",
+ "qid": "19608e727b527562b750949e41e763908566b58e",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Do they literally just treat this as \"predict the next spell that appears in the text\"?",
+ "prompt": "Question: Do they literally just treat this as \"predict the next spell that appears in the text\"?\nAnswer:",
+ "references": [
+  "Yes"
+ ],
+ "ranked_chunk_ids": [],
+ "packed": [],
+ "context_tokens": 0,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Yes.",
+ "f1": 1.0,
+ "seconds": 0.20204147487498858,
+ "status": "ok"
+}

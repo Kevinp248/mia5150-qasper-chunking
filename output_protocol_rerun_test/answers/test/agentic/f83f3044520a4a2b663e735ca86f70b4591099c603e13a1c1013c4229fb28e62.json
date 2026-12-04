@@ -1,0 +1,71 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1710.11027",
+ "qid": "915e4d0b3cb03789a20380ead961d473cb95bfc3",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What features are extracted from text?",
+ "prompt": "Passages:\n[Passage 1 | Related Work]\nOver the past few years, the problem of recognizing named entities in natural language texts has been addressed by several approaches and frameworks BIBREF7 , BIBREF8 . Existing approaches basically adopt look-up strategies and use standard local features, such as part-of-speech tags, previous and next words, substrings, shapes and regex expressions, for instance. The main drawback is the performance of those models with noisy data, such as Tweets. A major reason is that they rely heavily on hand-crafted features and domain-specific knowledge. In terms of architecture, NER algorithms may also be designed based on generative (e.g., Naive Bayes) or discriminative (e.g., MaxEnt) models. Furthermore, sequence models (HMMs, CMM, MEMM and CRF) are a natural choice to design such systems. A more recent study proposed by Lample et al., 2016 BIBREF9 used neural architectures to solve this problem. Similarly in terms of architecture, Al-Rfou et al., 2015 BIBREF10 had also proposed a model (without dependency) that learns distributed word representations (word embeddings) which encode semantic and syntactic features of words in each language. Chiu and Nichols, 2015 BIBREF11 proposed a neural network architecture that automatically detects word and character-level features using a hybrid bidirectional LSTM and CNN. Thus, these models work without resorting to any language-specific knowledge or resources such as gazetteers. They, however, focused on newswire to improve current state-of-the-art systems and not on the microblogs context, in which they are naturally harder to outperform due to the aforementioned issues. \n\n[Passage 2 | Conceptual Architecture]\nThe main insight underlying this work is that we can produce a NER model which performs similarly to state-of-the-art approaches but without relying on any specific resource or encoded rule. To this aim, we propose a multi-level architecture which intends to produce biased indicators to a certain class (LOC, PER or ORG). These outcomes are then used as input features for our final classifier. We perform clustering on images and texts associated to a given term INLINEFORM0 existing in complete or partial sentences INLINEFORM1 (e.g., “new york” or “einstein”), leveraging the global context obtained from the Web providing valuable insights apart from standard local features and hand-coded information. fig:architecture gives an overview of the proposed architecture.\n\n\n\n[Passage 3 | Conceptual Architecture]\nIn the first step (A), we simply apply POS Tagging and Shallow Parsing to filter out tokens except for those tagged as INLINEFORM0 or INLINEFORM1 and their INLINEFORM2 (local context). Afterwards, we use the search engine (B) to query and cache (C) the top INLINEFORM3 texts and images associated to each term INLINEFORM4 , where INLINEFORM5 is the set resulting of the pre-processing step (A) for each (partial or complete) sentence INLINEFORM6 . This resulting data (composed of excerpts of texts and images from web pages) is used to predict a possible class for a given term. These outcomes are then used in the first two levels (D.1 and D.2) of our approach: the Computer Vision and Text Analytics components, respectively, which we introduce as follows:\n\n\n\n[Passage 4 | Conceptual Architecture]\nText Analytics (TA): Text Classification - Function Description (D.2): analogously to (D.1), we perform clustering to group texts together that are “distributively” similar. Thus, for each retrieved web page (title and excerpt of its content), we perform the classification based on the main NER classes. We extracted features using a classical sparse vectorizer (Term frequency-Inverse document frequency - TF-IDF. In experiments, we did not find a significant performance gain using HashingVectorizer) - Training (D.2): with this objective in mind, we trained classifiers that rely on a bag-of-words technique. We collected data using DBpedia instances to create our training dataset ( INLINEFORM0 ) and annotated each instance with the respective MUC classes, i.e. PER, ORG and LOC. Listing shows an example of a query to obtain documents of organizations (ORG class). Thereafter, we used this annotated dataset to train our model.\n\nwhere INLINEFORM0 and INLINEFORM1 represent the INLINEFORM2 and INLINEFORM3 position of INLINEFORM4 and INLINEFORM5 , respectively. INLINEFORM6 represents the n-gram of POS tag. INLINEFORM7 and INLINEFORM8 ( INLINEFORM9 ) represent the total objects found by a classifier INLINEFORM10 for a given class INLINEFORM11 ( INLINEFORM12 ) (where N is the total of retrieved images INLINEFORM15 ). INLINEFORM16 and INLINEFORM17 represent the distance between the two higher predictions ( INLINEFORM18 ), i.e. INLINEFORM19 . \n\n[Passage 5 | Discussion]\nA disadvantage when using web search engines is that they are not open and free. This can be circumvented by indexing and searching on other large sources of information, such as Common Crawl and Flickr. However, maintaining a large source of images would be an issue, e.g. the Flickr dataset may not be comprehensive enough (i.e. tokens may not return results). This will be a subject of future work. Besides, an important step in the pre-processing is the classification of part-of-speech tags. In the Ritter dataset our current error propagation is 0.09 (107 tokens which should be classified as NOUN) using NLTK 3.0. Despite good performance (91% accuracy), we plan to benchmark this component. In terms of processing time, the bottleneck of the current implementation is the time required to extract features from images, as expected. Currently we achieve a performance of 3~5 seconds per sentence and plan to also optimize this component. The major advantages of this approach are: 1) the fact that there are no hand-crafted rules encoded; 2) the ability to handle misspelled words (because the search engine alleviates that and returns relevant or related information) and incomplete sentences; 3) the generic design of its components, allowing multilingual processing with little effort (the only dependency is the POS tagger) and\n\n[Passage 6 | Conclusions]\nIn this paper we presented a novel architecture for NER that expands the feature set space based on feature clustering of images and texts, focused on microblogs. Due to their terse nature, such noisy data often lack enough context, which poses a challenge to the correct identification of named entities. To address this issue we have presented and evaluated a novel approach using the Ritter dataset, showing consistent results over state-of-the-art models without using any external resource or encoded rule, achieving an average of 0.59 F1. The results slightly outperformed state-of-the-art models which do not rely on encoded rules (0.49 and 0.54 F1), suggesting the viability of using the produced metadata to also boost existing NER approaches. A further important contribution is the ability to handle single tokens and misspelled words successfully, which is of utmost importance in order to better understand short texts. Finally, the architecture of the approach and its indicators introduce potential to transparently support multilingual data, which is the subject of ongoing investigation.\n\nQuestion: What features are extracted from text?\nAnswer:",
+ "references": [
+  "word feature",
+  "extracted features using a classical sparse vectorizer (Term frequency-Inverse document frequency - TF-ID"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1710.11027:2:157",
+  "agentic:1710.11027:2:728",
+  "agentic:1710.11027:2:0",
+  "agentic:1710.11027:1:0",
+  "agentic:1710.11027:5:0",
+  "agentic:1710.11027:4:0",
+  "agentic:1710.11027:0:0",
+  "agentic:1710.11027:2:331",
+  "agentic:1710.11027:0:267",
+  "agentic:1710.11027:3:0",
+  "agentic:1710.11027:2:1066",
+  "agentic:1710.11027:4:344",
+  "agentic:1710.11027:3:140",
+  "agentic:1710.11027:2:705",
+  "agentic:1710.11027:1:369",
+  "agentic:1710.11027:6:0"
+ ],
+ "packed": [
+  {
+   "start": 2438,
+   "end": 4070,
+   "chunk_id": "agentic:1710.11027:1:0"
+  },
+  {
+   "start": 4237,
+   "end": 5011,
+   "chunk_id": "agentic:1710.11027:2:0"
+  },
+  {
+   "start": 5011,
+   "end": 5772,
+   "chunk_id": "agentic:1710.11027:2:157"
+  },
+  {
+   "start": 7504,
+   "end": 8957,
+   "chunk_id": "agentic:1710.11027:2:728"
+  },
+  {
+   "start": 11544,
+   "end": 12882,
+   "chunk_id": "agentic:1710.11027:4:0"
+  },
+  {
+   "start": 13494,
+   "end": 14598,
+   "chunk_id": "agentic:1710.11027:5:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "We extracted features using a classical sparse vectorizer (Term frequency-Inverse document frequency - TF-IDF).",
+ "f1": 0.8695652173913043,
+ "seconds": 0.5303438541250216,
+ "status": "ok"
+}

@@ -1,0 +1,93 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "2002.00175",
+ "qid": "23252644c04a043f630a855b563666dd57179d98",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are the other two Vietnamese datasets?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nFor instance, in Fig. FIGREF2, one MS-COCO English caption introduce about \"a baseball player in motion of pitching\", which makes sense and capture accurately the main activity in the image. Though it sounds sensible in English, the sentence becomes less meaningful when we try to translate it into Vietnamese. One attempt of translating the sentence is performed by Google Translation, and the result is not as expected.\n\nTherefore, we come up with the approach of constructing a Vietnamese Image Captioning dataset with descriptions written manually by human. Composed by Vietnamese people, the sentences would be more natural and friendlier to Vietnamese users. The main resources we used from MS-COCO for our dataset are images. \n\n[Passage 2 | Related Works]\nWe summarize in Table TABREF8 an incomplete list of published Image Captioning datasets, in English and in other languages. Several image caption datasets for English have been constructed, the representative examples are Flickr3k BIBREF5, BIBREF6; Flickr 30k BIBREF7 – an extending of Flickr3k and Microsoft COCO (Microsoft Common in Objects in Context) BIBREF8.\n\nBesides, several image datasets with non-English captions have been developed. Depending on their applications, the target languages of these datasets vary, including German and French for image retrieval, Japanese for cross-lingual document retrieval BIBREF9 and image captioning BIBREF10, BIBREF3, Chinese for image tagging, captioning and retrieval BIBREF4. Each of these datasets is built on top of an existing English dataset, with\n\n[Passage 3 | Dataset Creation]\nThis section demonstrates how we constructed our new Vietnamese dataset. The dataset consists of 3,850 images relating to sports played with balls from 2017 edition of Microsoft COCO. Similar to most Image Captioning datasets, we provide five Vietnamese captions for each image, summing up to 19,250 captions in total.\n\n[Passage 4 | Dataset Creation ::: Annotation Process]\nIn this section, we describes procedures of building our sportball Vietnamese dataset, called UIT-ViIC.\n\nOur human resources for dataset construction involve five writers, whose ages are from 22-25. Being native Vietnamese residents, they are fluent in Vietnamese. All five UIT-ViIC creators first research and are trained about sports knowledge as well as the specialized vocabulary before starting to work.\n\nDuring annotation process, there are inconsistencies and disagreements between human's understandings and the way they see images. According to Micah Hodosh et al BIBREF5, most images’ captions on Internet nowadays tend to introduce information that cannot be obtained from the image itself, such as people name, location name, time, etc. Therefore, to successfully compose meaningful descriptive captions we expect, their should be strict guidelines.\n\n\n\n[Passage 5 | Dataset Creation ::: Dataset Analysis]\nAfter finishing constructing UIT-ViIC dataset, we have a look in statistical analysis on our corpus in this section. UIT-ViIC covers 3,850 images described by 19,250 Vietnamese captions. Sticking strictly to our annotation guidelines, the majority of our captions are at the length of 10-15 tokens. We are using the term “tokens” here as a Vietnamese word can consist of one, two or even three tokens. Therefore, to apply Vietnamese properly to Image Captioning, we present a tokenization tool - PyVI BIBREF17, which is specialized for Vietnamese language tokenization, at words level. The sentence length using token-level tokenizer and word-level tokenizer are compared and illustrated in Fig. FIGREF23, we can see there are variances there. So that, we can suggest that the tokenizer performs well enough, and we can expect our Image Captioning models to perform better with Vietnamese sentences that are tokenized, as most models perform more efficiently with captions having fewer words.\n\nTable TABREF24 summarizes top three most occuring words for each part-of-speech. \n\n[Passage 6 | Image Captioning Models]\nOur main goal in this section is to see if Image Captioning models could learn well with Vietnamese language. To accomplish this task, we train and evaluate our dataset with two published Image Captioning models applying encoder-decoder architecture. The models we propose are Neural Image Captioning (NIC) model BIBREF14, Image Captioning model from the Pytorch-tutorial BIBREF15 by Yunjey.\n\nOverall, CNN is first used for extracting image features for encoder part. The image features which are presented in vectors will be used as layers for decoding. For decoder part, RNN - LSTM are used to embed the vectors to target sentences using words/tokens provided in vocabulary.\n\n[Passage 7 | Experiments ::: Experiment Settings ::: Dataset preparation]\nWe conduct our experiments and do comparisons through three datasets with the same size and images of sportball category: Two Vietnamese datasets generated by two methods (translated by Google Translation service and annotated by human) and the original MS-COCO English dataset. The three sets are distributed into three subsets: 2,695 images for the training set, 924 images for validation set and 231 images for test set.\n\n[Passage 8 | Experiments ::: Evaluation Measures ::: Comparison methods]\nWe do comparisons with three sportball datasets, as follows:\n\nOriginal English (English-sportball): The original MS-COCO English dataset with 3,850 sportball images. This dataset is first evaluated in order to have base results for following comparisons.\n\nGoogle-translated Vietnamese (GT-sportball): The translated MS-COCO English dataset into Vietnamese using Google Translation API, categorized into sportball.\n\nManually-annotated Vietnamese (UIT-ViIC): The Vietnamese dataset built with manually written captions for images from MS-COCO, categorized into sportball.\n\n[Passage 9 | Conclusion and Further Improvements]\nIn this paper, we constructed a Vietnamese dataset with images from MS-COCO, relating to the category within sportball, consisting of 3,850 images with 19,250 manually-written Vietnamese captions. Next, we conducted several experiments on two popular existed Image Captioning models to evaluate their efficiency when learning two Vietnamese datasets. The results are then compared with the original MS-COCO English categorized with sportball category.\n\nOverall, we can see that English set only out-performed Vietnamese ones in BLEU-1 metric, rather, the Vietnamese sets performing well basing on BLEU-2 to BLEU-4, especially CIDEr scores. On the other hand, when UIT-ViIC is compared with the dataset having captions translated by Google, the evaluation results and the output examples suggest that Google Translation service is able to perform acceptablly even though most translated captions are not perfectly natural and linguistically friendly. As a results, we proved that manually written captions for Vietnamese dataset is currently prefered.\n\nFor future improvements, extending the UIT-ViIC's cateogry into all types of sport to verify how the dataset's size and category affect the Image Captioning models' performance is considered as our highest priority. Moreover, the human resources for dataset construction will be expanded. Second, we will continue to finetune our experiments to find out proper parameters for models, especially with encoding and decoding architectures, for better learning performance with Vietnamese dataset, especially when the categories are limited.\n\nQuestion: What are the other two Vietnamese datasets?\nAnswer:",
+ "references": [
+  "MS-COCO dataset translated to Vietnamese using Google Translate and through human annotation",
+  "datasets generated by two methods (translated by Google Translation service and annotated by human)"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:2002.00175:2:0",
+  "semantic:2002.00175:12:0",
+  "semantic:2002.00175:10:0",
+  "semantic:2002.00175:14:0",
+  "semantic:2002.00175:5:0",
+  "semantic:2002.00175:4:0",
+  "semantic:2002.00175:6:0",
+  "semantic:2002.00175:0:272",
+  "semantic:2002.00175:1:0",
+  "semantic:2002.00175:9:0",
+  "semantic:2002.00175:1:362",
+  "semantic:2002.00175:11:0",
+  "semantic:2002.00175:4:171",
+  "semantic:2002.00175:13:455",
+  "semantic:2002.00175:13:0",
+  "semantic:2002.00175:4:510",
+  "semantic:2002.00175:0:415",
+  "semantic:2002.00175:0:0",
+  "semantic:2002.00175:13:239",
+  "semantic:2002.00175:5:242",
+  "semantic:2002.00175:8:0",
+  "semantic:2002.00175:7:0",
+  "semantic:2002.00175:3:0"
+ ],
+ "packed": [
+  {
+   "start": 1475,
+   "end": 2208,
+   "chunk_id": "semantic:2002.00175:0:272"
+  },
+  {
+   "start": 3575,
+   "end": 4376,
+   "chunk_id": "semantic:2002.00175:1:0"
+  },
+  {
+   "start": 5605,
+   "end": 5923,
+   "chunk_id": "semantic:2002.00175:2:0"
+  },
+  {
+   "start": 6794,
+   "end": 7657,
+   "chunk_id": "semantic:2002.00175:4:0"
+  },
+  {
+   "start": 10196,
+   "end": 11271,
+   "chunk_id": "semantic:2002.00175:5:0"
+  },
+  {
+   "start": 11833,
+   "end": 12509,
+   "chunk_id": "semantic:2002.00175:6:0"
+  },
+  {
+   "start": 13755,
+   "end": 14178,
+   "chunk_id": "semantic:2002.00175:10:0"
+  },
+  {
+   "start": 14525,
+   "end": 15094,
+   "chunk_id": "semantic:2002.00175:12:0"
+  },
+  {
+   "start": 18086,
+   "end": 19675,
+   "chunk_id": "semantic:2002.00175:14:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The other two Vietnamese datasets are GT-sportball and UIT-ViIC.",
+ "f1": 0.2727272727272727,
+ "seconds": 0.5452968762499495,
+ "status": "ok"
+}

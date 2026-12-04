@@ -1,0 +1,86 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1901.09501",
+ "qid": "0ef114d24a7a32821967e912dff23c016c4eab41",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which prior approaches for style transfer do they test with?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThe resulting problem is typically unsupervised due to lack of parallel data.\n\nThe problem also differs in important ways from the emerging task of text style transfer BIBREF9 , BIBREF10 which assumes an existing sentence of certain content, and modifies single or multiple textual attributes of the sentence (e.g., transferring negative sentiment to positive) without changing the content. Our task, on the contrary, assumes abstract style is encoded in a reference sentence and attempts to modify its concrete content to express new information from the structured record. The different setting can lead to different application scenarios in practice, and pose unique technical challenges. In particular, though the most recent style transfer research BIBREF11 , BIBREF12 has controlled multiple categorical attributes which are largely independent or loosely correlated to each other, a content record in our task, in comparison, can contain varying number of entries which are of different types (e.g., player, points, defensive/offensive rebounds, etc), having many possible values (e.g., hundreds of players), and are structurally coupled (e.g., 32 points by Lebron). A model must understand the content structure, and minimally yet sufficiently manipulate the reference sentence by rewriting, adding, or deleting text portions, with necessary polishing for grammatical correctness and fluency. \n\n[Passage 2 | Introduction]\nWe do not rely on the side information at test time.\n\nWe then propose a neural method to tackle the problem. With a hybrid attention and copy mechanism, the model effectively encodes the reference and faithfully copies content from the record. The model is learned with two competing objectives of reconstructing the auxiliary sentence (for content fidelity) and the reference sentence (for style preservation). We further improve the model with an explicit content coverage constraint which encourages to precisely and fully convey the structured content.\n\nFor empirical study, we devise automatic metrics to measure content fidelity and style preservation, respectively. We also perform human evaluations to compare different approaches. Results demonstrate the proposed method significantly improves over others, including a strong rule-based baseline and the recent style transfer models.\n\n[Passage 3 | Model]\nWe next develop methods to tackle the problem. As shown in the empirical study (section SECREF5 ), a simple rule-based method that matches INLINEFORM0 with INLINEFORM1 and performs text replacement would fail in terms of content fidelity due to the different structures between INLINEFORM2 and INLINEFORM3 . Previous approaches for (multi-attribute) style transfer do not apply well either, because of the different underlying task assumptions and the rich content structures of records with varying lengths.\n\nIn the following, we present a new neural approach that addresses the challenges of text content manipulation. We first describe the model architecture, then develop unsupervised learning objectives, and finally add a content coverage constraint to improve learning. Figure FIGREF7 provides an illustration of the proposed approach.\n\nLet INLINEFORM0 denote the model that takes in a record INLINEFORM1 and a reference sentence INLINEFORM2 , and generates an output sentence INLINEFORM3 . Here INLINEFORM4 is the model parameter.\n\n[Passage 4 | Experimental Setup]\nThe output, however, tends to miss or contain extra content compared to the content record of interest.\n\nMulti-Attribute Style Transfer (MAST) BIBREF11 . We compare with the most recent style transfer approach that models multiple attributes. To apply to our setting, we treat content record INLINEFORM0 as the attributes. The method is based on back-translation BIBREF23 that first generates a target sentence INLINEFORM1 conditioning on INLINEFORM2 , and then treat it as the reference to reconstruct INLINEFORM3 conditioning on INLINEFORM4 . Auxiliary sentence INLINEFORM5 is used in an extra auto-encoding loss.\n\nAdversarial Style Transfer (AdvST) BIBREF12 . As another latest style transfer approach capable of handling more than one attributes, the model also mixes back-translation with auto-encoding as the above method, and additionally uses adversarial training to disentangle content and style representations.\n\nOurs w/o Coverage. \n\n[Passage 5 | Automatic Evaluation]\nWe now compare the performance of different methods in terms of the above metrics. Table TABREF29 shows the results.\n\nThe first block shows the two baseline models providing reference performance. The AttnCopy-S2S model only concerns about content fidelity, and achieves a high content precision score (but a low recall). However, its style BLEU is particularly low, which verifies the rich variation in language and that direct supervised learning is incapable of controlling the variation. We can see that the rule-based method achieves reasonably good precision and recall, setting a strong baseline for content fidelity. As discussed above, the rule-based method can reach the maximum BLEU (100) after masking out content tokens. To improve over the strong rule-based baseline, we would expect a method that provides significantly higher precision/recall, while keeping a high BLEU score. The two style transfer methods (MAST and AdvST) fail the expectation, as their content fidelity performance is greatly inferior or merely comparable to the rule-based method. This is partially because these models are built on a different task assumption (i.e., modifying independent textual attributes) and cannot manipulate content well. In comparison, our proposed model achieves better content precision/recall, substantially improving over other methods (e.g., with a\n\n[Passage 6 | Human Evaluation]\nWe also carried out human evaluation for a more thorough and accurate comparison. Following the experimental settings in prior work BIBREF11 , BIBREF12 , BIBREF10 , we undertook two types of human studies: (1) We asked human turkers to score generated sentences in three aspects, namely content fidelity, style preservation, and sentence fluency. Each score is from 1 (strongly bad) to 5 (strongly good); (2) We present to annotators a pair of generated sentences, one from our model and the other from a comparison method. We then ask the annotators to rank the two sentences by considering all the criteria. Annotators can also choose “no preference” if the sentences are equally good or bad. For each study, we evaluate on 80 test instances, and compare our model with the rule-based method, AdvST style transfer model (which has shown better performance on the task than the other style transfer model MAST), and the model variant without coverage constraint.\n\nTable TABREF31 shows the human evaluation results. From the top block of the table, as expected and discussed above, the rule-based method sets the records of style preservation and fluency scores, as it only conducts lightweight token replacement on reference sentences. However, its content fidelity score is very low. \n\n[Passage 7 | Qualitative Study]\nWe take a closer look at the model performance by studying generated sentences from different models.\n\nTable TABREF33 shows example outputs on three test cases given content record INLINEFORM0 and reference sentence INLINEFORM1 . We can see that, in general, the proposed full model can manipulate the reference sentence more accurately to express the new content. For example, in the first case, the rule-based method was confused between the winning and losing teams, due to its incapacity of understanding the semantics of text such as “held off”. The style transfer model AdvST failed to comprehend the content record well and generated irrelevant data “100 - 100”. The simplified variant without explicit coverage constraint copied the content of Bulls twice. \n\nQuestion: Which prior approaches for style transfer do they test with?\nAnswer:",
+ "references": [
+  "Multi-Attribute Style Transfer, Adversarial Style Transfer ",
+  "AttnCopy-S2S, Rule-based Method, Multi-Attribute Style Transfer (MAST) BIBREF11, Adversarial Style Transfer (AdvST) BIBREF12",
+  "Multi-Attribute Style Transfer, Adversarial Style Transfer"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1901.09501:5:0",
+  "semantic:1901.09501:7:260",
+  "semantic:1901.09501:0:376",
+  "semantic:1901.09501:0:820",
+  "semantic:1901.09501:10:0",
+  "semantic:1901.09501:9:0",
+  "semantic:1901.09501:8:343",
+  "semantic:1901.09501:8:214",
+  "semantic:1901.09501:6:0",
+  "semantic:1901.09501:3:355",
+  "semantic:1901.09501:9:268",
+  "semantic:1901.09501:8:0",
+  "semantic:1901.09501:7:0",
+  "semantic:1901.09501:1:384",
+  "semantic:1901.09501:0:653",
+  "semantic:1901.09501:11:0",
+  "semantic:1901.09501:1:0",
+  "semantic:1901.09501:0:0",
+  "semantic:1901.09501:8:665",
+  "semantic:1901.09501:4:186",
+  "semantic:1901.09501:10:146",
+  "semantic:1901.09501:7:455",
+  "semantic:1901.09501:3:0",
+  "semantic:1901.09501:4:0",
+  "semantic:1901.09501:2:0"
+ ],
+ "packed": [
+  {
+   "start": 1804,
+   "end": 3205,
+   "chunk_id": "semantic:1901.09501:0:376"
+  },
+  {
+   "start": 4090,
+   "end": 4982,
+   "chunk_id": "semantic:1901.09501:0:820"
+  },
+  {
+   "start": 11727,
+   "end": 12765,
+   "chunk_id": "semantic:1901.09501:5:0"
+  },
+  {
+   "start": 14334,
+   "end": 15276,
+   "chunk_id": "semantic:1901.09501:7:260"
+  },
+  {
+   "start": 17619,
+   "end": 18984,
+   "chunk_id": "semantic:1901.09501:8:343"
+  },
+  {
+   "start": 19569,
+   "end": 20855,
+   "chunk_id": "semantic:1901.09501:9:0"
+  },
+  {
+   "start": 21595,
+   "end": 22360,
+   "chunk_id": "semantic:1901.09501:10:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "They test Multi-Attribute Style Transfer (MAST) and Adversarial Style Transfer (AdvST).",
+ "f1": 0.7058823529411765,
+ "seconds": 1.2743412255000521,
+ "status": "ok"
+}

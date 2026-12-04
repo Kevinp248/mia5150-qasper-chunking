@@ -1,0 +1,78 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1806.03369",
+ "qid": "ba7fea78b0b888a714cb7d89944b69c5038a1ef1",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what domains are explored?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nSarcasm, a creative device used to communicate an intended meaning that is actually the opposite of its literal meaning, is notoriously difficult to convey and interpret through text, in part because doing so relies heavily upon shared contextual understandings that can be marked more easily by altered prosody (e.g., emphasis upon certain words) or non-verbal signals (e.g., rolling one's eyes). It is a complex process even for humans, and in fact an inability to detect sarcasm has been linked with a number of neurocognitive disorders, including dementia BIBREF0 . It is similarly a challenging open task in natural language processing, and has direct implications to a number of other critical application areas, such as sentiment analysis.\n\nMost research on automatic sarcasm detection to date has focused on the Twitter domain, which boasts an ample source of publicly-available data, some of which is already self-labeled by users for the presence of sarcasm (e.g., with #sarcasm). However, Twitter is highly informal, space-restricted, and subject to frequent topic fluctuations from one post to the next due to the ebb and flow of current events—in short, it is not broadly representative of most text domains. Thus, sarcasm detectors trained using features designed for maximum Twitter performance are not necessarily transferable to other domains. Despite this, it is desirable to develop approaches that can harness the more generalizable information present in the abundance of Twitter data.\n\nIn this work, we develop a set of domain-independent features for sarcasm detection and show that the features generally perform well across text domains. \n\n[Passage 2 | Introduction]\nFurther, we validate that domain adaptation can be applied to sarcasm detection to leverage patterns in out-of-domain training data, even when results from training only on that source domain data are extremely bad (far below baseline results), to improve over training on only the target data or over training on the simply combined dataset. Finally, we make a new dataset of sarcastic and non-sarcastic tweets available online as a resource to other researchers.\n\n[Passage 3 | Sarcasm Detection on Amazon Reviews]\nResearch on automatic sarcasm detection in other domains has been limited, but recently a publicly-available corpus of sarcastic and non-sarcastic Amazon product reviews was released by Filatova FILATOVA12.661 to facilitate research. BIBREF12 buschmeier-cimiano-klinger:2014:W14-26 test many feature combinations on this dataset, including those based on metadata (e.g., Amazon star rating), sentiment, grammar, the presence of interjections (e.g., “wow”) or laughter (e.g., through onomatopoeia or acronyms such as “lol”), the presence of emoticons, and bag-of-words features. Their highest F1 (0.744) is achieved using all of these with a logistic regression classifier; however, using only the star rating, they still achieve an F1 of 0.717. This highlights the need for high-performing, general features for sarcasm detection; metadata features are highly domain-specific, and even bag-of-words trends may be unique to certain domains (“trump” was one of the most common unigrams in our own Twitter training set, but only occurred once across all Amazon product reviews).\n\nPrior to the release of Filatova's dataset, BIBREF13 davidov-tsur-rappoport:2010:CONLL developed a semi-supervised approach to classify tweets or Amazon reviews as sarcastic or non-sarcastic by clustering samples based on grammatical features and the full or partial presence of automatically-extracted text patterns. They evaluated their work on a sample of the classified instances annotated by anonymous users on Amazon Mechanical Turk. \n\n[Passage 4 | Data Collection]\nData was taken from two domains: Twitter, and Amazon\n\n[Passage 5 | Features]\nThree feature sets were developed (one general, and two targeted toward Twitter and Amazon, respectively). Resources used to develop the features are described in Table TABREF9 . Five classifiers (Naïve Bayes, J48, Bagging, DecisionTable, and SVM), all from the Weka library, were tested using five-fold cross-validation on the training sets, and the highest-scoring (Naïve Bayes) was selected for use on the test set.\n\nThe Twitter- (T) and Amazon-specific (A) features are shown in Table TABREF11 . Domain-specific features were still computed for instances from the other domain unless it was impossible to compute those features in that domain (i.e., Amazon Star Rating for Twitter instances), in which case they were left empty. Twitter-specific features are based on the work of BIBREF15 maynard2014cares and BIBREF4 RiloffSarcasm. Maynard and Greenwood detect sarcastic tweets by checking for the presence of learned hashtags that correspond with sarcastic tweets, as well as sarcasm-indicator phrases and emoticons. We construct binary features based on their work, and on Riloff et al.'s work RiloffSarcasm, which determined whether or not a tweet was sarcastic by checking for positive sentiment phrases contrasting with negative situations (both of which were learned from other sarcastic tweets). We also add a feature indicating the presence of laughter terms. Amazon-based features are primarily borrowed from BIBREF12 's buschmeier-cimiano-klinger:2014:W14-26 earlier work on the Amazon dataset. [4]Individual binary features for each of the sarcasm hashtags (5 features) and laughter tokens (9 features) were also included.\n\n\n\n[Passage 6 | Evaluation]\nResults are reported for models trained only on Twitter, only on Amazon, on both training sets, and on both training sets when Daumé's daumeiii:2007:ACLMain EasyAdapt technique is applied, employing Twitter as the algorithm's source domain and Amazon as its target domain. EasyAdapt works by modifying the feature space so that it contains three mappings of the original features: a general (source + target) version, a source-only version, and a target-only version. More specifically, assuming an input feature set INLINEFORM0 for some INLINEFORM1 , where INLINEFORM2 is the number of features in the set, EasyAdapt transforms INLINEFORM3 to the augmented set, INLINEFORM4 . The mappings INLINEFORM5 for the source and target domain data, respectively, are defined as INLINEFORM6 and INLINEFORM7 , where INLINEFORM8 is the zero vector. Refer to Daumé daumeiii:2007:ACLMain for an in-depth discussion of this technique.\n\nEach model was tested on the Amazon test data (the model trained only on Twitter was also tested on the Twitter test set). Amazon reviews were selected as the target domain since the Twitter dataset was much larger than the Amazon dataset; this scenario is more consistent with the typically stated goal of domain adaptation (a large labeled out-of-domain source dataset and a small amount of labeled data in the target domain), and most clearly highlights the need for a domain-general approach. [6]Part-of-speech is considered in MPQA; Amazon and Twitter data was tagged using Stanford CoreNLP BIBREF20 and the Twitter POS-tagger BIBREF21 , respectively.\n\n\n\nQuestion: what domains are explored?\nAnswer:",
+ "references": [
+  "Twitter, and Amazon product reviews",
+  "Data was taken from two domains: Twitter, and Amazon product reviews. ",
+  "Twitter, Amazon "
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1806.03369:0:327",
+  "agentic:1806.03369:5:0",
+  "agentic:1806.03369:0:0",
+  "agentic:1806.03369:3:0",
+  "agentic:1806.03369:6:147",
+  "agentic:1806.03369:4:0",
+  "agentic:1806.03369:2:274",
+  "agentic:1806.03369:8:781",
+  "agentic:1806.03369:6:0",
+  "agentic:1806.03369:5:378",
+  "agentic:1806.03369:9:0",
+  "agentic:1806.03369:10:0",
+  "agentic:1806.03369:4:346",
+  "agentic:1806.03369:8:0",
+  "agentic:1806.03369:3:356",
+  "agentic:1806.03369:8:670",
+  "agentic:1806.03369:8:235",
+  "agentic:1806.03369:2:0",
+  "agentic:1806.03369:8:423",
+  "agentic:1806.03369:6:499",
+  "agentic:1806.03369:1:0",
+  "agentic:1806.03369:7:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1663,
+   "chunk_id": "agentic:1806.03369:0:0"
+  },
+  {
+   "start": 1663,
+   "end": 2127,
+   "chunk_id": "agentic:1806.03369:0:327"
+  },
+  {
+   "start": 5467,
+   "end": 6984,
+   "chunk_id": "agentic:1806.03369:3:0"
+  },
+  {
+   "start": 7493,
+   "end": 7545,
+   "chunk_id": "agentic:1806.03369:4:0"
+  },
+  {
+   "start": 9619,
+   "end": 11259,
+   "chunk_id": "agentic:1806.03369:5:0"
+  },
+  {
+   "start": 13108,
+   "end": 14688,
+   "chunk_id": "agentic:1806.03369:6:147"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.06569343065693431,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Twitter, Amazon",
+ "f1": 1.0,
+ "seconds": 0.640164181749924,
+ "status": "ok"
+}

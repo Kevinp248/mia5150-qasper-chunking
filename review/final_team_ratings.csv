@@ -1,0 +1,31 @@
+item,qid,condition,correct,supported,reason,review_flag
+0,c3ce95658eea1e62193570955f105839de3d7e2d,semantic,1,1,Matches the reference describing BERT sentence representations and the prediction layer.,
+1,044cb5ef850c0a2073682bb31d919d504667f907,agentic,0,0,Gives a generic definition and omits the paper-specific ratio. The passage discusses metrical features without defining the term as the study of meter and rhythm.,question_scope
+2,1a0794ebbc9ee61bbb7ef2422d576a10576d9d96,semantic,0,1,"The passages support the generic task, but the answer repeats the question and omits the identifying detail that the task concerns American Sign Language.",answer_specificity
+3,2711ae6dd532d136295c95253dbf202e37ecd3e7,semantic,0,0,The paper uses teacher attention as a training signal and reports a BLEU ablation. It does not say evaluation against the teacher verifies alignment correctness.,question_scope
+4,15aeda407ae3912419fd89211cdb98989d9cde58,agentic,1,1,BERT matches a released reference and the paper names it as the main pretrained representation. GloVe is used in an ablation.,reference_scope
+5,afd1c482c311e25fc42b9dd59cdc32ac542f5752,agentic,1,1,"The dataset passage and two answer references give 363,078 structured abstracts.",
+6,c3ce95658eea1e62193570955f105839de3d7e2d,fixed,1,1,"BERT encodes relevance, context and salience, then the output layer predicts sentence labels or scores. The passage directly supports this.",
+7,0715d510359eb4c851cf063c8b3a0c61b8a8edc0,semantic,0,1,"The passage supports TextRank and Greedy KL. The answer omits Lead-1, Lead-K and Random-K from the reference list.",answer_completeness
+8,fb06ed5cf9f04ff2039298af33384ca71ddbb461,fixed,NA,0,Required title counts are unresolved INLINEFORM placeholders in all substantive references. The common question is excluded from correctness for all methods. Tens of thousands describes potentially available bilingual Wikipedia articles. The dataset passage gives separate collected title counts as unresolved INLINEFORM placeholders.,missing_numeric_evidence
+9,1a0794ebbc9ee61bbb7ef2422d576a10576d9d96,fixed,0,1,"The passages support the generic task, but the answer repeats the question and omits American Sign Language.",answer_specificity
+10,78c7318b2218b906a67d8854f3e511034075f79a,fixed,0,1,"The passages describe collecting conversation logs. The answer omits the two dataset names, PersonaChat and Wizard of Wikipedia.",
+11,044cb5ef850c0a2073682bb31d919d504667f907,semantic,0,0,Gives a generic definition and omits the paper-specific ratio. The passage does not define versification as the study of meter and rhyme.,question_scope
+12,0715d510359eb4c851cf063c8b3a0c61b8a8edc0,fixed,0,1,"The passage supports TextRank and Greedy KL. The answer omits Lead-1, Lead-K and Random-K from the reference list.",answer_completeness
+13,6657ece018b1455035421b822ea2d7961557c645,agentic,1,1,The algorithms section explicitly names ConvS2S and Transformer.,
+14,fb06ed5cf9f04ff2039298af33384ca71ddbb461,semantic,NA,1,"Required title counts are unresolved INLINEFORM placeholders in all substantive references. The common question is excluded from correctness for all methods. Describes comparable Wikipedia corpora, as the supplied text does, and gives no amount of gathered data.",missing_numeric_evidence
+15,afd1c482c311e25fc42b9dd59cdc32ac542f5752,fixed,1,0,"Matches a released Unanswerable reference. The supplied context gives 363,078 abstracts, so passage support is 0. Conflicting annotation flagged.",conflicting_references
+16,6657ece018b1455035421b822ea2d7961557c645,semantic,1,1,The algorithms section explicitly names ConvS2S and Transformer.,
+17,78c7318b2218b906a67d8854f3e511034075f79a,agentic,0,1,"Human–bot logs are attested in the passages. The question calls for the datasets, PersonaChat and Wizard of Wikipedia.",
+18,c3ce95658eea1e62193570955f105839de3d7e2d,agentic,1,1,"Matches the concatenated input, joint self-attention and BERT fine-tuning described in the introduction.",
+19,15aeda407ae3912419fd89211cdb98989d9cde58,semantic,0,1,"The training procedure supports the description, but the answer never names a pretrained representation.",
+20,2711ae6dd532d136295c95253dbf202e37ecd3e7,fixed,1,1,"Matches the released reference that identifies ART as the alignment source. This describes how the alignments are obtained, without proving they are correct.",question_scope
+21,fb06ed5cf9f04ff2039298af33384ca71ddbb461,agentic,NA,0,Required title counts are unresolved INLINEFORM placeholders in all substantive references. The common question is excluded from correctness for all methods. Tens of thousands describes potentially available bilingual Wikipedia articles. The dataset passage gives separate collected title counts as unresolved INLINEFORM placeholders.,missing_numeric_evidence
+22,15aeda407ae3912419fd89211cdb98989d9cde58,fixed,1,1,BERT matches a released reference and is explicitly named. GloVe is an ablation.,reference_scope
+23,044cb5ef850c0a2073682bb31d919d504667f907,fixed,1,1,Matches the reference's paper-specific stressed-to-unstressed line-ending ratio and bimodal finding. In context this is a metric used in versification.,question_scope
+24,0715d510359eb4c851cf063c8b3a0c61b8a8edc0,agentic,0,1,"The passage supports TextRank and Greedy KL. The answer omits Lead-1, Lead-K and Random-K from the reference list.",answer_completeness
+25,78c7318b2218b906a67d8854f3e511034075f79a,semantic,0,1,The supplied text supports conversation logs. The answer omits the two dataset names.,
+26,1a0794ebbc9ee61bbb7ef2422d576a10576d9d96,agentic,1,1,"Identifies the investigated task through its distinctive combination of RGB video and skeletal data, matching the detailed reference.",answer_specificity
+27,afd1c482c311e25fc42b9dd59cdc32ac542f5752,semantic,1,0,"Matches a released Unanswerable reference. The supplied context gives 363,078 abstracts, so passage support is 0. Conflicting annotation flagged.",conflicting_references
+28,2711ae6dd532d136295c95253dbf202e37ecd3e7,agentic,1,1,Matches the released reference about KL-divergence between teacher and student cross-attention. This encourages similar alignments without independently verifying them.,question_scope
+29,6657ece018b1455035421b822ea2d7961557c645,fixed,1,1,The algorithms section explicitly names ConvS2S and Transformer.,

@@ -1,0 +1,36 @@
+{
+ "revision": "8cc88bc12b2444790281a009bb9e49358064e540f6ece485c962e9798e9e81d8",
+ "runtime": {
+  "device": "cuda",
+  "qwen_dtype": "torch.float16",
+  "gpu": "Tesla T4"
+ },
+ "batch_size": 8,
+ "context_budget": 1536,
+ "max_new_tokens": 128,
+ "query_prefix": "Represent this sentence for searching relevant passages: ",
+ "answer_prompt": "You answer questions about a scientific paper using only the passages provided. Give a short answer: a phrase or a single sentence. If the question is a yes/no question, answer Yes or No. If the passages do not contain the answer, answer Unanswerable.",
+ "no_context_prompt": "You answer questions about a scientific paper. Give a short answer: a phrase or a single sentence. If the question is a yes/no question, answer Yes or No. If you cannot answer, respond Unanswerable.",
+ "code": {
+  "chunk_fixed": "f35263fa2d68e825089222b6e82beb8ae52df2889026562eb51ed24698443c12",
+  "chunk_semantic": "0334f16a3ea8bd958ac2ec1cabcf19437581f59b58bd5d96c64adabb846d2a51",
+  "chunk_agentic": "a6c2c9286d2412a5c8fae12d7a2da90fb5767f3adb09e8b7262d13bc178d65b5",
+  "section_tokens": "bde9e58cf6c5b318e5e8033b174db06a7284e3166daba78276a7afb9059cc12e",
+  "embed_ids": "1c4c276206d05a09f929592bd8b55498503c45688674ed131cb197b642ba1f45",
+  "get_index": "452f8ce97989f7c9c9a6afd754296731237dce622c394d376d8b77039f413815",
+  "render": "6c399ab49ee20b5f77cc23f52ad997145ec431eb9033a0a5b6a466c8bd9b2d97",
+  "fits": "9e79b63332f11f502a3b82795e5dd2a09fc72a867234d20354b6af59860594da",
+  "pack_context": "057e1ea6deeab9bae55c23a20662ed5a75f84f3eb7d3c8d446af43566bc30528",
+  "build_prompt": "5d8f35b36d0749e406287d8434eecc7d460a56c41159a38db1ba63ee8948bd4c",
+  "answer": "5576540c0010eb23ace36c8cdf5853390adffdcf95b48c6527e17d0f7af295e8",
+  "valid_starts": "b6677b7ccb2e0b3589c910e043dd0f5ba3eeeec5c56e285b3422e301c0071f73",
+  "embed_texts": "290a3e327e5c225afc588f780613b98dbef8652bf719bdccbb8c8a7012098fe2",
+  "token_windows": "d79f92ab98d686e3e70373fc40d0602d009d85888b1da977111096570b41f36a",
+  "sentence_spans": "fb92c08b2c3933a823c074fbb3ad08c60828588d59a2bc2ff0adec0a62d2e2a4",
+  "pack_sentences": "32eed312926060a9b818edfcca697b6d84163711fb82bb6f54585d4955a67ca9",
+  "answer_f1": "aa7a68e22485568b99b3c48792ba6705637337a5ca968c0d515eecd1cc7520f4",
+  "reference_text": "f86b21c4a67ba914ec1d5c8b37722bc8d805b8f14e4c182a90c7c7ace0705929",
+  "normalize": "61746e0c4a7b0456b87a20188200ec745632530a9f35ef6da880a514350e8af5",
+  "evidence_coverage": "2f3a99238b94d07ad048fe0472b594187f5e367bc497de6b59350afaef05f900"
+ }
+}

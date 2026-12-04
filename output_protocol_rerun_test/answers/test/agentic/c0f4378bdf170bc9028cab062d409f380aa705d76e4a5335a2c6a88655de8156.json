@@ -1,0 +1,113 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "2003.07568",
+ "qid": "7125db8334a7efaf9f7753f2c2f0048a56e74c49",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which translation pipelines do they use to compare against?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nPersonalized dialogue agents have been shown efficient in conducting human-like conversation. This progress has been catalyzed thanks to existing conversational dataset such as Persona-chat BIBREF0, BIBREF1. However, the training data are provided in a single language (e.g., English), and thus the resulting systems can perform conversations only in the training language. For wide, commercial dialogue systems are required to handle a large number of languages since the smart home devices market is increasingly international BIBREF2. Therefore, creating multilingual conversational benchmarks is essential, yet challenging since it is costly to perform human annotation of data in all languages.\n\nA possible solution is to use translation systems before and after the model inference, a two-step translation from any language to English and from English to any language. This comes with three major problems: 1) amplification of translation errors since the current dialogue systems are far from perfect, especially with noisy input; 2) the three-stage pipeline system is significantly slower in terms of inference speed; and 3) high translation costs since the current state-of-the-art models, especially in low resources languages, are only available using costly APIs.\n\n\n\n[Passage 2 | Introduction]\nIn this paper, we analyze two possible workarounds to alleviate the aforementioned challenges. The first is to build a cross-lingual transferable system by aligning cross-lingual representations, as in BIBREF3, in which the system is trained on one language and zero-shot to another language. The second is to learn a multilingual system directly from noisy multilingual data (e.g., translated data), thus getting rid of the translation system dependence at inference time.\n\n\n\n[Passage 3 | Introduction]\nTo evaluate the aforementioned systems, we propose a dataset called Multilingual Persona-Chat, or XPersona, by extending the Persona-Chat corpora BIBREF1 to six languages: Chinese, French, Indonesian, Italian, Korean, and Japanese. In XPersona, the training sets are automatically translated using translation APIs with several human-in-the-loop passes of mistake correction. In contrast, the validation and test sets are annotated by human experts to facilitate both automatic and human evaluations in multiple languages.\n\nFurthermore, we propose competitive baselines in two training settings, namely, cross-lingual and multilingual, and compare them with translation pipeline models. Our baselines leverage pre-trained cross-lingual BIBREF4 and multilingual BIBREF5 models.\n\n\n\n[Passage 4 | Introduction]\nAn extensive automatic and human evaluation BIBREF6 of our models shows that a multilingual system is able to outperform strong translation-based models and on par with or even improve the monolingual model. The cross-lingual performance is still lower than other models, which indicates that cross-lingual conversation modeling is very challenging. The main contribution of this paper are summarized as follows:\n\nWe present the first multilingual non-goal-oriented dialogue benchmark for evaluating multilingual generative chatbots.\n\nWe provide both cross-lingual and multilingual baselines and discuss their limitations to inspire future research.\n\nWe show the potential of multilingual systems to understand the mixed language dialogue context and generate coherent responses.\n\n[Passage 5 | Data Collection]\nOn the other hand, human-translating the entire training-set ($\\sim $130K utterances) in six languages is expensive. Therefore, we propose an iterative method to improve the quality of the automatically translated training set. We firstly sample 200 dialogues from the training set ($\\sim\n\n[Passage 6 | Experiments ::: Implementation Details ::: Translation-based Models]\nAnother strong baseline we compare with is Poly-encoder BIBREF75, a large-scale pre-trained retrieval model that has shown state-of-the-art performance in the English Persona-chat dataset BIBREF6. We adapt this model to the other languages by using the Google Translate API to translate target languages (e.g., Chinese) query to English as the input to the model, then translate the English response back to the target language. Thus, the response generation flow is: target query $\\rightarrow $ English query $\\rightarrow $ English response $\\rightarrow $ target response. We denote this model as Poly.\n\n[Passage 7 | Experiments ::: Results and Discussion ::: Quantitative Analysis]\nTable TABREF20 compares monolingual, multilingual, and cross-lingual models in terms of BLEU and perplexity in the human-translated test set. On both evaluation matrices, the causal decoder models outperform the encoder-decoder models. We observe that the encoder-decoder model tends to overlook dialogue context and generate digressive responses. (Generated samples are available in Appendix D) We hypothesize that this is because the one-to-many problem BIBREF76 in open-domain conversation weakens the relation between encoder and decoder; thus the well pre-trained decoder (Bert) easily converges to a locally-optimal, and learns to ignore the dialogue context from the encoder and generate the response in an unconditional language model way. We leave the investigation of this problem to future work. On the other hand, M-CausalBert achieves a comparable or slightly better performance compared to CausalBert, which suggests that M-CausalBert leverages the data from other languages. As expected, we observe a significant gap between the cross-lingual model and other models, which indicates that cross-lingual zero-shot conversation modeling is very challenging.\n\n\n\n[Passage 8 | Experiments ::: Results and Discussion ::: Quantitative Analysis]\nTable TABREF28 shows the human evaluation result of comparing M-CausalBert (Multi) against the human, translation-based Poly-encoder (Poly), and monolingual CausalBert (Mono). The results illustrate that Multi outperforms Mono in English and Chinese, and is on par with Mono in other languages. On the other hand, Poly shows a strong performance in English as it was pre-trained with a large-scale English conversation corpus. In contrast, the performance of Poly drops in other languages, which indicates that the imperfect translation affects translation-based systems.\n\n[Passage 9 | Experiments ::: Results and Discussion ::: Qualitative Analysis and Discussion ::: Cross-lingual.]\nThe current state-of-the-art cross-lingual generation approach XNLG BIBREF4 shows inferior performance on multi-turn dialogue tasks, and generates repetitive responses. Although cross-lingual dialogue generation is challenging, it reduces the human effort for data annotation in different languages. Therefore, the cross-language transfer is an important direction to investigate.\n\n[Passage 10 | Conclusion]\nIn this paper, we studied both cross-lingual and multilingual approaches in end-to-end personalized dialogue modeling. We presented the XPersona dataset, a multilingual extension of Persona-Chat, for evaluating the multilingual personalized chatbots. We further provided both cross-lingual and multilingual baselines and compared them with the monolingual approach and two-stage translation approach. Extensive automatic evaluation and human evaluation were conducted to examine the models' performance. The experimental results showed that multilingual trained models, with a single model across multiple languages, can outperform the two-stage translation approach and is on par with monolingual models. On the other hand, the current state-of-the-art cross-lingual approach XNLG achieved lower performance than other baselines. In future work, we plan to research a more advanced cross-lingual generation approach and construct a mixed-language conversational benchmark for evaluating multilingual systems.\n\nQuestion: Which translation pipelines do they use to compare against?\nAnswer:",
+ "references": [
+  "Translate source sentence to English with Google Translate API and then translate the result to the target language with Poly-encoder.",
+  "M-Bert2Bert, M-CausalBert, Bert2Bert, CausalBert, Poly-encoder BIBREF75, XNLG",
+  "Google Translate API"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:2003.07568:20:259",
+  "agentic:2003.07568:18:0",
+  "agentic:2003.07568:0:0",
+  "agentic:2003.07568:20:0",
+  "agentic:2003.07568:0:351",
+  "agentic:2003.07568:0:516",
+  "agentic:2003.07568:24:0",
+  "agentic:2003.07568:0:249",
+  "agentic:2003.07568:25:0",
+  "agentic:2003.07568:4:356",
+  "agentic:2003.07568:23:0",
+  "agentic:2003.07568:12:0",
+  "agentic:2003.07568:22:0",
+  "agentic:2003.07568:15:0",
+  "agentic:2003.07568:26:0",
+  "agentic:2003.07568:2:0",
+  "agentic:2003.07568:4:0",
+  "agentic:2003.07568:3:0",
+  "agentic:2003.07568:19:0",
+  "agentic:2003.07568:8:0",
+  "agentic:2003.07568:17:0",
+  "agentic:2003.07568:9:0",
+  "agentic:2003.07568:16:0",
+  "agentic:2003.07568:6:0",
+  "agentic:2003.07568:13:0",
+  "agentic:2003.07568:28:0",
+  "agentic:2003.07568:31:0",
+  "agentic:2003.07568:14:0",
+  "agentic:2003.07568:7:0",
+  "agentic:2003.07568:10:0",
+  "agentic:2003.07568:30:0",
+  "agentic:2003.07568:1:0",
+  "agentic:2003.07568:11:0",
+  "agentic:2003.07568:29:0",
+  "agentic:2003.07568:5:0",
+  "agentic:2003.07568:21:0",
+  "agentic:2003.07568:27:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1277,
+   "chunk_id": "agentic:2003.07568:0:0"
+  },
+  {
+   "start": 1277,
+   "end": 1752,
+   "chunk_id": "agentic:2003.07568:0:249"
+  },
+  {
+   "start": 1752,
+   "end": 2530,
+   "chunk_id": "agentic:2003.07568:0:351"
+  },
+  {
+   "start": 2530,
+   "end": 3309,
+   "chunk_id": "agentic:2003.07568:0:516"
+  },
+  {
+   "start": 8532,
+   "end": 8820,
+   "chunk_id": "agentic:2003.07568:4:356"
+  },
+  {
+   "start": 18653,
+   "end": 19256,
+   "chunk_id": "agentic:2003.07568:18:0"
+  },
+  {
+   "start": 19732,
+   "end": 20903,
+   "chunk_id": "agentic:2003.07568:20:0"
+  },
+  {
+   "start": 20903,
+   "end": 21474,
+   "chunk_id": "agentic:2003.07568:20:259"
+  },
+  {
+   "start": 23155,
+   "end": 23535,
+   "chunk_id": "agentic:2003.07568:24:0"
+  },
+  {
+   "start": 23537,
+   "end": 24546,
+   "chunk_id": "agentic:2003.07568:25:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "translation pipeline models",
+ "f1": 0.0,
+ "seconds": 0.7493237029999591,
+ "status": "ok"
+}

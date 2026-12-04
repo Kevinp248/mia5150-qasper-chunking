@@ -1,0 +1,108 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1708.01065",
+ "qid": "b065c2846817f3969b39e355d5d017e326d6f42e",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what is the size of the data collected?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThe goal of multi-document summarization (MDS) is to automatically generate a brief, well-organized summary for a topic which describes an event with a set of documents from different sources. BIBREF0 , BIBREF1 , BIBREF2 , BIBREF3 , BIBREF4 , BIBREF5 , BIBREF6 . In the typical setting of MDS, the input is a set of news documents about the same topic. The output summary is a piece of short text document containing several sentences, generated only based on the input original documents.\n\nWith the development of social media and mobile equipments, more and more user generated content is available. Figure FIGREF2 is a snapshot of reader comments under the news report “The most important announcements from Google's big developers' conference”. The content of the original news report talks about some new products based on AI techniques. The news report generally conveys an enthusiastic tone. However, while some readers share similar enthusiasms, some others express their worries about new products and technologies and these comments can also reflect their interests which may not be very salient in the original news reports. Unfortunately, existing MDS approaches cannot handle this issue. We investigate this problem known as reader\n\n[Passage 2 | Introduction]\n-aware multi-document summarization (RA-MDS). Under the RA-MDS setting, one should jointly consider news documents and reader comments when generating the summaries.\n\nOne challenge of the RA-MDS problem is how to conduct salience estimation by jointly considering the focus of news reports and the reader interests revealed by comments. Meanwhile, the model should be insensitive to the availability of diverse aspects of reader comments. Another challenge is that reader comments are very noisy, not fully grammatical and often expressed in informal expressions. Some previous works explore the effect of comments or\n\n[Passage 3 | Introduction]\nrutinizing. To our best knowledge, this is the first dataset for RA-MDS.\n\nOur contributions are as follows: (1) We investigate the RA-MDS problem and introduce a new dataset for the problem of RA-MDS. To our best knowledge, it is the first dataset for RA-MDS. (2) To tackle the RA-MDS, we extend a VAEs-based MDS framework by jointly considering news documents and reader comments. (3) Experimental results show that reader comments can improve the summarization performance, which also demonstrates the usefulness of the dataset.\n\n[Passage 4 | Reader-Aware Salience Estimation]\nthe weights by a parameter INLINEFORM0 : DISPLAYFORM0 \n\nwhere INLINEFORM0 and INLINEFORM1 are the comment weight calculated from latent semantic space and term vector space. Actually, we can regard INLINEFORM2 as some gates to control the proportion of each comment sentence absorbed by the framework.\n\n[Passage 5 | Data Description]\nIn this section, we describe the preparation process of the dataset. Then we provide some properties and statistics.\n\n[Passage 6 | Background]\nThe definition of the terminology related to the dataset is given as follows.\n\nTopic: A topic refers to an event and it is composed of a set of news documents from different sources.\n\nDocument: A news article describing some aspects of the topic. The set of documents in the same topic typically span a period, say a few days.\n\nCategory: Each topic belongs to a category. There are 6 predefined categories: (1) Accidents and Natural Disasters, (2) Attacks (Criminal/Terrorist), (3) New Technology, (4) Health and Safety, (5) Endangered Resources, and (6) Investigations and Trials (Criminal/Legal/Other).\n\nAspect: Each category has a set of predefined aspects. Each aspect describes one important element of an event. For example, for the category “Accidents and Natural Disasters”, the aspects are “WHAT”, “WHEN”, “WHERE”, “WHY”, “WHO_AFFECTED”, “DAMAGES”, and “COUNTERMEASURES”.\n\nAspect facet: An aspect facet refers to the actual content of a particular aspect for a particular topic. Take the topic “Malaysia Airlines Disappearance” as an example, facets for the aspect “WHAT” include “missing \n\n[Passage 7 | Data Collection]\ngenerated based on the annotated aspect facets. When selecting facets, one consideration is those facets that are popular in both news documents and reader comments have higher priority. Next, the facets that are popular in news documents have the next priority. The generated summary should cover as many aspects as possible, and should be well-organized using complete sentences with a length restriction of 100 words.\n\nAfter finishing the summary writing procedure, we employed another expert for scrutinizing the summaries. Each summary is checked from five linguistic quality perspectives: grammaticality, non-redundancy, referential clarity, focus, and coherence. Finally, all the model summaries are stored in XML files.\n\n[Passage 8 | Data Properties]\nThe dataset contains 45 topics from those 6 predefined categories. Some examples of topics are “Malaysia Airlines Disappearance”, “Flappy Bird”, “Bitcoin Mt. Gox”, etc. All the topics and categories are listed in Appendix SECREF7 . Each topic contains 10 news documents and 4 model summaries. The length limit of the model summary is 100 words (slitted by space). On average, each topic contains 215 pieces of comments and 940 comment sentences. Each news document contains an average of 27 sentences, and each sentence contains an average of 25 words. 85% of non-stop model summary terms (entities, unigrams, bigrams) appeared in the news documents, and 51% of that appeared in the reader comments. The dataset contains 19k annotated aspect facets.\n\n[Passage 9 | Dataset and Metrics]\nThe properties of our own dataset are depicted in Section SECREF28 . We use ROUGE score as our evaluation metric BIBREF16 with standard options. F-measures of ROUGE-1, ROUGE-2 and ROUGE-SU4 are reported.\n\n[Passage 10 | Experimental Settings]\nThe input news sentences and comment sentences are represented as BoWs vectors with dimension INLINEFORM0 . The dictionary INLINEFORM1 is created using unigrams, bigrams and named entity terms. INLINEFORM2 and INLINEFORM3 are the number of news sentences and comment sentences respectively. For the number of latent aspects used in data reconstruction, we let INLINEFORM4 . For the neural network framework, we set the hidden size INLINEFORM5 and the latent size INLINEFORM6 . For the parameter INLINEFORM7 used in comment weight, we let INLINEFORM8 . Adam BIBREF20 is used for gradient based optimization with a learning rate 0.001. Our neural network based framework is implemented using Theano BIBREF21 on a single GPU.\n\n[Passage 11 | Conclusions]\nWe investigate the problem of reader-aware multi-document summarization (RA-MDS) and introduce a new dataset. To tackle the RA-MDS, we extend a variational auto-encodes (VAEs) based MDS framework by jointly considering news documents and reader comments. The methods for data collection, aspect annotation, and summary writing and scrutinizing by experts are described. Experimental results show that reader comments can improve the summarization performance, which demonstrate the usefulness of the proposed dataset.\n\nQuestion: what is the size of the data collected?\nAnswer:",
+ "references": [
+  " The dataset contains 19k annotated aspect facets, 45 topics, 6 predefined categories, 450 news document, 180 model summaries. The length limit of the model summary is 100 words (slitted by space). On average, each topic contains 215 pieces of comments and 940 comment sentences. Each news document contains an average of 27 sentences, and each sentence contains an average of 25 words",
+  "19000",
+  "45 topics from those 6 predefined categories, On average, each topic contains 215 pieces of comments and 940 comment sentences., 19k annotated aspect facets"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1708.01065:7:0",
+  "fixed:1708.01065:4:0",
+  "fixed:1708.01065:5:0",
+  "fixed:1708.01065:8:0",
+  "fixed:1708.01065:6:256",
+  "fixed:1708.01065:0:768",
+  "fixed:1708.01065:0:0",
+  "fixed:1708.01065:10:0",
+  "fixed:1708.01065:2:1024",
+  "fixed:1708.01065:14:0",
+  "fixed:1708.01065:0:256",
+  "fixed:1708.01065:6:0",
+  "fixed:1708.01065:9:0",
+  "fixed:1708.01065:2:768",
+  "fixed:1708.01065:5:256",
+  "fixed:1708.01065:11:0",
+  "fixed:1708.01065:3:0",
+  "fixed:1708.01065:12:0",
+  "fixed:1708.01065:1:0",
+  "fixed:1708.01065:13:0",
+  "fixed:1708.01065:2:0",
+  "fixed:1708.01065:0:512",
+  "fixed:1708.01065:2:512",
+  "fixed:1708.01065:2:256",
+  "fixed:1708.01065:12:256",
+  "fixed:1708.01065:3:256",
+  "fixed:1708.01065:9:256"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1244,
+   "chunk_id": "fixed:1708.01065:0:0"
+  },
+  {
+   "start": 1244,
+   "end": 1861,
+   "chunk_id": "fixed:1708.01065:0:256"
+  },
+  {
+   "start": 3785,
+   "end": 4315,
+   "chunk_id": "fixed:1708.01065:0:768"
+  },
+  {
+   "start": 10300,
+   "end": 10601,
+   "chunk_id": "fixed:1708.01065:2:1024"
+  },
+  {
+   "start": 11816,
+   "end": 11932,
+   "chunk_id": "fixed:1708.01065:4:0"
+  },
+  {
+   "start": 11934,
+   "end": 13032,
+   "chunk_id": "fixed:1708.01065:5:0"
+  },
+  {
+   "start": 14700,
+   "end": 15427,
+   "chunk_id": "fixed:1708.01065:6:256"
+  },
+  {
+   "start": 15429,
+   "end": 16178,
+   "chunk_id": "fixed:1708.01065:7:0"
+  },
+  {
+   "start": 16180,
+   "end": 16383,
+   "chunk_id": "fixed:1708.01065:8:0"
+  },
+  {
+   "start": 17610,
+   "end": 18332,
+   "chunk_id": "fixed:1708.01065:10:0"
+  },
+  {
+   "start": 20773,
+   "end": 21290,
+   "chunk_id": "fixed:1708.01065:14:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "19k",
+ "f1": 0.08,
+ "seconds": 0.5898438408750053,
+ "status": "ok"
+}

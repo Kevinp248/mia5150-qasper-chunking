@@ -1,0 +1,86 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1611.00440",
+ "qid": "a2baa8e266318f23f43321c4b2b9cf467718c94a",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what preprocessing method is introduced?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThey collected tweets for each candidates using Gnip Power Track since October 12, 2012 and tokenized them. The tweets were labeled by around 800 turkers on Amazon Mechanical Turk (AMT). They trained a Naive Bayes Classifier using 17,000 tweets which consists of 4 classes: (1) positive; (2) negative; (3) neutral; and (4) unsure. It achieved 59% accuracy, which is the best performance achieved in the three recent studies. They visualized the sentiment on a dashboard and calculated the trending words using TF-IDF.\n\nAs far as we know, there is not any research about prediction on 2016 U.S. Presidential Election yet. Previous researches either set the sentiment of a tweet directly based on a subjectivity lexicon BIBREF3 or preprocessed the tweet using a complex preprocessing method BIBREF1 , BIBREF2 . BIBREF2 not only removed URLs, mentions, retweets, hashtags, numbers and stop words; but also tokenized the tweets and added not_ on negative words. BIBREF1 tokenized the tweets and separated URLs, emoticons, phone numbers, HTML tags, mentions, hashtags, fraction or decimals, and symbol or Unicode character repetition. This research analyzes sentiment on tweets about 2016 U.S. \n\n[Passage 2 | Introduction]\nPresidential candidates. We will build a Naive Bayesian predictive model for each candidate and compare the prediction with RealClearPolitics.com. We expect to have a correct prediction on the leading candidates for Democratic and Republican Party. We prove that using a simpler preprocessing method can still have comparable performance to the best performing recent study BIBREF1 .\n\nWe explain our data preparation methods in the next section. It is followed by our research methodology in Section III. We present our results in Section IV, which is followed by discussion and conclusion in Section V and VI.\n\n[Passage 3 | Data Preprocessing]\nWe preprocess the data by: (1) removing URLs and pictures, also (2) by filtering tweets which have candidates' name. Hashtags, mentions, and retweets are not removed in order to maintain the original meaning of a tweet. We only save tweets which have passed the two requirements such as in Table 1. The first example shows no change in the tweet's content, since there isn't any URLs or pictures, and it contains a candidate's name: Bernie Sanders. The second example shows a removed tweet, which doesn't contain any candidates' name. The preprocessing stage changes the third tweet's contents. It removes the URLs and still keeps the tweet because it contains \"Hillary Clinton\" and \"Donald Trump\". The preprocessing stage removes 41% of the data (Figure 2).\n\n[Passage 4 | Data Labeling]\nThe preprocessed tweets are labeled manually by 11 annotators who understand English. All annotators are given either grade as part of their coursework or souvenirs for their work. The given label consists of the intended candidate and the sentiment. The annotators interpret the tweet and decide whom the tweet relates to. If they think the tweets does not relate to particular candidate nor understand the content, they can choose \"not clear\" as the label. Otherwise, they can relate it to one candidate and label it as positive or negative. We divide the tweets and annotators into three groups (Table II). They label as many tweets as they can since January 24 until April 16, 2016.\n\nThe validity of the label is determined by means of majority rule BIBREF11 . Each tweet is distributed to three or five annotators and it is valid when there is a label which occurs the most. As the final data preparation step, we remove all \"not clear\" labeled tweets. Figure 3 shows the distribution of tweet labels. Most tweets are related to Bernie Sanders, Donald Trump, and Hillary Clinton.\n\n[Passage 5 | Methodology]\nThe presidential nominees are predicted by finding candidates with the most predicted positive sentiment. The sentiments are predicted using Bayesian model. This section describes: (1) the model training, (2) model accuracy test, and (3) prediction accuracy test.\n\n[Passage 6 | Model Training]\nOur models are trained using Naive Bayes Classifier. We have one model representing each candidate, consequently we have 15 trained models. We use nltk.classify module on Natural Language Toolkit library on Python. We use the labeled data gathered since December 16, 2015 until February 2, 2016 as training data to our models. The rest of our labeled data will be used to evaluate the models.\n\n[Passage 7 | Model Accuracy Test]\nOur models' accuracy is tested using 10-fold cross validation. Model validation is done using scikit-learn library. The accuracy is calculated by checking the confusion matrix BIBREF12 , BIBREF13 and its INLINEFORM0 score BIBREF14 .\n\nOn some folds, the models predict the sentiment in extreme value (i.e. only have positive or negative outcomes). Due to these cases, we can not calculate INLINEFORM0 score of Chris Christie's model. The average accuracy and INLINEFORM1 score are 95.8% and 0.96 respectively.\n\n INLINEFORM0 score only measures how well the model works on predicting positive sentiment, so we propose a modified INLINEFORM1 score ( INLINEFORM2 ) by reversing the formula. INLINEFORM3 score shows how well the model predicts negative sentiment. DISPLAYFORM0 \n\nThe models show good accuracy and INLINEFORM0 score (Table III). It shows that the model can predict the test data almost perfectly (95.8%) with slightly better result on positive sentiment than negative ones, which can be seen by the larger value of INLINEFORM1 than INLINEFORM2 .\n\nThe test results do not show exact effect of training data and the model accuracy. Models with smaller number of training data (e.g. Huckabee's, Santorum's) achieve higher accuracy than models with larger number of training data (e.g. Trump's, Clinton's), while the lowest accuracy is achieved by Kasich's, which is trained with small number of training data. The undefined value of INLINEFORM0 and INLINEFORM1 scores on Christie's, Gilmore's, and Santorum's model shows extreme predictions on these models.\n\n[Passage 8 | Discussion]\nUsing simple preprocessed data, our Naive Bayesian model successfully achieves 95.8% accuracy on 10-fold cross validation and gets 54.8% accuracy on predicting the poll result. The model predicts Ted Cruz and Bernie Sanders as the nominee of Republican and Democratic Party respectively. Based on the positive predictions, it predicts that Bernie Sanders will be elected as the 2016 U.S. President.\n\nAlthough it has 95.8%\n\n[Passage 9 | Conclusion]\nWe built Naive Bayesian predictive models for 2016 U.S. Presidential Election. We use the official hashtag and simple preprocessing method to prepare the data without modifying its meaning. Our model achieves 95.8% accuracy during the model test and predicts the poll with 54.8% accuracy. The model predicts that Bernie Sanders and Ted Cruz will become the nominees of Democratic and Republican Party respectively, and the election will be won by Bernie Sanders.\n\nQuestion: what preprocessing method is introduced?\nAnswer:",
+ "references": [
+  "Tweets without candidate names are removed, URLs and pictures are removed from the tweets that remain.",
+  "(1) removing URLs and pictures, (2) by filtering tweets which have candidates' name"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1611.00440:2:0",
+  "semantic:1611.00440:0:835",
+  "semantic:1611.00440:0:538",
+  "semantic:1611.00440:4:0",
+  "semantic:1611.00440:3:0",
+  "semantic:1611.00440:5:0",
+  "semantic:1611.00440:6:0",
+  "semantic:1611.00440:9:0",
+  "semantic:1611.00440:8:0",
+  "semantic:1611.00440:7:0",
+  "semantic:1611.00440:0:170",
+  "semantic:1611.00440:7:376",
+  "semantic:1611.00440:1:0",
+  "semantic:1611.00440:0:0",
+  "semantic:1611.00440:8:255",
+  "semantic:1611.00440:7:185"
+ ],
+ "packed": [
+  {
+   "start": 2426,
+   "end": 3615,
+   "chunk_id": "semantic:1611.00440:0:538"
+  },
+  {
+   "start": 3615,
+   "end": 4225,
+   "chunk_id": "semantic:1611.00440:0:835"
+  },
+  {
+   "start": 5367,
+   "end": 6125,
+   "chunk_id": "semantic:1611.00440:2:0"
+  },
+  {
+   "start": 6127,
+   "end": 7211,
+   "chunk_id": "semantic:1611.00440:3:0"
+  },
+  {
+   "start": 7213,
+   "end": 7476,
+   "chunk_id": "semantic:1611.00440:4:0"
+  },
+  {
+   "start": 7478,
+   "end": 7870,
+   "chunk_id": "semantic:1611.00440:5:0"
+  },
+  {
+   "start": 7872,
+   "end": 9436,
+   "chunk_id": "semantic:1611.00440:6:0"
+  },
+  {
+   "start": 11870,
+   "end": 12291,
+   "chunk_id": "semantic:1611.00440:8:0"
+  },
+  {
+   "start": 13794,
+   "end": 14256,
+   "chunk_id": "semantic:1611.00440:9:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "This research analyzes sentiment on tweets about 2016 US.",
+ "f1": 0.09090909090909091,
+ "seconds": 1.1351099333750199,
+ "status": "ok"
+}

@@ -1,0 +1,22 @@
+{
+ "split": "train",
+ "condition": "no_context",
+ "pid": "1805.12032",
+ "qid": "b43a8a0f4b8496b23c89730f0070172cd5dca06a",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is the architecture of their model?",
+ "prompt": "Question: What is the architecture of their model?\nAnswer:",
+ "references": [
+  "we combine a text sequence sub-network with a vector representation sub-network as shown in Figure FIGREF5 . The text sequence sub-network consists of an embedding layer initialized with 200-dimensional GloVe embeddings BIBREF15 followed by two 1-dimensional convolution layers, then a max-pooling layer followed by a dense layer. The vector representation sub-network consists of two dense layers. We incorporate information from both sub-networks through concatenated padded text sequences and vector representations of normalized Linguistic Inquiry and Word Count (LIWC) features BIBREF16 for the text of each post and its parent."
+ ],
+ "ranked_chunk_ids": [],
+ "packed": [],
+ "context_tokens": 0,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Unanswerable - The given text does not provide information about the architecture of the model.",
+ "f1": 0.06593406593406594,
+ "seconds": 0.20204147487498858,
+ "status": "ok"
+}

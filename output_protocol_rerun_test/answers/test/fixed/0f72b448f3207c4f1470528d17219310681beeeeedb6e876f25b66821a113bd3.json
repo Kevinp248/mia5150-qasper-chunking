@@ -1,0 +1,92 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1602.03483",
+ "qid": "31236a876277c6e1c80891a3293c105a1b1be008",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they evaluate domain portability?",
+ "prompt": "Passages:\n[Passage 1 | Evaluating Sentence Representations]\nIn previous work, distributed representations of language were evaluated either by measuring the effect of adding representations as features in some classification task - supervised evaluation BIBREF3 , BIBREF28 , BIBREF13 - or by comparing with human relatedness judgements - unspervised evaluation BIBREF14 , BIBREF0 , BIBREF29 . The former setting reflects a scenario in which representations are used to inject general knowledge (sometimes considered as pre-training) into a supervised model. The latter pertains to applications in which the sentence representation space is used for direct comparisons, lookup or retrieval. Here, we apply and compare both evaluation paradigms.\n\n[Passage 2 | Unsupervised Evaluations]\nWe also measure how well representation spaces reflect human intuitions of the semantic sentence relatedness, by computing the cosine distance between vectors for the two sentences in each test pair, and correlating these distances with gold-standard human judgements. The SICK dataset BIBREF36 consists of 10,000 pairs of sentences and relatedness judgements. The STS 2014 dataset BIBREF37 consists of 3,750 pairs and ratings from six linguistic domains. Example ratings are shown in Table TABREF15 . All available pairs are used for testing apart from the 500 SICK `trial' pairs, which are held-out for tuning hyperparameters (representation size of log-linear models, and noise parameters in SDAE). The optimal settings on this task are then applied to both supervised and unsupervised evaluations.\n\n[Passage 3 | Results]\nPerformance of the models on the supervised evaluations (grouped according to the data required by their objective) is shown in Table TABREF20 . Overall, SkipThought vectors perform best on three of the six evaluations, the BOW DictRep model with pre-trained word embeddings performs best on two, and the SDAE on one. SDAEs perform notably well on the paraphrasing task, going beyond SkipThought by three percentage points and approaching state-of-the-art performance of models designed specifically for the task BIBREF38 . SDAE is also consistently better than SAE, which aligns with other findings that adding noise to AEs produces richer representations BIBREF22 .\n\nResults on the unsupervised evaluations are shown in Table TABREF21 . The same DictRep model performs best on four of the six STS categories (and overall) and is joint-top performer on SICK. Of the models trained on raw text, simply adding CBOW word vectors works best on STS. The best performing raw text model on SICK is FastSent, which achieves almost identical performance to C-PHRASE's state-of-the-art performance for a distributed model BIBRE\n\n[Passage 4 | Discussion]\nMany additional conclusions can be drawn from the results in Tables TABREF20 and TABREF21 .\n\nDifferent objectives yield different representations It may seem obvious, but the results confirm that different learning methods are preferable for different intended applications (and this variation appears greater than for word representations). For instance, it is perhaps unsurprising that SkipThought performs best on TREC because the labels in this dataset are determined by the language immediately following the represented question (i.e. the answer) BIBREF35 . Paraphrase detection, on the other hand, may be better served by a model that focused entirely on the content within a sentence, such as SDAEs. Similar variation can be observed in the unsupervised evaluations. For instance, the (multimodal) representations produced by the CaptionRep model do not perform particularly well apart from on the Image category of STS where they beat all other models, demonstrating a clear effect of the well-studied modality differences in representation learning BIBREF39 .\n\nThe nearest neighbours in Table TABREF24 give a more concrete sense of the representation spaces. One notable difference is between (AE-style) models whose semantics come from within-sentence relationships (CBOW, \n\n[Passage 5 | Discussion]\nSDAE, DictRep, ParagraphVec) and SkipThought/FastSent, which exploit the context around sentences. In the former case, nearby sentences generally have a high proportion of words in common, whereas for the latter it is the general concepts and/or function of the sentence that is similar, and word overlap is often minimal. Indeed, this may be a more important trait of FastSent than the marginal improvement on the SICK task. Readers can compare the CBOW and FastSent spaces at http://45.55.60.98/.\n\nDifferences between supervised and unsupervised performance Many of the best performing models on the supervised evaluations do not perform well in\n\n[Passage 6 | Discussion]\ntrain and use. This can limit their possible applications. For instance, while it was easy to make an online demo for fast querying of near neighbours in the CBOW and FastSent spaces, it was not practical for other models owing to memory footprint, encoding time and representation dimension.\n\nThe role of word order is unclear The average scores of models that are sensitive to word order (76.3) and of those that are not (76.6) are approximately the same across supervised evaluations. Across the unsupervised evaluations, however, BOW models score 0.55 on average compared with 0.42 for RNN-based (order sensitive) models. This seems at odds with the widely held view that word order plays an important role in determining the meaning of English sentences. One possibility is that order-critical sentences that cannot be disambiguated by a robust conceptual semantics (that could be encoded in distributed lexical representations) are in fact relatively rare. However, it is also plausible that current available evaluations do not adequately reflect order-dependent aspects of meaning (see below). This latter conjecture is supported by the comparatively strong performance of TFIDF BOW vectors, in which the effective lexical semantics are limited to simple relative frequencies.\n\n\n\n[Passage 7 | Discussion]\nThe evaluations have limitations The internal consistency (Chronbach's INLINEFORM0 ) of all evaluations considered together is INLINEFORM1 (just above `acceptable'). Table TABREF25 shows that consistency is far higher (`excellent') when considering the supervised or unsupervised tasks as independent cohorts. This indicates that, with respect to common characteristics of sentence representations, the supervised and unsupervised benchmarks do indeed prioritise different properties. It is also interesting that, by this metric, the properties measured by MSRP and image-caption relatedness are the furthest removed from other evaluations in their respective cohorts.\n\nWhile these consistency scores are a promising sign, they could also be symptomatic of a set of evaluations that are all limited in the same way. The inter-rater agreement is only reported for one of the 8 evaluations considered (MPQA, INLINEFORM0 BIBREF34 ), and for MR, SUBJ and TREC, each item is only rated by one or two annotators to maximise coverage. Table TABREF15 illustrates why this may be an issue for the unsupervised evaluations; the notion of sentential '\n\n[Passage 8 | Discussion]\nrelatedness' seems very subjective. It should be emphasised, however, that the tasks considered in this study are all frequently used for evaluation, and, to our knowledge, there are no existing benchmarks that overcome these limitations.\n\nQuestion: How do they evaluate domain portability?\nAnswer:",
+ "references": [
+  "We constrain our comparison to methods that do not require labelled data",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1602.03483:10:768",
+  "fixed:1602.03483:6:0",
+  "fixed:1602.03483:9:0",
+  "fixed:1602.03483:10:1024",
+  "fixed:1602.03483:10:512",
+  "fixed:1602.03483:10:0",
+  "fixed:1602.03483:8:0",
+  "fixed:1602.03483:10:256",
+  "fixed:1602.03483:0:512",
+  "fixed:1602.03483:0:0",
+  "fixed:1602.03483:2:512",
+  "fixed:1602.03483:9:256",
+  "fixed:1602.03483:3:256",
+  "fixed:1602.03483:12:0",
+  "fixed:1602.03483:5:0",
+  "fixed:1602.03483:4:512",
+  "fixed:1602.03483:7:0",
+  "fixed:1602.03483:2:256",
+  "fixed:1602.03483:3:0",
+  "fixed:1602.03483:1:0",
+  "fixed:1602.03483:0:256",
+  "fixed:1602.03483:11:0",
+  "fixed:1602.03483:2:0",
+  "fixed:1602.03483:4:256",
+  "fixed:1602.03483:4:768",
+  "fixed:1602.03483:4:0",
+  "fixed:1602.03483:11:256"
+ ],
+ "packed": [
+  {
+   "start": 12973,
+   "end": 13656,
+   "chunk_id": "fixed:1602.03483:6:0"
+  },
+  {
+   "start": 14180,
+   "end": 14981,
+   "chunk_id": "fixed:1602.03483:8:0"
+  },
+  {
+   "start": 14983,
+   "end": 16101,
+   "chunk_id": "fixed:1602.03483:9:0"
+  },
+  {
+   "start": 16945,
+   "end": 18229,
+   "chunk_id": "fixed:1602.03483:10:0"
+  },
+  {
+   "start": 18229,
+   "end": 18876,
+   "chunk_id": "fixed:1602.03483:10:256"
+  },
+  {
+   "start": 19370,
+   "end": 20656,
+   "chunk_id": "fixed:1602.03483:10:512"
+  },
+  {
+   "start": 20656,
+   "end": 21796,
+   "chunk_id": "fixed:1602.03483:10:768"
+  },
+  {
+   "start": 21796,
+   "end": 22034,
+   "chunk_id": "fixed:1602.03483:10:1024"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 1.0,
+ "seconds": 0.7311664501249879,
+ "status": "ok"
+}

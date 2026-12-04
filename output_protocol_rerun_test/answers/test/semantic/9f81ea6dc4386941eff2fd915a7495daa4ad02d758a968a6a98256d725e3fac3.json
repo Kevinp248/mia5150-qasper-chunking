@@ -1,0 +1,80 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1909.03087",
+ "qid": "78c7318b2218b906a67d8854f3e511034075f79a",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which dialogue data do they use to evaluate on?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nDialogue between human and machine is an important end-goal of natural language research. The open-ended nature of generating sequences in a multi-turn setup naturally makes the task difficult to evaluate – with full evaluation possessing many of the difficulties of the task itself as it requires deep understanding of the content of the conversation. As in many other natural language generation (NLG) tasks, automatic metrics have not been shown to have a clear correlation with human evaluations BIBREF0, BIBREF1. This means the current standard for all dialogue research involves human trials, which slows down research and greatly increases the cost of model development.\n\nUnfortunately, human judgments are themselves difficult to measure. The two most used approaches, single-turn pairwise evaluation BIBREF2, BIBREF3, and multi-turn Likert scores BIBREF4, BIBREF5, BIBREF6, BIBREF7, BIBREF8 have serious limitations. Single-turn pairwise evaluation provides the benefits and simplicity of an A/B test, allowing for cheap and fast annotations, with comparisons that are robust to annotator score bias, but fail to take into account the multi-turn aspect of conversations. To give a trivial example, such comparisons fail to capture whether the model would repeat itself in a multi-turn conversation because they only look at one turn; repetition is a known issue that humans dislike BIBREF6.\n\nMulti-turn Likert scores require the annotator to have a multi-turn conversation and then provide an integer score, which is more costly and time-consuming to run but evaluates full conversations more accurately. The integer scores however suffer from differing bias and variance per annotator, which researchers have tried to mitigate BIBREF9, but nevertheless due to its lack of sensitivity often yields comparisons that are not statistically significant. \n\n[Passage 2 | Introduction]\nFurthermore, due to strong anchoring effects during model evaluation, i.e. that annotators are affected by the first systems they evaluate, Likert comparisons are generally not comparable across multiple papers. This mandates that evaluations of new models be simultaneously collected with baselines, further increasing the cost of developing additional models BIBREF6.\n\nIn this work we introduce Acute-eval, a method that combines the benefits, and attempts to mitigate the deficiencies, of the above two approaches by introducing\n\n[Passage 3 | Related Work]\nEvaluation of chitchat tasks with automatic metrics is difficult precisely because of their open-ended nature. For example, the answer to the question “What are you doing tonight?” has many possible answers, each with little word overlap. This means standard metrics for tasks like question-answering or machine translation do not work well, and have poor correlation with human judgments BIBREF0, BIBREF15. Nevertheless, a number of studies do report automatic metrics, without human studies BIBREF16, BIBREF17. Researchers have made attempts to improve automatic evaluation, trying methods such as adversarial evaluation BIBREF18, learning a scoring model BIBREF1, or a learnt ensemble of automatic metrics BIBREF19, but their value is as yet not fully understood.\n\nCurrently the standard approach in chitchat dialogue is to perform human evaluations BIBREF2, BIBREF20, BIBREF21, BIBREF4, BIBREF5, BIBREF7, typically reporting a judgment such as conversation quality or appropriateness via a Likert scale or pairwise comparison. While conversations are naturally multi-turn, pairwise setups typically consider single turn evaluations, taking the “gold” dialogue history from human-human logs, and only consider altering a single utterance. A more complete multi-turn evaluation is typically measured with a Likert scale (usually 1-4 or 1-5) after the conversation takes place. Some works such as BIBREF6 ask a series of questions relating to different aspects of conversational ability. \n\n[Passage 4 | Method: Acute-eval]\nTo compare two dialogue models, model A and model B, our evaluation asks humans to directly compare side-by-side multi-turn dialogues conducted by these models. See Figure FIGREF1 for an example.\n\nOur method is thus the following: (1) collect conversation logs for model A; similarly for model B. (2) In a number of trials, ask annotators to make binary judgments between sampled pairs from the logs, and collate the results to determine the winner, either A or B, and the statistical significance.\n\nWe consider different approaches to step (1) and (2) below.\n\n[Passage 5 | Method: Acute-eval ::: Human-Model chats]\nOur standard setup is to compare conversation logs between models and humans. In each evaluation trial we then show a human annotator two of the previously obtained conversations, one of model $A$ conversing with a human, and one of model $B$ conversing with a (possibly different) human. The annotator sees the conversations side by side on the same screen, with the two models' utterances highlighted in different colors, and the human utterances in gray to minimally distract from the models.\n\nThe annotator is posed a question phrasing (e.g. “which speaker is more knowledgeable” or “which speaker sounds more human?”), and asked to make a binary choice between model $A$ and model $B$. They are strongly encouraged to provide a short text justification for their choice. We collect $N$ trials of such pairwise judgments, and use them to decide which model wins. Statistical significance can be computed using a binomial test.\n\n[Passage 6 | Experiments ::: Benchmarking: Evaluation of State-of-the-art ::: Comparison to Likert]\nWe compare Acute-eval to multi-turn Likert for both tasks by computing pairwise Likert differences, where known, from the original papers. We do not compare across papers as evaluation setups differ. Values are provided in Tables TABREF19, TABREF26, TABREF24 and TABREF27. While the tests generally agree, Acute-eval can be a more sensitive test, which more often yields significance. On Wizard of Wikipedia where all Likert matchups are known, 8 of the pairwise matchups are significant for our test with human-model chats, while 6 are significant for Likert. On PersonaChat for the interestingness question, 6 of 10 matchups are significant for Acute-eval, including all known Likert matchups, which only has 2 of 3 that are significant. For the humanness question, 5 of 10 matchups are significant for Acute-eval, including all known Likert matchups, which only has 2 of 3 that are significant. For the engagingness question, 5 of the 9 Likert matchups are significant. All 9 are significant for Acute-eval when using self-chats; 3 are significant for human-model chats.\n\nWe compare the cost effectiveness of Likert to Acute-eval human-model and self-chat comparisons in Figure FIGREF30. Shown is the PersonaChat Engagingness question comparing RC and INT models, a fairly tight matchup. We show the % chance of achieving significance when drawing pairs of dialogues at random, plotting with respect to person-hours spent annotating. In this case Likert fails to achieve significance, likely due to bias and variance issues with integer scores. Acute-eval human-model and self-chat pairwise tests perform well, achieving significance; self-chat requires fewer person-hours.\n\nQuestion: Which dialogue data do they use to evaluate on?\nAnswer:",
+ "references": [
+  "Datasets from PersonaChat and Wizard of Wikipedia tasks.",
+  "PersonaChat, Wizard of Wikipedia",
+  "PersonaChat BIBREF5, Wizard of Wikipedia BIBREF7"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1909.03087:2:0",
+  "semantic:1909.03087:3:0",
+  "semantic:1909.03087:1:121",
+  "semantic:1909.03087:0:0",
+  "semantic:1909.03087:14:0",
+  "semantic:1909.03087:0:380",
+  "semantic:1909.03087:10:0",
+  "semantic:1909.03087:0:624",
+  "semantic:1909.03087:1:445",
+  "semantic:1909.03087:5:0",
+  "semantic:1909.03087:15:0",
+  "semantic:1909.03087:4:0",
+  "semantic:1909.03087:10:194",
+  "semantic:1909.03087:12:0",
+  "semantic:1909.03087:7:0",
+  "semantic:1909.03087:11:0",
+  "semantic:1909.03087:8:328",
+  "semantic:1909.03087:1:0",
+  "semantic:1909.03087:6:0",
+  "semantic:1909.03087:9:0",
+  "semantic:1909.03087:11:148",
+  "semantic:1909.03087:13:0",
+  "semantic:1909.03087:12:132",
+  "semantic:1909.03087:8:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1859,
+   "chunk_id": "semantic:1909.03087:0:0"
+  },
+  {
+   "start": 1859,
+   "end": 2390,
+   "chunk_id": "semantic:1909.03087:0:380"
+  },
+  {
+   "start": 4851,
+   "end": 6340,
+   "chunk_id": "semantic:1909.03087:1:121"
+  },
+  {
+   "start": 7274,
+   "end": 7833,
+   "chunk_id": "semantic:1909.03087:2:0"
+  },
+  {
+   "start": 7835,
+   "end": 8765,
+   "chunk_id": "semantic:1909.03087:3:0"
+  },
+  {
+   "start": 22624,
+   "end": 24300,
+   "chunk_id": "semantic:1909.03087:14:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "conversation logs",
+ "f1": 0.0,
+ "seconds": 0.5113462508750217,
+ "status": "ok"
+}

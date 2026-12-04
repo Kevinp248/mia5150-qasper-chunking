@@ -1,0 +1,74 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1906.01010",
+ "qid": "c17ece1dad42d92c78fca2e3d8afa9a20ff19598",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How are the individuals with bipolar disorder identified?",
+ "prompt": "Passages:\n[Passage 1 | Introduction and background]\nRecent years have witnessed increased performance in many computational linguistics tasks such as syntactic and semantic parsing BIBREF0 , BIBREF1 , emotion classification BIBREF2 , and sentiment analysis BIBREF3 , BIBREF4 , BIBREF5 , especially concerning the applicability of such tools to noisy online data. Moreover, the\n\n[Passage 2 | Introduction and background]\nAccording to the frequently used CHIME model BIBREF24 , its main components are Connectedness, Hope and optimism, Identity, Meaning and purpose, and Empowerment. Here, we focus on BD, which is characterised by recurring episodes of depressed and elated (hypomanic or manic) mood BIBREF25 , BIBREF12 . Bipolar spectrum disorders were estimated to affect approximately 2% of the UK population BIBREF13 with rates ranging from 0.1%-4.4% across 11 other European, American and Asian countries BIBREF26 . Moreover, BD is associated with a high risk of suicide BIBREF27 , making its prevention and treatment important tasks for society. BD-specific personal recovery research is motivated by mainly two facts: First, the pole of positive/elevated mood and ongoing mood instability constitute core features of BD and pose special challenges compared to other mental health issues, such as unipolar depression BIBREF25 . Second, unlike for some other severe mental health difficulties, return to normal functioning is achievable given appropriate treatment BIBREF28 , BIBREF16 , BIBREF29 .\n\nA substantial body of qualitative and quantitative research has shown the importance of personal recovery for individuals diagnosed with BD BIBREF22 , BIBREF25 , BIBREF30 , BIBREF31 , BIBREF23 . Qualitative evidence mainly comes from (semi-)structured interviews and focus groups and has been criticised for small numbers of participants BIBREF10 , lacking complementary quantitative evidence from larger samples BIBREF32 . Some quantitative evidence stems from the standardised bipolar recovery questionnaire BIBREF30 and a randomised control trial for recovery-focused cognitive-behavioural therapy BIBREF31 . Critically, previous research has taken place only in structured settings. \n\n[Passage 3 | Introduction and background]\nWhat is more, the recovery concept emerged from research primarily conducted in English-speaking countries, mainly involving researchers and participants of Western ethnicity. This might have led to a lack of non-Western notions of wellbeing in the concept, such as those found in indigenous peoples BIBREF32 , limiting its the applicability to a general population. Indeed, the variation in BD prevalence rates from 0.1% in India to 4.4% in the US is striking. It has been shown that culture is an important factor in the diagnosis of BD BIBREF33 , as well as on the causes attributed to mental health difficulties in general and treatments considered appropriate BIBREF34 , BIBREF35 . While approaches to mental health classification from texts have long ignored the cultural dimension BIBREF36 , first studies show that online language of individuals affected by depression or related mental health difficulties differs significantly across cultures BIBREF37 , BIBREF36 .\n\nHence, it seems timely to take into account the wealth of accounts of mental health difficulties and recovery stories from individuals of diverse ethnic and cultural backgrounds that are available in a multitude of languages on the internet. Corpus and computational linguistic methods are explicitly designed for processing large amounts of linguistic data BIBREF38 , BIBREF39 , BIBREF40 , BIBREF41 , and as discussed above, recent advances have made it feasible to apply them to noisy user-generated texts from diverse domains, including mental health BIBREF42 , BIBREF43 . Computer-aided analysis of public social media data enables us to address several shortcomings in the scientific underpinning of personal recovery in BD by overcoming the small sample sizes of lab-collected data and including accounts from a more heterogeneous population.\n\n\n\n[Passage 4 | Data]\nPrevious work in computational linguistics and clinical psychology has tended to focus on the detection of mental health issues as classification tasks BIBREF44 . Datasets have been collected for various conditions including BD using publicly available social-media data from Twitter BIBREF45 and Reddit BIBREF46 , BIBREF47 . Unfortunately, the Twitter dataset is unavailable for further research. In both Reddit datasets, mental health-related content was deliberately removed. This allows the training of classifiers that try to predict the mental health of authors from excerpts that do not explicitly address mental health, yet it renders the data useless for analyses on how mental health is talked about online. Due to this lack of appropriate existing publicly accessible datasets, we will create such resources and make them available to subsequent researchers.\n\nWe plan to collect data relevant for BD in general as well as for personal recovery in BD from three sources varying in their available amount versus depth of the accounts we expect to find: 1) Twitter, 2) Reddit (focusing on mental health-related content unlike previous work), 3) blogs authored by affected individuals. Twitter and Reddit users with a BD diagnosis will be identified automatically via self-reported diagnosis statements, such as `I was diagnosed with BD-I last week'. To do so, we will extend on the diagnosis patterns and terms for BD provided by BIBREF47 . \n\n[Passage 5 | Methodology and Resources]\nAs explained in the introduction, the overarching aim of this project is to investigate in how far information conveyed in social media posts can complement more traditional research methods in clinical psychology to get insights into the recovery experience of individuals with a BD diagnosis. Therefore, we will first conduct a systematic literature review of qualitative evidence to establish a solid base of what is already known about personal recovery experiences in BD for the subsequent social media studies.\n\nOur research questions, which regard the experiences of different populations, lend themselves to several subprojects. First, we will collect and analyse English-language data from westerners. Then, we will address ethnically diverse English-speaking populations and finally multilingual accounts. \n\n[Passage 6 | Impact and conclusion]\nThe importance of the recovery concept in the design of mental health services has recently been prominently reinforced, suggesting ‘recovery-oriented social enterprises as key component of the integrated service’ BIBREF20 . We think that a recovery approach as leading principle for national or global health service strategies, should be informed by voices of individuals as diverse as those it is supposed to serve. Therefore, we expect the proposed investigations of views on recovery by previously under-researched ethnic, language, and cultural groups to yield valuable insights on the appropriateness of the recovery approach for a wider population. The datasets collected in this project can serve as useful resources for future research. More generally, our social-media data-driven approach could be applied to investigate other areas of mental health if it proves successful in leading to relevant new insights.\n\nFinally, this project is an interdisciplinary endeavour, combining clinical psychology, input from individuals with lived experience of BD, and computational linguistics. While this comes with the challenges of cross-disciplinary research, it has the potential to apply and develop state-of-the-art NLP methods in a way that is psychologically and ethically sound as well as informed and approved by affected people to increase our knowledge of severe mental illnesses such as BD.\n\nQuestion: How are the individuals with bipolar disorder identified?\nAnswer:",
+ "references": [
+  "characterised by recurring episodes of depressed and elated (hypomanic or manic) mood BIBREF25 , BIBREF12",
+  " Twitter and Reddit users with a BD diagnosis will be identified automatically via self-reported diagnosis statements, such as `I was diagnosed with BD-I last week'.",
+  "Twitter and Reddit users  are identified automatically  via self-reported diagnosis statements. Blog users are identified manually."
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1906.01010:0:375",
+  "semantic:1906.01010:0:750",
+  "semantic:1906.01010:1:0",
+  "semantic:1906.01010:2:0",
+  "semantic:1906.01010:4:0",
+  "semantic:1906.01010:0:0",
+  "semantic:1906.01010:3:720",
+  "semantic:1906.01010:0:1108",
+  "semantic:1906.01010:3:355",
+  "semantic:1906.01010:3:850",
+  "semantic:1906.01010:3:0",
+  "semantic:1906.01010:2:375",
+  "semantic:1906.01010:5:0",
+  "semantic:1906.01010:1:290",
+  "semantic:1906.01010:2:145",
+  "semantic:1906.01010:2:892",
+  "semantic:1906.01010:2:1021",
+  "semantic:1906.01010:2:732"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 324,
+   "chunk_id": "semantic:1906.01010:0:0"
+  },
+  {
+   "start": 1716,
+   "end": 3486,
+   "chunk_id": "semantic:1906.01010:0:375"
+  },
+  {
+   "start": 3486,
+   "end": 5312,
+   "chunk_id": "semantic:1906.01010:0:750"
+  },
+  {
+   "start": 5705,
+   "end": 7154,
+   "chunk_id": "semantic:1906.01010:1:0"
+  },
+  {
+   "start": 9066,
+   "end": 9882,
+   "chunk_id": "semantic:1906.01010:2:0"
+  },
+  {
+   "start": 21227,
+   "end": 22631,
+   "chunk_id": "semantic:1906.01010:4:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.47214076246334313,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "To identify individuals with bipolar disorder, they must report having been diagnosed with it within the past week.",
+ "f1": 0.1951219512195122,
+ "seconds": 0.6091065993750817,
+ "status": "ok"
+}

@@ -1,0 +1,29 @@
+{
+ "split": "train",
+ "condition": "oracle",
+ "pid": "1912.09152",
+ "qid": "601f96770726a0063faf9bacd5db01c4af5add1f",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What does their system consist of?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nIn this paper, in spite of previous statements, we present a system that uses rule-based and dictionary-based methods combined (in a way we prefer to call resource-based). Our final goals in the paper are two-fold: on the one hand, to describe our system, developed for the PharmaCoNER shared task, dealing with the annotation of some of the nes in health records (namely, pharmacological, chemical and biomedical entities) using a revisited version of rule- and dictionary-based approaches; and, on the other hand, to give pause for thought about the quality of datasets (and, thus, the fairness) with which systems of this type are evaluated, and to highlight the key role of resource-based systems in the validation and consolidation of both the annotation guidelines and the human annotation practices.\n\nQuestion: What does their system consist of?\nAnswer:",
+ "references": [
+  "rule-based and dictionary-based methods "
+ ],
+ "ranked_chunk_ids": [
+  null
+ ],
+ "packed": [
+  {
+   "start": 2616,
+   "end": 3422
+  }
+ ],
+ "context_tokens": 169,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "rule-based and dictionary-based methods combined",
+ "f1": 0.8888888888888888,
+ "seconds": 0.40509736537495655,
+ "status": "ok"
+}

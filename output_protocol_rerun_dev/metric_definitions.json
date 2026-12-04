@@ -1,0 +1,9 @@
+{
+ "f1": "Maximum normalized answer-token F1 across all released references, then averaged across questions. Summary scale: 0–100.",
+ "coverage": "Fraction of first-annotation evidence words fully covered by the union of packed source spans. Scale: 0–1.",
+ "recovered": "Fraction of questions with 100% evidence word coverage. Scale: 0–1.",
+ "seconds": "Generation batch wall time divided equally among its answers.",
+ "index seconds": "Per-paper chunking and embedding time, including fresh Claude requests where applicable.",
+ "bootstrap": "10,000 paired whole-paper resamples. Differences are question-weighted.",
+ "controls": "No-context and gold-evidence oracle checks on the same 10 training questions."
+}

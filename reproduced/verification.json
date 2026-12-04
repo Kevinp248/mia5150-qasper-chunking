@@ -1,0 +1,11 @@
+{
+  "verified_answer_rows": 530,
+  "answer_f1_recomputed": true,
+  "chunk_sources_and_prompts_verified": true,
+  "original_artifacts_sha256_verified": 1494,
+  "input_count_discrepancy_count": 1,
+  "context_tokens_independently_retokenized": false,
+  "evidence_coverage_numerators_independently_recomputed": false,
+  "independent_blind_review_agreement_measured": false,
+  "note": "Recorded context counts and evidence metrics checked for bounds/consistency; original pinned source data and tokenizers are needed for full independent metric reconstruction."
+}

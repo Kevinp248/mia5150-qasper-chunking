@@ -1,0 +1,99 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1810.02268",
+ "qid": "554d798e4ce58fd30820200c474d7e796dc8ba89",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what languages did they experiment on?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nEven though machine translation has improved considerably with the advent of neural machine translation (NMT) BIBREF0 , BIBREF1 , the translation of pronouns remains a major issue. They are notoriously hard to translate since they often require context outside the current sentence.\n\nAs an example, consider the sentences in Figure FIGREF1 . In both languages, there is a pronoun in the second sentence that refers to the European Central Bank. When the second sentence is translated from English to German, the translation of the pronoun it is ambiguous. This ambiguity can only be resolved with context awareness: if a translation system has access to the previous English sentence, the previous German translation, or both, it can determine the antecedent the pronoun refers to. In this German sentence, the antecedent Europäische Zentralbank dictates the feminine gender of the pronoun sie.\n\nIt is unfortunate, then, that current NMT systems generally operate on the sentence level BIBREF2 , BIBREF3 , BIBREF4 . Documents are translated sentence-by-sentence for practical reasons, such as line-based processing in a pipeline and reduced computational complexity. Furthermore, improvements of larger-context models over baselines in terms of \n\n[Passage 2 | Related Work]\nTwo lines of work are related to our paper: research on context-aware translation (described in Section SECREF8 ) and research on focused evaluation of pronoun translation (described in Section SECREF11 ).\n\n[Passage 3 | Evaluation of Pronoun Translation]\nPronouns can serve a variety of functions with complex cross-lingual variation BIBREF12 , and hand-picked, manually annotated test suites have been presented for the evaluation of pronoun translation BIBREF13 , BIBREF14 , BIBREF9 . While suitable for analysis, the small size of the test suites makes it hard to make statistically confident comparisons between systems, and the hand-picked nature of the test suites introduces biases. To overcome these problems, we opted for a fully automatic approach to constructing a large-scale test suite.\n\nConceptually, our test set is most similar to the “cross-lingual pronoun prediction” task held at DiscoMT and WMT in recent years BIBREF15 , BIBREF16 , BIBREF17 : participants are asked to fill a gap in a target sentence, where gaps correspond to pronouns.\n\nThe first edition of the task focused on English INLINEFORM0 French, and it was found that local context (such as the verb group) was a strong signal for pronoun prediction. Hence, future editions only provided target-side lemmas instead of fully inflected forms, which makes the task less suitable to evaluate end-to-end neural machine translation systems, \n\n[Passage 4 | Evaluation of Pronoun Translation]\npronouns than the reference. Our test set, and our protocol of generating contrastive examples, is focused on selected pronouns to minimize the risk of producing contrastive examples that are actually valid translations.\n\n[Passage 5 | Test set with contrastive examples]\nContrastive evaluation requires a large set of suitable examples that involve the translation of pronouns. As additional goals, our test set is designed to 1) focus on hard cases, so that it can be used as a benchmark to track progress in context-aware translation and 2) allow for fine-grained analysis.\n\nSection SECREF14 describes how we extract our data set. Section SECREF26 explains how, given a set of contrastive examples, contrastive evaluation works.\n\n[Passage 6 | Automatic extraction of contrastive examples from corpora]\n, aggressive filtering, according to the following protocol: for each pair of sentences INLINEFORM0 in English and German, extract iff\n\n INLINEFORM0 contains the English pronoun it, and INLINEFORM1 contains a German pronoun that is third person singular (er, sie or es), as indicated by their part-of-speech tags;\n\nthose pronouns are aligned to each other;\n\nboth pronouns are in a coreference chain;\n\ntheir nominal antecedents in the coreference chain\n\n[Passage 7 | Automatic extraction of contrastive examples from corpora]\nthe original translation corresponds to sie because the antecedent bat is a feminine noun in German (Fledermaus). We produce wrong translations by replacing sie with one of the other pronouns (er, es).\n\nNote that, by themselves, these contrastive translations are grammatically correct if the antecedent is outside the current sentence. The test set also contains pronouns with an antecedent in the same sentence (antecedent distance 0). Those examples do not require any additional context for disambiguation and we therefore expect the sentence-level baseline to perform well on them.\n\nWe take extra care to ensure that the resulting contrastive translations are grammatically correct, because ungrammatical sentences are easily dismissed by an NMT system. For instance, if there are any possessive pronouns (such as seine) in the sentence, we also change their gender to match the personal pronoun replacement.\n\nThe German coreference resolution system does not resolve es because most instances of es in German are either non-referential forms, or they refer to a clause instead of a nominal antecedent. We limit the test set to nominal antecedents, as these are the only ambiguous cases with respect to translation. For this reason, we have to \n\n[Passage 8 | Evaluation by scoring]\nContrastive evaluation is different from conventional evaluation of machine translation in that it does not require any translation. Rather than testing a model's ability to translate, it is a method to test a model's ability to discriminate between given good and bad translations.\n\nWe exploit the fact that NMT systems are in fact language models of the target language, conditioned on source text. Like language models, NMT systems can be used to compute a model score (the negative log probability) for an existing translation. Contrastive evaluation, then, means to compare the model score of two pairs of inputs: INLINEFORM0 and INLINEFORM1 . If the model score of the actual reference translation is higher, we assume that this model can detect wrong pronoun translations.\n\nHowever, this does not mean that systems actually produce the reference translation when given the source sentence for translation. An entirely different target sequence might rank higher in the system's beam during decoding. The only conclusion permitted by contrastive evaluation is whether or not the reference translation is more probable than a contrastive variant.\n\nIf the model score of the reference is indeed higher, we refer to this outcome as a “correct decision” by the model. The model's decision is only correct if the reference translation has a \n\n[Passage 9 | Experiments]\n. Systems are trained on lowercased text that was encoded using BPE (32k merge operations). Models consist of 6 encoder and decoder layers with 8 attention heads. The hidden state size is 512, the size of feedforward layers is 2048.\n\nModel performance is evaluated in terms of BLEU, on newstest2017, newstest2018 and all sentence pairs from our pronoun test set. We compute scores with SacreBLEU BIBREF31 . Evaluation with BLEU is done mainly to control for overall translation quality.\n\nTo evaluate pronoun translation, we perform contrastive evaluation and report the accuracy of models on our contrastive test set.\n\nQuestion: what languages did they experiment on?\nAnswer:",
+ "references": [
+  "English, German",
+  "English, German ",
+  "English , German "
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1810.02268:1:0",
+  "fixed:1810.02268:4:0",
+  "fixed:1810.02268:3:512",
+  "fixed:1810.02268:5:512",
+  "fixed:1810.02268:3:0",
+  "fixed:1810.02268:9:256",
+  "fixed:1810.02268:0:0",
+  "fixed:1810.02268:6:0",
+  "fixed:1810.02268:5:256",
+  "fixed:1810.02268:2:512",
+  "fixed:1810.02268:5:0",
+  "fixed:1810.02268:10:0",
+  "fixed:1810.02268:10:256",
+  "fixed:1810.02268:0:256",
+  "fixed:1810.02268:11:0",
+  "fixed:1810.02268:7:256",
+  "fixed:1810.02268:6:256",
+  "fixed:1810.02268:3:256",
+  "fixed:1810.02268:10:512",
+  "fixed:1810.02268:5:768",
+  "fixed:1810.02268:2:256",
+  "fixed:1810.02268:2:0",
+  "fixed:1810.02268:10:768",
+  "fixed:1810.02268:7:0",
+  "fixed:1810.02268:9:0",
+  "fixed:1810.02268:12:0",
+  "fixed:1810.02268:8:0",
+  "fixed:1810.02268:11:256"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1245,
+   "chunk_id": "fixed:1810.02268:0:0"
+  },
+  {
+   "start": 2495,
+   "end": 2700,
+   "chunk_id": "fixed:1810.02268:1:0"
+  },
+  {
+   "start": 5597,
+   "end": 6759,
+   "chunk_id": "fixed:1810.02268:3:0"
+  },
+  {
+   "start": 7985,
+   "end": 8205,
+   "chunk_id": "fixed:1810.02268:3:512"
+  },
+  {
+   "start": 8207,
+   "end": 8666,
+   "chunk_id": "fixed:1810.02268:4:0"
+  },
+  {
+   "start": 9822,
+   "end": 10273,
+   "chunk_id": "fixed:1810.02268:5:256"
+  },
+  {
+   "start": 11018,
+   "end": 12267,
+   "chunk_id": "fixed:1810.02268:5:512"
+  },
+  {
+   "start": 12821,
+   "end": 14163,
+   "chunk_id": "fixed:1810.02268:6:0"
+  },
+  {
+   "start": 18838,
+   "end": 19455,
+   "chunk_id": "fixed:1810.02268:9:256"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "English and German",
+ "f1": 0.8,
+ "seconds": 0.47178632187501535,
+ "status": "ok"
+}

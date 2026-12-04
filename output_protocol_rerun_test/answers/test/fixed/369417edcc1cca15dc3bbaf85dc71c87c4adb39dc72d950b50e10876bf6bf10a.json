@@ -1,0 +1,96 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1901.05389",
+ "qid": "c68946ae2e548ec8517c7902585c032b3f3876e6",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Do they analyze features which help indicate socioeconomic status?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nOnline social networks have become one of the most disruptive communication platforms, as everyday billions of individuals use them to interact with each other. Their penetration in our everyday lives seems ever-growing and has in turn generated a massive volume of publicly available data open to analysis. The digital footprints left across these multiple media platforms provide us with a unique source to study and understand how the linguistic phenotype of a given user is related to social attributes such as socioeconomic status (SES).\n\nThe quantification and inference of SES of individuals is a long lasting question in the social sciences. It is a rather difficult problem as it may depend on a combination of individual characteristics and environmental variables BIBREF0 . Some of these features can be easier to assess like income, gender, or age whereas others, relying to some degree on self-definition and sometimes entangled with privacy issues, are harder to assign like ethnicity, occupation, education level or home location. Furthermore, individual SES correlates with other individual or network attributes, as users tend to build social links with others of similar SES, a phenomenon known as status homophily BIBREF1 , arguably driving the observed stratification of society BIBREF2 . At the same time, shared social environment\n\n[Passage 2 | Introduction]\nSES inference would provide unique opportunities to gain deeper insights on socioeconomic inequalities BIBREF8 , social stratification BIBREF2 , and on the driving mechanisms of network evolution, such as status homophily or social segregation.\n\nIn this work, we take a horizontal approach to this problem and explore various ways to infer the SES of a large sample of social media users. We propose different data collection and combination strategies using open, crawlable, or expert annotated socioeconomic data for the prediction task. Specifically, we use an extensive Twitter dataset of 1.3M users located in France, all associated with their tweets and profile information; 32,053 of them having inferred home locations. Individual SES is estimated by relying on three separate datasets, namely socioeconomic census data; crawled profession information and expert annotated Google Street View images of users' home locations. Each of these datasets is then used as ground-truth to infer the SES of Twitter users from profile and semantic features similar to BIBREF9 . We aim to explore and assess how the SES of social media users can be obtained and how much the inference problem depends on annotation and the user'\n\n[Passage 3 | Census data]\nOur first method to associate SES to geolocated users builds on an open census income dataset at intra-urban level for France BIBREF27 . Obtained from 2010 French tax returns, it was released in December 2016 by the National Institute of Statistics and Economic Studies (INSEE) of France. This dataset collects detailed socioeconomic information of individuals at the census block level (called IRIS), which are defined as territorial cells with varying size but corresponding to blocks of around INLINEFORM0 inhabitants, as shown in Fig. FIGREF7 for greater Paris. For each cell, the data records the deciles of the income distribution of inhabitants. Note that the IRIS data does not provide full coverage of the French territory, as some cells were not reported to avoid identification of individuals (in accordance with current privacy laws), or to avoid territorial cells of excessive area. Nevertheless, this limitation did not hinder our results significantly as we only considered users who posted at least three times from valid IRIS cells, as explained in Section SECREF3 .\n\nTo associate a single income value to each user, we identified the cell of their estimated home locations and assigned them with the median of the corresponding income distribution. Thus we obtained an average socioeconomic indicator for each user, which \n\n[Passage 4 | Expert annotated home location data]\n). This way INLINEFORM5 inferred home locations were discarded.\n\nNext we aimed to estimate SES from architectural/urban features associated to the home locations. Thus, for each home location we collected two additional satellite views at different resolutions as well as six Street View images, each with a horizontal view of approximately INLINEFORM0 . We randomly selected a sample of INLINEFORM1 locations and involved architects to assign a SES score (from 1 to 9) to a sample set of selected locations based on the satellite and Street View around it (both samples had 333 overlapping locations). For validation, we took users from each annotated SES class and computed the distribution of their incomes inferred from the IRIS census data (see Section SECREF6 ). Violin plots in Fig. FIGREF12 d show that in expert annotated data, as expected, the inferred income values were positively correlated with the annotated SES classes. Labels were then categorized into two socioeconomic classes for comparison purposes. All in all, both annotators assigned the same label to the overlapping locations in INLINEFORM2 of samples.\n\nTo solve the SES inference problem we used the above described three datasets (for a summary see Table TABREF\n\n[Passage 5 | Linguistic features]\nlabelled topic the average income of users depending on whether or not they mentioned the given topic. Results in Fig. FIGREF19 demonstrates that topics related to politics, technology or culture are more discussed by people with higher income, while other topics associated to slang, insults or informal abbreviations are more used by people of lower income. These observable differences between the average income of people, who use (or not) words from discriminative topics, demonstrates well the potential of word topic clustering used as features for the inference of SES. All in all, each user in our dataset was assigned with a 1117 feature vector encoding the lexical and semantic profile she displayed on Twitter. We did not apply any further feature selection as the distribution of importance of features appeared rather smooth (not shown here). It did not provided evident ways to identify a clear set of particularly determinant features, but rather indicated that the combination of them were important.\n\n[Passage 6 | Results]\nIn order to assess the degree to which linguistic features can be used for discriminating users by their socioeconomic class, we trained with these feature sets different learning algorithms. Namely, we used the XGBoost algorithm BIBREF43 , an implementation of the gradient-boosted decision trees for this task. Training a decision tree learning algorithm involves the generation of a series of rules, split points or nodes ordered in a tree-like structure enabling the prediction of a target output value based on the values of the input features. More specifically, XGBoost, as an ensemble technique, is trained by sequentially adding a high number of individually weak but complementary classifiers to produce a robust estimator: each new model is built to be maximally correlated with the negative gradient of the loss function associated with the model assembly BIBREF44 . To evaluate the performance of this method we benchmarked it against more standard ensemble learning algorithms such as AdaBoost and Random Forest.\n\nFor each socioeconomic dataset, we trained our models by using 75% of the available data for training and the remaining 25% for testing. During the training phase, the training data undergoes a INLINEFORM0 -fold inner cross-validation, with INLINEFORM1 , where all splits are computed \n\n[Passage 7 | Results]\nised in Table TABREF20 ). We hence used it for our predictions in the remainder of this study. We found that the LinkedIn data was the best, with INLINEFORM0 , to train a model to predict SES of people based on their semantic features. It provided a INLINEFORM1 increase in performance as\n\nQuestion: Do they analyze features which help indicate socioeconomic status?\nAnswer:",
+ "references": [
+  "No",
+  "Yes",
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1901.05389:10:0",
+  "fixed:1901.05389:0:0",
+  "fixed:1901.05389:9:512",
+  "fixed:1901.05389:0:512",
+  "fixed:1901.05389:6:512",
+  "fixed:1901.05389:4:0",
+  "fixed:1901.05389:10:512",
+  "fixed:1901.05389:0:256",
+  "fixed:1901.05389:11:256",
+  "fixed:1901.05389:6:0",
+  "fixed:1901.05389:1:256",
+  "fixed:1901.05389:5:256",
+  "fixed:1901.05389:5:0",
+  "fixed:1901.05389:11:0",
+  "fixed:1901.05389:1:512",
+  "fixed:1901.05389:0:768",
+  "fixed:1901.05389:1:0",
+  "fixed:1901.05389:6:768",
+  "fixed:1901.05389:4:256",
+  "fixed:1901.05389:12:0",
+  "fixed:1901.05389:9:256",
+  "fixed:1901.05389:7:0",
+  "fixed:1901.05389:9:0",
+  "fixed:1901.05389:10:256",
+  "fixed:1901.05389:10:768",
+  "fixed:1901.05389:2:0",
+  "fixed:1901.05389:3:256",
+  "fixed:1901.05389:8:0",
+  "fixed:1901.05389:6:256",
+  "fixed:1901.05389:13:0",
+  "fixed:1901.05389:3:512",
+  "fixed:1901.05389:3:768",
+  "fixed:1901.05389:11:512",
+  "fixed:1901.05389:12:256",
+  "fixed:1901.05389:3:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1352,
+   "chunk_id": "fixed:1901.05389:0:0"
+  },
+  {
+   "start": 2874,
+   "end": 4098,
+   "chunk_id": "fixed:1901.05389:0:512"
+  },
+  {
+   "start": 12584,
+   "end": 13924,
+   "chunk_id": "fixed:1901.05389:4:0"
+  },
+  {
+   "start": 19241,
+   "end": 20480,
+   "chunk_id": "fixed:1901.05389:6:512"
+  },
+  {
+   "start": 24490,
+   "end": 25507,
+   "chunk_id": "fixed:1901.05389:9:512"
+  },
+  {
+   "start": 25509,
+   "end": 26822,
+   "chunk_id": "fixed:1901.05389:10:0"
+  },
+  {
+   "start": 28076,
+   "end": 28364,
+   "chunk_id": "fixed:1901.05389:10:512"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.7960199004975125,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Yes",
+ "f1": 1.0,
+ "seconds": 0.6584705380000742,
+ "status": "ok"
+}

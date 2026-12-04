@@ -1,0 +1,113 @@
+{
+ "split": "dev",
+ "condition": "semantic",
+ "pid": "1910.09982",
+ "qid": "fd753ab5177d7bd27db0e0afc12411876ee607df",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What was the baseline for this task?",
+ "prompt": "Passages:\n[Passage 1 | Tasks]\nThe shared task features two subtasks:\n\n[Passage 2 | Data]\nThe input for both tasks consists of news articles in free-text format, collected from 36 propagandist and 12 non-propagandist news outlets and then annotated by professional annotators. More details about the data collection and the annotation, as well as statistics about the corpus can be found in BIBREF10, where an earlier version of the corpus is described, which includes 450 news articles. We further annotated 47 additional articles for the purpose of the shared task using the same protocol and the same annotators.\n\nThe training, the development, and the test partitions of the corpus used for the shared task consist of 350, 61, and 86 articles and of 16,965, 2,235, and 3,526 sentences, respectively. Figure FIGREF15 shows an annotated example, which contains several propaganda techniques. For example, the fragment babies on line 1 is an instance of both Name_Calling and Labeling. Note that the fragment not looking as though Trump killed his grandma on line 4 is an instance of Exaggeration_or_Minimisation and it overlaps with the fragment killed his grandma, which is an instance of Loaded_Language.\n\nTable TABREF23 reports the total number of instances per technique and the percentage with respect to the total number of annotations, for the training and for the development sets.\n\n[Passage 3 | Setup]\nThe shared task had two phases: In the development phase, the participants were provided labeled training and development datasets; in the testing phase, testing input was further provided.\n\nThe participants tried to achieve the best performance on the development set. A live leaderboard kept track of the submissions.\n\nThe test set was released and the participants had few days to make final predictions.\n\nIn phase 2, no immediate feedback on the submissions was provided. The winner was determined based on the performance on the test set.\n\n[Passage 4 | Evaluation ::: FLC task.]\nFLC is a composition of two subtasks: the identification of the propagandist text fragments and the identification of the techniques used (18-way classification task). While F$_1$ measure is appropriate for a multi-class classification task, we modified it to account for partial matching between the spans; see BIBREF10 for more details. We further computed an F$_1$ value for each propaganda technique (not shown below for the sake of saving space, but available on the leaderboard).\n\n[Passage 5 | Baselines]\nThe baseline system for the SLC task is a very simple logistic regression classifier with default parameters, where we represent the input instances with a single feature: the length of the sentence. The performance of this baseline on the SLC task is shown in Tables TABREF33 and TABREF34.\n\nThe baseline for the FLC task generates spans and selects one of the 18 techniques randomly. The inefficacy of such a simple random baseline is illustrated in Tables TABREF36 and TABREF41.\n\n[Passage 6 | Participants and Approaches]\nA total of 90 teams registered for the shared task, and 39 of them submitted predictions for a total of 3,065 submissions. For the FLC task, 21 teams made a total of 527 submissions, and for the SLC task, 35 teams made a total of 2,538 submissions.\n\nBelow, we give an overview of the approaches as described in the participants' papers. Tables TABREF28 and TABREF29 offer a high-level summary.\n\n[Passage 7 | Participants and Approaches ::: Teams Participating in the Sentence-Level Classification Only]\nTeam CAUnLP BIBREF29 used two context-aware representations based on BERT. In the first representation, the target sentence is followed by the title of the article. In the second representation, the previous sentence is also added. They performed subsampling in order to deal with class imbalance, and experimented with BERT$_{BASE}$ and BERT$_{LARGE}$\n\nTeam LIACC BIBREF30 used hand-crafted features and pre-trained ELMo embeddings. They also observed a boost in performance when balancing the dataset by dropping some negative examples.\n\nTeam JUSTDeep BIBREF31 used a combination of models and features, including word embeddings based on GloVe BIBREF32 concatenated with vectors representing affection and lexical features. These were combined in an ensemble of supervised models: bi-LSTM, XGBoost, and variations of BERT.\n\n\n\n[Passage 8 | Participants and Approaches ::: Teams Participating in Both Tasks]\nTeam MIC-CIS BIBREF42 participated in both tasks. For the sentence-level classification, they used a voting ensemble including logistic regression, convolutional neural networks, and BERT, in all cases using FastText embeddings BIBREF43 and pre-trained BERT models. Beside these representations,\n\n[Passage 9 | Evaluation Results]\nThe results on the test set for the SLC task are shown in Table TABREF33, while Table TABREF34 presents the results on the development set at the end of phase 1 (cf. Section SECREF6). The general decrease of the F$_1$ values between the development and the test set could indicate that systems tend to overfit on the development set. Indeed, the winning team ltuorp chose the parameters of their system both on the development set and on a subset of the training set in order to improve the robustness of their system.\n\nTables TABREF36 and TABREF41 report the results on the test and on the development sets for the FLC task. For this task, the results tend to be more stable across the two sets. Indeed, team newspeak managed to almost keep the same difference in performance with respect to team Antiganda. Note that team MIC-CIS managed to reach the third position despite never having submitted a run on the development set.\n\n[Passage 10 | Conclusion and Further Work]\nWe have described the NLP4IF@EMNLP-IJCNLP 2019 shared task on fine-grained propaganda identification. We received 25 and 12 submissions on the test set for the sentence-level classification and the fragment-level classification tasks, respectively. Overall, the sentence-level task was easier and most submitted systems managed to outperform the baseline. The fragment-level task proved to be much more challenging, with lower absolute scores, but most teams still managed to outperform the baseline.\n\nWe plan to make the schema and the dataset publicly available to be used beyond NLP4IF. We hope that the corpus would raise interest outside of the community of researchers studying propaganda: the techniques related to fallacies and the ones relying on emotions might provide a novel setting for researchers interested in Argumentation and Sentiment Analysis.\n\nAs a kind of advertisement, Task 11 at SemEval 2020 is a follow up of this shared task. It features two complimentary tasks:\n\nGiven a free-text article, identify the propagandist text spans.\n\nGiven a text span already flagged as propagandist and its context, identify the specific propaganda technique it contains.\n\nThis setting would allow participants to focus their efforts on binary sequence labeling for Task 1 and on multi-class classification for Task 2.\n\nQuestion: What was the baseline for this task?\nAnswer:",
+ "references": [
+  "The baseline system for the SLC task is a very simple logistic regression classifier with default parameters. The baseline for the FLC task generates spans and selects one of the 18 techniques randomly.",
+  "SLC task is a very simple logistic regression classifier, FLC task generates spans and selects one of the 18 techniques randomly"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1910.09982:28:0",
+  "semantic:1910.09982:21:0",
+  "semantic:1910.09982:29:0",
+  "semantic:1910.09982:24:0",
+  "semantic:1910.09982:34:0",
+  "semantic:1910.09982:26:0",
+  "semantic:1910.09982:33:0",
+  "semantic:1910.09982:31:0",
+  "semantic:1910.09982:25:0",
+  "semantic:1910.09982:32:0",
+  "semantic:1910.09982:1:155",
+  "semantic:1910.09982:23:0",
+  "semantic:1910.09982:27:0",
+  "semantic:1910.09982:3:0",
+  "semantic:1910.09982:0:0",
+  "semantic:1910.09982:31:187",
+  "semantic:1910.09982:1:0",
+  "semantic:1910.09982:30:0",
+  "semantic:1910.09982:17:0",
+  "semantic:1910.09982:14:0",
+  "semantic:1910.09982:11:0",
+  "semantic:1910.09982:22:0",
+  "semantic:1910.09982:2:0",
+  "semantic:1910.09982:35:0",
+  "semantic:1910.09982:19:0",
+  "semantic:1910.09982:7:0",
+  "semantic:1910.09982:20:0",
+  "semantic:1910.09982:8:0",
+  "semantic:1910.09982:18:0",
+  "semantic:1910.09982:9:0",
+  "semantic:1910.09982:12:0",
+  "semantic:1910.09982:16:0",
+  "semantic:1910.09982:13:0",
+  "semantic:1910.09982:6:0",
+  "semantic:1910.09982:15:0",
+  "semantic:1910.09982:10:0",
+  "semantic:1910.09982:5:0",
+  "semantic:1910.09982:4:0"
+ ],
+ "packed": [
+  {
+   "start": 6693,
+   "end": 6731,
+   "chunk_id": "semantic:1910.09982:21:0"
+  },
+  {
+   "start": 7144,
+   "end": 8445,
+   "chunk_id": "semantic:1910.09982:24:0"
+  },
+  {
+   "start": 8447,
+   "end": 8990,
+   "chunk_id": "semantic:1910.09982:25:0"
+  },
+  {
+   "start": 8992,
+   "end": 9477,
+   "chunk_id": "semantic:1910.09982:26:0"
+  },
+  {
+   "start": 9665,
+   "end": 10145,
+   "chunk_id": "semantic:1910.09982:28:0"
+  },
+  {
+   "start": 10147,
+   "end": 10540,
+   "chunk_id": "semantic:1910.09982:29:0"
+  },
+  {
+   "start": 11719,
+   "end": 12546,
+   "chunk_id": "semantic:1910.09982:31:0"
+  },
+  {
+   "start": 13509,
+   "end": 13804,
+   "chunk_id": "semantic:1910.09982:32:0"
+  },
+  {
+   "start": 15240,
+   "end": 16168,
+   "chunk_id": "semantic:1910.09982:33:0"
+  },
+  {
+   "start": 16170,
+   "end": 17495,
+   "chunk_id": "semantic:1910.09982:34:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "a very simple logistic regression classifier with default parameters, where we represent the input instances with a single feature: the length of the sentence.",
+ "f1": 0.391304347826087,
+ "seconds": 0.6581713312500028,
+ "status": "ok"
+}

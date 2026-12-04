@@ -1,0 +1,96 @@
+{
+ "split": "dev",
+ "condition": "agentic",
+ "pid": "1803.05223",
+ "qid": "154a721ccc1d425688942e22e75af711b423e086",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what crowdsourcing platform was used?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nMCScript is a collection of (1) narrative texts, (2) questions of various types referring to these texts, and (3) pairs of answer candidates for each question. It comprises approx. 2,100 texts and a total of approx. 14,000 questions. Answering a substantial subset of questions requires knowledge beyond the facts mentioned in the text, i.e. it requires inference using commonsense knowledge about everyday activities. An example is given in Figure FIGREF2 . For both questions, the correct choice for an answer requires commonsense knowledge about the activity of planting a tree, which goes beyond what is mentioned in the text. Texts, questions, and answers were obtained through crowdsourcing. In order to ensure high quality, we manually validated and filtered the dataset. Due to our design of the data acquisition process, we ended up with a substantial subset of questions that require commonsense inference (27.4%).\n\n[Passage 2 | Corpus]\nMachine comprehension datasets consist of three main components: texts, questions and answers. In this section, we describe our data collection for these 3 components. We first describe a series of pilot studies that we conducted in order to collect commonsense inference questions (Section SECREF4 ). In Section SECREF5 , we discuss the resulting data collection of questions, texts and answers via crowdsourcing on Amazon Mechanical Turk (henceforth MTurk). Section SECREF17 gives information about some necessary postprocessing steps and the dataset validation. Lastly, Section SECREF19 gives statistics about the final dataset.\n\n[Passage 3 | Pilot Study]\nAs a starting point for our pilots, we\n\n[Passage 4 | Data Collection]\nOur mode of question collection results in questions that are not associated with specific texts. For each text, we collected answers for 15 questions that were randomly selected from the same scenario. Since questions and texts were collected independently, answering a random question is not always possible for a given text. Therefore, we carried out answer collection in two steps. In the first step, we asked participants to assign a category to each text–question pair.\n\nWe distinguish two categories of answerable questions: The category text-based was assigned to questions that can be answered from the text directly. If the answer could only be inferred by using commonsense knowledge, the category script-based was assigned. Making this distinction is interesting for evaluation purposes, since it enables us to estimate the number of commonsense inference questions. For questions that did not make sense at all given a text, unfitting was assigned. If a question made sense for a text, but it was impossible to find an answer, the label unknown was used.\n\nIn a second step, we told participants to formulate a plausible correct and a plausible incorrect answer candidate to answerable questions (text-based or script-based). To level out the effort between answerable and non-answerable questions, participants had to write a new question when selecting unknown or unfitting. In order to get reliable judgments about whether or not a question can be answered, we collected data from 5 participants for each question and decided on the final category via majority vote (at least 3 out of 5). Consequently, for each question with a majority vote on either text-based or script-based, there are 3 to 5 correct and incorrect answer candidates, one from each participant who agreed on the category. Questions without a clear majority vote or with ties were not included in the dataset.\n\n\n\n[Passage 5 | Data Statistics]\nFor all experiments, we admitted only experienced MTurk workers who are based in the US. One HIT consisted of writing one text for the text collection, formulating 15 questions for the question collection, or finding 15 pairs of answers for the answer collection. We paid $0.50 per HIT for the text and question collection, and $0.60 per HIT for the answer collection.\n\n\n\n[Passage 6 | Data Statistics]\nMore than 2,100 texts were paired with 15 questions each, resulting in a total number of approx. 32,000 annotated questions. For 13% of the questions, the workers did not agree on one of the 4 categories with a 3 out of 5 majority, so we did not include these questions in our dataset.\n\nThe distribution of category labels on the remaining 87% is shown in Table TABREF10 . 14,074 (52%) questions could be answered. Out of the answerable questions, 10,160 could be answered from the text directly (text-based) and 3,914 questions required the use of commonsense knowledge (script-based). After removing 135 questions during the validation, the final dataset comprises 13,939 questions, 3,827 of which require commonsense knowledge (i.e. 27.4%). This ratio was manually verified based on a random sample of questions.\n\n\n\n[Passage 7 | Related Work]\nIn recent years, a number of reading comprehension datasets have been proposed, including MCTest BIBREF17 , BAbI BIBREF18 , the Children's Book Test (CBT, hill2015goldilocks), CNN/Daily Mail BIBREF14 , the Stanford Question Answering Dataset (SQuAD, rajpurkar2016squad), and RACE BIBREF19 . These datasets differ with respect to text type (Wikipedia texts, examination texts, etc.), mode of answer selection (span-based, multiple choice, etc.) and test systems regarding different aspects of language understanding, but they do not explicitly address commonsense knowledge.\n\nTwo notable exceptions are the NewsQA and TriviaQA datasets. NewsQA BIBREF20 is a dataset of newswire texts from CNN with questions and answers written by crowdsourcing workers. NewsQA closely resembles our own data collection with respect to the method of data acquisition. As for our data collection, full texts were not shown to workers as a basis for question formulation, but only the text's title and a short summary, to avoid literal repetitions and support the generation of non-trivial questions requiring background knowledge. The NewsQA text collection differs from ours in domain and genre (newswire texts vs. narrative stories about everyday events). Knowledge required to answer the questions is mostly factual knowledge and script knowledge is only marginally relevant. Also, the task is not exactly question answering, but identification of document passages containing the answer.\n\nTriviaQA BIBREF21 is a corpus that contains automatically collected question-answer pairs from 14 trivia and quiz-league websites, together with web-crawled evidence documents from Wikipedia and Bing. While a majority of questions require world knowledge for finding the correct answer, it is mostly factual knowledge.\n\n[Passage 8 | Acknowledgements]\nWe thank the reviewers for their helpful comments. We also thank Florian Pusse for the help with the MTurk experiments and our student assistants Christine SchÃ¤fer, Damyana Gateva, Leonie Harter, Sarah Mameche, Stefan GrÃ¼newald and Tatiana Anikina for help with the annotations. This research was funded by the German Research Foundation (DFG) as part of SFB 1102 `Information Density and Linguistic Encoding' and EXC 284 `Multimodal Computing and Interaction'.\n\nQuestion: what crowdsourcing platform was used?\nAnswer:",
+ "references": [
+  "Amazon Mechanical Turk",
+  "Amazon Mechanical Turk"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1803.05223:1:0",
+  "agentic:1803.05223:13:0",
+  "agentic:1803.05223:0:441",
+  "agentic:1803.05223:3:469",
+  "agentic:1803.05223:5:0",
+  "agentic:1803.05223:11:0",
+  "agentic:1803.05223:5:78",
+  "agentic:1803.05223:2:0",
+  "agentic:1803.05223:3:833",
+  "agentic:1803.05223:10:0",
+  "agentic:1803.05223:4:0",
+  "agentic:1803.05223:9:0",
+  "agentic:1803.05223:3:107",
+  "agentic:1803.05223:6:0",
+  "agentic:1803.05223:3:230",
+  "agentic:1803.05223:8:0",
+  "agentic:1803.05223:8:127",
+  "agentic:1803.05223:10:72",
+  "agentic:1803.05223:12:0",
+  "agentic:1803.05223:10:393",
+  "agentic:1803.05223:5:383",
+  "agentic:1803.05223:0:282",
+  "agentic:1803.05223:3:0",
+  "agentic:1803.05223:10:227",
+  "agentic:1803.05223:0:0",
+  "agentic:1803.05223:7:0",
+  "agentic:1803.05223:8:343",
+  "agentic:1803.05223:6:127",
+  "agentic:1803.05223:10:569",
+  "agentic:1803.05223:2:354",
+  "agentic:1803.05223:5:271"
+ ],
+ "packed": [
+  {
+   "start": 2271,
+   "end": 3195,
+   "chunk_id": "agentic:1803.05223:0:441"
+  },
+  {
+   "start": 3197,
+   "end": 3828,
+   "chunk_id": "agentic:1803.05223:1:0"
+  },
+  {
+   "start": 3830,
+   "end": 3868,
+   "chunk_id": "agentic:1803.05223:2:0"
+  },
+  {
+   "start": 8268,
+   "end": 10163,
+   "chunk_id": "agentic:1803.05223:3:469"
+  },
+  {
+   "start": 12872,
+   "end": 13242,
+   "chunk_id": "agentic:1803.05223:5:0"
+  },
+  {
+   "start": 13242,
+   "end": 14059,
+   "chunk_id": "agentic:1803.05223:5:78"
+  },
+  {
+   "start": 25304,
+   "end": 27096,
+   "chunk_id": "agentic:1803.05223:11:0"
+  },
+  {
+   "start": 28061,
+   "end": 28524,
+   "chunk_id": "agentic:1803.05223:13:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Amazon Mechanical Turk (henceforth MTurk)",
+ "f1": 0.75,
+ "seconds": 0.5915926901249691,
+ "status": "ok"
+}

@@ -1,0 +1,123 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1911.03324",
+ "qid": "c3ce95658eea1e62193570955f105839de3d7e2d",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How does their BERT-based model work?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nquery and the document as input. The query-sentence and sentence-sentence relationships are jointly modeled by the self-attention mechanism BIBREF12. The model is fine-tuned to utilize the general language representations of BERT BIBREF13.\n\nExperimental results on three DUC benchmarks show that the model achieves competitive performance by fine-tuning and outperforms previous state-of-the-art summarization models with data augmentation. Meanwhile, the results demonstrate that we can use WikiRef as a large-scale dataset to advance query-focused summarization research.\n\n[Passage 2 | Related Work]\nlevel, which are aggregated into distributed representations of sentences.\n\nSupervised methods with machine learning techniques BIBREF6, BIBREF7, BIBREF8 are also used to better estimate sentence importance. In recent\n\n[Passage 3 | Query-Focused Summarization Model]\nFigure FIGREF2 gives an overview of our BERT-based extractive query-focused summmarization model. For each sentence, we use BERT to encode its query relevance, document context and salient meanings into a vector representation. Then the vector representations are fed into a simple output layer to predict the label or estimate the score of each sentence.\n\n[Passage 4 | Query-Focused Summarization Model ::: Input Representation]\nThe query $\\mathcal {Q}$ and document $\\mathcal {D}$ are flattened and packed as a token sequence as input. Following the standard practice of BERT, the input representation of each token is constructed by summing the corresponding token, segmentation and position embeddings. Token embeddings project the one-hot input tokens into dense vector representations. Two segment embeddings $\\mathbf {E}_Q$ and $\\mathbf {E}_D$ are used to indicate query and document tokens respectively. Position embeddings indicate the absolute position of each token in the input sequence. To embody the hierarchical structure of the query in a sequence, we insert a [L#] token before the #-th query token sequence. For each sentence, we insert a [CLS] token at the beginning and a [SEP] token at the end to draw a clear sentence boundary.\n\n[Passage 5 | Query-Focused Summarization Model ::: BERT Encoding Layer]\nIn this layer, we use BERT BIBREF13, a deep Transformer BIBREF12 consisting of stacked self-attention layers, as encoder to aggregate query, intra-sentence and inter-sentence information into sentence representations. Given the packed input embeddings $\\mathbf {H}^0=\\left[\\mathbf {x}_1,...,\\mathbf {x}_{|x|}\\right]$, we apply an $L$-layer Transformer to encode the input: Hl=Transformerl(Hl-1) where $l\\in \\left[1,L\\right]$. At last, we use the hidden vector $\\mathbf {h}_i^L$ of the $i$-th [CLS] token as the contextualized representation of the subsequent sentence.\n\n[Passage 6 | Experiments ::: Implementation Details]\nWe use the uncased version of BERT-base for fine-tuning. The max sequence length is set to 512. We use Adam optimizer BIBREF15 with learning rate of 3e-5, $\\beta _1$ = 0.9, $\\beta _2$ = 0.999, L2 weight decay of 0.01, and linear decay of the learning rate. We split long documents into multiple windows with a stride of 100. Therefore, a sentence can appear in more than one windows. To avoid making predictions on an incomplete sentence or with suboptimal context, we score a sentence only when it is completely included and its context is maximally covered. The training epoch and batch size are selected from {3, 4}, and {24, 32}, respectively.\n\n[Passage 7 | Experiments ::: Experiments on WikiRef ::: Baselines ::: Transformer]\nuses the same structure as the BERT with randomly initialized parameters.\n\n[Passage 8 | Experiments ::: Experiments on WikiRef ::: Results]\nThe results are shown in Table TABREF16. Our proposed model with classification output layer achieves 18.81 Rouge-2 score on the WikiRef test set. On average, the output summary consists of 1.8 sentences. Lead is a strong unsupervised baseline that achieves comparable results with the supervised neural baseline Transformer. Even though WikiRef is a large-scale dataset, training models with parameters initialized from BERT still significantly outperforms Transformer. The model trained using sentence regression performs worse than the one supervised by sentence classification. It is in accordance with oracle labels and scores. We observe a performance drop when generating summaries without queries (see “-Query”). It proves that the summaries in WikiRef are indeed query-focused.\n\n[Passage 9 | Experiments ::: Experiments on DUC Datasets ::: Settings]\nWe follow standard practice to alternately train our model on two years of data and test on the third. The oracle scores used in model training are Rouge-2 recall of sentences. In this paper, we score a sentence by only considering the query and the its document. Then we rank sentences according to the estimated scores across documents within a cluster. For each cluster, we fetch the top-ranked sentences iteratively into the output summary with redundancy constraint met. A sentence is redundant if more than half of its bigrams appear in the current output summary.\n\nThe WikiRef dataset is used as augmentation data for DUC datasets in two steps. We first fine-tune BERT on the WikiRef dataset. Subsequently, we use the DUC datasets to further fine-tune parameters of the best pre-trained model.\n\n[Passage 10 | Experiments ::: Experiments on DUC Datasets ::: Results]\nTable TABREF22 shows the Rouge scores of comparison methods and our proposed method. Fine-tuning BERT on DUC datasets alone outperforms previous best performing summarization systems on DUC 2005 and 2006 and obtains comparable results on DUC 2007. Our data augmentation method further advances the model to a new state of the art on all DUC benchmarks. We also notice that models pre-trained on the augmentation data achieve reasonable performance without further fine-tuning model parameters. It implies the WikiRef dataset reveals useful knowledge shared by the DUC datatset. We pre-train models on augmentation data under both sentence classification and sentence regression supervision. The experimental results show that both supervision types yield similar performance.\n\n[Passage 11 | Experiments ::: Experiments on DUC Datasets ::: Ablation Study]\nTo further verify the effectiveness of our data augmentation method, we first pre-train models on the WikiRef dataset and then we vary the number of golden examples for fine-tuning. Here we take the DUC 2007 dataset as test set and use DUC 2005 and 2006 as training set. In Figure FIGREF33, we present Rouge-2 scores of fine-tuning BERT on DUC datasets for comparison. Either using DUC 2005 alone or DUC 2006 alone yields inferior performance than using both. Our proposed data augmentation method can obtain competitive results using only no more than 30 golden examples and outperform BERT fine-tuning thereafter.\n\nQuestion: How does their BERT-based model work?\nAnswer:",
+ "references": [
+  "The model takes the concatenation of the query and the document as input. The query-sentence and sentence-sentence relationships are jointly modeled by the self-attention mechanism BIBREF12. The model is fine-tuned to utilize the general language representations of BERT BIBREF13.",
+  "It takes the query and document as input and encodes the query relevance, document context and salient meaning to be passed to the output layer to make the prediction."
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1911.03324:0:512",
+  "fixed:1911.03324:15:0",
+  "fixed:1911.03324:5:0",
+  "fixed:1911.03324:3:0",
+  "fixed:1911.03324:22:0",
+  "fixed:1911.03324:33:0",
+  "fixed:1911.03324:21:0",
+  "fixed:1911.03324:4:0",
+  "fixed:1911.03324:24:0",
+  "fixed:1911.03324:31:0",
+  "fixed:1911.03324:1:256",
+  "fixed:1911.03324:17:0",
+  "fixed:1911.03324:0:256",
+  "fixed:1911.03324:6:0",
+  "fixed:1911.03324:14:0",
+  "fixed:1911.03324:17:256",
+  "fixed:1911.03324:11:0",
+  "fixed:1911.03324:30:0",
+  "fixed:1911.03324:32:0",
+  "fixed:1911.03324:35:0",
+  "fixed:1911.03324:25:0",
+  "fixed:1911.03324:1:0",
+  "fixed:1911.03324:34:0",
+  "fixed:1911.03324:7:0",
+  "fixed:1911.03324:2:256",
+  "fixed:1911.03324:2:0",
+  "fixed:1911.03324:28:0",
+  "fixed:1911.03324:10:0",
+  "fixed:1911.03324:16:0",
+  "fixed:1911.03324:29:0",
+  "fixed:1911.03324:13:0",
+  "fixed:1911.03324:9:0",
+  "fixed:1911.03324:12:0",
+  "fixed:1911.03324:18:0",
+  "fixed:1911.03324:8:0",
+  "fixed:1911.03324:0:0",
+  "fixed:1911.03324:23:0",
+  "fixed:1911.03324:27:0",
+  "fixed:1911.03324:26:0",
+  "fixed:1911.03324:20:0",
+  "fixed:1911.03324:10:256",
+  "fixed:1911.03324:11:256",
+  "fixed:1911.03324:19:0"
+ ],
+ "packed": [
+  {
+   "start": 2343,
+   "end": 2916,
+   "chunk_id": "fixed:1911.03324:0:512"
+  },
+  {
+   "start": 4083,
+   "end": 4300,
+   "chunk_id": "fixed:1911.03324:1:256"
+  },
+  {
+   "start": 6354,
+   "end": 6709,
+   "chunk_id": "fixed:1911.03324:3:0"
+  },
+  {
+   "start": 6711,
+   "end": 7530,
+   "chunk_id": "fixed:1911.03324:4:0"
+  },
+  {
+   "start": 7532,
+   "end": 8100,
+   "chunk_id": "fixed:1911.03324:5:0"
+  },
+  {
+   "start": 14753,
+   "end": 15400,
+   "chunk_id": "fixed:1911.03324:15:0"
+  },
+  {
+   "start": 17791,
+   "end": 17864,
+   "chunk_id": "fixed:1911.03324:21:0"
+  },
+  {
+   "start": 17866,
+   "end": 18652,
+   "chunk_id": "fixed:1911.03324:22:0"
+  },
+  {
+   "start": 19358,
+   "end": 20158,
+   "chunk_id": "fixed:1911.03324:24:0"
+  },
+  {
+   "start": 20924,
+   "end": 21699,
+   "chunk_id": "fixed:1911.03324:31:0"
+  },
+  {
+   "start": 22231,
+   "end": 22846,
+   "chunk_id": "fixed:1911.03324:33:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.6274509803921569,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "For each sentence, they use BERT to encode its query relevance, document context and salient meanings into a vector representation. Then the vector representations are fed into a simple output layer to predict the label or estimate the score of each sentence.",
+ "f1": 0.3225806451612903,
+ "seconds": 0.7005058326249127,
+ "status": "ok"
+}

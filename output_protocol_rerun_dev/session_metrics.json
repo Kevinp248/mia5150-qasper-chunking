@@ -1,0 +1,11 @@
+{
+ "device": "cuda",
+ "qwen_dtype": "torch.float16",
+ "gpu": "Tesla T4",
+ "elapsed_seconds": 158.52509475499983,
+ "tracked_cumulative_gpu_hours": 0.1497092453977777,
+ "gpu_hours_in_this_notebook_pass": 0.04403482767555551,
+ "peak_gpu_allocated_bytes": 4357083136,
+ "peak_gpu_reserved_bytes": 5546967040,
+ "estimated_claude_usage_cost_usd": 0.338442
+}

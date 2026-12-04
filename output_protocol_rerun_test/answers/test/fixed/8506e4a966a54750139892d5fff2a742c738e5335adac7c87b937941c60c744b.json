@@ -1,0 +1,88 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "2004.04060",
+ "qid": "2803709fba74e6098aae145abcbf0e9a3f4c35e5",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is used as a baseline model?",
+ "prompt": "Passages:\n[Passage 1 | Related Work]\nRecently, researchers added gazetteers to neural sequence models. BIBREF12 demonstrated small improvements on large datasets and bigger improvements on small datasets. BIBREF13 proposed to train a gazetteer attentive network to learn name regularities and spans of NER entities. BIBREF14 demonstrated that trained gazetteers scoring models combined with hybrid semi-Markov conditional random field (HSCRF) layer improve overall performance. The HSCRF layer predicts a set of candidate spans that are rescored using a gazetteer classifier model. The HSCRF approach differs from the common approach of including gazetteers as an embedding in the model. Unlike the work of BIBREF14, our GazSelfAttn does not require training a separate gazetteer classifier and the HSCRF layer, thus our approach works with any\n\n[Passage 2 | Related Work]\ns instance of relationship as a resource for building gazetteers with classical machine learning models. Compared to Wikidata, the data extracted from Wikipedia is smaller and noisier.\n\nSimilar to this paper, BIBREF19 used Wikidata as a gazetteer resource. However, they did not use entity popularity to filter ambiguous entities and their gazetteer model features use simple one-hot encoding.\n\n[Passage 3 | Approach ::: Model Architecture]\nWe add GazSelfAttn embeddings to the popular Neural CRF model architecture with ELMo LM embeddings from BIBREF2. Figure FIGREF5 depicts the model, which consists of Glove word embeddings BIBREF20, Char-CNN BIBREF21, BIBREF1, ELMo embeddings, Bi-LSTM, and output CRF layer with BILOU (Beginning Inside Last Outside Unit) labels encoding BIBREF22. Note that, we concatenate the gazetteer embeddings to the Bi-LSTM input.\n\n[Passage 4 | Approach ::: Gazetteers]\nples are Boston $\\rightarrow $ City and Massachusetts $\\rightarrow $ State. Each entity is associated with a set of aliases, we keep only the aliases that are less than seven tokens long. Example aliases for Boston are “Beantown” and “The Cradle of Liberty”. If there are multiple types per alias, we use the sitelink count to keep the six most popular types. The sitelink filtering is important to reduce the infrequent meanings of an entity in the gazetteer data.\n\nThe Wikidata types that we obtain after processing the Wikidata dumps are fine-grained. However, certain NER tasks require coarse-grained types. For instance, CoNLL-03 task has a single Location label that consists of cities, states, countries, and other geographic location. To move from fine-grained to coarse-grained types, we use the Wikidata hierarchical structure induced by the subclass_of property. Examples of subclass_of hierarchies in Wikidata are: City $\\rightarrow $ Human Settlement $\\rightarrow $ Geographic Location, and Artist $\\rightarrow $ Creator $\\rightarrow $ Person\n\n[Passage 5 | Experiments ::: Setup]\nDatasets. We evaluate on the English language versions of CoNLL-03 dataset BIBREF5 and the human annotated portion of the Ontonotes 5 BIBREF6 dataset. CoNLL-03 labels cover 4 entity types: person, location, organization, and miscellaneous. The Onotonotes 5 dataset is larger and its labels cover 18 types: person, NORP, facility, organization, GPE, location, product, event, work of art, law, language, date, time, percent, money, quantity, ordinal, cardinal.\n\npx\n\nGazetteers. We use the Wikidata gazetteers with types merged to the granularity of the CoNLL-03 and Ononotes 5 datasets. We filter non-relevant types (e.g., genome names, disease) and get a total of one million records. For CoNLL-03 and Ontonotes 5, the percentage of entities covered by gazetteers are 96% and 78% respectively, and percentage of gazetteers wrongly assigned to non-entity tokens are 41% and 41.5% respectively.\n\nEvaluation. We use the standard CoNLL evaluation script which reports entity F1 scores. The F1 scores are averages over 5 runs.\n\nConfiguration\n\n[Passage 6 | Experiments ::: Setup]\n. We use the Bi-LSTM-CNN-CRF model architecture with ELMo language model embeddings from BIBREF2, which consist of 50 dim pre-trained Glove word embeddings BIBREF20, 128 dim Char-CNN BIBREF21, BIBREF1 embeddings with filter size of 3 and randomly initialized 16 dim char embeddings, 1024 pre-trained ELMo pre-trained embeddings, two layer 200 dim Bi-LSTM, and output CRF layer with BILOU (Beginning Inside Last Outside Unit) spans BIBREF22.\n\nFor the gazetteer embeddings, we use 128 dim for the embedding matrices $\\mathbf {G}$ and $\\mathbf {S}$, 128 dim output for $\\mathbf {W}$, which yields a gazetteer embedding $\\mathbf {g}_i$ with 128 dim. The parameters are randomly initialized and trained. We apply gazetteer dropout of 0.1 which we tuned on the development set; we tried values form 0.05 to 0.6.\n\nAll parameters except the ELMo embeddings are trained. We \n\n[Passage 7 | Experiments ::: Results]\nThe experimental results for NER are summarized in Table TABREF20. The top part of the table shows recently published results. BIBREF14's work is using gazetteers with HSCRF and BIBREF4's work is using the Flair language model which is much larger than ELMo. BIBREF27 is the current state-of-the-art language model that uses cloze-driven pretraining. The bottom part of the table is shows our baseline models and results with included gazetteers. We experiment with the Neural CRF model with and without ELMo embeddings. Including ELMo embeddings the CoNLL-03 and Ontonotes 5, F$_1$ score improves from 92.34 to 92.86 and 89.11 to 89.32 respectively. Without ELMo embeddings the F$_1$ score improves from 90.42 to 91.12 and 86.63 to 87 respectively. We observe that GazSelfAttn relative improvements are similar with and without ELMo embeddings. We obtain slightly better CoNLL-03 F$_1$ score compared to BIBREF14 work that uses the HSCRF model, and we match the Ono\n\n[Passage 8 | Experiments ::: Results]\nnotes 5 F$_1$ scores of BIBREF4 that uses a much bigger model. BIBREF14 Ononotes 5 results use subset of the dataset labels and are not comparable. Note that because of computation constrains, we did not perform extensive hyperparameter tuning except for the gazetteer dropout rate.\n\nQuestion: What is used as a baseline model?\nAnswer:",
+ "references": [
+  "Neural CRF model with and without ELMo embeddings",
+  "Neural CRF model with and without ELMo embeddings",
+  "Neural CRF model with and without ELMo embeddings"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:2004.04060:8:256",
+  "fixed:2004.04060:8:0",
+  "fixed:2004.04060:7:256",
+  "fixed:2004.04060:1:256",
+  "fixed:2004.04060:7:0",
+  "fixed:2004.04060:2:0",
+  "fixed:2004.04060:3:256",
+  "fixed:2004.04060:1:0",
+  "fixed:2004.04060:9:0",
+  "fixed:2004.04060:7:512",
+  "fixed:2004.04060:5:256",
+  "fixed:2004.04060:4:256",
+  "fixed:2004.04060:5:0",
+  "fixed:2004.04060:4:512",
+  "fixed:2004.04060:6:0",
+  "fixed:2004.04060:3:512",
+  "fixed:2004.04060:3:0",
+  "fixed:2004.04060:0:0",
+  "fixed:2004.04060:10:0",
+  "fixed:2004.04060:0:256",
+  "fixed:2004.04060:4:0",
+  "fixed:2004.04060:0:512"
+ ],
+ "packed": [
+  {
+   "start": 2139,
+   "end": 2946,
+   "chunk_id": "fixed:2004.04060:1:0"
+  },
+  {
+   "start": 3332,
+   "end": 3725,
+   "chunk_id": "fixed:2004.04060:1:256"
+  },
+  {
+   "start": 3727,
+   "end": 4145,
+   "chunk_id": "fixed:2004.04060:2:0"
+  },
+  {
+   "start": 5243,
+   "end": 6298,
+   "chunk_id": "fixed:2004.04060:3:256"
+  },
+  {
+   "start": 10357,
+   "end": 11393,
+   "chunk_id": "fixed:2004.04060:7:0"
+  },
+  {
+   "start": 11393,
+   "end": 12258,
+   "chunk_id": "fixed:2004.04060:7:256"
+  },
+  {
+   "start": 12474,
+   "end": 13440,
+   "chunk_id": "fixed:2004.04060:8:0"
+  },
+  {
+   "start": 13440,
+   "end": 13722,
+   "chunk_id": "fixed:2004.04060:8:256"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Neural CRF model with ELMo language model embeddings",
+ "f1": 0.75,
+ "seconds": 0.7311664501249879,
+ "status": "ok"
+}

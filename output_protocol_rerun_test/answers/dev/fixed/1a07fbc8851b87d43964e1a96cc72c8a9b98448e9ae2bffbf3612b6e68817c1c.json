@@ -1,0 +1,103 @@
+{
+ "split": "dev",
+ "condition": "fixed",
+ "pid": "1906.10225",
+ "qid": "01f4a0a19467947a8f3bdd7ec9fac75b5222d710",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what were the evaluation metrics?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nmakes it possible to induce linguistically meaningful grammars by simply optimizing log likelihood. While\n\n[Passage 2 | Probabilistic Context-Free Grammars]\n We consider context-free grammars (CFG) consisting of a 5-tuple INLINEFORM0 where INLINEFORM1 is the distinguished start symbol, INLINEFORM2 is a finite set of nonterminals, INLINEFORM3 is a finite set of preterminals, INLINEFORM6 is a finite set of terminal symbols, and INLINEFORM7 is a finite set of rules of the form,\n\n INLINEFORM0 \n\n A probabilistic context-free grammar (PCFG) consists of a grammar INLINEFORM0 and rule probabilities INLINEFORM1 such that INLINEFORM2 is the probability of the rule INLINEFORM3 . Letting INLINEFORM4 be the set of all parse trees of INLINEFORM5 , a PCFG defines a probability distribution over INLINEFORM6 via INLINEFORM7 where INLINEFORM8 is the set of rules used in the derivation of INLINEFORM9 . It also defines a distribution over string of terminals INLINEFORM10 via\n\n INLINEFORM0 \n\n where INLINEFORM0 , i.e. the set of trees INLINEFORM1 such that INLINEFORM2 's leaves are INLINEFORM3 . We will slightly abuse notation and use\n\n INLINEFORM0 \n\n to denote the posterior distribution over the unobserved latent trees given the observed sentence INLINEFORM0 , \n\n[Passage 3 | Probabilistic Context-Free Grammars]\nwhere INLINEFORM1 is the indicator function.\n\n[Passage 4 | Results and Discussion]\n Table TABREF23 shows the unlabeled INLINEFORM0 scores for our models and various baselines. All models soundly outperform right branching baselines, and we find that the neural PCFG/compound PCFG are strong models for grammar induction. In particular the compound PCFG outperforms other models by an appreciable margin on both English and Chinese. We again note that we were unable to induce meaningful grammars through a traditional PCFG with the scalar parameterization despite a thorough hyperparameter search. See lab:full for the full results (including corpus-level INLINEFORM1 ) broken down by sentence length.\n\nTable TABREF27 analyzes the learned tree structures. We compare similarity as measured by INLINEFORM0 against gold, left, right, and “self\" trees (top), where self INLINEFORM1 score is calculated by averaging over all 6 pairs obtained from 4 different runs. We find that PRPN is particularly consistent across multiple runs. We also observe that different models are better at identifying different constituent labels, as measured by label recall (Table TABREF27 , bottom). While left as future work, this naturally suggests an ensemble approach wherein the empirical probabilities of constituents (\n\n[Passage 5 | Results and Discussion]\nobtained by averaging the predicted binary constituent labels from the different models) are used either to supervise another model or directly as potentials in a CRF constituency parser. Finally, all models seemed to have some difficulty in identifying SBAR/VP constituents which typically span more words than NP constituents.\n\n[Passage 6 | Related Work]\n Grammar induction has a long and rich history in natural language processing. Early work on grammar induction with pure unsupervised learning was mostly negative BIBREF0 , BIBREF1 , BIBREF74 , though BIBREF75 reported some success on partially bracketed data. BIBREF76 and BIBREF2 were some of the first successful statistical approaches to grammar induction. In particular, the constituent-context model (CCM) of BIBREF2 , which explicitly models both constituents and distituents, was the basis for much subsequent work BIBREF27 , BIBREF7 , BIBREF8 . Other works have explored imposing inductive biases through Bayesian priors BIBREF4 , BIBREF5 , BIBREF6 , modified objectives BIBREF42 , and additional constraints on recursion depth BIBREF77 , BIBREF48 .\n\nWhile the framework of specifying the structure of a grammar and learning the parameters is common, other methods exist. BIBREF43 consider a nonparametric-style approach to unsupervised parsing by using random subsets of training subtrees to parse new sentences. BIBREF46 utilize an incremental algorithm \n\n[Passage 7 | Corpus/Sentence F 1 F_1 by Sentence Length]\nFor completeness we show the corpus-level and sentence-level INLINEFORM0 broken down by sentence length in Table TABREF44 , averaged across 4 different runs of each model.\n\n[Passage 8 | Experiments with RNNGs]\nNG parameterization only works with binary trees, we binarize the gold trees with right binarization for the RNNG trained on gold trees (trees from the unsupervised methods explored in this paper are already binary). The RNNG also trains a discriminative parser alongside the generative model for evaluation with importance sampling. We use a CRF parser whose span score parameterization is similar similar to recent works BIBREF89 , BIBREF87 , BIBREF85 : position embeddings are added to word embeddings, and a bidirectional LSTM with 256 hidden dimensions is run over the input representations to obtain the forward and backward hidden states. The score INLINEFORM0 for a constituent spanning the INLINEFORM1 -th and INLINEFORM2 -th word is given by,\n\n INLINEFORM0 \n\nwhere the MLP has a single hidden layer with INLINEFORM0 nonlinearity followed by layer normalization BIBREF84 .\n\nFor experiments on fine-tuning the RNNG with the unsupervised RNNG, we take the discriminative parser (which is also pretrained alongside the RNNG on induced trees) to be the structured inference network for optimizing \n\n[Passage 9 | Experiments with RNNGs]\nthe evidence lower bound. We refer the reader to BIBREF17 and their open source implementation for additional details. We also observe that as noted by BIBREF17 , a URNNG trained from scratch on this version of PTB without punctuation failed to outperform a right-branching baseline.\n\nThe LSTM language model baseline is the same size as the stack LSTM (i.e. 2 layers, 650 hidden units, dropout of 0.5), and is therefore equivalent to an RNNG with completely right branching trees. The PRPN/ON baselines for perplexity/syntactic evaluation in Table TABREF30 also have 2 layers with 650 hidden units and 0.5 dropout. Therefore all models considered in Table TABREF30 have roughly the same capacity. For all models we share input/output word embeddings BIBREF86 . Perplexity estimation for the RNNGs and the compound PCFG uses 1000 importance-weighted samples.\n\nFor grammaticality judgment, we modify the publicly available dataset from BIBREF56 to only keep sentence pairs that did not have any unknown words with respect to our PTB vocabulary of 10K words. This results in 33K sentence pairs \n\n[Passage 10 | Experiments with RNNGs]\nfor evaluation.\n\n[Passage 11 | Subtree Analysis]\nTable TABREF53 lists more examples of constituents within each subtree as the top principical component is varied. Due to data sparsity, the subtree analysis is performed on the full dataset. See section UID36 for more details.\n\nQuestion: what were the evaluation metrics?\nAnswer:",
+ "references": [
+  "INLINEFORM0 scores",
+  "Unlabeled sentence-level F1, perplexity, grammatically judgment performance"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1906.10225:9:768",
+  "fixed:1906.10225:8:0",
+  "fixed:1906.10225:3:0",
+  "fixed:1906.10225:9:512",
+  "fixed:1906.10225:3:256",
+  "fixed:1906.10225:1:256",
+  "fixed:1906.10225:9:256",
+  "fixed:1906.10225:1:0",
+  "fixed:1906.10225:11:0",
+  "fixed:1906.10225:4:0",
+  "fixed:1906.10225:0:256",
+  "fixed:1906.10225:9:0",
+  "fixed:1906.10225:2:256",
+  "fixed:1906.10225:6:0",
+  "fixed:1906.10225:2:0",
+  "fixed:1906.10225:2:512",
+  "fixed:1906.10225:7:0",
+  "fixed:1906.10225:4:512",
+  "fixed:1906.10225:0:0",
+  "fixed:1906.10225:10:0",
+  "fixed:1906.10225:4:256",
+  "fixed:1906.10225:5:0",
+  "fixed:1906.10225:0:512"
+ ],
+ "packed": [
+  {
+   "start": 1231,
+   "end": 1336,
+   "chunk_id": "fixed:1906.10225:0:256"
+  },
+  {
+   "start": 2890,
+   "end": 3993,
+   "chunk_id": "fixed:1906.10225:1:0"
+  },
+  {
+   "start": 3993,
+   "end": 4037,
+   "chunk_id": "fixed:1906.10225:1:256"
+  },
+  {
+   "start": 7357,
+   "end": 8576,
+   "chunk_id": "fixed:1906.10225:3:0"
+  },
+  {
+   "start": 8576,
+   "end": 8904,
+   "chunk_id": "fixed:1906.10225:3:256"
+  },
+  {
+   "start": 8906,
+   "end": 9971,
+   "chunk_id": "fixed:1906.10225:4:0"
+  },
+  {
+   "start": 13153,
+   "end": 13324,
+   "chunk_id": "fixed:1906.10225:8:0"
+  },
+  {
+   "start": 14471,
+   "end": 15573,
+   "chunk_id": "fixed:1906.10225:9:256"
+  },
+  {
+   "start": 15573,
+   "end": 16665,
+   "chunk_id": "fixed:1906.10225:9:512"
+  },
+  {
+   "start": 16665,
+   "end": 16680,
+   "chunk_id": "fixed:1906.10225:9:768"
+  },
+  {
+   "start": 16828,
+   "end": 17055,
+   "chunk_id": "fixed:1906.10225:11:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.5981794264999962,
+ "status": "ok"
+}

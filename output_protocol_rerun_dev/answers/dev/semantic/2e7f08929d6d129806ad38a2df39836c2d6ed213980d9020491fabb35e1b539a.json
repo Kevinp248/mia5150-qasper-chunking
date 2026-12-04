@@ -1,0 +1,86 @@
+{
+ "split": "dev",
+ "condition": "semantic",
+ "pid": "1604.08504",
+ "qid": "3cd185b7adc835e1c4449eff81222f5fc15c8500",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they detect spammers?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nMicroblogging such as Twitter and Weibo is a popular social networking service, which allows users to post messages up to 140 characters. There are millions of active users on the platform who stay connected with friends. Unfortunately, spammers also use it as a tool to post malicious links, send unsolicited messages to legitimate users, etc. A certain amount of spammers could sway the public opinion and cause distrust of the social platform. Despite the use of rigid anti-spam rules, human-like spammers whose homepages having photos, detailed profiles etc. have emerged. Unlike previous \"simple\" spammers, whose tweets contain only malicious links, those \"smart\" spammers are more difficult to distinguish from legitimate users via content-based features alone BIBREF0 .\n\nThere is a considerable amount of previous work on spammer detection on social platforms. \n\n[Passage 2 | Introduction]\nSome researchers BIBREF7 discuss topic characteristics of spamming posts, indicating that spammers are highly likely to dwell on some certain topics such as promotion. But this may not be applicable to the current scenario of smart spammers.\n\nIn this paper, we propose an efficient feature extraction method. In this method, two new topic-based features are extracted and used to discriminate human-like spammers from legitimate users. We consider the historical tweets of each user as a document and use the Latent Dirichlet Allocation (LDA) model to compute the topic distribution for each user. Based on the calculated topic probability, two topic-based features, the Local Outlier Standard Score (LOSS) which captures the user's interests on different topics and the Global Outlier Standard Score (GOSS) which reveals the user's interests on specific topic in comparison with other users', are extracted. The two features contain both local and global information, and the combination of them can distinguish human-like spammers effectively.\n\nTo the best of our knowledge, it is the first time that features based on topic distributions are used in spammer classification. Experimental results on one public dataset and one self-collected dataset further validate that the two sets of extracted topic-based features get excellent performance on human-like spammer classification problem compared with other state-of-the-art methods. In addition, we build a Weibo dataset, which contains both legitimate users and spammers.\n\nTo summarize, our major contributions are two-fold:\n\nIn the following sections, we first propose the topic-based features extraction method in Section 2, and then introduce the two datasets in Section 3. Experimental results are discussed in Section 4, and we conclude the paper in Section 5. Future work is presented in Section 6.\n\n[Passage 3 | Observation]\nAfter exploring the homepages of a substantial number of spammers, we have two observations. 1) social spammers can be divided into two categories. One is content polluters, and their tweets are all about certain kinds of advertisement and campaign. The other is fake accounts, and their tweets resemble legitimate users' but it seems they are simply random copies of others to avoid being detected by anti-spam rules. 2) For legitimate users, content polluters and fake accounts, they show different patterns on topics which interest them.\n\nLegitimate users mainly focus on limited topics which interest him. They seldom post contents unrelated to their concern.\n\nContent polluters concentrate on certain topics.\n\nFake accounts focus on a wide range of topics due to random copying and retweeting of other users' tweets.\n\nSpammers and legitimate users show different interests on some topics e.g. commercial, weather, etc.\n\n\n\n[Passage 4 | Observation]\nTo better illustrate our observation, Figure. 1 shows the topic distribution of spammers and legitimate users in two employed datasets(the Honeypot dataset and Weibo dataset). We can see that on both topics (topic-3 and topic-11) there exists obvious difference between the red bars and green bars, representing spammers and legitimate users. On the Honeypot dataset, spammers have a narrower shape of distribution (the outliers on the red bar tail are not counted) than that of legitimate users. This is because there are more content polluters than fake accounts. In other word, spammers in this dataset tend to concentrate on limited topics. While on the Weibo dataset, fake accounts who are interested in different topics take large proportion of spammers. Their distribution is more flat (i.e. red bars) than that of the legitimate users. Therefore we can detect spammers by means of the difference of their topic distribution patterns.\n\n[Passage 5 | Dataset]\nThe 2197 legitimate user accounts in this dataset are provided by the Tianchi Competition held by Sina Weibo. The spammers are all purchased commercially from multiple vendors on the Internet. We checked them manually and collected 802 suitable \"smart\" spammers accounts.\n\nPreprocessing: Before directly performing the experiments on the employed datasets, we first delete some accounts with few posts in the two employed since the number of tweets is highly indicative of spammers. For the English Honeypot dataset, we remove stopwords, punctuations, non-ASCII words and apply stemming. For the Chinese Weibo dataset, we perform segmentation with \"Jieba\", a Chinese text segmentation tool. After preprocessing steps, the Weibo dataset contains 2197 legitimate users and 802 spammers, and the honeypot dataset contains 2218 legitimate users and 2947 spammers. It is worth mentioning that the Honeypot dataset has been slashed\n\n[Passage 6 | Evaluation Metrics]\nThe evaluating indicators in our model are show in 2 . We calculate precision, recall and F1-score (i.e. F1 score) as in Eq. ( 19 ). Precision is the ratio of selected accounts that are spammers. Recall is the ratio of spammers that are detected so. F1-score is the harmonic mean of precision and recall. \n\n$$precision =\\frac{TP}{TP+FP},\nrecall =\\frac{TP}{TP+FN}\\nonumber \\\\\nF1-score = \\frac{2\\times precision \\times recall}{precision + recall}$$   (Eq. 19) \n\n[Passage 7 | Comparison with Other Features]\nTo compare our extracted features with previously used features for spammer detection, we use three most discriminative feature sets according to Lee et al. lee2011seven( 4 ). Two classifiers (Adaboost and SVM) are selected to conduct feature performance comparisons. Using Adaboost, our LOSS+GOSS features outperform all other features except for UFN which is 2% higher than ours with regard to precision on the Honeypot dataset. It is caused by the incorrectly classified spammers who are mostly news source after our manual check. They keep posting all kinds of news pieces covering diverse topics, which is similar to the behavior of fake accounts. \n\n[Passage 8 | Conclusion]\nIn this paper, we propose a novel feature extraction method to effectively detect \"smart\" spammers who post seemingly legitimate tweets and are thus difficult to identify by existing spammer classification methods. Using the LDA model, we obtain the topic probability for each Twitter user. By utilizing the topic probability result, we extract our two topic-based features: GOSS and LOSS which represent the account with global and local information. Experimental results on a public dataset and a self-built Chinese microblog dataset validate the effectiveness of the proposed features.\n\nQuestion: How do they detect spammers?\nAnswer:",
+ "references": [
+  "Extract features from the LDA model and use them in a binary classification task"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1604.08504:8:0",
+  "semantic:1604.08504:2:0",
+  "semantic:1604.08504:9:0",
+  "semantic:1604.08504:0:0",
+  "semantic:1604.08504:2:192",
+  "semantic:1604.08504:0:329",
+  "semantic:1604.08504:6:0",
+  "semantic:1604.08504:5:137",
+  "semantic:1604.08504:0:182",
+  "semantic:1604.08504:5:0",
+  "semantic:1604.08504:4:298",
+  "semantic:1604.08504:7:0",
+  "semantic:1604.08504:4:0",
+  "semantic:1604.08504:10:0",
+  "semantic:1604.08504:4:773",
+  "semantic:1604.08504:1:0",
+  "semantic:1604.08504:8:140",
+  "semantic:1604.08504:3:403",
+  "semantic:1604.08504:3:0",
+  "semantic:1604.08504:3:268",
+  "semantic:1604.08504:4:625",
+  "semantic:1604.08504:4:147"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 868,
+   "chunk_id": "semantic:1604.08504:0:0"
+  },
+  {
+   "start": 1497,
+   "end": 3356,
+   "chunk_id": "semantic:1604.08504:0:329"
+  },
+  {
+   "start": 3636,
+   "end": 4561,
+   "chunk_id": "semantic:1604.08504:2:0"
+  },
+  {
+   "start": 4561,
+   "end": 5502,
+   "chunk_id": "semantic:1604.08504:2:192"
+  },
+  {
+   "start": 10319,
+   "end": 11244,
+   "chunk_id": "semantic:1604.08504:5:137"
+  },
+  {
+   "start": 11375,
+   "end": 11833,
+   "chunk_id": "semantic:1604.08504:6:0"
+  },
+  {
+   "start": 12462,
+   "end": 13115,
+   "chunk_id": "semantic:1604.08504:8:0"
+  },
+  {
+   "start": 14021,
+   "end": 14609,
+   "chunk_id": "semantic:1604.08504:9:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "They detect spammers by extracting two topic-based features: the Local Outlier Standard Score (LOSS) and the Global Outlier Standard Score (GOSS), which capture the user's interests on different topics and reveal the user's interests on specific topics in comparison with other users'.",
+ "f1": 0.12,
+ "seconds": 0.8808076197499304,
+ "status": "ok"
+}

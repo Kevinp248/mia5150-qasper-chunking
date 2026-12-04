@@ -1,0 +1,84 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "2002.06851",
+ "qid": "a3ba21341f0cb79d068d24de33b23c36fa646752",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What abstractive models were trained?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nWith the growth of the internet in the last decades, users are faced with an increasing amount of information and have to find ways to summarize it. However, producing summaries in a multi-document setting is a challenging task; the language used to display the same information in a sentence can vary significantly, making it difficult for summarization models\n\n[Passage 2 | GameWikiSum ::: Descriptive Statistics]\nWe build GameWikiSum corpus by considering English reviews and Wikipedia pages. Table TABREF11 describes its overall properties. Most samples contain several reviews, whose cumulative size is too large for extractive or abstractive models to be trained in an end-to-end manner. The total vocabulary is composed of $282\\,992$ words. Our dataset also comes from a diverse set of sources: over 480 video game websites appear as source documents in at least 6 video games; they are responsible for $99.95\\%$ of the reviews.\n\nFollowing wiki2018, a subset of the input has to be therefore first coarsely selected, using extractive summarization, before training an extractive or abstractive model that generates the Wikipedia gameplay text while conditioning on this extraction. Additionally, half of the summaries contain more than three hundred words (see Table TABREF11), which is larger than previous work.\n\nTo validate our hypothesis that professional game reviews focus heavily on gameplay mechanics, we compute the proportion of unigrams and bigrams of the output given the input. We observe a significant overlap ($20\\%$ documents containing $67.7\\%$ of the words mentioned in the summary, and \n\n[Passage 3 | Experiments and Results ::: Evaluation Metric]\nWe use the standard ROUGE BIBREF4 used in summarization and report the ROUGE-L F1 score. ROUGE-L F1 is more appropriate to measure the quality of generated summaries in this context because summary lengths are longer than usual (see Table TABREF12) and vary across the dataset (see Table TABREF11). Another motivation to use ROUGE-L F1 is to compare abstractive models with extractive ones, as the output length is unknown a priori for the former, but not for the latter. We report in addition ROUGE-1 and ROUGE-2 recall scores.\n\nTo ensure consistent results across all comparative experiments, extractive models generate summaries of the same length as reference summaries. In realistic scenarios, summary lengths are not pre-defined and can be adjusted to produce different types of summaries (e.g., short, medium or long). We do not explicitly constrain the output length for abstractive models, as each summary is auto-regressively generated.\n\n[Passage 4 | Experiments and Results ::: Baselines]\nFor extractive models, we include LEAD-$k$ which is a strong baseline for single document summarization tasks and takes the first $k$ sentences in the document as summary BIBREF5. TextRank BIBREF6 and LexRank BIBREF7 are two graph-based methods, where nodes are text units and edges are defined by a similarity measure. SumBasic BIBREF8 is a frequency-based sentence selection method, which uses a component to re-weigh the word probabilities in order to minimize redundancy. The last extractive baselines are the near state-of-the-art models C_SKIP from rossiello2017centroid and SemSenSum from antognini2019. The former exploits the capability of word embeddings to leverage semantics, whereas the latter aggregates two types of sentence embeddings using a sentence semantic relation graph, followed by a graph convolution.\n\nWe use common abstractive sequence-to-sequence baselines such as Conv2Conv BIBREF9, Transformer BIBREF10 and its language model variant, TransformerLM BIBREF3. We use implementations from fairseq and tensor2tensor. As the \n\n[Passage 5 | Experiments and Results ::: Baselines]\ncorpus size is too large to train extractive and abstractive models in an end-to-end manner due to hardware constraints, we use Tf-Idf to coarsely select sentences before training similarly to wiki2018. We limit the input size to 2K tokens so that all models can be trained on a Titan Xp GPU (12GB GPU RAM). We run all models with their best reported parameters.\n\n[Passage 6 | Experiments and Results ::: Results]\nTable TABREF19 contains the results. LEAD-5 achieves less than 20 for ROUGE-L as well as ROUGE-1 and less than $3.5$ for ROUGE-2. Taking only 3 sentences leads to even worse results: below 13 and 3 respectively. Unlike in other datasets, these results are significantly outperformed by all other extractive models but surprisingly, abstractive models perform worse on average. This demonstrates the difficulty of the task in GameWikiSum compared to nallapati2016abstractive and graff2003.\n\nFor extractive models, TextRank and LexRank perform worse than other models. The frequency-based model SumBasic performs slightly better but does not achieve comparable results with embedding-based models. Best results are obtained with C_SKIP and SemSentSum, showing that more sophisticated models can be trained on GameWikiSum and improve results significantly. Interestingly, taking into account the context of a sentence and hence better capturing the semantics, SemSentSum achieves only slightly better scores than C_SKIP, which relies solely on word embedding. We show in Section SECREF20 several examples with their original summaries and generated ones with the best model.\n\nOverall, \n\n[Passage 7 | Experiments and Results ::: Results]\nthe abstractive performance of sequence-to-sequence and language models are significantly lower than C_SKIP and SemSentSum in terms of ROUGE-L and ROUGE-1. However, Conv2Conv obtains only $0.05$ less ROUGE-2 score compared to C_SKIP and $0.36$ to SemSentSum. We suspect ROUGE-2 to be easier for abstractive sequence-to-sequence models, as half of the samples only have a ROUGE-2 around $27.00$ without any limitation of the input size (see Table TABREF11). Consequently, copying sentences from a small subset of the whole input documents for extractive models leads to worse ROUGE-2 recall. A normal transformer underperforms compared to Conv2Conv, and its language model variant achieves significantly worse results than other models due to a lack of data.\n\nWe highlight that GameWikiSum has two orders of magnitude fewer samples (see Table TABREF12) compared to wiki2018. Therefore, it is necessary to have either additional annotated data or pre-train TransformerLM on another corpus.\n\n[Passage 8 | Conclusion]\nIn this work, we introduce a new multi-document summarization dataset, GameWikiSum, based on professional video game reviews, which is one hundred times larger than commonly used datasets. We conclude that the size of GameWikiSum and its domain-specificity makes the training of abstractive and extractive models possible. In future work, we could increase the dataset with other languages and use it for multilingual multi-document summarization. We release GameWikiSum for further research: https://github.com/Diego999/GameWikiSum.\n\nQuestion: What abstractive models were trained?\nAnswer:",
+ "references": [
+  "Conv2Conv , Transformer ,  TransformerLM",
+  "Conv2Conv, Transformer, TransformerLM"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:2002.06851:7:256",
+  "fixed:2002.06851:7:0",
+  "fixed:2002.06851:6:256",
+  "fixed:2002.06851:5:0",
+  "fixed:2002.06851:4:0",
+  "fixed:2002.06851:10:0",
+  "fixed:2002.06851:6:0",
+  "fixed:2002.06851:0:0",
+  "fixed:2002.06851:9:256",
+  "fixed:2002.06851:8:0",
+  "fixed:2002.06851:4:256",
+  "fixed:2002.06851:9:0",
+  "fixed:2002.06851:0:256",
+  "fixed:2002.06851:4:512",
+  "fixed:2002.06851:1:0",
+  "fixed:2002.06851:2:0",
+  "fixed:2002.06851:2:256",
+  "fixed:2002.06851:0:512",
+  "fixed:2002.06851:3:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 361,
+   "chunk_id": "fixed:2002.06851:0:0"
+  },
+  {
+   "start": 5790,
+   "end": 6986,
+   "chunk_id": "fixed:2002.06851:4:0"
+  },
+  {
+   "start": 8487,
+   "end": 9433,
+   "chunk_id": "fixed:2002.06851:5:0"
+  },
+  {
+   "start": 9435,
+   "end": 10484,
+   "chunk_id": "fixed:2002.06851:6:0"
+  },
+  {
+   "start": 10484,
+   "end": 10846,
+   "chunk_id": "fixed:2002.06851:6:256"
+  },
+  {
+   "start": 10848,
+   "end": 12030,
+   "chunk_id": "fixed:2002.06851:7:0"
+  },
+  {
+   "start": 12030,
+   "end": 13017,
+   "chunk_id": "fixed:2002.06851:7:256"
+  },
+  {
+   "start": 15278,
+   "end": 15811,
+   "chunk_id": "fixed:2002.06851:10:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The passage states that \"we use common abstractive sequence-to-sequence baselines such as Conv2Conv, Transformer, and its language model variant, TransformerLM.\"",
+ "f1": 0.2727272727272727,
+ "seconds": 0.7251574853750071,
+ "status": "ok"
+}

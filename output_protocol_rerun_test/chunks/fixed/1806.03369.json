@@ -1,0 +1,394 @@
+{
+ "source_sha256": "6d4d7a059cb7904aef61e5da69d4ea8823f5cea544500430de6ecc200ec540d1",
+ "paper_id": "1806.03369",
+ "method": "fixed",
+ "chunks": [
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 0,
+   "chunk_id": "fixed:1806.03369:0:0",
+   "start": 0,
+   "end": 1246,
+   "section": "Introduction",
+   "paragraph_ids": [
+    0,
+    1
+   ],
+   "text": "Sarcasm, a creative device used to communicate an intended meaning that is actually the opposite of its literal meaning, is notoriously difficult to convey and interpret through text, in part because doing so relies heavily upon shared contextual understandings that can be marked more easily by altered prosody (e.g., emphasis upon certain words) or non-verbal signals (e.g., rolling one's eyes). It is a complex process even for humans, and in fact an inability to detect sarcasm has been linked with a number of neurocognitive disorders, including dementia BIBREF0 . It is similarly a challenging open task in natural language processing, and has direct implications to a number of other critical application areas, such as sentiment analysis.\n\nMost research on automatic sarcasm detection to date has focused on the Twitter domain, which boasts an ample source of publicly-available data, some of which is already self-labeled by users for the presence of sarcasm (e.g., with #sarcasm). However, Twitter is highly informal, space-restricted, and subject to frequent topic fluctuations from one post to the next due to the ebb and flow of current events—in short, it is not broadly representative of most text domains. Thus, sarcasm detectors ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 0,
+   "chunk_id": "fixed:1806.03369:0:256",
+   "start": 1246,
+   "end": 2127,
+   "section": "Introduction",
+   "paragraph_ids": [
+    1,
+    2
+   ],
+   "text": "trained using features designed for maximum Twitter performance are not necessarily transferable to other domains. Despite this, it is desirable to develop approaches that can harness the more generalizable information present in the abundance of Twitter data.\n\nIn this work, we develop a set of domain-independent features for sarcasm detection and show that the features generally perform well across text domains. Further, we validate that domain adaptation can be applied to sarcasm detection to leverage patterns in out-of-domain training data, even when results from training only on that source domain data are extremely bad (far below baseline results), to improve over training on only the target data or over training on the simply combined dataset. Finally, we make a new dataset of sarcastic and non-sarcastic tweets available online as a resource to other researchers.",
+   "tokens": 163,
+   "bge_token_count": 163,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 1,
+   "chunk_id": "fixed:1806.03369:1:0",
+   "start": 2129,
+   "end": 2729,
+   "section": "Related Work",
+   "paragraph_ids": [
+    3
+   ],
+   "text": "The majority of work on automatic sarcasm detection has been done using Twitter, and to a smaller extent Amazon product reviews. Research outside of those domains has been scarce, but interesting. Notably, Burfoot and Baldwin Burfoot:2009:ASD:1667583.1667633 automatically detected satirical news articles using unigrams, lexical features, and semantic validity features, and Justo et al. Justo2014124 used n-gram, linguistic, and semantic features to detect the presence of sarcasm in the Internet Argument Corpus BIBREF1 . The remainder of this section describes prior work with Twitter and Amazon.",
+   "tokens": 129,
+   "bge_token_count": 129,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 2,
+   "chunk_id": "fixed:1806.03369:2:0",
+   "start": 2731,
+   "end": 3906,
+   "section": "Sarcasm Detection on Twitter",
+   "paragraph_ids": [
+    4,
+    5
+   ],
+   "text": "Twitter is a micro-blogging service that allows users to post short “tweets” to share content or describe their feelings or opinions in 140 characters or less. For researchers, it boasts a low cost of annotation and plentiful supply of data (users often self-label their tweets using the “#” symbol—many explicitly label their sarcastic tweets using the hashtag “#sarcasm”). A variety of approaches have been taken toward automatically detecting sarcasm on Twitter, including explicitly using the information present in a tweet's hashtag(s); Maynard and Greenwood maynard2014cares learned which hashtags characteristically corresponded with sarcastic tweets, and used the presence of those indicators to predict other sarcastic tweets, with high success. BIBREF2 liebrecht2013perfect detected sarcasm in Dutch tweets using unigram, bigram, and trigram features.\n\n BIBREF3 Rajadesingan:2015:SDT:2684822.2685316 detected sarcastic tweets based on features adapted from behavioral models of sarcasm usage, drawing extensively from individual users' Twitter histories and relying heavily on situational context and user characteristics. The system also employed lexical features ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 2,
+   "chunk_id": "fixed:1806.03369:2:256",
+   "start": 3906,
+   "end": 5221,
+   "section": "Sarcasm Detection on Twitter",
+   "paragraph_ids": [
+    5,
+    6,
+    7
+   ],
+   "text": "and grammatical correctness as a means of modelling different aspects of the user's behavior.\n\nOther researchers have had success identifying sarcasm by a tweet's use of positive sentiment to describe a negative situation BIBREF4 , employing contextual BIBREF5 or pragmatic BIBREF6 features, and observing the writing style and emotional scenario of a tweet BIBREF7 . An underlying theme among these methods is that the features are generally designed specifically for use with tweets. A major challenge in developing a more general approach for sarcasm detection lies in developing features that are present across many domains, yet still specific enough to reliably capture the differences between sarcastic and non-sarcastic text.\n\nFinally, some researchers have recently explored approaches that rely on word embeddings and/or carefully tailored neural networks, rather than on task-specific feature design BIBREF8 , BIBREF9 , BIBREF10 . Since neural networks offer little transparency, it is uncertain whether the features learned in these approaches would be easily transferable across text domains for this task (prior research on other tasks suggests that the features computed by deep neural networks grow increasingly specific to the training dataset—and in turn, to the training domain—with each layer BI",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 2,
+   "chunk_id": "fixed:1806.03369:2:512",
+   "start": 5221,
+   "end": 5465,
+   "section": "Sarcasm Detection on Twitter",
+   "paragraph_ids": [
+    7
+   ],
+   "text": "BREF11 ). Although an interesting question, the focus herein is on uncovering the specific types of features capable of leveraging general patterns for sarcasm detection, and this can be more easily examined using shallower learning algorithms.",
+   "tokens": 46,
+   "bge_token_count": 46,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 3,
+   "chunk_id": "fixed:1806.03369:3:0",
+   "start": 5467,
+   "end": 6514,
+   "section": "Sarcasm Detection on Amazon Reviews",
+   "paragraph_ids": [
+    8
+   ],
+   "text": "Research on automatic sarcasm detection in other domains has been limited, but recently a publicly-available corpus of sarcastic and non-sarcastic Amazon product reviews was released by Filatova FILATOVA12.661 to facilitate research. BIBREF12 buschmeier-cimiano-klinger:2014:W14-26 test many feature combinations on this dataset, including those based on metadata (e.g., Amazon star rating), sentiment, grammar, the presence of interjections (e.g., “wow”) or laughter (e.g., through onomatopoeia or acronyms such as “lol”), the presence of emoticons, and bag-of-words features. Their highest F1 (0.744) is achieved using all of these with a logistic regression classifier; however, using only the star rating, they still achieve an F1 of 0.717. This highlights the need for high-performing, general features for sarcasm detection; metadata features are highly domain-specific, and even bag-of-words trends may be unique to certain domains (“trump” was one of the most common unigrams in our own Twitter training set, but only occurred once across ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 3,
+   "chunk_id": "fixed:1806.03369:3:256",
+   "start": 6514,
+   "end": 7491,
+   "section": "Sarcasm Detection on Amazon Reviews",
+   "paragraph_ids": [
+    8,
+    9
+   ],
+   "text": "all Amazon product reviews).\n\nPrior to the release of Filatova's dataset, BIBREF13 davidov-tsur-rappoport:2010:CONLL developed a semi-supervised approach to classify tweets or Amazon reviews as sarcastic or non-sarcastic by clustering samples based on grammatical features and the full or partial presence of automatically-extracted text patterns. They evaluated their work on a sample of the classified instances annotated by anonymous users on Amazon Mechanical Turk. They tested several different seed sets with their approach, one of which contained a mixture of positive Amazon reviews, positive #sarcasm-tagged tweets, and a manually-selected sample of negative tweets. Although they did not report test results on Amazon reviews using this seed set, they did report test results on #sarcasm-tagged tweets, achieving an F-measure of 0.545. Their work is the closest to ours, because it attempts to harness training samples from both the Twitter and Amazon review domains.",
+   "tokens": 206,
+   "bge_token_count": 206,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 4,
+   "chunk_id": "fixed:1806.03369:4:0",
+   "start": 7493,
+   "end": 8501,
+   "section": "Data Collection",
+   "paragraph_ids": [
+    10,
+    11
+   ],
+   "text": "Data was taken from two domains: Twitter, and Amazon product reviews. The Amazon reviews were from the publicly available sarcasm corpus developed by Filatova FILATOVA12.661. To build our Twitter dataset, tweets containing exactly one of the trailing hashtags “#sarcasm,” “#happiness,” “#sadness,” “#anger,” “#surprise,” “#fear,” and “#disgust” were downloaded regularly during February and March 2016. Tweets containing the latter six hashtags, corresponding to Ekman's six basic emotions BIBREF14 , were labeled as non-sarcastic. Those hashtags were chosen because their associated tweets were expected to still express opinions, similarly to sarcastic tweets, but in a non-sarcastic way. Tweets containing #sarcasm were labeled as sarcastic; annotating tweets with the #sarcasm hashtag as such is consistent with the vast majority of prior work in the Twitter domain BIBREF6 , BIBREF2 , BIBREF15 , BIBREF3 , BIBREF5 , BIBREF8 , BIBREF10 .\n\nThe downloaded tweets were filtered to remove retweets, “@replies",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 4,
+   "chunk_id": "fixed:1806.03369:4:256",
+   "start": 8501,
+   "end": 9617,
+   "section": "Data Collection",
+   "paragraph_ids": [
+    11
+   ],
+   "text": ",” and tweets containing links. Retweets were removed to avoid having duplicate copies of identical tweets in the dataset, @replies were removed in case the hashtag referred to content in the tweet to which it replied rather than content in the tweet itself, and tweets with links were likewise removed in case the hashtag referred to content in the link rather than in the tweet itself. Requiring that the specified hashtag trailed the rest of the tweet (it could only be followed by other hashtags) was done based on the observation that when sarcastic or emotional hashtags occur in the main tweet body, the tweet generally discusses sarcasm or the specified emotion, rather than actually expressing sarcasm or the specified emotion. Finally, requiring that only one of the specified hashtags trailed the tweet eliminated cases of ambiguity between sarcastic and non-sarcastic tweets. All trailing “#sarcasm” or emotion hashtags were removed from the data before training and testing, and both datasets were randomly divided into training (80%) and testing (20%) sets. Further details are shown in Table TABREF6 .",
+   "tokens": 246,
+   "bge_token_count": 246,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 5,
+   "chunk_id": "fixed:1806.03369:5:0",
+   "start": 9619,
+   "end": 10722,
+   "section": "Features",
+   "paragraph_ids": [
+    12,
+    13
+   ],
+   "text": "Three feature sets were developed (one general, and two targeted toward Twitter and Amazon, respectively). Resources used to develop the features are described in Table TABREF9 . Five classifiers (Naïve Bayes, J48, Bagging, DecisionTable, and SVM), all from the Weka library, were tested using five-fold cross-validation on the training sets, and the highest-scoring (Naïve Bayes) was selected for use on the test set.\n\nThe Twitter- (T) and Amazon-specific (A) features are shown in Table TABREF11 . Domain-specific features were still computed for instances from the other domain unless it was impossible to compute those features in that domain (i.e., Amazon Star Rating for Twitter instances), in which case they were left empty. Twitter-specific features are based on the work of BIBREF15 maynard2014cares and BIBREF4 RiloffSarcasm. Maynard and Greenwood detect sarcastic tweets by checking for the presence of learned hashtags that correspond with sarcastic tweets, as well as sarcasm-indicator phrases and emoticons. We construct binary features based on their work, and on Riloff et al.'s work Ri",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 5,
+   "chunk_id": "fixed:1806.03369:5:256",
+   "start": 10722,
+   "end": 12014,
+   "section": "Features",
+   "paragraph_ids": [
+    13,
+    14
+   ],
+   "text": "loffSarcasm, which determined whether or not a tweet was sarcastic by checking for positive sentiment phrases contrasting with negative situations (both of which were learned from other sarcastic tweets). We also add a feature indicating the presence of laughter terms. Amazon-based features are primarily borrowed from BIBREF12 's buschmeier-cimiano-klinger:2014:W14-26 earlier work on the Amazon dataset. [4]Individual binary features for each of the sarcasm hashtags (5 features) and laughter tokens (9 features) were also included.\n\nWe model some of our general features after those from BIBREF4 RiloffSarcasm, under the premise that the underlying principle that sarcasm often associates positive expressions with negative situations holds true across domains. Since positive sentiment phrases and negative situations learned from tweets are unlikely to generalize to different domains, we instead use three sentiment lexicons to build features that capture positive and negative sentiment rather than checking for specific learned phrases. Likewise, rather than bootstrapping specific negative situations from Twitter, we calculate the pointwise mutual information (PMI) between the most positive or negative word in the instance and the n-grams that immediately proceed it to create a ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 5,
+   "chunk_id": "fixed:1806.03369:5:512",
+   "start": 12014,
+   "end": 12369,
+   "section": "Features",
+   "paragraph_ids": [
+    14
+   ],
+   "text": "more general version of the feature. Other general features developed for this work rely on syntactic characteristics, or are bag-of-words-style features corresponding to the tokens most strongly correlated or most common in sarcastic and non-sarcastic instances from Twitter and Amazon training data. All general features are outlined in Table TABREF14 .",
+   "tokens": 68,
+   "bge_token_count": 68,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 6,
+   "chunk_id": "fixed:1806.03369:6:0",
+   "start": 12371,
+   "end": 13607,
+   "section": "Evaluation",
+   "paragraph_ids": [
+    15,
+    16
+   ],
+   "text": "The features used for each train/test scenario are shown in the first column of Table TABREF18 . Twitter Features refers to all features listed in Table TABREF11 preceded by the parenthetical (T), and Amazon Features to all features preceded by (A). General: Other Polarity includes the positive and negative percentages, average polarities, overall polarities, and largest polarity gap features from Table TABREF14 . General: Subjectivity includes the % strongly subjective positive words, % weakly subjective positive words, and their negative counterparts. We also include two baselines: the All Sarcasm case assumes that every instance is sarcastic, and the Random case randomly assigns each instance as sarcastic or non-sarcastic.\n\nResults are reported for models trained only on Twitter, only on Amazon, on both training sets, and on both training sets when Daumé's daumeiii:2007:ACLMain EasyAdapt technique is applied, employing Twitter as the algorithm's source domain and Amazon as its target domain. EasyAdapt works by modifying the feature space so that it contains three mappings of the original features: a general (source + target) version, a source-only version, and a target-only version. More specifically, assuming an ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 6,
+   "chunk_id": "fixed:1806.03369:6:256",
+   "start": 13607,
+   "end": 14746,
+   "section": "Evaluation",
+   "paragraph_ids": [
+    16,
+    17,
+    18
+   ],
+   "text": "input feature set INLINEFORM0 for some INLINEFORM1 , where INLINEFORM2 is the number of features in the set, EasyAdapt transforms INLINEFORM3 to the augmented set, INLINEFORM4 . The mappings INLINEFORM5 for the source and target domain data, respectively, are defined as INLINEFORM6 and INLINEFORM7 , where INLINEFORM8 is the zero vector. Refer to Daumé daumeiii:2007:ACLMain for an in-depth discussion of this technique.\n\nEach model was tested on the Amazon test data (the model trained only on Twitter was also tested on the Twitter test set). Amazon reviews were selected as the target domain since the Twitter dataset was much larger than the Amazon dataset; this scenario is more consistent with the typically stated goal of domain adaptation (a large labeled out-of-domain source dataset and a small amount of labeled data in the target domain), and most clearly highlights the need for a domain-general approach. [6]Part-of-speech is considered in MPQA; Amazon and Twitter data was tagged using Stanford CoreNLP BIBREF20 and the Twitter POS-tagger BIBREF21 , respectively.\n\nFinally, we include the best results reported by BIBREF12 ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 6,
+   "chunk_id": "fixed:1806.03369:6:512",
+   "start": 14746,
+   "end": 15152,
+   "section": "Evaluation",
+   "paragraph_ids": [
+    18
+   ],
+   "text": "buschmeier-cimiano-klinger:2014:W14-26 on the same Amazon dataset. For a more direct comparison between our work and theirs, we also report the results from using all of our features under the same classification conditions as theirs (10-fold cross-validation using scikit-learn's Logistic Regression, tuning with an F1 objective). We refer to the latter case as Our Results, Same Classifier as Prior Best.",
+   "tokens": 95,
+   "bge_token_count": 95,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 7,
+   "chunk_id": "fixed:1806.03369:7:0",
+   "start": 15154,
+   "end": 16032,
+   "section": "Results",
+   "paragraph_ids": [
+    19
+   ],
+   "text": "The results, including each of the training scenarios noted earlier, are presented in Table TABREF18 . Precision, recall, and F1 on the positive (sarcastic) class were recorded. The highest F1 achieved (0.780) among all cases was from training on the EasyAdapted Twitter and Amazon data. In comparison, training only on the Amazon reviews produced an F1 of 0.713 (training and testing only on Amazon reviews with our features but with the same classifier and cross-validation settings as BIBREF12 buschmeier-cimiano-klinger:2014:W14-26 led to an F1 of 0.752, outperforming prior best results on that dataset). Training on both without EasyAdapt led to an F1 of 0.595 (or 0.715 when training only on Amazon-specific features), and finally, training only on Twitter data led to an F1 of 0.276. Training and testing on Twitter produced an F1 of 0.583 when training on all features.",
+   "tokens": 215,
+   "bge_token_count": 215,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 8,
+   "chunk_id": "fixed:1806.03369:8:0",
+   "start": 16034,
+   "end": 17300,
+   "section": "Discussion",
+   "paragraph_ids": [
+    20,
+    21,
+    22
+   ],
+   "text": "When testing on Amazon reviews, the worst-performing case was that in which the classifier was trained only on Twitter data (it did not manage to outperform either baseline). This underscores the inherent variations in the data across the two domains; despite the fact that many of the features were deliberately designed to be generalizable and robust to domain-specific idiosyncrasies, the different trends across domains still confused the classifier.\n\nHowever, combining all of that same Twitter data with a much smaller amount of Amazon data (3998 Twitter training instances relative to 1003 Amazon training instances) and applying EasyAdapt to the combined dataset performed quite well ( INLINEFORM0 =0.780). The classifier was able to take advantage of a wealth of additional Twitter samples that had led to terrible performance on their own ( INLINEFORM1 =0.276). Thus, the high performance demonstrated when the EasyAdapt algorithm is applied to the training data from the two domains is particularly impressive. It shows that more data is indeed better data—provided that the proper features are selected and the classifier is properly guided in handling it.\n\nOverall, the system cut the error rate from .256 to .220, representing a 14% relative reduction ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 8,
+   "chunk_id": "fixed:1806.03369:8:256",
+   "start": 17300,
+   "end": 18464,
+   "section": "Discussion",
+   "paragraph_ids": [
+    22,
+    23
+   ],
+   "text": "in error over prior best results on the Amazon dataset. Our results testing on Twitter are not directly comparable to others, since prior work's datasets could not be released; however, our results ( INLINEFORM0 =0.583) are in line with those reported previously ( BIBREF4 RiloffSarcasm: INLINEFORM1 =0.51; BIBREF13 davidov-tsur-rappoport:2010:CONLL: INLINEFORM2 =0.545). Additionally, our Twitter data did not contain many indicators shown to be discriminative in the past (leading our general features to be better predictors of sarcasm even when training/testing entirely within the domain), and our focus in developing features was on general performance rather than performance on Twitter specifically.\n\nBoth datasets were somewhat noisy. Many full-length reviews that were marked as “sarcastic” were only partially so, and included other sentences that were not sarcastic at all. This may have been particularly problematic when strong polarity was present in those sentences. An example of this is shown in Figure FIGREF20 , where the highlighted portion of the review indicates the sarcastic segment submitted by the annotator, and awesome, the most polar ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 8,
+   "chunk_id": "fixed:1806.03369:8:512",
+   "start": 18464,
+   "end": 19611,
+   "section": "Discussion",
+   "paragraph_ids": [
+    23,
+    24,
+    25
+   ],
+   "text": "word in the entire review (circled), is outside that highlighted sentence.\n\nSince tweets are self-labeled, users' own varying definitions of sarcasm lead to some extreme idiosyncrasies in the kinds of tweets labeled as sarcastic. Sarcastic tweets were also often dependent upon outside context. Some examples include (#sarcasm tags were removed in the actual dataset): “My daughter's 5th grade play went over as professional, flawless, and well rehearsed as a Trump speech. #sarcasm,” “#MilanAlessandria Mario Balotelli scored the fifth goal in the 5-0 win. He should play for the #Azzurri at #EURO2016. #sarcasm,” and “Good morning #sarcasm.”\n\nFinally, some past research has found that it is more difficult to discriminate between sarcastic and non-sarcastic texts when the non-sarcastic texts contain sentiment BIBREF6 , BIBREF8 . Since our non-sarcastic tweets are emotionally-charged, our classifier may have exhibited lower performance than it would have with only neutral non-sarcastic tweets. Since distinguishing between literal and sarcastic sentiment is useful for real-world applications of sarcasm detection, we consider the presence ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 8,
+   "chunk_id": "fixed:1806.03369:8:768",
+   "start": 19611,
+   "end": 20186,
+   "section": "Discussion",
+   "paragraph_ids": [
+    25,
+    26
+   ],
+   "text": "of sentiment in our dataset to be a worthwhile challenge.\n\nRegarding the general features developed for this work, the polarity- and subjectivity-based features performed well, while performance using only PMI features was lower. PMI scores in particular may have been negatively impacted by common Twitter characteristics, such as the trend to join keywords together in hashtags, and the use of acronyms that are unconventional in other domains. These issues could be addressed to some extent in the future via word segmentation tools, spell-checkers, and acronym expansion.",
+   "tokens": 113,
+   "bge_token_count": 113,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 9,
+   "chunk_id": "fixed:1806.03369:9:0",
+   "start": 20188,
+   "end": 21018,
+   "section": "Conclusions",
+   "paragraph_ids": [
+    27
+   ],
+   "text": "This work develops a set of domain-independent features and demonstrates their usefulness for general sarcasm detection. Moreover, it shows that by applying a domain adaptation step to the extracted features, even a surplus of “bad” training data can be used to improve the performance of the classifier on target domain data, reducing error by 14% relative to prior work. The Twitter corpus described in this paper is publicly available for research purposes,[2] and represents a substantial contribution to multiple NLP sub-communities. This shared corpus of tweets annotated for sarcasm will hasten the advancement of further research. In the future, we plan to extend our approach to detect sarcasm in a completely novel domain, literature, eventually integrating the work into an application to support reading comprehension.",
+   "tokens": 155,
+   "bge_token_count": 155,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1806.03369",
+   "section_id": 10,
+   "chunk_id": "fixed:1806.03369:10:0",
+   "start": 21020,
+   "end": 21354,
+   "section": "Acknowledgments",
+   "paragraph_ids": [
+    28
+   ],
+   "text": "This material is based upon work supported by the NSF Graduate Research Fellowship Program under Grant 1144248, and the NSF under Grant 1262860. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.",
+   "tokens": 65,
+   "bge_token_count": 65,
+   "fallback_status": false
+  }
+ ],
+ "index_seconds": 0.46823353700028747
+}

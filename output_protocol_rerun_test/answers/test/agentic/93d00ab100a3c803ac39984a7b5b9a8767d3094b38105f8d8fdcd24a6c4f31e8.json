@@ -1,0 +1,97 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1606.02601",
+ "qid": "2b75df325c98b761faf2fecf6e71ac7366eb15ea",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Is there a difference between the model's performance for morphologically impoverished and morphologically complex languages?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nOne approach to smooth word distributions is to operate on the smallest meaningful semantic unit, the morpheme BIBREF6 , BIBREF7 . However, previous work on the morpheme level has all used external morphological analyzers. These require a separate pre-processing step, and cannot be adapted to suit the problem at hand.\n\nAnother is to operate on the smallest orthographic unit, the character BIBREF8 , BIBREF9 . However, the link between shape and meaning is often complicated BIBREF10 , as alphabetic characters carry no inherent semantic meaning. To account for this, the model has to learn complicated dependencies between strings of characters to accurately capture word meaning. We hypothesize that explicitly introducing morphology into character-level models can help them learn morphological features, and hence word meaning.\n\n\n\n[Passage 2 | Morphemic analysis and semantics]\nAs word semantics is compositional, one might ask whether it is possible to learn morpheme representations, and compose them to obtain good word representations. Lazaridou et al. lazaridou demonstrated precisely this: one can derive good representations of morphemes distributionally, and apply tools from compositional distributional semantics to obtain good word representations. Luong et al. luong also trained a morphological composition model based on recursive neural networks. Botha and Blunsom Botha2014 built a language model incorporating morphemes, and demonstrated improvements in language modelling and in machine translation. All of these approaches incorporated external morphological knowledge, either in the form of gold standard morphological analyses such as CELEX BIBREF12 or an external morphological analyzer such as Morfessor BIBREF13 .\n\nUnsupervised morphology induction aims to decide whether two words are morphologically related or to generate a morphological analysis for a word BIBREF14 , BIBREF15 . While they may use semantic insights to perform the morphological analysis BIBREF16 , they typically are not concerned with obtaining a semantic representation for morphemes, nor of the resulting word.\n\n[Passage 3 | Character-level models]\nAnother approach to go beyond words is based on on character-level neural network models. Both recurrent and convolutional architectures for deriving word representations from characters have been used, and results in downstream tasks such as language modelling and POS tagging have been promising, with reductions in word perplexity for language modelling and state-of-the-art English POS tagging accuracy BIBREF8 , BIBREF9 . Ballesteros et al. ballesteros train a character-level model for parsing. Zhang et al. zhang do away with words completely, and train a convolutional neural network to do text classification directly from characters.\n\nExcitingly, character-level models seem to capture morphological effects. Examining nearest neighbours of morphologically complex words in character-aware models often shows other words with the same morphology BIBREF8 , BIBREF9 . Furthermore, morphosyntactic features such as capitalization and suffix information have long been used in tasks such as POS tagging BIBREF17 , BIBREF18 . By explicitly modelling these features, one might expect good performance gains in many NLP tasks.\n\nWhat is less clear is how well these models learn word semantics. Classical word embedding models seem to capture word semantics, and the nearest neighbours of a given word are typically semantically related words BIBREF3 , BIBREF19 . In addition, the correlation between model word similarity scores and human similarity judgments is typically high BIBREF20 . However, no previous work\n\n[Passage 4 | Experiments]\nWe evaluate our model on three tasks: morphological analysis (§ \"Morphological awareness\" ), semantic similarity (§ \"Capturing semantic similarity\" ), and analogy retrieval (§ \"Capturing syntactic and semantic regularity\" ). We trained all of the models once, and then use the same trained model for all three tasks – we do not perform hyperparameter tuning to optimize performance on each task.\n\n\n\n[Passage 5 | Morphological awareness]\nAs the test set is dominated by words with simple morphology, we also extracted all the morphologically rich words with 3 or more morphemes, and created a separate evaluation on this subsection. We report the results in Table 1 .\n\nAs the results show, our model performs the best out of all the methods at analysing morphologically rich words with multiple morphemes. On these words, our model even outperforms Morfessor, which is explicitly designed as a morphological analyzer. This shows that our model learns splits which correspond well to human morphological analysis, even though we build no morphological knowledge into our model. However, when evaluating on all words, the Porter stemmer has a great advantage, as it is rule-based and able to give just the stem of words with great precision, which is effectively giving a canonical segmentation for words with just 2 morphemes.\n\nWe show some model analyses against the gold standard in Table 2 .\n\n[Passage 6 | Capturing semantic similarity]\nOverall, word-based embedding models learn vectors that correlate better with human judgments, particularly for morphologically simple words. However, character-based models are competitive with word-based models on the RW dataset. While the words in this dataset appear rarely in our corpus (of the in-corpus words, over half appear fewer than 100 times), each morpheme may be common, and the character-level models can use this information. We note that on the entire RW dataset (of which over half contain an OOV word), the character-based models still perform reasonably. We also note that on word pairs in the RW test containing at least one OOV word, the full Char2Vec model outperforms the C2V model without morphology. This suggests that character-based embedding models are learning to morphologically analyse complex word forms, even on unseen words, and that giving the model the capability to learn word segments independently helps this process.\n\n\n\n[Passage 7 | Capturing syntactic and semantic regularity]\nWe report the results in Table 6 . The most intriguing result is that character-level models are competitive with word-level models for syntactic analogy, with our Char2Vec model holding the best result for syntactic analogy answering. This suggests that incorporating morphological knowledge explicitly rather than latently helps the model learn morphological features. However, on the semantic analogies, the character-based models do much worse than the word-based models. This is perhaps unsurprising in light of the previous section, where we demonstrate that character-based models do worse at the semantic similarity task than word-level models.\n\n[Passage 8 | Discussion]\nWe only report results for English. However, English is a morphologically impoverished language, with little inflection and relatively few productive patterns of derivation. Our morphology test set reflects this, with over half the words consisting of a simple morpheme, and over 90% having at most 2 morphemes.\n\nThis is unfortunate for our model, as it performs better on words with richer morphology. It gives consistently more accurate morphological analyses for these words compared to standard baselines, and matches word-level models for semantic similarity on rare words with rich morphology. In addition, it seems to learn morphosyntactic features to help solve the syntactic analogy task. Most of all, it is language-agnostic, and easy to port across different languages. We thus expect our model to perform even better for languages with a richer morphology than English, such as Turkish and German.\n\nQuestion: Is there a difference between the model's performance for morphologically impoverished and morphologically complex languages?\nAnswer:",
+ "references": [
+  "They did not report results for English but expect that morphologically complex languages will perform better.",
+  "Unanswerable",
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1606.02601:10:0",
+  "agentic:1606.02601:6:0",
+  "agentic:1606.02601:9:352",
+  "agentic:1606.02601:2:0",
+  "agentic:1606.02601:7:494",
+  "agentic:1606.02601:8:260",
+  "agentic:1606.02601:0:146",
+  "agentic:1606.02601:3:0",
+  "agentic:1606.02601:5:0",
+  "agentic:1606.02601:7:0",
+  "agentic:1606.02601:7:136",
+  "agentic:1606.02601:8:0",
+  "agentic:1606.02601:4:0",
+  "agentic:1606.02601:11:0",
+  "agentic:1606.02601:8:465",
+  "agentic:1606.02601:0:503",
+  "agentic:1606.02601:7:394",
+  "agentic:1606.02601:0:584",
+  "agentic:1606.02601:0:0",
+  "agentic:1606.02601:0:314",
+  "agentic:1606.02601:6:83",
+  "agentic:1606.02601:7:47",
+  "agentic:1606.02601:4:106",
+  "agentic:1606.02601:4:666",
+  "agentic:1606.02601:1:0",
+  "agentic:1606.02601:4:422",
+  "agentic:1606.02601:9:39",
+  "agentic:1606.02601:9:0",
+  "agentic:1606.02601:4:972",
+  "agentic:1606.02601:9:201",
+  "agentic:1606.02601:6:454"
+ ],
+ "packed": [
+  {
+   "start": 653,
+   "end": 1488,
+   "chunk_id": "agentic:1606.02601:0:146"
+  },
+  {
+   "start": 3442,
+   "end": 4672,
+   "chunk_id": "agentic:1606.02601:2:0"
+  },
+  {
+   "start": 4674,
+   "end": 6191,
+   "chunk_id": "agentic:1606.02601:3:0"
+  },
+  {
+   "start": 11168,
+   "end": 11565,
+   "chunk_id": "agentic:1606.02601:6:0"
+  },
+  {
+   "start": 15484,
+   "end": 16439,
+   "chunk_id": "agentic:1606.02601:7:494"
+  },
+  {
+   "start": 17552,
+   "end": 18512,
+   "chunk_id": "agentic:1606.02601:8:260"
+  },
+  {
+   "start": 20832,
+   "end": 21484,
+   "chunk_id": "agentic:1606.02601:9:352"
+  },
+  {
+   "start": 21486,
+   "end": 22395,
+   "chunk_id": "agentic:1606.02601:10:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "Yes",
+ "f1": 1.0,
+ "seconds": 0.7027764871249929,
+ "status": "ok"
+}

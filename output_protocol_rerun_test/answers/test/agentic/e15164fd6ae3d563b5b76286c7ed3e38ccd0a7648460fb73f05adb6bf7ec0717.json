@@ -1,0 +1,92 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1908.11053",
+ "qid": "804466848f4fa1c552f0d971dce226cd18b9edda",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they recover from noisy entity linking?",
+ "prompt": "Passages:\n[Passage 1 | Framework]\nOnline. The online query generation process takes as input a natural language question INLINEFORM0 , and mainly contains four steps:\n\n1. Predict query substructures. We first predict the probability that INLINEFORM0 for each INLINEFORM1 , using the query substructure predictors trained in the offline step. An example question and four query substructures with highest prediction probabilities are shown in the top of Figure FIGREF12 .\n\n2. Rank existing query structures. To find an appropriate query structure for the input question, we rank existing query structures ( INLINEFORM0 ) by using a scoring function, see Section SECREF20 .\n\n3. Merge query substructures. Consider the fact that the target query structure INLINEFORM0 may not appear in INLINEFORM1 (i.e., there is no query in the training data that is structurally-equivalent to INLINEFORM2 ), we design a method (described in Section SECREF22 ) to merge question-contained query substructures for building new query structures. The merged results are ranked using the same function as existing query structures. Several query structures (including the merged results and the existing query structures) for the example question are shown in the middle of Figure FIGREF12 .\n\n4. Grounding and validation. We leverage the query structure ranking result, alongside with the entity/relation linking result from some existing black box systems BIBREF6 to generate executable formal query for the input question. For each query structure, we try all possible combinations of the linking results according to the descending order of the overall linking score, and perform validation including grammar check, domain/range check and empty query check. The first non-empty query passing all validations is considered as the output for SubQG. \n\n[Passage 2 | Query Substructure Prediction]\nThe structure of the network is shown in Figure FIGREF14 . Before the input question is fed into the network, we replace all entity mentions with INLINEFORM0 Entity INLINEFORM1 using EARL BIBREF6 , to enhance the generalization ability. Given the question word sequence { INLINEFORM2 }, we first use a word embedding matrix to convert the original sequence into word vectors { INLINEFORM3 }, followed by a BiLSTM network to generate the context-sensitive representation { INLINEFORM4 } for each word, where DISPLAYFORM0 \n\nThen, the attention mechanism takes each INLINEFORM0 as input, and calculates a weight INLINEFORM1 for each INLINEFORM2 , which is formulated as follows: DISPLAYFORM0 \n\n where INLINEFORM0 , INLINEFORM1 and INLINEFORM2 . Next, we get the representation for the whole question INLINEFORM3 as the weighted sum of INLINEFORM4 : DISPLAYFORM0 \n\nThe output of the network is a probability DISPLAYFORM0 \n\nwhere INLINEFORM0 and INLINEFORM1 .\n\nThe loss function minimized during training is the binary cross-entropy: DISPLAYFORM0 \n\nwhere INLINEFORM0 denotes the set of training data.\n\n[Passage 3 | Experimental Setup]\nAll the experiments were carried out on a machine with an Intel Xeon E3-1225 3.2GHz processor, 32 GB of RAM, and an NVIDIA GTX1080Ti GPU. For the embedding layer, we used random embedding. For each dataset, we performed 5-fold cross-validation with the train set (70%), development set (10%), and test set (20%). The threshold INLINEFORM0 for frequent query substructures is set to 30, the maximum iteration number INLINEFORM1 for merging is set to 2, INLINEFORM2 in Algorithm SECREF22 is set to INLINEFORM3 , the maximum triple number INLINEFORM4 for merged results is set to 5, and the maximum aggregation number INLINEFORM5 is set to 2. Other detailed statistics are shown in Table TABREF33 .\n\n[Passage 4 | Detailed Analysis]\nTable TABREF40 shows the accuracy of some alternative networks for query substructure prediction (Section SECREF13 ). By removing the attention mechanism (replaced by unweighted average), the accuracy declined approximately 3%. Adding additional part of speech tag sequence of the input question gained no significant improvement. We also tried to replace the attention based BiLSTM with the network in BIBREF14 , which encodes questions with a convolutional layer followed by a max pooling layer. This approach did not perform well since it cannot capture long-term dependencies.\n\n\n\n[Passage 5 | Detailed Analysis]\nWe simulated the real KBQA environment by considering noisy entity/relation linking results. We firstly mixed the correct linking result for each mention with the top-5 candidates generated from EARL BIBREF6 , which is a joint entity/relation linking system with state-of-the-art performance on LC-QuAD. The result is shown in the second row of Table TABREF42 . Although the precision for first output declined 11.4%, in 85% cases we still can generate correct answer in top-5. This is because SubQG ranked query structures first and considered linking results in the last step. Many error linking results can be filtered out by the empty query check or domain/range check.\n\nWe also test the performance of our approach only using the EARL linking results. The performance dropped dramatically in comparison to the first two rows. The main reason is that, for 82.8% of the questions, EARL provided partially correct results. If we consider the remaining questions, our system again have 73.2% and 84.8% of correctly-generated queries in top-1 and top-5 output, respectively.\n\n\n\n[Passage 6 | Detailed Analysis]\nWe analyzed 100 randomly sampled questions that SubQG did not return correct answers. The major causes of errors are summarized as follows:\n\nQuery structure errors (71%) occurred due to multiple reasons. Firstly, 21% of error cases have entity mentions that are not correctly detected before query substructure prediction, which highly influenced the prediction result. Secondly, in 39% of the cases a part of substructure predictors provided wrong prediction, which led to wrong structure ranking results. Finally, in the remaining 11% of the cases the correct query structure did not appear in the training data, and they cannot be generated by merging substructures.\n\nGrounding errors (29%) occurred when SubQG generated wrong queries with correct query structures. For example, for the question “Was Kevin Rudd the prime minister of Julia Gillard\", SubQG cannot distinguish INLINEFORM0 from INLINEFORM1 INLINEFORM2 , since both triples exist in DBpedia. We believe that extra training data are required for fixing this problem.\n\n[Passage 7 | Related Work]\nAlongside with entity and relation linking, existing KBQA systems often leverage formal query generation for complex question answering BIBREF0 , BIBREF8 . Based on our investigation, the query generation approaches can be roughly divided into two kinds: template-based and semantic parsing-based.\n\nTemplate-based approaches transform the input question into a formal query by employing pre-collected query templates. BIBREF1 ( BIBREF1 ) collect different natural language expressions for the same query intention from question-answer pairs. BIBREF3 ( BIBREF3 ) re-implement and evaluate the query generation module in NLIWOD, which selects an existing template by some simple features such as the number of entities and relations in the input question. Recently, several query decomposition methods are studied to enlarge the coverage of\n\nQuestion: How do they recover from noisy entity linking?\nAnswer:",
+ "references": [
+  "by filtering errors in noisy entity linking by the empty query check or domain/range check in query structure ranking",
+  "ranked query structures first and considered linking results in the last step, empty query check or domain/range check"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1908.11053:10:341",
+  "agentic:1908.11053:10:676",
+  "agentic:1908.11053:3:368",
+  "agentic:1908.11053:4:215",
+  "agentic:1908.11053:10:221",
+  "agentic:1908.11053:8:244",
+  "agentic:1908.11053:11:0",
+  "agentic:1908.11053:4:0",
+  "agentic:1908.11053:8:0",
+  "agentic:1908.11053:3:27",
+  "agentic:1908.11053:10:570",
+  "agentic:1908.11053:6:0",
+  "agentic:1908.11053:11:325",
+  "agentic:1908.11053:1:285",
+  "agentic:1908.11053:0:425",
+  "agentic:1908.11053:0:267",
+  "agentic:1908.11053:9:248",
+  "agentic:1908.11053:9:0",
+  "agentic:1908.11053:10:130",
+  "agentic:1908.11053:10:0",
+  "agentic:1908.11053:5:0",
+  "agentic:1908.11053:1:696",
+  "agentic:1908.11053:0:0",
+  "agentic:1908.11053:1:0",
+  "agentic:1908.11053:2:0",
+  "agentic:1908.11053:12:0",
+  "agentic:1908.11053:1:455",
+  "agentic:1908.11053:7:0",
+  "agentic:1908.11053:3:736",
+  "agentic:1908.11053:1:68",
+  "agentic:1908.11053:13:0",
+  "agentic:1908.11053:3:0"
+ ],
+ "packed": [
+  {
+   "start": 8203,
+   "end": 9997,
+   "chunk_id": "agentic:1908.11053:3:368"
+  },
+  {
+   "start": 11051,
+   "end": 12146,
+   "chunk_id": "agentic:1908.11053:4:215"
+  },
+  {
+   "start": 15380,
+   "end": 16075,
+   "chunk_id": "agentic:1908.11053:8:244"
+  },
+  {
+   "start": 19335,
+   "end": 19917,
+   "chunk_id": "agentic:1908.11053:10:221"
+  },
+  {
+   "start": 19917,
+   "end": 20993,
+   "chunk_id": "agentic:1908.11053:10:341"
+  },
+  {
+   "start": 21549,
+   "end": 22580,
+   "chunk_id": "agentic:1908.11053:10:676"
+  },
+  {
+   "start": 22582,
+   "end": 23420,
+   "chunk_id": "agentic:1908.11053:11:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "They simulate the real KBQA environment by mixing correct linking results with top-5 candidates generated from EARL.",
+ "f1": 0.12121212121212122,
+ "seconds": 0.7442368492500009,
+ "status": "ok"
+}

@@ -1,0 +1,92 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1901.09501",
+ "qid": "182eb91090017a7c8ea38a88b219b641842664e4",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they obtain structured data?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nGenerating natural language text to describe structured content, such as a database record or a table, is of ubiquitous use in real-life applications including data report generation BIBREF0 , article writing BIBREF1 , BIBREF2 , dialog systems BIBREF3 , BIBREF4 , and many others. Recent efforts have developed many techniques to improve fidelity to the source content, such as new powerful neural architectures BIBREF5 , BIBREF6 , hybrid generation and retrieval BIBREF7 , BIBREF8 , and so forth, most of which are applied in supervised context.\n\nLanguage is rich with variation–given a data record, there are diverse possible ways of saying the same content, with different word choices, expressions, transitions, tone, etc. Previous data-to-text work has largely focused only on content fidelity, while ignoring and lacking control over the rich stylistic properties of language. It can be practically useful to generate text that is not only describing the conditioning content, but also following a designated writing style, e.g., as provided in a piece of reference text.\n\n\n\n[Passage 2 | Introduction]\nIn this work, we study the new yet practical problem in which we aim to express given content with a sentence and mimic the writing style of a reference sentence (Table TABREF1 ). More specifically, we are given a structured data record containing the content to describe, along with a sentence about a similar but different matter. Our goal is to generate a new sentence that precisely depicts all content in the record, while at the same time using as much of the writing style of reference sentence as possible. As above, the problem differs critically from the supervised data-to-text BIBREF0 or retrieval-and-rewriting work BIBREF7 , BIBREF8 as we have imposed an additional goal of preserving the reference text style. The resulting problem is typically unsupervised due to lack of parallel data.\n\n\n\n[Passage 3 | Task Definition]\nWithout loss of generality, consider a content record INLINEFORM0 , where each element INLINEFORM1 is a data tuple which typically includes a data type (e.g., points), a value (e.g., 32), and other information (such as the associated player, e.g., Lebron_James). INLINEFORM2 is the number of tuples in record INLINEFORM3 , which can vary across different records. We are also given a reference sentence INLINEFORM4 which is assumed to describe content that has a similar but not exact the same structure with that of the record INLINEFORM5 . For example, in Table TABREF1 , both the content record and the reference sentence involve two players, respectively, but the number of associated data tuples as well as the types are different (e.g., Lebron_James in the record has 3 box-score entries, while Jrue_Holiday in the reference has only 2).\n\nWe may also have access to other side information at training time. For example, in the dataset developed below, each content record INLINEFORM0 is associated with an auxiliary sentence INLINEFORM1 that was originally written to describe INLINEFORM2 without following the reference INLINEFORM3 . Each reference sentence INLINEFORM4 also has its corresponding record INLINEFORM5 containing the content information. The side information can provide valuable clues for models to understand the content structure and text semantics at training time. For example, the auxiliary sentence provides a hint on how the desired content can be presented in natural language, though it is stylistically irrelevant to the reference sentence. Note that, at\n\n[Passage 4 | Dataset]\nWe now present a dataset developed for the task. Our dataset is derived from a recent large table-to-document corpus BIBREF0 which consists of box-score tables of NBA basketball games and associated documents as game reports. The corpus is originally used for studying supervised game report generation which has attracted increasing research interest BIBREF18 , BIBREF0 .\n\nTo obtain our data, we first split each game report into individual sentences, and, for each sentence, find its corresponding data in the box-score table as the content record. A record can contain a varying number of tuples, with each tuple containing three fields, namely a data type, a value, and an associated player or team, e.g., (team_points, 106, Lakers). As the original corpus is already largely clean, we found some simple rules are sufficient to obtain high-quality results in this step. Please see the supplementary materials for more details. Each of the resulting record-sentence pairs is treated as a pair of INLINEFORM0 , namely (content record, auxiliary sentence). The next step is to find a suitable reference sentence INLINEFORM1 for each content record INLINEFORM2 . As defined above, the reference sentence should cover similar but not the same content as in record INLINEFORM3 . We achieve this by retrieving from the data another record-sentence pair using INLINEFORM4 , where the retrieved record is designated to have a slightly different structure than that of INLINEFORM5 by having less or more tuples and different data types. More details of the retrieval method are deferred to supplements. The retrieved record-sentence pair thus plays the role of INLINEFORM6 and is paired with INLINEFORM7 to form an instance.\n\n\n\n[Passage 5 | Qualitative Study]\nWe take a closer look at the model performance by studying generated sentences from different models.\n\nTable TABREF33 shows example outputs on three test cases given content record INLINEFORM0 and reference sentence INLINEFORM1 . We can see that, in general, the proposed full model can manipulate the reference sentence more accurately to express the new content. For example, in the first case, the rule-based method was confused between the winning and losing teams, due to its incapacity of understanding the semantics of text such as “held off”. The style transfer model AdvST failed to comprehend the content record well and generated irrelevant data “100 - 100”. The simplified variant without explicit coverage constraint copied the content of Bulls twice. In contrast, the full model successfully generates the desired sentence. Similarly, in the second and third cases, other methods tend to keep irrelevant content originally in the reference sentence (e.g., “and 5 rebounds” in the second case), or miss necessary information in the record (e.g., one of the player names was missed in the third case). The proposed model performs better in properly adding or deleting text portions for accurate content descriptions, though sometimes it can yield sentences of lower language quality (e.g., in the third case).\n\n\n\n[Passage 6 | Qualitative Study]\nTable TABREF34 shows some failure cases by the proposed model along with the respective desired outputs. Despite the enhanced performance over other methods, the model can still get confused in presence of complicated content records or non-straightforward correspondence between the semantic structures of content record and reference sentence. It is desirable to further improve the modeling of both content and reference to better understand the underlying semantics and achieve better manipulation results.\n\n[Passage 7 | Conclusions]\nWe have proposed a new and practical task of text content manipulation which aims to generate a sentence that describes desired content from a structured record (content fidelity) and meanwhile follows the writing style of a reference sentence (style preservation). To study the unsupervised problem, we derived a new dataset, and developed a method with competing learning objectives and an explicit coverage constraint. For empirical study, we devised two automatic metrics to measure different aspects of model performance. Both automatic and human evaluations showed superiority of the proposed approach.\n\nQuestion: How do they obtain structured data?\nAnswer:",
+ "references": [
+  "The structured data is obtained from the box-score tables.",
+  "split each game report into individual sentences, and, for each sentence, find its corresponding data in the box-score table as the content record, we found some simple rules are sufficient to obtain high-quality results"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1901.09501:0:225",
+  "agentic:1901.09501:0:0",
+  "agentic:1901.09501:11:0",
+  "agentic:1901.09501:4:0",
+  "agentic:1901.09501:10:263",
+  "agentic:1901.09501:10:0",
+  "agentic:1901.09501:3:0",
+  "agentic:1901.09501:8:74",
+  "agentic:1901.09501:0:393",
+  "agentic:1901.09501:1:0",
+  "agentic:1901.09501:0:681",
+  "agentic:1901.09501:0:832",
+  "agentic:1901.09501:8:343",
+  "agentic:1901.09501:1:227",
+  "agentic:1901.09501:1:117",
+  "agentic:1901.09501:9:0",
+  "agentic:1901.09501:7:77",
+  "agentic:1901.09501:3:355",
+  "agentic:1901.09501:8:211",
+  "agentic:1901.09501:5:0",
+  "agentic:1901.09501:9:371",
+  "agentic:1901.09501:8:0",
+  "agentic:1901.09501:7:16",
+  "agentic:1901.09501:6:0",
+  "agentic:1901.09501:4:354",
+  "agentic:1901.09501:7:280",
+  "agentic:1901.09501:2:0",
+  "agentic:1901.09501:7:496",
+  "agentic:1901.09501:7:449",
+  "agentic:1901.09501:7:0",
+  "agentic:1901.09501:5:157",
+  "agentic:1901.09501:8:703"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1079,
+   "chunk_id": "agentic:1901.09501:0:0"
+  },
+  {
+   "start": 1079,
+   "end": 1883,
+   "chunk_id": "agentic:1901.09501:0:225"
+  },
+  {
+   "start": 7672,
+   "end": 9258,
+   "chunk_id": "agentic:1901.09501:3:0"
+  },
+  {
+   "start": 9761,
+   "end": 11481,
+   "chunk_id": "agentic:1901.09501:4:0"
+  },
+  {
+   "start": 21595,
+   "end": 22918,
+   "chunk_id": "agentic:1901.09501:10:0"
+  },
+  {
+   "start": 22918,
+   "end": 23428,
+   "chunk_id": "agentic:1901.09501:10:263"
+  },
+  {
+   "start": 23430,
+   "end": 24038,
+   "chunk_id": "agentic:1901.09501:11:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "First, they split each game report into individual sentences. Then, for each sentence, they find its corresponding data in the box-score table as the content record.",
+ "f1": 0.7142857142857143,
+ "seconds": 0.9193955889999188,
+ "status": "ok"
+}

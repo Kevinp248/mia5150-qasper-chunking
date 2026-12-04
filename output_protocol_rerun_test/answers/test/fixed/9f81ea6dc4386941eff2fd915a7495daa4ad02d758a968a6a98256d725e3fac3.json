@@ -1,0 +1,95 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1909.03087",
+ "qid": "78c7318b2218b906a67d8854f3e511034075f79a",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which dialogue data do they use to evaluate on?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nDialogue between human and machine is an important end-goal of natural language research. The open-ended nature of generating sequences in a multi-turn setup naturally makes the task difficult to evaluate – with full evaluation possessing many of the difficulties of the task itself as it requires deep understanding of the content of the conversation. As in many other natural language generation (NLG) tasks, automatic metrics have not been shown to have a clear correlation with human evaluations BIBREF0, BIBREF1. This means the current standard for all dialogue research involves human trials, which slows down research and greatly increases the cost of model development.\n\nUnfortunately, human judgments are themselves difficult to measure. The two most used approaches, single-turn pairwise evaluation BIBREF2, BIBREF3, and multi-turn Likert scores BIBREF4, BIBREF5, BIBREF6, BIBREF7, BIBREF8 have serious limitations. Single-turn pairwise evaluation provides the benefits and simplicity of an A/B test, allowing for cheap and fast annotations, with comparisons that are robust to annotator score bias, but fail to take into account the multi-turn aspect of conversations. To give a trivial example, such comparisons \n\n[Passage 2 | Introduction]\nfail to capture whether the model would repeat itself in a multi-turn conversation because they only look at one turn; repetition is\n\n[Passage 3 | Introduction]\neach conversation highlighted, as the judgment should be independent of the quality of the first speaker, see Figure FIGREF1. We then show a carefully worded question with two choices: speaker A or B, where the question measures a desired quality such as which speaker is more engaging, interesting or knowledgeable. Our experiments show that annotators perform well in this setup, and that our method can reveal subtle but significant differences between conversational models that other approaches, such as multi-turn Likert, cannot.\n\nOverall, our work provides the following contributions:\n\nA new evaluation method with a clear mechanism that provides fast, cheap iteration. This evaluation method allows efficient reuse of data from prior papers, allowing new models to be evaluated independently of baselines, and dramatically lowers the cost of annotation.\n\nWe optimize question choices to find those with the highest agreement, increasing confidence in the desired test. We provide the wording of the questions that we found to work best for several questions of interest (most engaging, human, interesting or knowledgeable conversationalist) for further research use.\n\nWe provide an explicit benchmark comparison between current best performing retrieval and generative models on two recent tasks, PersonaChat BIBREF5 and Wizard of Wikipedia BIBREF7 \n\n[Passage 4 | Related Work]\nmodel BIBREF1, or a learnt ensemble of automatic metrics BIBREF19, but their value is as yet not fully understood.\n\nCurrently the standard approach in chitchat dialogue is to perform human evaluations BIBREF2, BIBREF20, BIBREF21, BIBREF4, BIBREF5, BIBREF7, typically reporting a judgment such as conversation quality or appropriateness via a Likert scale or pairwise comparison. While conversations are naturally multi-turn, pairwise setups typically consider single turn evaluations, taking the “gold” dialogue history from human-human logs, and only consider altering a single utterance. A more complete multi-turn evaluation is typically measured with a Likert scale (usually 1-4 or 1-5) after the conversation takes place. Some works such as BIBREF6 ask a series of questions relating to different aspects of conversational ability. There are some notable variants from these standard setups. BIBREF22 provide a method that combines continuous scales and relative assessments, but in single-turn, rather than multi-turn evaluation. BIBREF19 compare human evaluations to automatic metrics computed on self-chats. Note that we also use self-chats \n\n[Passage 5 | Method: Acute-eval]\nTo compare two dialogue models, model A and model B, our evaluation asks humans to directly compare side-by-side multi-turn dialogues conducted by these models. See Figure FIGREF1 for an example.\n\nOur method is thus the following: (1) collect conversation logs for model A; similarly for model B. (2) In a number of trials, ask annotators to make binary judgments between sampled pairs from the logs, and collate the results to determine the winner, either A or B, and the statistical significance.\n\nWe consider different approaches to step (1) and (2) below.\n\n[Passage 6 | Method: Acute-eval ::: Human-Model chats]\nOur standard setup is to compare conversation logs between models and humans. In each evaluation trial we then show a human annotator two of the previously obtained conversations, one of model $A$ conversing with a human, and one of model $B$ conversing with a (possibly different) human. The annotator sees the conversations side by side on the same screen, with the two models' utterances highlighted in different colors, and the human utterances in gray to minimally distract from the models.\n\nThe annotator is posed a question phrasing (e.g. “which speaker is more knowledgeable” or “which speaker sounds more human?”), and asked to make a binary choice between model $A$ and model $B$. They are strongly encouraged to provide a short text justification for their choice. We collect $N$ trials of such pairwise judgments, and use them to decide which model wins. Statistical significance can be computed using a binomial test.\n\n[Passage 7 | Method: Acute-eval ::: Question Optimization]\nSo far, we have not detailed the actual question(s) asked of the annotators. The framing and phrasing of questions in surveys is known to greatly affect the direction of responses, and therefore, in the case of evaluation, inter-annotator agreement. Though this has been noted in prior work BIBREF1, we have found no systematic experimentation on question formulation or task presentation. We therefore aim to propose and evaluate multiple potential question wordings to achieve higher agreement.\n\nTo do this, we build an initial test that compares human-human logs with human-model logs where the model is a relatively low quality baseline model. The aim is that there should be a clear and agreeable difference between human and model which is visible to human annotators. We ask annotators to make judgments between these two, where we choose pairs where the human should be judged as superior.\n\nWe then run independent trials with different question phrasing, and find the questions with highest inter-annotator agreement. The winning questions can then be used in future experiments by ourselves, and other researchers. Although having high inter-annotator agreement does not guarantee that crowdworkers interpret the question as intended, it increases the chance the question is understood uniformly. That \n\n[Passage 8 | Experiments ::: Benchmarking: Evaluation of State-of-the-art ::: Comparison to Likert]\neffectiveness of Likert to Acute-eval human-model and self-chat comparisons in Figure FIGREF30. Shown is the PersonaChat Engagingness question comparing RC and INT models, a fairly tight matchup. We show the % chance of achieving significance when drawing pairs of dialogues at random, plotting with respect to person-hours spent annotating. In this case Likert fails to achieve significance, likely due to bias and variance issues with integer scores. Acute-eval human-model and self-chat pairwise tests perform well, achieving significance; self-chat requires fewer person-hours.\n\nQuestion: Which dialogue data do they use to evaluate on?\nAnswer:",
+ "references": [
+  "Datasets from PersonaChat and Wizard of Wikipedia tasks.",
+  "PersonaChat, Wizard of Wikipedia",
+  "PersonaChat BIBREF5, Wizard of Wikipedia BIBREF7"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1909.03087:2:0",
+  "fixed:1909.03087:3:0",
+  "fixed:1909.03087:0:512",
+  "fixed:1909.03087:14:256",
+  "fixed:1909.03087:1:256",
+  "fixed:1909.03087:0:0",
+  "fixed:1909.03087:5:0",
+  "fixed:1909.03087:0:256",
+  "fixed:1909.03087:1:0",
+  "fixed:1909.03087:14:0",
+  "fixed:1909.03087:15:0",
+  "fixed:1909.03087:8:512",
+  "fixed:1909.03087:4:0",
+  "fixed:1909.03087:0:768",
+  "fixed:1909.03087:10:256",
+  "fixed:1909.03087:10:0",
+  "fixed:1909.03087:11:0",
+  "fixed:1909.03087:12:0",
+  "fixed:1909.03087:7:0",
+  "fixed:1909.03087:1:512",
+  "fixed:1909.03087:6:256",
+  "fixed:1909.03087:12:256",
+  "fixed:1909.03087:9:0",
+  "fixed:1909.03087:5:256",
+  "fixed:1909.03087:6:0",
+  "fixed:1909.03087:8:256",
+  "fixed:1909.03087:13:0",
+  "fixed:1909.03087:8:0",
+  "fixed:1909.03087:11:256"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1224,
+   "chunk_id": "fixed:1909.03087:0:0"
+  },
+  {
+   "start": 1224,
+   "end": 1356,
+   "chunk_id": "fixed:1909.03087:0:256"
+  },
+  {
+   "start": 2543,
+   "end": 3901,
+   "chunk_id": "fixed:1909.03087:0:512"
+  },
+  {
+   "start": 5503,
+   "end": 6652,
+   "chunk_id": "fixed:1909.03087:1:256"
+  },
+  {
+   "start": 7274,
+   "end": 7833,
+   "chunk_id": "fixed:1909.03087:2:0"
+  },
+  {
+   "start": 7835,
+   "end": 8765,
+   "chunk_id": "fixed:1909.03087:3:0"
+  },
+  {
+   "start": 9428,
+   "end": 10740,
+   "chunk_id": "fixed:1909.03087:5:0"
+  },
+  {
+   "start": 23719,
+   "end": 24300,
+   "chunk_id": "fixed:1909.03087:14:256"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "conversation logs",
+ "f1": 0.0,
+ "seconds": 0.75955092387494,
+ "status": "ok"
+}

@@ -1,0 +1,91 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1704.06851",
+ "qid": "b78bb6fe817c2d4bc69236df998f546e94c3ee21",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Is the performance improvement (with and without affect attributes) statistically significant?",
+ "prompt": "Passages:\n[Passage 1 | Sentence Generation Perception Study]\nWe assess Affect-LM's ability to generate emotionally colored text of varying degrees without severely deteriorating grammatical correctness, by conducting an extensive perception study on Amazon's Mechanical Turk (MTurk) platform. The MTurk platform has been successfully used in the past for a wide range of perception experiments and has been shown to be an excellent resource to collect human ratings for large studies BIBREF27 . Specifically, we generated more than 200 sentences for four sentence beginnings (namely the three sentence beginnings listed in Table 2 as well as an end of sentence token indicating that the model should generate a new sentence) in five affect categories happy(positive emotion), angry, sad, anxiety, and negative emotion. The Affect-LM model trained on the Fisher corpus was used for sentence generation. Each sentence was evaluated by two human raters that have a minimum approval rating of 98% and are located in the United States. The human raters were instructed that the sentences should be considered to be taken from a conversational rather than a written context: repetitions and pause fillers (e.g., um, uh) are common and no punctuation is provided. The human raters evaluated each sentence on a seven-point Likert scale for the five affect categories, overall affective valence as well as the sentence's grammatical correctness and were paid 0.05USD per sentence. We measured inter-rater agreement using Krippendorff’s $\\alpha $ and observed considerable agreement between raters across all categories (e.g., for valence $\\alpha = 0.510$ and grammatical correctness $\\alpha = 0.505$ ).\n\n\n\n[Passage 2 | Sentence Generation Perception Study]\nFor each target emotion (i.e., intended emotion of generated sentences) we conducted an initial MANOVA, with human ratings of affect categories the DVs (dependent variables) and the affect strength parameter $\\beta $ the IV (independent variable). We then conducted follow-up univariate ANOVAs to identify which DV changes significantly with $\\beta $ . In total we conducted 5 MANOVAs and 30 follow-up ANOVAs, which required us to update the significance level to p $<$ 0.001 following a Bonferroni correction.\n\n[Passage 3 | MTurk Perception Experiments]\nPositive Emotion Sentences. The multivariate result was significant for positive emotion generated sentences (Pillai's Trace $=$ .327, F(4,437) $=$ 6.44, p $<$ .0001). Follow up ANOVAs revealed significant results for all DVs except angry with p $<$ .0001, indicating that both affective valence and happy DVs were successfully manipulated with $\\beta $ , as seen in Figure 2 (a). Grammatical correctness was also significantly influenced by the affect strength parameter $\\beta $ and results show that the correctness deteriorates with increasing $\\beta $ (see Figure 3 ). However, a post-hoc Tukey test revealed that only the highest $\\beta $ value shows a significant drop in grammatical correctness at p $<$ .05.\n\n\n\n[Passage 4 | MTurk Perception Experiments]\nNegative Emotion Sentences. The multivariate result was significant for negative emotion generated sentences (Pillai's Trace $=$ .130, F(4,413) $=$ 2.30, p $<$ .0005). Follow up ANOVAs revealed significant results for affective valence and happy DVs with p $<$ .0005, indicating that the affective valence DV was successfully manipulated with $\\beta $ , as seen in Figure 2 (b). Further, as intended there were no significant differences for DVs angry, sad and anxious, indicating that the negative emotion DV refers to a more general affect related concept rather than a specific negative emotion. This finding is in concordance with the intended LIWC category of negative affect that forms a parent category above the more specific emotions, such as angry, sad, and anxious BIBREF11 . Grammatical correctness was also significantly influenced by the affect strength $\\beta $ and results show that the correctness deteriorates with increasing $\\beta $ (see Figure 3 ). As for positive emotion, a post-hoc Tukey test revealed that only the highest $\\beta $ value shows a significant drop in grammatical correctness at p $<$ .05.\n\n\n\n[Passage 5 | MTurk Perception Experiments]\nAngry Sentences. The multivariate result was significant for angry generated sentences (Pillai's Trace $=$ .199, F(4,433) $=$ 3.76, p $<$ .0001). Follow up ANOVAs revealed significant results for affective valence, happy, and angry DVs with p $<$ .0001, indicating that both affective valence and angry DVs were successfully manipulated with $\\beta $ , as seen in Figure 2 (c). Grammatical correctness was not significantly influenced by the affect strength parameter $\\beta $ , which indicates that angry sentences are highly stable across a wide range of $\\beta $ (see Figure 3 ). However, it seems that human raters could not successfully distinguish between angry, sad, and anxious affect categories, indicating that the generated sentences likely follow a general negative affect dimension.\n\n\n\n[Passage 6 | MTurk Perception Experiments]\nAnxious Sentences. The multivariate result was significant for anxious generated sentences (Pillai's Trace $=$ .289, F(4,421) $=$ 6.44, p $<$ .0001). Follow up ANOVAs revealed significant results for affective valence, happy and anxious DVs with p $<$ .0001, indicating that both affective valence and anxiety DVs were successfully manipulated with $\\beta $ , as seen in Figure 2 (e). Grammatical correctness was also significantly influenced by the affect strength parameter $\\beta $ and results show that the correctness deteriorates with increasing $\\beta $ . Similarly for sad, a post-hoc Tukey test revealed that only the two highest $\\beta $ values show a significant drop in grammatical correctness at p $<$ .05 (see Figure 3 ). Again, a post-hoc Tukey test for anxious reveals that $\\beta =3$ is optimal for this DV, since it leads to a\n\nsignificant jump in the perceived anxiety scores at p $<$ .005 for $\\beta \\in \\lbrace 0,1,2\\rbrace $ .\n\n[Passage 7 | Language Modeling Results]\nIn Table 3 , we address research question Q3 by presenting the perplexity scores obtained by the baseline model and Affect-LM, when trained on the Fisher corpus and subsequently adapted on three emotional corpora (each adapted model is individually trained on CMU-MOSI, DAIC and SEMAINE). The models trained on Fisher are evaluated on all corpora while each adapted model is evaluated only on it's respective corpus. For all corpora, we find that Affect-LM achieves lower perplexity on average than the baseline model, implying that affect category information obtained from the context words improves language model prediction. The average perplexity improvement is\n\nQuestion: Is the performance improvement (with and without affect attributes) statistically significant?\nAnswer:",
+ "references": [
+  "Yes",
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1704.06851:10:343",
+  "agentic:1704.06851:12:32",
+  "agentic:1704.06851:12:851",
+  "agentic:1704.06851:12:208",
+  "agentic:1704.06851:10:0",
+  "agentic:1704.06851:12:466",
+  "agentic:1704.06851:13:0",
+  "agentic:1704.06851:9:330",
+  "agentic:1704.06851:12:648",
+  "agentic:1704.06851:3:378",
+  "agentic:1704.06851:5:0",
+  "agentic:1704.06851:9:0",
+  "agentic:1704.06851:6:0",
+  "agentic:1704.06851:3:0",
+  "agentic:1704.06851:1:311",
+  "agentic:1704.06851:4:0",
+  "agentic:1704.06851:14:0",
+  "agentic:1704.06851:0:634",
+  "agentic:1704.06851:15:0",
+  "agentic:1704.06851:0:0",
+  "agentic:1704.06851:8:0",
+  "agentic:1704.06851:0:366",
+  "agentic:1704.06851:7:383",
+  "agentic:1704.06851:7:0",
+  "agentic:1704.06851:11:0",
+  "agentic:1704.06851:12:0",
+  "agentic:1704.06851:0:193",
+  "agentic:1704.06851:2:286",
+  "agentic:1704.06851:16:0",
+  "agentic:1704.06851:2:0",
+  "agentic:1704.06851:1:0"
+ ],
+ "packed": [
+  {
+   "start": 18776,
+   "end": 20410,
+   "chunk_id": "agentic:1704.06851:10:0"
+  },
+  {
+   "start": 20410,
+   "end": 20920,
+   "chunk_id": "agentic:1704.06851:10:343"
+  },
+  {
+   "start": 21607,
+   "end": 22325,
+   "chunk_id": "agentic:1704.06851:12:32"
+  },
+  {
+   "start": 22325,
+   "end": 23455,
+   "chunk_id": "agentic:1704.06851:12:208"
+  },
+  {
+   "start": 23455,
+   "end": 24252,
+   "chunk_id": "agentic:1704.06851:12:466"
+  },
+  {
+   "start": 24996,
+   "end": 25944,
+   "chunk_id": "agentic:1704.06851:12:851"
+  },
+  {
+   "start": 25946,
+   "end": 26612,
+   "chunk_id": "agentic:1704.06851:13:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.8098068350668648,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Yes",
+ "f1": 1.0,
+ "seconds": 0.5252503363749383,
+ "status": "ok"
+}

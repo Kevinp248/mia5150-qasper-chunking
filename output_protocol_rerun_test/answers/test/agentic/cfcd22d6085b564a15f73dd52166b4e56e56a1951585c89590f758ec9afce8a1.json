@@ -1,0 +1,99 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1808.10290",
+ "qid": "26844cec57df6ff0f02245ea862af316b89edffe",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Do they train discourse relation models with augmented data?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nDiscourse relations connect two sentences/clauses to each other. The identification of discourse relations is an important step in natural language understanding and is beneficial to various downstream NLP applications such as text summarization BIBREF1 , BIBREF2 , question answering BIBREF3 , BIBREF4 , machine translation BIBREF5 , BIBREF6 , and so on.\n\nDiscourse relations can be marked explicitly using a discourse connective or discourse adverbial such as “because”, “but”, “however”, see example SECREF1 . Explicitly marked relations are relatively easy to classify automatically BIBREF7 . In example SECREF2 , the causal relation is not marked explicitly, and can only be inferred from the texts. This second type of case is empirically even more common than explicitly marked relations BIBREF8 , but is much harder to classify automatically.\n\n\n\n[Passage 2 | Introduction]\nThe difficulty in classifying implicit discourse relations stems from the lack of strong indicative cues. Early work has already shown that implicit relations cannot be learned from explicit ones BIBREF9 , making human-annotated relations the currently only source for training relation classification.\n\n\n\n[Passage 3 | Introduction]\nDue to the limited size of available training data, several approaches have been proposed for acquiring additional training data using automatic methods BIBREF10 , BIBREF11 . The most promising approach so far, BIBREF0 , exploits the fact that human translators sometimes insert a connective in their translation even when a relation was implicit in the original text. Using a back-translation method, BIBREF0 showed that such instances can be used for acquiring additional labeled text.\n\n BIBREF0 however only used a single target langauge (French), and had no control over the quality of the labels extracted from back-translated connectives. In this paper, we therefore systematically compare the contribution of three target translation languages from different language families: French (a Romance language), German (from the Germanic language family) and Czech (a Slavic language). As all three of these languages are part of the EuroParl corpus, this also allows us to directly test whether higher quality can be achieved by using those instances that were consistently explicitated in several languages.\n\n[Passage 4 | Related Work]\nRecent methods for discourse relation classification have increasingly relied on neural network architectures. However, with the high number of parameters to be trained in more and more complicated deep neural network architectures, the demand of more reliable annotated data has become even more urgent. Data extension has been a longstanding goal in implicit discourse classification. BIBREF10 proposed to differentiate typical and atypical examples for each relation and augment training data for implicit only by typical explicits. BIBREF11 designed criteria for selecting explicit samples in which connectives can be omitted without changing the interpretation of the discourse. More recently, BIBREF0 proposed a pipeline to automatically label English implicit discourse samples based on explicitation of discourse connectives during human translating in parallel corpora, and achieve substantial improvements in classification. Our work here directly extended theirs by employing document-aligned cross-lingual parallel corpora and majority votes to get more reliable and in-topic annotated implicit discourse relation instances.\n\n[Passage 5 | Methodology]\nOur goal here aims at sentence pairs in cross-lingual corpora where connectives have been inserted by human translators during translating from English to several other languages. After back-translating from other languages to English, explicit relations can be easily identified by discourse parser and then original English sentences would be labeled accordingly.\n\nWe follow the pipeline proposed in BIBREF0 , as illustrated in Figure FIGREF3 , with the following differences: First, we filter and re-paragraph the line-aligned corpus to parallel document-aligned files, which makes it possible to obtain in-topic inter-sentential instances. After preprocessing, we got 532,542 parallel sentence pairs in 6,105 documents. Secondly, we use a statistical machine translation system instead of a neural one for more stable translations.\n\n[Passage 6 | Majority Vote]\nAfter parsing the back-translations of French, German and Czech, we can compare whether they contain explicit relations which connect the same relational arguments. The analysis of this subset then allows us to identify those instances which could be labeled with high confidence.\n\n[Passage 7 | Data]\nThe Penn Discourse Treebank (PDTB) It is the largest manually annotated corpus of discourse relations from Wall Street Journal. Each discourse relation has been annotated in three hierarchy levels. In this paper, we follow the previous conventional settings and focus on the second-level 11-ways classification.\n\n[Passage 8 | Results]\nFigure FIGREF11 shows the distributions of expert-annotated PDTB implicit relations and the implicit discourse examples extracted from the French, German and Czech back-translations. Overall, there is no strong bias – all relations seem to be represented similarly well, in line with their general frequency of occurrence. The only exceptions are Expansion.Conjunction relations from the German translations, which are over-represented, and Expansion.Restatement relations which are under-represented based on our back-translation method.\n\nFigure FIGREF14 shows that the filtering by majority votes (including only two cases where at least two back-translations agree with one another vs. where all three agree) does again not change the distribution of extracted relations.\n\n\n\n[Passage 9 | Results]\nTable TABREF7 shows that best results are achieved by adding only those samples for which two back-translations agree with one another. This may represent the best trade-off between reliability of the label and the amount of additional data. The setting where the data from all languages is added performs badly despite the large number of samples, because this method contains different labels for the same argument pairs, for all those instances where the back-translations don't yield the same label, introducing noise into the system. The size of the extra data used in BIBREF0 is about 10 times larger than our 2-votes data, as they relied on additional training data (which we could not use in this experiment, as there is no pairing with translations into other languages) and exploited also intra-sentential instances. While we don't match the performance of BIBREF0 on the PDTB-Lin test set, the high quality translation data shows better generalisability by outperforming all other settings in the cross-validation (which is based on 16 test instances,\n\n[Passage 10 | Results]\nCase 4: Implicit relations can co-occur with marked discourse relations BIBREF17 , and multiple translations help discover these instances, for example:\n\nOriginal English: We all understand that nobody can return Russia to the path of freedom and democracy... (implicit: but) what is more, the situation in our country is not as straightforward as it might appear...\n\nFrench: but (Comparison.Contrast) there is more\n\n[Passage 11 | Conclusion]\nWe compare the explicitations obtained from translations into three different languages, and find that instances where at least two back-translations agree yield the best quality, significantly outperforming a version of the model that does not use additional data, or uses data from just one language. A qualitative analysis furthermore shows that the strength of the method partially stems from being able to learn additional discourse cues which are typically translated consistently, and suggests that our method may also be used for identifying multiple relations holding between two arguments.\n\nQuestion: Do they train discourse relation models with augmented data?\nAnswer:",
+ "references": [
+  "Yes",
+  "No"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1808.10290:0:182",
+  "agentic:1808.10290:8:0",
+  "agentic:1808.10290:1:0",
+  "agentic:1808.10290:7:0",
+  "agentic:1808.10290:5:69",
+  "agentic:1808.10290:0:0",
+  "agentic:1808.10290:2:0",
+  "agentic:1808.10290:0:234",
+  "agentic:1808.10290:7:858",
+  "agentic:1808.10290:4:0",
+  "agentic:1808.10290:7:146",
+  "agentic:1808.10290:3:0",
+  "agentic:1808.10290:7:428",
+  "agentic:1808.10290:6:0",
+  "agentic:1808.10290:7:386",
+  "agentic:1808.10290:5:0",
+  "agentic:1808.10290:7:758",
+  "agentic:1808.10290:6:180",
+  "agentic:1808.10290:7:628"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 852,
+   "chunk_id": "agentic:1808.10290:0:0"
+  },
+  {
+   "start": 852,
+   "end": 1156,
+   "chunk_id": "agentic:1808.10290:0:182"
+  },
+  {
+   "start": 1156,
+   "end": 2267,
+   "chunk_id": "agentic:1808.10290:0:234"
+  },
+  {
+   "start": 2269,
+   "end": 3405,
+   "chunk_id": "agentic:1808.10290:1:0"
+  },
+  {
+   "start": 3407,
+   "end": 4242,
+   "chunk_id": "agentic:1808.10290:2:0"
+  },
+  {
+   "start": 4962,
+   "end": 5242,
+   "chunk_id": "agentic:1808.10290:4:0"
+  },
+  {
+   "start": 5507,
+   "end": 5818,
+   "chunk_id": "agentic:1808.10290:5:69"
+  },
+  {
+   "start": 7082,
+   "end": 7858,
+   "chunk_id": "agentic:1808.10290:7:0"
+  },
+  {
+   "start": 7858,
+   "end": 8920,
+   "chunk_id": "agentic:1808.10290:7:146"
+  },
+  {
+   "start": 11401,
+   "end": 11816,
+   "chunk_id": "agentic:1808.10290:7:858"
+  },
+  {
+   "start": 11818,
+   "end": 12417,
+   "chunk_id": "agentic:1808.10290:8:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.9081081081081082,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Yes",
+ "f1": 1.0,
+ "seconds": 0.7436787102500375,
+ "status": "ok"
+}

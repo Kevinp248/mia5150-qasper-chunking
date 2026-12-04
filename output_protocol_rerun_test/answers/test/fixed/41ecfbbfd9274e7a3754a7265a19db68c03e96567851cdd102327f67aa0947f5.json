@@ -1,0 +1,104 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1805.07882",
+ "qid": "3eb107f35f4f5f5f527a93ffb487aa2e3fe51efd",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "which pretrained embeddings were experimented with?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nbeddings are available, which are trained on various corpora under different models. BIBREF4 observed that different word embedding models capture different aspects of linguistic properties: a Bag-of-Words contexts based model tends to reflect the domain aspect (e.g., scientist and research) while a paraphrase-relationship based model captures semantic similarities of words (e.g., boy and kid). From experiments, we also observed that the performance of a word embedding model is usually inconsistent over different datasets. This inspired us to develop a model taking advantages of various pre-trained word embeddings for measuring textual similarity/relation.\n\nIn this paper, we propose a convolutional neural network (CNN) to learn a multi-aspect word embedding from various pre-trained word embeddings. We then apply the max-pooling scheme and Long Short Term Memory (LSTM) on this embedding to form a sentence representation. In STS tasks, BIBREF5 shows the efficiency of the max-pooling scheme in modeling sentences from word embedding representations refined via CNN. However, the max-pooling scheme lacks the property of word order (e.g., \n\n[Passage 2 | Related work]\ntrain a sentence encoder on a textual entailment recognition database using a BiLSTM-Maxpooling network. This encoder achieves competitive results on a wide range of transfer tasks.\n\nAt SemEval-2017 STS task, hybrid approaches obtain strong performances. BIBREF24 train a linear regression model with WordNet, alignment features and the word embedding word2vec. BIBREF6 develop an ensemble model with multiple boosting techniques (i.e., Random Forest, Gradient Boosting, and\n\n[Passage 3 | Related work]\n-trained word embedding for extracting features and then concatenate these features for sentence classification. By contrast, our M-MaxLSTM-CNN model jointly applies CNN on all pre-trained word embeddings to learn a multi-aspect word embedding. From this word representation, we encode sentences via the max-pooling and LSTM. To learn the similarity/relation between two sentences, we employ Multi-level comparison.\n\n[Passage 4 | Pre-trained word embeddings]\nWe study five pre-trained word embeddings for our model:\n\nword2vec is trained on Google News dataset (100 billion tokens). The model contains 300-dimensional vectors for 3 million words and phrases.\n\nfastText is learned via skip-gram with subword information on Wikipedia text. The embedding representations in fastText are 300-dimensional vectors.\n\nGloVe is a 300-dimensional word embedding model learned on aggregated global word-word co-occurrence statistics from Common Crawl (840 billion tokens).\n\nBaroni uses a context-predict approach to learn a 400-dimensional semantic embedding model. It is trained on 2.8 billion tokens constructed from ukWaC, the English Wikipedia and the British National Corpus.\n\nSL999 is trained under the skip-gram objective with negative sampling on word pairs from the paraphrase database PPDB. This 300-dimensional embedding model is tuned on SimLex-999 dataset BIBREF27 .\n\n[Passage 5 | Training Setting]\npre-trained word embeddings fixed during the training phase. We evaluate our models through Pearson correlation INLINEFORM2 .\n\n[Passage 6 | Experiments and Discussion]\nThis section describes two experiments: i) compare our model against recent systems; ii) evaluate the efficiency of using multiple pre-trained word embeddings.\n\n[Passage 7 | Overall evaluation]\nBesides existing methods, we also compare our model with several sentence modeling approaches using multiple pre-trained word embeddings:\n\nWord Average: DISPLAYFORM0 \n\nwhere INLINEFORM0 is the sentence embedding of a INLINEFORM1 -words sentence, and INLINEFORM2 is from Eq. (1)\n\nProject Average: DISPLAYFORM0 \n\nwhere INLINEFORM0 is a INLINEFORM1 weight matrix, and INLINEFORM2 is a 1600 bias vector.\n\nLSTM: apply Eq. (5-11) on INLINEFORM0 to construct the 1600-dimension INLINEFORM1 sentence embedding.\n\nMax-CNN: apply Eq. (2-4) on INLINEFORM0 to construct the 1600-dimension INLINEFORM1 sentence embedding.\n\nWe report the results of these methods in Table TABREF49 . Overall, our M-MaxLSTM-CNN shows competitive performances in these tasks. Especially in the STS task, M-MaxLSTM-CNN outperforms the state-of-the-art methods on the two datasets. Because STSB includes complicated samples compared to SICK, the performances of methods on STSB are quite lower. In STSB, the prior top performance methods use ensemble approaches mixing hand-crafted features (word alignment\n\n[Passage 8 | Evaluation of exploiting multiple pre-trained word embeddings]\nIn this section, we evaluate the efficiency of using multiple pre-trained word embeddings. We compare our multiple pre-trained word embeddings model against models using only one pre-trained word embedding. The same objective function and Multi-level comparison are applied for these models. In case of using one pre-trained word embedding, the dimension of LSTM and the number of convolutional filters are set to the length of the corresponding word embedding. Table TABREF57 shows the experimental results of this comparison. Because the approach using five word embeddings outperforms the approaches using two, three, or four word embeddings, we only report the performance of using five word embeddings. We also report INLINEFORM0 which is the proportion of vocabulary available in a pre-trained word embedding. SICK dataset ignores idiomatic multi-word expressions, and named entities, consequently the INLINEFORM1 of SICK is quite high.\n\nWe observed that no word embedding has strong results on all the tasks. Although trained on the paraphrase database and having the highest INLINEFORM0 , the SL999 embedding could not outperform the Glove em\n\n[Passage 9 | Evaluation of exploiting multiple pre-trained word embeddings]\nbedding in SICK-R. HCTI BIBREF5 , which is the current state-of-the-art in the group of neural representation models on STSB, also used the Glove embedding. However, the performance of HTCI in STSB ( INLINEFORM1 ) is lower than our model using the Glove embedding. In SICK-R, InferSent BIBREF23 achieves a strong performance ( INLINEFORM2 ) using the Glove embedding with transfer knowledge, while our model with only the Glove embedding achieves a performance close to the performance of InferSent. These results confirm the efficiency of Multi-level comparison.\n\nIn STSB and MRPC, as employing the five pre-trained embeddings, the INLINEFORM0 is increased. This factor limits the number of random values when initializing word embedding representations because a word out of a pre-trained word embedding is assigned a random word embedding representation. In other words, a word out of a pre-trained word embedding is assigned a random semantic meaning. Therefore, the increase of the INLINEFORM1 improves the performance of measuring textual similarity. In STSB and MRPC, our multiple pre-trained word \n\n[Passage 10 | Evaluation of exploiting multiple pre-trained word embeddings]\nembedding achieves a significant improvement in performance compared against using one word embedding. In SICK-R and SICK-E, although the INLINEFORM2 is not increased when employing five pre-trained embeddings, the performance of our model is improved. This fact shows that our model learned an efficient word embedding via these pre-trained word embeddings.\n\nQuestion: which pretrained embeddings were experimented with?\nAnswer:",
+ "references": [
+  "word2vec , fastText , GloVe , Baroni , SL999 ",
+  "word2vec, fastText, GloVe, Baroni, SL999",
+  "word2vec, fastText, GloVe, Baroni, SL999"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1805.07882:10:0",
+  "fixed:1805.07882:12:0",
+  "fixed:1805.07882:12:512",
+  "fixed:1805.07882:9:256",
+  "fixed:1805.07882:7:0",
+  "fixed:1805.07882:1:768",
+  "fixed:1805.07882:12:256",
+  "fixed:1805.07882:0:256",
+  "fixed:1805.07882:11:0",
+  "fixed:1805.07882:1:512",
+  "fixed:1805.07882:3:0",
+  "fixed:1805.07882:11:256",
+  "fixed:1805.07882:13:0",
+  "fixed:1805.07882:1:0",
+  "fixed:1805.07882:4:0",
+  "fixed:1805.07882:5:0",
+  "fixed:1805.07882:2:0",
+  "fixed:1805.07882:0:0",
+  "fixed:1805.07882:8:0",
+  "fixed:1805.07882:1:256",
+  "fixed:1805.07882:11:512",
+  "fixed:1805.07882:5:256",
+  "fixed:1805.07882:9:0",
+  "fixed:1805.07882:0:512",
+  "fixed:1805.07882:6:0",
+  "fixed:1805.07882:4:256",
+  "fixed:1805.07882:0:768",
+  "fixed:1805.07882:14:0"
+ ],
+ "packed": [
+  {
+   "start": 1238,
+   "end": 2388,
+   "chunk_id": "fixed:1805.07882:0:256"
+  },
+  {
+   "start": 6257,
+   "end": 6731,
+   "chunk_id": "fixed:1805.07882:1:512"
+  },
+  {
+   "start": 7292,
+   "end": 7707,
+   "chunk_id": "fixed:1805.07882:1:768"
+  },
+  {
+   "start": 12989,
+   "end": 13897,
+   "chunk_id": "fixed:1805.07882:7:0"
+  },
+  {
+   "start": 15632,
+   "end": 15757,
+   "chunk_id": "fixed:1805.07882:9:256"
+  },
+  {
+   "start": 15759,
+   "end": 15918,
+   "chunk_id": "fixed:1805.07882:10:0"
+  },
+  {
+   "start": 15920,
+   "end": 16990,
+   "chunk_id": "fixed:1805.07882:11:0"
+  },
+  {
+   "start": 19123,
+   "end": 20273,
+   "chunk_id": "fixed:1805.07882:12:0"
+  },
+  {
+   "start": 20273,
+   "end": 21378,
+   "chunk_id": "fixed:1805.07882:12:256"
+  },
+  {
+   "start": 21378,
+   "end": 21736,
+   "chunk_id": "fixed:1805.07882:12:512"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "five",
+ "f1": 0.0,
+ "seconds": 0.6584705380000742,
+ "status": "ok"
+}

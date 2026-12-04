@@ -1,0 +1,81 @@
+{
+ "split": "dev",
+ "condition": "agentic",
+ "pid": "1903.11437",
+ "qid": "9225b651e0fed28d4b6261a9f6b443b52597e401",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what is their explanation for the effectiveness of back-translation?",
+ "prompt": "Passages:\n[Passage 1 | Introduction ]\nThis paper aims to better understand the strengths and weaknesses of BT and to design more principled techniques to improve its effects. More specifically, we seek to answer the following questions: since there are many ways to generate pseudo parallel corpora, how important is the quality of this data for MT performance? Which properties of back-translated sentences actually matter for MT quality? Does BT act as some kind of regularizer BIBREF3 ? Can BT be efficiently simulated? Does BT data play the same role as a target-side language modeling, or are they complementary? BT is often used for domain adaptation: can the effect of having more in-domain data be sorted out from the mere increase of training material BIBREF2 ? For studies related to the impact of varying the size of BT data, we refer the readers to the recent work of BIBREF4 .\n\nTo answer these questions, we have reimplemented several strategies to use monolingual data in NMT and have run experiments on two language pairs in a very controlled setting (see § SECREF2 ). Our main results (see § SECREF4 and § SECREF5 ) suggest promising directions for efficient domain adaptation with cheaper techniques than conventional BT.\n\n[Passage 2 | The quality of Back-Translation ]\nBT requires the availability of an MT system in the reverse translation direction. We consider here three MT systems of increasing quality:\n\nbacktrans-bad: this is a very poor SMT system trained using only 50k parallel sentences from the out-of-domain data, and no additional monolingual data. For this system as for the next one, we use Moses BIBREF17 out-of-the-box, computing alignments with Fastalign BIBREF18 , with a minimal pre-processing (basic tokenization). This setting provides us with a pessimistic estimate of what we could get in low-resource conditions.\n\nbacktrans-good: these are much larger SMT systems, which use the same parallel data as the baseline NMTs (see § SECREF4 ) and all the English monolingual data available for the WMT 2017 shared tasks, totalling approximately 174M sentences. These systems are strong, yet relatively cheap to build.\n\nbacktrans-nmt: these are the best NMT systems we could train, using settings that replicate the forward translation NMTs.\n\nNote that we do not use any in-domain (Europarl) data to train these systems. Their performance is reported in Table TABREF7 , where we observe a 12 BLEU points gap between the worst and best systems (for both languages).\n\n\n\n[Passage 3 | The quality of Back-Translation ]\nOur results (see Table TABREF6 ) replicate the findings of BIBREF2 : large gains can be obtained from BT (nearly INLINEFORM0 BLEU in French and German); better artificial data yields better translation systems. Interestingly, our best Moses system is almost as good as the NMT and an order of magnitude faster to train. Improvements obtained with the bad system are much smaller; contrary to the better MTs, this system is even detrimental for the out-of-domain test.\n\nGains with forward translation are significant, as in BIBREF21 , albeit about half as good as with BT, and result in small improvements for the in-domain and for the out-of-domain tests. Experiments combining forward and backward translation (backfwdtrans-nmt), each using a half of the available artificial data, do not outperform the best BT results.\n\nWe finally note the large remaining difference between BT data and natural data, even though they only differ in their source side. This shows that at least in our domain-adaptation settings, BT does not really act as a regularizer, contrarily to the findings of BIBREF4 , BIBREF11 . Figure FIGREF13 displays the learning curves of these two systems. We observe that backtrans-nmt improves quickly in the earliest updates and then stays horizontal, whereas natural continues improving, even after 400k updates. Therefore BT does not help to avoid overfitting, it actually encourages it, which may be due “easier” training examples (cf. § SECREF15 ).\n\n[Passage 4 | Copy+marking+noise is not so stupid]\nWe observe that the copy setup has only a small impact on the English-French system, for which the baseline is already strong. This is less true for English-German where simple copies yield a significant improvement. Performance drops for both language pairs in the copy-dummies setup.\n\nWe achieve our best gains with the copy-marked setup, which is the best way to use a copy of the target (although the performance on the out-of-domain tests is at most the same as the baseline). Such gains may look surprising, since the NMT model does not need to learn to translate but only to copy the source. This is indeed what happens: to confirm this, we built a fake test set having identical source and target side (in French). The average cross-entropy for this test set is 0.33, very close to 0, to be compared with an average cost of 58.52 when we process an actual source (in English). This means that the model has learned to copy words from source to target with no difficulty, even for sentences not seen in training. A follow-up question is whether training a copying task instead of a translation task limits the improvement: would the NMT learn better if the task was harder? To measure this, we introduce noise in the target sentences copied onto the source, following the procedure of BIBREF26 : it deletes random words and performs a small random permutation of the remaining words. Results (+ Source noise) show no difference for the French in-domain test sets, but bring the out-of-domain score to the level of the baseline. Finally, we observe a significant improvement on German in-domain test sets, compared to the baseline (about +1.5 BLEU). \n\n[Passage 5 | Parameter freezing protocol]\nTo investigate these questions, we run the same fine-tuning using the copy-marked, backtrans-nmt and backtrans-nmt setups. Note that except for the\n\n[Passage 6 | Results]\nBLEU scores are in Table TABREF39 . The backtrans-nmt setup is hardly impacted by selective updates: updating the only decoder leads to a degradation of at most 0.2 BLEU. For copy-marked, we were not able to freeze the source embeddings, since these are initialized when fine-tuning begins and therefore need to be trained. We observe that freezing the encoder and/or the attention parameters has no impact on the English-German system, whereas it slightly degrades the English-French one. This suggests that using artificial sources, even of the poorest quality, has a positive impact on all the components of the network, which makes another big difference with the LM integration scenario.\n\nThe largest degradation is for natural, where the model is prevented from learning from informative source sentences, which leads to a decrease of 0.4 to over 1.0 BLEU. We assume from these experiments that BT impacts most of all the decoder, and learning to encode a pseudo-source, be it a copy or an actual back-translation, only marginally helps to significantly improve the quality. Finally, in the fwdtrans-nmt setup, freezing the decoder does not seem to harm learning with a natural source.\n\nQuestion: what is their explanation for the effectiveness of back-translation?\nAnswer:",
+ "references": [
+  "when using BT, cases where the source is shorter than the target are rarer; cases when they have the same length are more frequent, automatic word alignments between artificial sources tend to be more monotonic than when using natural sources"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1903.11437:4:0",
+  "agentic:1903.11437:4:355",
+  "agentic:1903.11437:0:286",
+  "agentic:1903.11437:17:0",
+  "agentic:1903.11437:8:0",
+  "agentic:1903.11437:16:0",
+  "agentic:1903.11437:11:0",
+  "agentic:1903.11437:8:362",
+  "agentic:1903.11437:18:0",
+  "agentic:1903.11437:2:232",
+  "agentic:1903.11437:0:0",
+  "agentic:1903.11437:4:281",
+  "agentic:1903.11437:19:0",
+  "agentic:1903.11437:5:0",
+  "agentic:1903.11437:7:0",
+  "agentic:1903.11437:12:0",
+  "agentic:1903.11437:1:0",
+  "agentic:1903.11437:15:0",
+  "agentic:1903.11437:2:0",
+  "agentic:1903.11437:3:0",
+  "agentic:1903.11437:10:374",
+  "agentic:1903.11437:10:0",
+  "agentic:1903.11437:9:0",
+  "agentic:1903.11437:14:0",
+  "agentic:1903.11437:13:0",
+  "agentic:1903.11437:6:0",
+  "agentic:1903.11437:11:370"
+ ],
+ "packed": [
+  {
+   "start": 1485,
+   "end": 2685,
+   "chunk_id": "agentic:1903.11437:0:286"
+  },
+  {
+   "start": 6400,
+   "end": 7615,
+   "chunk_id": "agentic:1903.11437:4:0"
+  },
+  {
+   "start": 7924,
+   "end": 9396,
+   "chunk_id": "agentic:1903.11437:4:355"
+  },
+  {
+   "start": 12648,
+   "end": 14304,
+   "chunk_id": "agentic:1903.11437:8:0"
+  },
+  {
+   "start": 20916,
+   "end": 21063,
+   "chunk_id": "agentic:1903.11437:16:0"
+  },
+  {
+   "start": 21325,
+   "end": 22516,
+   "chunk_id": "agentic:1903.11437:17:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Improvements obtained with the bad system are much smaller; contrary to the better MTs, this system is even detrimental for the out-of-domain test.",
+ "f1": 0.10526315789473684,
+ "seconds": 1.0449818069999992,
+ "status": "ok"
+}

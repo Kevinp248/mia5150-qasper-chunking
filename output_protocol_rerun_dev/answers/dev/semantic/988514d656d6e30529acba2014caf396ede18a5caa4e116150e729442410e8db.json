@@ -1,0 +1,84 @@
+{
+ "split": "dev",
+ "condition": "semantic",
+ "pid": "1912.03804",
+ "qid": "d859cc37799a508bbbe4270ed291ca6394afce2c",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How are prominent topics idenified in Dabiq and Rumiyah?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nWhat are the main topics in women-related articles in ISIS' online magazines?\n\nWhat similarities and/or differences do these topics have with non-violent, non-Islamic religious material addressed specifically to women?\n\nWhat kind of emotions do these articles evoke in their readers and are there similarities in the emotions evoked from both ISIS and non-violent religious materials?\n\nAs these questions suggest, to understand what, if anything, makes extremist appeals distinctive, we need a point of comparison in terms of the outreach efforts to women from a mainstream, non-violent religious group. For this purpose, we rely on an online Catholic women's forum. \n\n[Passage 2 | Related Work]\nISIS used different types of media to propagate its messages, such as videos, images, texts, and even music. Twitter was particularly effective and the Arabic Twitter app allowed ISIS to tweet extensively without triggering spam-detection mechanisms the platform uses BIBREF0. Scholars followed the resulting trove of data and this became the preeminent way in which they assess ISIS messages. For example, in BIBREF5 they use both lexical analysis of tweets as well as social network analysis to examine ISIS support or opposition on Twitter. Other researchers used data mining techniques to detect pro-ISIS user divergence behavior at various points in time BIBREF6. By looking at these works, the impact of using text mining and lexical analysis to address important questions becomes obvious. Proper usage of these tools allows the research community to analyze big chunks of unstructured data. This approach, however, became less productive as the social media networks began cracking down and ISIS recruiters moved off of them.\n\nWith their ability to operate freely on social media now curtailed, ISIS recruiters and propagandists increased their attentiveness to another longstanding tool–English language online magazines targeting western\n\n[Passage 3 | Related Work]\nThey also provide a way to compare ISIS' approach with other radical groups. Ingram compared Dabiq contents with Inspire (Al Qaeda publication) and suggested that Al Qaeda heavily emphasized identity-choice, while ISIS' messages were more balanced between identity-choice and rational-choice BIBREF7. In another research paper, Wignell et al. BIBREF8 compared Dabiq and Rumiah by examining their style and what both magazine messages emphasized. Despite the volume of research on these magazines, only a few researchers used lexical analysis and mostly relied on experts' opinions. BIBREF9 is one exception to this approach where they used word frequency on 11 issues of Dabiq publications and compared attributes such as anger, anxiety, power, motive, etc.\n\nThis paper seeks to establish how ISIS specifically tailored propaganda targeting western women, who became a particular target for the organization as the “caliphate” expanded. Although the number of recruits is unknown, in 2015 it was estimated that around 10 percent of all western recruits were female BIBREF10. Some researchers have attempted to understand how ISIS propaganda targets women. \n\n[Passage 4 | Data Collection & Pre-Processing ::: Data collection]\nFinding useful collections of texts where ISIS targets women is a challenging task. Most of the available material are not reflecting ISIS' official point of view or they do not talk specifically about women. However, ISIS' online magazines are valuable resources for understanding how the organization attempts to appeal to western audiences, particularly women. Looking through both Dabiq and Rumiyah, many issues of the magazines contain articles specifically addressing women, usually with “ to our sisters ” incorporated into the title. Seven out of fifteen Dabiq issues and all thirteen issues of Rumiyah contain articles targeting women, clearly suggesting an increase in attention to women over time.\n\nWe converted all the ISIS magazines to texts using pdf readers and all articles that addressed women in both magazines (20 articles) were selected for our analysis. To facilitate comparison with a mainstream, non-violent religious group, we collected articles from catholicwomensforum.org, an online resource catering to Catholic women. We scrapped 132 articles from this domain. \n\n[Passage 5 | Results ::: Content Analysis]\nAfter pre-processing the text, both corpora were analyzed for word frequencies. These word frequencies have been normalized by the number of words in each corpus. Figure FIGREF17 shows the most common words in each of these corpora.\n\nA comparison of common words suggests that those related to marital relationships ( husband, wife, etc.) appear in both corpora, but the religious theme of ISIS material appears to be stronger. A stronger comparison can be made using topic modeling techniques to discover main topics of these documents. Although we used LDA, our results by using NMF outperform LDA topics, due to the nature of these corpora. Also, fewer numbers of ISIS documents might contribute to the comparatively worse performance. Therefore, we present only NMF results. \n\n[Passage 6 | Results ::: Content Analysis]\nBased on their coherence, we selected 10 topics for analyzing within both corporas. Table TABREF18 and Table TABREF19 show the most important words in each topic with a general label that we assigned to the topic manually. Based on the NMF output, ISIS articles that address women include topics mainly about Islam, women's role in early Islam, hijrah (moving to another land), spousal relations, marriage, and motherhood.\n\nThe topics generated from the Catholic women forum are clearly quite different. Some, however, exist in both contexts. More specifically, marriage/divorce, motherhood, and to some extent spousal relations appeared in both generated topics. This suggests that when addressing women in a religious context, these may be very broadly effective and appeal to the feminine audience. More importantly, suitable topic modeling methods will be able to identify these similarities no matter the size of the corpus we are working with. Although, finding the similarities/differences between topics in these two groups of articles might provide some new insights, we turn to emotional analysis to also compare the emotions evoked in the audience.\n\n[Passage 7 | Conclusion and Future Work]\nIn this paper, we have applied natural language processing methods to ISIS propaganda materials in an attempt to understand these materials using available technologies. We also compared these texts with a non-violent religious groups' (both focusing on women related articles) to examine possible similarities or differences in their approaches. To compare the contents, we used word frequency and topic modeling with NMF. Also, our results showed that NMF outperforms LDA due to the niche domain and relatively small number of documents.\n\nThe results suggest that certain topics play a particularly important roles in ISIS propaganda targeting women. These relate to the role of women in early Islam, Islamic ideology, marriage/divorce, motherhood, spousal relationships, and hijrah (moving to a new land).\n\nComparing these topics with those that appeared on a Catholic women forum, it seems that both ISIS and non-violent groups use topics about motherhood, spousal relationship, and marriage/divorce when they address women. Moreover, we used Depechemood methods to analyze the emotions that these materials are likely to elicit in readers. The result of our emotion analysis suggests that both corpuses used words that aim to inspire readers while avoiding fear. However, the actual words that lead to these effects are very different in the two contexts. Overall, our findings indicate that, using proper methods, automated analysis of large bodies of textual data can provide novel insight insight into extremist propaganda that can assist the counterterrorism community.\n\nQuestion: How are prominent topics idenified in Dabiq and Rumiyah?\nAnswer:",
+ "references": [
+  "LDA, non-negative matrix factorization (NMF)",
+  "Using NMF based topic modeling and their coherence prominent topics are identified"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1912.03804:1:628",
+  "semantic:1912.03804:2:0",
+  "semantic:1912.03804:11:157",
+  "semantic:1912.03804:13:0",
+  "semantic:1912.03804:0:282",
+  "semantic:1912.03804:11:0",
+  "semantic:1912.03804:1:287",
+  "semantic:1912.03804:8:0",
+  "semantic:1912.03804:0:147",
+  "semantic:1912.03804:7:0",
+  "semantic:1912.03804:1:0",
+  "semantic:1912.03804:0:412",
+  "semantic:1912.03804:1:851",
+  "semantic:1912.03804:8:303",
+  "semantic:1912.03804:2:198",
+  "semantic:1912.03804:12:0",
+  "semantic:1912.03804:0:0",
+  "semantic:1912.03804:10:0",
+  "semantic:1912.03804:9:0",
+  "semantic:1912.03804:6:0",
+  "semantic:1912.03804:5:0",
+  "semantic:1912.03804:9:246",
+  "semantic:1912.03804:4:0",
+  "semantic:1912.03804:3:0"
+ ],
+ "packed": [
+  {
+   "start": 1557,
+   "end": 2224,
+   "chunk_id": "semantic:1912.03804:0:282"
+  },
+  {
+   "start": 4480,
+   "end": 5727,
+   "chunk_id": "semantic:1912.03804:1:287"
+  },
+  {
+   "start": 6284,
+   "end": 7440,
+   "chunk_id": "semantic:1912.03804:1:628"
+  },
+  {
+   "start": 8685,
+   "end": 9775,
+   "chunk_id": "semantic:1912.03804:2:0"
+  },
+  {
+   "start": 18140,
+   "end": 18919,
+   "chunk_id": "semantic:1912.03804:11:0"
+  },
+  {
+   "start": 18919,
+   "end": 20078,
+   "chunk_id": "semantic:1912.03804:11:157"
+  },
+  {
+   "start": 21806,
+   "end": 23384,
+   "chunk_id": "semantic:1912.03804:13:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "ISIS articles that address women include topics mainly about Islam, women's role in early Islam, hijrah (moving to another land), spousal relations, marriage, and motherhood.",
+ "f1": 0.10810810810810811,
+ "seconds": 0.746307704374999,
+ "status": "ok"
+}

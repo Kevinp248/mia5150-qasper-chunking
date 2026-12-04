@@ -1,0 +1,4 @@
+method,reviewed,correctness_assessable,correct,supported,correct_and_supported,supported_but_incorrect
+fixed,10,9,6,8,5,3
+semantic,10,9,3,7,2,4
+agentic,10,9,6,8,6,2

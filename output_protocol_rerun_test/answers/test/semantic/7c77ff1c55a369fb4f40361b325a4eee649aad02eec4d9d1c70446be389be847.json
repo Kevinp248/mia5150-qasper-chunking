@@ -1,0 +1,77 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1908.09919",
+ "qid": "36cb7ebdd39e0b8a89ff946d3a3aef8a76a6bb43",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Are LSA-reduced n-gram features considered hand-crafted features?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nMost of the work on gender prediction rely on n-gram features BIBREF2. BIBREF3 give Latent Semantic Analysis (LSA)-reduced forms of word and character n-grams into Support Vector Machine (SVM) and achieve state-of-the-art performance. Apart from exploiting n-gram frequencies, there are studies BIBREF4, BIBREF5, BIBREF6 to extract cross-lingual features to determine gender from tweets. Some other work BIBREF4, BIBREF7 exploit user metadata besides using just tweets.\n\nRecently, neural network-based models have been proposed to solve this problem. \n\n[Passage 2 | Introduction]\nRather than explicitly extracting features, the aim is to develop an architecture that implicitly learns. In author profiling, both style and content-based features were proved useful BIBREF8 and neural networks are able to capture both syntactic and semantic regularities. In general, syntactic information is drawn from the local context. On the other hand, semantic information is often captured with larger window sizes. Thus, CNNs are preferred to obtain style-based features while RNNs are the methods of choice for addressing content-based features BIBREF9. In literature, CNN BIBREF10 or RNN BIBREF11, BIBREF12, BIBREF13 is used on this task. BIBREF11 obtain state-of-the-art performance among neural methods by proposing a model architecture where they process text through RNN with GRU cells. Also, the presence of an attention layer is shown to boost the performance of neural methods BIBREF11, BIBREF10.\n\nIn this work, we propose a model that relies on RNN with attention mechanism (RNNwA). A bidirectional RNN with attention mechanism both on word level and tweet level is trained with word embeddings. The final representation of the user is fed to a fully connected layer for prediction. Since combining some hand-crafted features with a learned linear layer has shown to perform well in complex tasks like Semantic Role Labeling (SRL) BIBREF14, an improved version of the model (RNNwA + n-gram) is also tested with hand-crafted features. In the improved version, LSA-reduced n-gram features are concatenated with the neural representation of the user. Then the result is fed into a fully-connected layer to make prediction. \n\n[Passage 3 | Model architecture ::: Baseline CNN model]\nCNN model (denoted CNNwA on results) is based on BIBREF10 where each character in the tweet is represented with a character embedding of size 25, which is trained along the neural network. All characters are lower-cased. Non-alphabetical characters such as punctuation are kept with a view to capturing some information on the profile of the user since they are heavily used in twitter as emoticons.\n\nFilters of size $3\\times 3$, $6\\times 6$ and $9\\times 9$ are used for each language, and the number of filters is determined by performing grid search on validation set. Among the tested range (50-125 with intervals of 25), the number of filters that gives the best accuracy is 100 (per each filter), for all languages.\n\n[Passage 4 | Model architecture ::: RNN Model]\nSince the dataset is not big enough to train word embeddings, Glove word embeddings BIBREF18 of size 200 are used in the proposed RNN Model (denoted RNNwA on results) due to their success at various NLP tasks and their multi-linguality: They encompass all the languages in the test set. In addition, the Glove embeddings are also trained on Twitter data which make them reflect the nature of the dataset better than other alternatives.\n\nA bidirectional RNN with GRU BIBREF19 cells are used in this model where the number of cells is a hyperparameter. Among the tested range (50-150 with intervals of 25), best accuracy on validation set is obtained by 150 cells in English and 100 cells in Spanish and Arabic. An attention mechanism is used on word-level in addition to tweet-level to capture the important parts of each tweet as shown in Figure FIGREF2.\n\n\n\n[Passage 5 | Model architecture ::: RNN with N-gram Model]\nFor this model (denoted RNNwA + n-gram on results), n-gram features are collected with the same method described in BIBREF3. At the beginning, word level and character level n-gram features are obtained and concatenated. Then they are normalized with tf-idf transformation. For reducing the number of features and sparsity in n-gram vectors, tuples that have frequency less than 2 are ignored. For character level n-gram $N$ is selected as $3,4$, and 5 and for word level n-gram, $N$ is $1,2$ for Spanish and Arabic; $1,2,3$ for English. The dimension of the vector is reduced by LSA to 300. Then the vector is concatenated with neural representation which is produced right after tweet level attention in RNNwA model. The resultant representation is fed to a fully- connected layer that produces predictions.\n\n[Passage 6 | Results]\nIn order to measure the effectiveness of the attention mechanism, in addition to the CNN baseline model (CNNwA) and RNNwA, two new models (denoted as CNN and RNN) are created by removing the tweet level attention layer (word level attention stays the same) and generating a prediction for each tweet then just simply taking an average to give a user level prediction. Tweet level accuracies for these models are shown in Table TABREF9.\n\nIn Table TABREF10, user level accuracy results for the proposed model (RNNwA) along with the baseline models are given. As can be seen in the results, tweet level attention mechanism increases the score of all baseline models with the only exception of the CNNwA model in Arabic.\n\nAlso, compared to the best neural model BIBREF11 where max pooling is used instead of an attention mechanism on the outputs of RNN, the proposed model (RNNwA) gives better results in terms of accuracy on English and Arabic datasets, and produces similar accuracy levels on Spanish dataset (Table TABREF11). These results show that an attention layer is able to learn \"where/how to look\" for features that are helpful in identifying the gender of a user.\n\nOn the other hand, the improved model (RNNwA + n-gram), where neural and hand-crafted features are concatenated, increases the accuracy of the proposed model by approximately $0,5$% on English and approximately 2% in Spanish and Arabic. This also supports our intuition that the performance of neural models can be improved by hand-crafted features, which is based on the study of BIBREF14. \n\n[Passage 7 | Conclusion]\nIn this work, a neural network-based model namely RNN with attention (RNNwA) is proposed on the task of gender prediction from tweets. The proposed model is further improved by hand-crafted features which are obtained by LSA-reduced n-grams and concatenated with the neural representation from\n\nQuestion: Are LSA-reduced n-gram features considered hand-crafted features?\nAnswer:",
+ "references": [
+  "Yes",
+  "No",
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1908.09919:4:0",
+  "semantic:1908.09919:0:176",
+  "semantic:1908.09919:0:314",
+  "semantic:1908.09919:6:0",
+  "semantic:1908.09919:2:0",
+  "semantic:1908.09919:3:0",
+  "semantic:1908.09919:7:0",
+  "semantic:1908.09919:0:682",
+  "semantic:1908.09919:0:0",
+  "semantic:1908.09919:6:348",
+  "semantic:1908.09919:1:0",
+  "semantic:1908.09919:6:694",
+  "semantic:1908.09919:3:203",
+  "semantic:1908.09919:0:817",
+  "semantic:1908.09919:5:0",
+  "semantic:1908.09919:8:0"
+ ],
+ "packed": [
+  {
+   "start": 881,
+   "end": 1432,
+   "chunk_id": "semantic:1908.09919:0:176"
+  },
+  {
+   "start": 1432,
+   "end": 3072,
+   "chunk_id": "semantic:1908.09919:0:314"
+  },
+  {
+   "start": 4853,
+   "end": 5573,
+   "chunk_id": "semantic:1908.09919:2:0"
+  },
+  {
+   "start": 5575,
+   "end": 6431,
+   "chunk_id": "semantic:1908.09919:3:0"
+  },
+  {
+   "start": 7809,
+   "end": 8618,
+   "chunk_id": "semantic:1908.09919:4:0"
+  },
+  {
+   "start": 9085,
+   "end": 10649,
+   "chunk_id": "semantic:1908.09919:6:0"
+  },
+  {
+   "start": 12440,
+   "end": 12733,
+   "chunk_id": "semantic:1908.09919:7:0"
+  }
+ ],
+ "context_tokens": 1532,
+ "coverage": 0.5432098765432098,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Yes.",
+ "f1": 1.0,
+ "seconds": 1.2681974070000024,
+ "status": "ok"
+}

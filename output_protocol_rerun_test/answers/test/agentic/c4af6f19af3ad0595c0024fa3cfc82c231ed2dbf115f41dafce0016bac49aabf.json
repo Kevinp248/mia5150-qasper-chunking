@@ -1,0 +1,91 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "2003.07459",
+ "qid": "de689a17b0b9fb6bbb80e9b85fb44b36b56de2fd",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How many annotators did they have?",
+ "prompt": "Passages:\n[Passage 1 | Related Work ::: Non-English Datasets]\nResearch on other languages includes datasets such as: A Dutch corpus of posts from the social networking site Ask.fm for the detection of cyberbullying BIBREF15, a German Twitter corpus exploring the issue of hate speech targeted to refugees BIBREF16, another Dutch corpus using data from two anti-Islamic groups in Facebook BIBREF17, a hate speech corpus in Italian BIBREF18, an abusive language corpus in Arabic BIBREF19, a corpus of offensive comments from Facebook and Reddit in Danish BIBREF20, another Twitter corpus in German BIBREF4 for GermEval2018, a second Italian corpus from Facebook and Twitter BIBREF21, an aggressive post corpus from Mexican Twitter in Spanish BIBREF2 and finally an aggressive comments corpus from Facebook in Hindi BIBREF3. SemEval 2019 presented a novel task: Multilingual detection of hate speech specifically against immigrants and women with a dataset from Twitter, in English and Spanish BIBREF22.\n\n[Passage 2 | The OGTD Dataset ::: Pre-processing and annotation]\nWe collected a set of 49,154 tweets. URLs, Emojis and Emoticons were removed, while usernames and user mentions were filtered as @USER following the same methodology described in OLID BIBREF5. Duplicate punctuation such as question and exclamation marks was normalized. After removing duplicate tweets, the dataset was comprised of 46,218 tweets of which 5,000 were randomly sampled for annotation. We used LightTag to annotate the dataset due to its simple and straightforward user interface and limitless annotations, provided by the software creators.\n\n\n\n[Passage 3 | The OGTD Dataset ::: Pre-processing and annotation]\nBased on explicit annotation guidelines written in Greek and our proposal of the definition of offensive language, a team of three volunteers were asked to classify each tweet found in the dataset with one of the following tags: Offensive, Not Offensive and Spam, which was introduced to filter out spam from the dataset. Inter-annotator agreement was subsequently calculated and labels with 100% agreement were deemed acceptable annotations. In cases of disagreement, labels with majority agreement above 66% were selected as the actual annotations of the tweets in question. For labels with complete disagreement between annotators, one of the authors of this paper reviewed the tweets with two extra human judges, to get the desired majority agreement above 66%. Figure FIGREF6 is a confusion matrix that shows the inter-annotator agreement or reliability, statistically measured by Cohen's kappa coefficient. The benchmark annotated dataset produced contained 4,779 tweets, containing over 29% offensive content. The final distribution of labels in the new Offensive Greek Tweet Dataset (OGTD), along with the breakdown of the data into training and testing, is showing in Table TABREF5.\n\n[Passage 4 | Methods]\nFor the first six deep learning models we used Greek word embeddings trained on a large Greek web corpus BIBREF23. Each Greek word can be represented with a 300 dimensional vector using the trained model. The vector then can be used to feed in to the deep learning models which will be described in section SECREF16. For the last deep learning architecture we wanted to use a BERT BIBREF24 model trained on Greek. However there was no BERT model available for Greek language. The model that came closest our requirement was multilingual BERT model trained on 108 languages BIBREF24 including Greek. Since training BERT is a very computationaly expensive task we used the available multilingual BERT cased model for the sixth deep learning architecture.\n\n[Passage 5 | Methods ::: Models ::: Deep Learning Models]\nSix different deep learning models were considered. All of these models have been used in an aggression detection task. The models are Pooled GRU BIBREF25, Stacked LSTM with Attention BIBREF25, LSTM and GRU with Attention BIBREF25, 2D Convolution with Pooling BIBREF26, GRU with Capsule BIBREF27, LSTM with Capsule and Attention BIBREF26 and BERT BIBREF24. These models has been used in HASOC 2019 and achieved a third place finish in English task and a eighth place finish in German and Hindi subtasks BIBREF26. Parameters described in BIBREF26 were used as the default parameters in order to ease the training process. The code for the deep learning has been made available on Github .\n\n[Passage 6 | Methods ::: Results]\nModels trained with TF/IDF bigram features performed worse, with scores of all evaluation metrics dropping with the exception of Multinomial Naïve Bayes which improved in F1-score for the Not Offensive class. The full results are reported in table TABREF9 below. Three other approaches were opted for training the models with the implementation of POS and dependency relation tags via a transformation pipeline, also including TF/IDF unigram features, performing better than the addition of bigrams.\n\nExperiments with linguistic features were conducted, to inspect their efficiency for this task. For these experiments, the RBF SVM was not used due to data handling problems by the model in the scikit-learn library. In the first experiment, TF/IDF unigram features were combined with POS and dependency relation tags. The results of implementing all three features are shown in table TABREF10 below. While the Linear SVM model improved the recall score on the previous model trained with bigrams, the other models show a significant drop in their performance.\n\n\n\n[Passage 7 | Conclusion ::: Ongoing - OGTD v2.0 and OffensEval 2020]\nWe have recently released OGTD v2.0 as training data for OffensEval 2020 (SemEval-2020 Task 12) BIBREF28. The reasoning behind the expansion of the dataset was to have a larger Greek dataset for the competition. New posts were collected in November 2019 following the same approach we used to compile v1.0 described in this paper. This second batch of tweets included tweets with trending hashtags, shows and topics from Greece at the time. Additionally, keywords that proved to retrieve interesting tweets in the first version were once again used in the search, along with new keywords like pejorative terms. When the collection was finished, 5,508 tweets were randomly sampled to be then annotated by a team of volunteers. The annotation guidelines were the same ones we used for v1.0. OGTD v2.0 combines the existing with the newly annotated tweets in a larger dataset of 10,287 instances.\n\n\n\n[Passage 8 | Acknowledgements]\nWe would like to acknowledge Maria, Raphael and Anastasia, the team of volunteer annotators that provided their free time and efforts to help us produce v1.0 of the dataset of Greek tweets for offensive language detection, as well as Fotini and that helped review tweets with ambivalent labels. Additionally, we would like to express our sincere gratitude to the LightTag team and especially to Tal Perry for granting us free use for their annotation platform.\n\nQuestion: How many annotators did they have?\nAnswer:",
+ "references": [
+  "Three, plus 2 in case of disagreement below 66%.",
+  "three",
+  "three volunteers "
+ ],
+ "ranked_chunk_ids": [
+  "agentic:2003.07459:4:0",
+  "agentic:2003.07459:12:0",
+  "agentic:2003.07459:4:131",
+  "agentic:2003.07459:11:0",
+  "agentic:2003.07459:5:349",
+  "agentic:2003.07459:7:0",
+  "agentic:2003.07459:8:238",
+  "agentic:2003.07459:2:0",
+  "agentic:2003.07459:11:215",
+  "agentic:2003.07459:8:787",
+  "agentic:2003.07459:8:454",
+  "agentic:2003.07459:1:110",
+  "agentic:2003.07459:5:105",
+  "agentic:2003.07459:3:126",
+  "agentic:2003.07459:0:210",
+  "agentic:2003.07459:10:0",
+  "agentic:2003.07459:8:0",
+  "agentic:2003.07459:1:416",
+  "agentic:2003.07459:6:0",
+  "agentic:2003.07459:1:0",
+  "agentic:2003.07459:0:0",
+  "agentic:2003.07459:9:0",
+  "agentic:2003.07459:3:399",
+  "agentic:2003.07459:3:0",
+  "agentic:2003.07459:5:0"
+ ],
+ "packed": [
+  {
+   "start": 4679,
+   "end": 5617,
+   "chunk_id": "agentic:2003.07459:2:0"
+  },
+  {
+   "start": 8058,
+   "end": 8614,
+   "chunk_id": "agentic:2003.07459:4:0"
+  },
+  {
+   "start": 8614,
+   "end": 9805,
+   "chunk_id": "agentic:2003.07459:4:131"
+  },
+  {
+   "start": 11473,
+   "end": 12225,
+   "chunk_id": "agentic:2003.07459:5:349"
+  },
+  {
+   "start": 13247,
+   "end": 13934,
+   "chunk_id": "agentic:2003.07459:7:0"
+  },
+  {
+   "start": 15106,
+   "end": 16168,
+   "chunk_id": "agentic:2003.07459:8:238"
+  },
+  {
+   "start": 20602,
+   "end": 21497,
+   "chunk_id": "agentic:2003.07459:11:0"
+  },
+  {
+   "start": 21901,
+   "end": 22361,
+   "chunk_id": "agentic:2003.07459:12:0"
+  }
+ ],
+ "context_tokens": 1515,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Three",
+ "f1": 1.0,
+ "seconds": 0.638727853500086,
+ "status": "ok"
+}

@@ -1,0 +1,100 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1906.00424",
+ "qid": "0715d510359eb4c851cf063c8b3a0c61b8a8edc0",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is the extractive technique used for summarization?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nWe propose the task of the automatic summarization of legal documents in plain English for a non-legal audience. We hope that such a technological advancement would enable a greater number of people to enter into everyday contracts with a better understanding of what they are agreeing to. Automatic summarization is often used to reduce information overload, especially in the news domain BIBREF5 . Summarization has been largely missing in the legal genre, with notable exceptions of judicial judgments BIBREF6 , BIBREF7 and case reports BIBREF8 , as well as information extraction on patents BIBREF9 , BIBREF10 . While some companies have conducted proprietary research in the summarization of contracts, this information sits behind a large pay-wall and is geared toward law professionals rather than the general public.\n\n\n\n[Passage 2 | Introduction]\nThe dataset we propose contains 446 sets of parallel text. We show the level of abstraction through the number of novel words in the reference summaries, which is significantly higher than the abstractive single-document summaries created for the shared tasks of the Document Understanding Conference (DUC) in 2002 BIBREF11 , a standard dataset used for single document news summarization. Additionally, we utilize several common readability metrics to show that there is an average of a 6 year reading level difference between the original documents and the reference summaries in our legal dataset.\n\n\n\n[Passage 3 | Introduction]\nIn initial experimentation using this dataset, we employ popular unsupervised extractive summarization models such as TextRank BIBREF12 and Greedy KL BIBREF13 , as well as lead baselines. We show that such methods do not perform well on this dataset when compared to the same methods on DUC 2002. These results highlight the fact that this is a very challenging task. As there is not currently a dataset in this domain large enough for supervised methods, we suggest the use of methods developed for simplification and/or style transfer.\n\n\n\n[Passage 4 | Introduction]\nIn this paper, we begin by discussing how this task relates to the current state of text summarization and similar tasks in Section SECREF2 . We then introduce the novel dataset and provide details on the level of abstraction, compression, and readability in Section SECREF3 . Next, we provide results and analysis on the performance of extractive summarization baselines on our data in Section SECREF5 . Finally, we discuss the potential for unsupervised systems in this genre in Section SECREF6 .\n\n[Passage 5 | Related work]\nGiven a document, the goal of single document summarization is to produce a shortened summary of the document that captures its main semantic content BIBREF5 . Existing research extends over several genres, including news BIBREF11 , BIBREF14 , BIBREF15 , scientific writing BIBREF16 , BIBREF17 , BIBREF18 , legal case reports BIBREF8 , etc. A critical factor in successful summarization research is the availability of a dataset with parallel document/human-summary pairs for system evaluation. However, no such publicly available resource for summarization of contracts exists to date. We present the first dataset in this genre. Note that unlike other genres where human summaries paired with original documents can be found at scale, e.g., the CNN/DailyMail dataset BIBREF14 , resources of this kind are yet to be curated/created for contracts. As traditional supervised summarization systems require these types of large datasets, the resources released here are intended for evaluation, rather than training. Additionally, as a first step, we restrict our initial experiments to unsupervised baselines which do not require training on large datasets.\n\n\n\n[Passage 6 | Related work]\nThe dataset we present summarizes contracts in plain English. While there is no precise definition of\n\n[Passage 7 | Readability]\nWe also seek to single out lexical difficulty, as legal text often contains vocabulary that is difficult for non-professionals. To do this, we obtain the top 50 words INLINEFORM0 most associated with summaries and top 50 words INLINEFORM1 most associated with the original snippets (described below) and consider the differences of ARI and F-K measures. We chose these two measures because they are a weighted sum of a word and sentential properties; as sentential information is kept the same (50 1-word “sentences”), the differences will reflect the change in readability of the words most associated with plain English summaries/original texts.\n\nTo collect INLINEFORM0 and INLINEFORM1 , we calculate the log odds ratio for each word, a measure used in prior work comparing summary text and original documents BIBREF32 . The log odds ratio compares the probability of a word INLINEFORM2 occurring in the set of all summaries INLINEFORM3 vs. original texts INLINEFORM4 : INLINEFORM5 \n\nThe list of words with the highest log odds ratios for the reference summaries ( INLINEFORM0 ) and original texts ( INLINEFORM1 ) can be found in Table TABREF25 .\n\n\n\n[Passage 8 | Summarization baselines]\nWe present our legal dataset as a test set for contracts summarization. In this section, we report baseline performances of unsupervised, extractive methods as most recent supervised abstractive summarization methods, e.g., BIBREF33 , BIBREF14 , would not have enough training data in this domain. We chose to look at the following common baselines:\n\n[Passage 9 | Discussion]\nOur preliminary experiments and analysis show that summarizing legal contracts in plain English is challenging, and point to the potential usefulness of a simplification or style transfer system in the summarization pipeline. Yet this is challenging. First, there may be a substantial domain gap between legal documents and texts that existing simplification systems are trained on (e.g., Wikipedia, news). Second, popular supervised approaches such as treating sentence simplification as monolingual machine translation BIBREF35 , BIBREF23 , BIBREF36 , BIBREF37 , BIBREF38 would be difficult to apply due to the lack of sentence-aligned parallel corpora. Possible directions include unsupervised lexical simplification utilizing distributed representations of words BIBREF39 , BIBREF40 , unsupervised sentence simplification using rich semantic structure BIBREF41 , or unsupervised style transfer techniques BIBREF24 , BIBREF25 , BIBREF26 . However, there is not currently a dataset in this domain large enough for unsupervised methods, nor corpora unaligned but comparable in semantics across legal and plain English, which we see as a call for future research.\n\n[Passage 10 | Conclusion]\nIn this paper, we propose the task of summarizing legal documents in plain English and present an initial evaluation dataset for this task. We gather our dataset from online sources dedicated to explaining sections of contracts in plain English and manually verify the quality of the summaries. We show that our dataset is highly abstractive and that the summaries are much simpler to read. This task is challenging, as popular unsupervised extractive summarization methods do not perform well on this dataset and, as discussed in section SECREF6 , current methods that address the change in register are mostly supervised as well. We call for the development of resources for unsupervised simplification and style transfer in this domain.\n\nQuestion: What is the extractive technique used for summarization?\nAnswer:",
+ "references": [
+  "Answer with content missing: (baseline list) TextRank, KLSum, Lead-1, Lead-K and Random-K",
+  "TextRank, KLSum, Lead-1, Lead-K, Random-K"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1906.00424:0:657",
+  "agentic:1906.00424:0:250",
+  "agentic:1906.00424:8:0",
+  "agentic:1906.00424:7:0",
+  "agentic:1906.00424:0:773",
+  "agentic:1906.00424:1:0",
+  "agentic:1906.00424:9:0",
+  "agentic:1906.00424:6:278",
+  "agentic:1906.00424:0:538",
+  "agentic:1906.00424:1:249",
+  "agentic:1906.00424:5:0",
+  "agentic:1906.00424:0:414",
+  "agentic:1906.00424:6:0",
+  "agentic:1906.00424:2:0",
+  "agentic:1906.00424:5:151",
+  "agentic:1906.00424:4:69",
+  "agentic:1906.00424:4:270",
+  "agentic:1906.00424:4:154",
+  "agentic:1906.00424:4:0",
+  "agentic:1906.00424:6:81",
+  "agentic:1906.00424:6:234",
+  "agentic:1906.00424:3:0",
+  "agentic:1906.00424:10:0",
+  "agentic:1906.00424:6:526",
+  "agentic:1906.00424:0:0"
+ ],
+ "packed": [
+  {
+   "start": 1198,
+   "end": 2024,
+   "chunk_id": "agentic:1906.00424:0:250"
+  },
+  {
+   "start": 2653,
+   "end": 3255,
+   "chunk_id": "agentic:1906.00424:0:538"
+  },
+  {
+   "start": 3255,
+   "end": 3794,
+   "chunk_id": "agentic:1906.00424:0:657"
+  },
+  {
+   "start": 3794,
+   "end": 4292,
+   "chunk_id": "agentic:1906.00424:0:773"
+  },
+  {
+   "start": 4294,
+   "end": 5451,
+   "chunk_id": "agentic:1906.00424:1:0"
+  },
+  {
+   "start": 5451,
+   "end": 5552,
+   "chunk_id": "agentic:1906.00424:1:249"
+  },
+  {
+   "start": 11813,
+   "end": 12963,
+   "chunk_id": "agentic:1906.00424:6:278"
+  },
+  {
+   "start": 13250,
+   "end": 13599,
+   "chunk_id": "agentic:1906.00424:7:0"
+  },
+  {
+   "start": 13601,
+   "end": 14764,
+   "chunk_id": "agentic:1906.00424:8:0"
+  },
+  {
+   "start": 14766,
+   "end": 15505,
+   "chunk_id": "agentic:1906.00424:9:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "TextRank BIBREF12 and Greedy KL BIBREF13",
+ "f1": 0.2222222222222222,
+ "seconds": 0.8609287892500106,
+ "status": "ok"
+}

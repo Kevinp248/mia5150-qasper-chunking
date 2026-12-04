@@ -1,0 +1,92 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1709.05453",
+ "qid": "042800c3336ed5f4826203616a39747c61382ba6",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which commonsense knowledge base are they using?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nIn the context of artificial intelligence (AI), commonsense knowledge is the set of background information that an individual is intended to know or assume and the ability to use it when appropriate BIBREF3 , BIBREF4 , BIBREF5 . Due to the vastness of such kind of knowledge, we speculate that this goal is better suited by employing an external memory module containing commonsense knowledge rather than forcing the system to encode it in model parameters as in traditional methods.\n\n\n\n[Passage 2 | Introduction]\nIn this paper, we investigate how to improve end-to-end dialogue systems by augmenting them with commonsense knowledge, integrated in the form of external memory. The remainder of this paper is as follows: next section proposes related work in the context of conversational models and commonsense knowledge; following, a section describes the proposed model in detail; later, a section illustrates experimental results; finally, the last section proposes concluding remarks and future work.\n\n[Passage 3 | Commonsense Knowledge]\nSeveral commonsense knowledge bases have been constructed during the past decade, such as ConceptNet BIBREF17 and SenticNet BIBREF18 . The aim of commonsense knowledge representation and reasoning is to give a foundation of real-world knowledge to a variety of AI applications, e.g., sentiment analysis BIBREF19 , handwriting recognition BIBREF20 , e-health BIBREF21 , aspect extraction BIBREF22 , and many more. Typically, a commonsense knowledge base can be seen as a semantic network where concepts are nodes in the graph and relations are edges (Figure 2 ). Each $<concept1, relation, concept2 >$ triple is termed an assertion.\n\nBased on the Open Mind Common Sense project BIBREF23 , ConceptNet not only contains objective facts such as “Paris is the capital of France” that are constantly true, but also captures informal relations between common concepts that are part of everyday knowledge such as “A dog is a pet”. This feature of ConceptNet is desirable in our experiments, because the ability to recognize the informal relations between common concepts is necessary in the open-domain conversation setting we are considering in this paper.\n\n[Passage 4 | Task Definition]\nIn this work, we concentrate on integrating commonsense knowledge into retrieval-based conversational models, because they are easier to evaluate BIBREF24 , BIBREF7 and generally take a lot less data to train. We leave the generation-based scenario to future work.\n\n\n\n[Passage 5 | Commonsense Knowledge Retrieval]\nIn this paper, we assume that a commonsense knowledge base is composed of assertions $A$ about concepts $C$ . Each assertion $a \\in A$ takes the form of a triple $<c_1,r,c_2 >$ , where $r \\in R$ is a relation between $c_1$ and $c_2$ , such as IsA, CapableOf, etc. $c_1,c_2$ are concepts in $C$ . The relation set $R$ is typically much smaller than $C$0 . $C$1 can either be a single word (e.g., “dog” and “book”) or a multi-word expression (e.g., “take_a_stand” and “go_shopping”). We build a dictionary $C$2 out of $C$3 where every concept $C$4 is a key and a list of all assertions in $C$5 concerning $C$6 , i.e., $C$7 or $C$8 , is the value. Our goal is to retrieve commonsense knowledge about every concept covered in the message.\n\nWe define $A_x$ as the set of commonsense assertions concerned with message $x$ . To recover concepts in message $x$ , we use simple $n$ -gram matching ( $n\\le N$ ). Every $n$ -gram in $c$ is considered a potential concept. If the $n$ -gram is a key in $x$0 , the corresponding value, i.e., all assertions in $x$1 concerning the concept, is added to $x$2 (Figure 4 ).\n\n[Passage 6 | Tri-LSTM Encoder]\nOur main approach to integrating commonsense knowledge into the conversational model involves using another LSTM for encoding all assertions $a$ in $A_x$ , as illustrated in Figure 3 . Each $a$ , originally in the form of $<c_1,r,c_2 >$ , is transformed into a sequence of tokens by chunking $c_1$ , $c_2$ , concepts which are potentially multi-word phrases, into $[c_{11},c_{12},c_{13}...]$ and $[c_{21},c_{22},c_{23}...]$ . Thus, $a=[c_{11},c_{12},c_{13}...,r,c_{21},c_{22},c_{23}...]$ .\n\nWe add $R$ to vocabulary $V$ , that is, each $r$ in $R$ will be treated like any regular word in $V$ during encoding. We decide not to use each concept $c$ as a unit for encoding $a$ because $C$ is typically too large ( $>$ 1M). $a$ is encoded as embedding representation $V$0 using another LSTM. Note that this encoding scheme is suitable for any natural utterances containing commonsense knowledge in addition to well-structured assertions. We define the match score of assertion $V$1 and response $V$2 as: \n\n$$m(a,y) = \\vec{a}^{T}W_a\\vec{y},$$   (Eq. 16) \n\n\n\n[Passage 7 | ConceptNet]\nIn our experiment, ConceptNet is used as the commonsense knowledge base. Preprocessing of this knowledge base involves removing assertions containing non-English characters or any word outside vocabulary $V$ . 1.4M concepts remain. 0.8M concepts are unigrams, 0.43M are bi-grams and the other 0.17M are tri-grams or more. Each concept is associated with an average of 4.3 assertions. More than half of the concepts are associated with only one assertion.\n\nAn average of 2.8 concepts can be found in ConceptNet for each message in our Twitter Dialogue Dataset, yielding an average of 150 commonsense assertions (the size of $A_x$ ). Unsurprisingly, common concepts with\n\n[Passage 8 | Conclusion and Future Work]\nOur future work includes extending the commonsense knowledge with common (or factual) knowledge, e.g., to extend the knowledge base coverage by linking more named entities to commonsense knowledge concepts BIBREF34 , and developing a better mechanism for utilizing such knowledge instead of the simple max-pooling scheme used in this paper. We would also like to explore the memory of the model for multiple message response pairs in a long conversation.\n\nLastly, we plan to integrate affective knowledge from SenticNet in the dialogue system in order to enhance its emotional intelligence and, hence, achieve a more human-like interaction. The question, after all, is not whether intelligent machines can have any emotions, but whether machines can be intelligent without any emotions BIBREF35 .\n\nQuestion: Which commonsense knowledge base are they using?\nAnswer:",
+ "references": [
+  "ConceptNet",
+  "ConceptNet",
+  "ConceptNet"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1709.05453:0:228",
+  "agentic:1709.05453:2:0",
+  "agentic:1709.05453:5:0",
+  "agentic:1709.05453:3:0",
+  "agentic:1709.05453:12:132",
+  "agentic:1709.05453:0:326",
+  "agentic:1709.05453:6:0",
+  "agentic:1709.05453:9:0",
+  "agentic:1709.05453:1:129",
+  "agentic:1709.05453:6:370",
+  "agentic:1709.05453:11:160",
+  "agentic:1709.05453:12:0",
+  "agentic:1709.05453:11:0",
+  "agentic:1709.05453:8:186",
+  "agentic:1709.05453:0:0",
+  "agentic:1709.05453:7:306",
+  "agentic:1709.05453:6:610",
+  "agentic:1709.05453:1:0",
+  "agentic:1709.05453:7:0",
+  "agentic:1709.05453:8:0",
+  "agentic:1709.05453:3:55",
+  "agentic:1709.05453:4:0",
+  "agentic:1709.05453:13:0",
+  "agentic:1709.05453:6:967",
+  "agentic:1709.05453:10:0",
+  "agentic:1709.05453:7:675"
+ ],
+ "packed": [
+  {
+   "start": 1176,
+   "end": 1661,
+   "chunk_id": "agentic:1709.05453:0:228"
+  },
+  {
+   "start": 1661,
+   "end": 2151,
+   "chunk_id": "agentic:1709.05453:0:326"
+  },
+  {
+   "start": 4083,
+   "end": 5232,
+   "chunk_id": "agentic:1709.05453:2:0"
+  },
+  {
+   "start": 5234,
+   "end": 5500,
+   "chunk_id": "agentic:1709.05453:3:0"
+  },
+  {
+   "start": 6672,
+   "end": 7775,
+   "chunk_id": "agentic:1709.05453:5:0"
+  },
+  {
+   "start": 7777,
+   "end": 8828,
+   "chunk_id": "agentic:1709.05453:6:0"
+  },
+  {
+   "start": 14900,
+   "end": 15568,
+   "chunk_id": "agentic:1709.05453:9:0"
+  },
+  {
+   "start": 19030,
+   "end": 19826,
+   "chunk_id": "agentic:1709.05453:12:132"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "ConceptNet",
+ "f1": 1.0,
+ "seconds": 0.8609287892500106,
+ "status": "ok"
+}

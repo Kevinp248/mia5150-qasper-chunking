@@ -1,0 +1,86 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1912.03010",
+ "qid": "ab8b0e6912a7ca22cf39afdac5531371cda66514",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "By how much do they outperform existing state-of-the-art model on end-to-end Speech recognition?s ",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nEnd-to-end (E2E) acoustic models, particularly with the attention-based encoder-decoder framework BIBREF0, have achieved a competitive recognition accuracy in a wide range of speech datasets BIBREF1. This model directly learns the mapping from the input acoustic signals to the output transcriptions without decomposing the problems into several different modules such as lexicon modeling, acoustic modeling and language modeling as in the conventional hybrid architecture. While this kind of E2E approach significantly simplifies the speech recognition pipeline, the weakness is that it is difficult to tune the strength of each component. One particular problem from our observations is that the attention based E2E model tends to make grammatical errors, which indicates that the language modeling power of the model is weak, possibly due to the small amount of training data, or the mismatch between the training and evaluation data. However, due to the jointly model approach in the attention model, it is unclear how to improve the strength of the language modeling power, i.e., attributing more weights to the previous output tokens in the decoder, or to improve the strength of the acoustic modeling power, i.e., attributing more weights to the context vector from the encoder.\n\n\n\n[Passage 2 | Introduction]\nIn principle, our approach is applicable to the attention-based E2E framework with any type of neural network encoder. To constrain our research scope, we focus on the transformer architecture BIBREF5, which is originally proposed for neural machine translation. Recently, it has been shown that the transformer model can achieve competitive or even higher recognition accuracy compared with the recurrent neural network (RNN) based E2E model for speech recognition BIBREF6. Compared with RNNs, the transformer model can capture the long-term correlations with a computational complexity of $O(1)$, instead of using many steps of back-propagation through time (BPTT) as in RNNs. We evaluate our transformer model with semantic masking on Librispeech and TedLium datasets. We show that semantic masking can achieve significant word error rate reduction (WER) on top of SpecAugment, and we report the lowest WERs on the test sets of the Librispeech corpus with an E2E model.\n\n[Passage 3 | Semantic Masking ::: Why Semantic Mask Works?]\nSpectrum augmentation BIBREF3 is similar to our method, since both propose to mask spectrum for E2E model training. However, the intuitions behind these two methods are different. SpecAugment randomly masks spectrum in order to add noise to the source input, making the E2E ASR problem harder and prevents the over-fitting problem in a large E2E model.\n\nIn contrast, our model aims to force the decoder to learn a better language model. Suppose that if a few words' speech features are masked, the E2E model has to predict the token based on other signals, such as tokens that have generated or other unmasked speech features. In this way, we might alleviate the over-fitting issue that generating words only considering its corresponding speech features while ignoring other useful features. We believe our model is more effective when the input is noisy, because a model may generate correct tokens without considering previous generated tokens in a noise-free setting but it has to consider other signals when inputs are noisy, which is confirmed in our experiment.\n\n[Passage 4 | Model ::: ASR Training and Decoding]\nWe combine scores of E2E model $P_{s2s}$, CTC score $P_{ctc}$ and a RNN based language model $P_{rnn}$ in the decoding process, which is formulated as\n\nwhere $\\beta _1$ and $\\beta _2$ are tuned on the development set. Following BIBREF12, we rescore our beam outputs based on another transformer based language model $P_{trans\\_lm}(\\mathbf {Y})$ and the sentence length penalty $\\text{Wordcount}(\\mathbf {Y})$.\n\nwhere $P_{trans\\_lm}$ denotes the sentence generative probability given by a Transformer language model.\n\n[Passage 5 | EXPERIMENT ::: Librispeech 960h]\nWe represent input signals as a sequence of 80-dim log-Mel filter bank with 3-dim pitch features BIBREF17. SentencePiece is employed as the tokenizer, and the vocabulary size is 5000. The hyper-parameters in Transformer and SpecAugment follow BIBREF6 for a fair comparison. We use Adam algorithm to update the model, and the warmup step is 25000. The learning rate decreases proportionally to the inverse square root of the step number after the 25000-th step. We train our model 100 epochs on 4 P40 GPUs, which approximately costs 5 days to coverage. We also apply speed perturbation by changing the audio speed to 0.9, 1.0 and 1.1. Following BIBREF6, we average the last 5 checkpoints as the final model. Unlike BIBREF14 and BIBREF15, we use the same checkpoint for test-clean and test-other dataset.\n\n\n\n[Passage 6 | EXPERIMENT ::: Librispeech 960h]\nWe evaluate our model in different settings. The baseline Transformer represents the model with position embedding. The comparison between baseline Transformer and our architecture (Model with SpecAugment) indicates the improvements attributed to the architecture. Model with semantic mask is we use the semantic mask strategy on top of SpecAugment, which outperforms Model with SpecAugment with a large margin in a no external language model fusion setting, demonstrating that our masking strategy helps the E2E model to learn a better language model. The gap becomes smaller when equipped with a language model fusion component, which further confirms our motivation in Section SECREF1. Speed Perturbation does not help model performance on the clean dataset, but it is effective on the test-other dataset. Rescore is beneficial to both test-clean and test-other datasets.\n\n\n\n[Passage 7 | EXPERIMENT ::: Librispeech 960h]\nAs far as we know, our model is the best E2E ASR system on the Librispeech testset, which achieves a comparable result with wav2letter Transformer on test-clean dataset and a better result on test-other dataset, even though our model (75M parameters) is much smaller than the wav2letter Transformer (210M parameters). The reason might be that our semantic masking is more suitable on a noisy setting, because the input features are not reliable and the model has to predict the next token relying on previous ones and the whole context of the input. Our model is built upon the code base of ESPnet, and achieves relative $10\\%$ gains due to the better architecture and masking strategy. Comparing with hybrid methods, our model obtains a similar performance on the test-clean set, but is still worse than the best hybrid model on the test-other dataset.\n\n\n\n[Passage 8 | Conclusion]\nThis paper presents a semantic mask method for E2E speech recognition, which is able to train a model to better consider the whole audio context for the disambiguation. Moreover, we elaborate a new architecture for E2E model, achieving state-of-the-art performance on the Librispeech test set in the scope of E2E models.\n\nQuestion: By how much do they outperform existing state-of-the-art model on end-to-end Speech recognition?s \nAnswer:",
+ "references": [
+  "relative 4.5$\\%$ gain, built upon the code base of ESPnet, and achieves relative $10\\%$ gains due to the better architecture and masking strategy",
+  "10%"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1912.03010:0:0",
+  "agentic:1912.03010:9:447",
+  "agentic:1912.03010:9:0",
+  "agentic:1912.03010:0:501",
+  "agentic:1912.03010:11:0",
+  "agentic:1912.03010:9:271",
+  "agentic:1912.03010:7:135",
+  "agentic:1912.03010:3:0",
+  "agentic:1912.03010:8:0",
+  "agentic:1912.03010:10:137",
+  "agentic:1912.03010:1:0",
+  "agentic:1912.03010:9:645",
+  "agentic:1912.03010:9:198",
+  "agentic:1912.03010:10:0",
+  "agentic:1912.03010:1:143",
+  "agentic:1912.03010:5:0",
+  "agentic:1912.03010:0:264",
+  "agentic:1912.03010:2:0",
+  "agentic:1912.03010:7:0",
+  "agentic:1912.03010:4:0",
+  "agentic:1912.03010:6:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1287,
+   "chunk_id": "agentic:1912.03010:0:0"
+  },
+  {
+   "start": 2418,
+   "end": 3390,
+   "chunk_id": "agentic:1912.03010:0:501"
+  },
+  {
+   "start": 5395,
+   "end": 6463,
+   "chunk_id": "agentic:1912.03010:3:0"
+  },
+  {
+   "start": 8634,
+   "end": 9149,
+   "chunk_id": "agentic:1912.03010:7:135"
+  },
+  {
+   "start": 9544,
+   "end": 10348,
+   "chunk_id": "agentic:1912.03010:9:0"
+  },
+  {
+   "start": 10649,
+   "end": 11525,
+   "chunk_id": "agentic:1912.03010:9:271"
+  },
+  {
+   "start": 11525,
+   "end": 12380,
+   "chunk_id": "agentic:1912.03010:9:447"
+  },
+  {
+   "start": 13850,
+   "end": 14170,
+   "chunk_id": "agentic:1912.03010:11:0"
+  }
+ ],
+ "context_tokens": 1532,
+ "coverage": 0.7208121827411168,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.7027764871249929,
+ "status": "ok"
+}

@@ -1,0 +1,118 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1805.04558",
+ "qid": "0bd3bea892c34a3820e98c4a42cdeda03753146b",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what domain-specific features did they train on?",
+ "prompt": "Passages:\n[Passage 1 | Task and Data Description]\nTask 1 was a rerun of the shared task organized in 2016. BIBREF7 The best result obtained in 2016 was INLINEFORM0 . BIBREF8 The participants in the 2016 challenge employed various statistical machine learning techniques, such as Support Vector Machines, Maximum Entropy classifiers, Random Forests,\n\n[Passage 2 | System Description]\nBoth our systems, for Task 1 and Task 2, share the same classification framework and feature pool. The specific configurations of features and parameters were chosen for each task separately through cross-validation experiments (see Section SECREF31 ).\n\n[Passage 3 | Features]\nThe classification model leverages a variety of general textual features as well as sentiment and domain-specific features described below. Many features were inspired by previous work on ADR BIBREF12 , BIBREF8 , BIBREF9 and our work on sentiment analysis (such as the winning system in the SemEval-2013 task on sentiment analysis in Twitter BIBREF13 and best performing stance detection system BIBREF14 ).\n\n General Textual Features\n\nThe following surface-form features were used:\n\n \n\n[Passage 4 | Features]\nGeneral-domain word embeddings:\n\ndense word representations generated with word2vec on ten million English-language tweets, summed over all tokens in the tweet,\n\nword embeddings distributed as part of ConceptNet 5.5 BIBREF15 , summed over all tokens in the tweet;\n\n\n\n[Passage 5 | Features]\nDomain-Specific Features\n\nTo generate domain-specific features, we used the following domain resources:\n\n\n\n[Passage 6 | Official Submissions]\nWhile developing the system for Task 1 we noticed that the results obtained through cross-validation on the training data were almost 13 percentage points higher than the results obtained by the model trained on the full training set and applied on the development set. This drop in performance was mostly due to a drop in precision. This suggests that the datasets had substantial differences in the language use, possibly because they were collected and annotated at separate times. Therefore, we decided to optimize the parameters and features for submission 1 and submission 2 using two different strategies. The models for the three submissions were trained as follows:\n\nSubmission 1: we randomly split the development set into 5 equal folds. We trained a classification model on the combination of four folds and the full training set, and tested the model on the remaining fifth fold of the development set. The procedure was repeated five times, each time testing on a different fold. The feature set and the classification parameters that resulted in the best INLINEFORM0 were used to train the final model.\n\nSubmission 2: the features and parameters were selected based on the performance of the model trained on the full training set and tested on the full development set.\n\nSubmission 3: we used the same features and parameters as in submission 1, except we trained an ensemble of three models, varying the class distribution in the sub-sampling procedure (1:2, 1:3, and 1:4).\n\n \n\n[Passage 7 | Official Submissions]\nFor Task 2, the features and parameters were selected based on the cross-validation results run on the combination of the training and development set. We randomly split the development set into 3 equal folds. We trained a classification model on the combination of two folds and the full training set, and tested the model on the remaining third fold of the development set. The procedure was repeated three times, each time testing on a different fold. The models for the three submissions were trained as follows:\n\nSubmission 1: we used the features and parameters that gave the best results during cross-validation.\n\nSubmission 2: we used the same features and parameters as in submission 1, but added features derived from two domain resources: the ADR lexicon and the Pronoun lexicon.\n\nSubmission 3: we used the same features as in submission 1, but changed the SVM C parameter to 0.1.\n\n \n\n[Passage 8 | Results and Discussion]\nTo investigate the impact of each feature group on the overall performance, we conduct ablation experiments where we repeat the same classification process but remove one feature group at a time. Table TABREF40 shows the results of these ablation experiments for our best system (submission 1). Comparing the two major groups of features, general textual features (row b) and domain-specific features (row c), we observe that they both have a substantial impact on the performance. Removing one of these groups leads to a two percentage points drop in INLINEFORM0 . The general textual features mostly affect recall of the ADR class (row b) while the domain-specific features impact precision (row c). Among the general textual features, the most influential feature is general-domain word embeddings (row b.2). Among the domain-specific features, INLINEFORM1 -grams generalized over domain terms (row c.1) and domain word embeddings (row c.3) provide noticeable contribution to the overall performance. In the Appendix, we provide a list of top 25 INLINEFORM2 -gram features (including INLINEFORM3 -grams generalized over domain terms) ranked by their importance in separating the two classes.\n\n\n\n[Passage 9 | Results and Discussion]\nTable TABREF42 shows the performance of our best system (submission 1) when one of the feature groups is removed. In this task, the general textual features (row b) played a bigger role in the overall performance than the domain-specific (row c) or sentiment lexicon (row d) features. Removing this group of features results in more than 2.5 percentage points drop in the F-measure affecting both precision and recall (row b). However, removing any one feature subgroup in this group (e.g., general INLINEFORM0 -grams, general clusters, general embeddings, etc.) results only in slight drop or even increase in the performance (rows b.1–b.4). This indicates that the features in this group capture similar information. Among the domain-specific features, the INLINEFORM1 -grams generalized over domain terms are the most useful. The model trained without these INLINEFORM2 -grams features performs almost one percentage point worse than the model that uses all the features (row c.1). The sentiment lexicon features were not helpful (row d).\n\n\n\n[Passage 10 | Conclusion]\nOur submissions to the 2017 SMM4H Shared Tasks Workshop obtained the first and third ranks in Task1 and Task 2, respectively. In Task 1, the systems had to determine whether a given tweet mentions an adverse drug reaction. In Task 2, the goal was to label a given tweet with one of the three classes: personal medication intake, possible medication intake, or non-intake. For both tasks, we trained an SVM classifier leveraging a number of textual, sentiment, and domain-specific features. Our post-competition experiments demonstrate that the most influential features in our system for Task 1 were general-domain word embeddings, domain-specific word embeddings, and INLINEFORM0 -grams generalized over domain terms. Moreover, under-sampling the majority class (non-ADR) to reduce class imbalance to 1:2 proved crucial to the success of our submission. Similarly, INLINEFORM1 -grams generalized over domain terms improved results significantly in Task 2. On the other hand, sentiment lexicon features were not helpful in both tasks.\n\n.2\n\nQuestion: what domain-specific features did they train on?\nAnswer:",
+ "references": [
+  "INLINEFORM0 -grams generalized over domain terms, Pronoun Lexicon features, domain word embeddings, domain word clusters",
+  "INLINEFORM0 -grams generalized over domain terms, Pronoun Lexicon features, domain word embeddings, domain word clusters"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1805.04558:4:425",
+  "agentic:1805.04558:6:357",
+  "agentic:1805.04558:4:0",
+  "agentic:1805.04558:7:0",
+  "agentic:1805.04558:6:1253",
+  "agentic:1805.04558:5:320",
+  "agentic:1805.04558:5:36",
+  "agentic:1805.04558:4:173",
+  "agentic:1805.04558:2:0",
+  "agentic:1805.04558:1:385",
+  "agentic:1805.04558:3:0",
+  "agentic:1805.04558:6:207",
+  "agentic:1805.04558:4:697",
+  "agentic:1805.04558:1:633",
+  "agentic:1805.04558:4:1011",
+  "agentic:1805.04558:4:443",
+  "agentic:1805.04558:4:244",
+  "agentic:1805.04558:1:188",
+  "agentic:1805.04558:8:0",
+  "agentic:1805.04558:1:79",
+  "agentic:1805.04558:6:968",
+  "agentic:1805.04558:5:0",
+  "agentic:1805.04558:3:468",
+  "agentic:1805.04558:4:850",
+  "agentic:1805.04558:6:0",
+  "agentic:1805.04558:3:646",
+  "agentic:1805.04558:0:444",
+  "agentic:1805.04558:3:131",
+  "agentic:1805.04558:4:279",
+  "agentic:1805.04558:5:497",
+  "agentic:1805.04558:1:0",
+  "agentic:1805.04558:1:536",
+  "agentic:1805.04558:6:1107",
+  "agentic:1805.04558:6:956",
+  "agentic:1805.04558:6:716",
+  "agentic:1805.04558:6:1483",
+  "agentic:1805.04558:6:605",
+  "agentic:1805.04558:8:254",
+  "agentic:1805.04558:0:241",
+  "agentic:1805.04558:4:100",
+  "agentic:1805.04558:0:0",
+  "agentic:1805.04558:8:117",
+  "agentic:1805.04558:6:1561"
+ ],
+ "packed": [
+  {
+   "start": 4758,
+   "end": 5056,
+   "chunk_id": "agentic:1805.04558:1:385"
+  },
+  {
+   "start": 6560,
+   "end": 6812,
+   "chunk_id": "agentic:1805.04558:2:0"
+  },
+  {
+   "start": 10079,
+   "end": 10563,
+   "chunk_id": "agentic:1805.04558:4:0"
+  },
+  {
+   "start": 10883,
+   "end": 11148,
+   "chunk_id": "agentic:1805.04558:4:173"
+  },
+  {
+   "start": 11907,
+   "end": 12012,
+   "chunk_id": "agentic:1805.04558:4:425"
+  },
+  {
+   "start": 14955,
+   "end": 16447,
+   "chunk_id": "agentic:1805.04558:5:36"
+  },
+  {
+   "start": 16447,
+   "end": 17341,
+   "chunk_id": "agentic:1805.04558:5:320"
+  },
+  {
+   "start": 19068,
+   "end": 20264,
+   "chunk_id": "agentic:1805.04558:6:357"
+  },
+  {
+   "start": 23097,
+   "end": 24140,
+   "chunk_id": "agentic:1805.04558:6:1253"
+  },
+  {
+   "start": 25324,
+   "end": 26362,
+   "chunk_id": "agentic:1805.04558:7:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "domain-specific features (row c)",
+ "f1": 0.10526315789473684,
+ "seconds": 0.6966649371665881,
+ "status": "ok"
+}

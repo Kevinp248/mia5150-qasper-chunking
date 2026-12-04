@@ -1,0 +1,74 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1808.07231",
+ "qid": "7572f6e68a2ed2c41b87c5088ba8680afa0c0a0b",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Are the three bias mitigation methods combined in any model?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThey further defined this model bias as unintended, “a model contains unintended bias if it performs better for comments containing some particular identity terms than for comments containing others.”\n\nSuch model bias is important but often unmeasurable in the usual experiment settings since the validation/test sets we use for evaluation are already biased. For this reason, we tackle the issue of measuring and mitigating unintended bias. Without achieving certain level of generalization ability, abusive language detection models may not be suitable for real-life situations.\n\nIn this work, we address model biases specific to gender identities (gender bias) existing in abusive language datasets by measuring them with a generated unbiased test set and propose three reduction methods: (1) debiased word embedding, (2) gender swap data augmentation, (3) fine-tuning with a larger corpus. Moreover, we compare the effects of different pre-trained word embeddings and model architectures on gender bias.\n\n[Passage 2 | Related Work]\nSo far, many efforts\n\n[Passage 3 | Methodology]\nWhile the two AUC scores show the performances of the models in terms of accuracy, the equality difference scores show them in terms of fairness, which we believe is another dimension for evaluating the model's generalization ability.\n\nDebiased Word Embeddings (DE) BIBREF9 proposed an algorithm to correct word embeddings by removing gender stereotypical information. All the other experiments used pretrained word2vec to initialized the embedding layer but we substitute the pretrained word2vec with their published embeddings to verify their effectiveness in our task.\n\nGender Swap (GS) We augment the training data by identifying male entities and swapping them with equivalent female entities and vice-versa. This simple method removes correlation between gender and classification decision and has proven to be effective for correcting gender biases in co-reference resolution task BIBREF13 .\n\nBias fine-tuning (FT) We propose a method to use transfer learning from a less biased corpus to reduce the bias. A model is initially trained with a larger, less-biased source corpus with a same or similar task, and fine-tuned with a target corpus with a larger bias. This method is inspired by the fact that model bias mainly rises from the imbalance of labels and the limited size of data samples. Training the model with a larger and less biased dataset may regularize and prevent the model from over-fitting to the small, biased dataset.\n\n[Passage 4 | Results & Discussions]\nTables TABREF12 and TABREF14 show the bias measurement experiment results for st and abt, respectively. As expected, pre-trained embeddings improved task performance. The score on the unbiased generated test set (Gen. ROC) also improved since word embeddings can provide prior knowledge of words.\n\nHowever, the equality difference scores tended to be larger when pre-trained embeddings were used, especially in the st dataset. This confirms the result of BIBREF9 . In all experiments, direction of the gender bias was towards female identity words. We can infer that this is due to the more frequent appearances of female identities in “sexist” tweets and lack of negative samples, similar to the reports of BIBREF1 . This is problematic since not many NLP datasets are large enough to reflect the true data distribution, more prominent in tasks like abusive language where data collection and annotation are difficult.\n\nOn the other hand, abt dataset showed significantly better results on the two equality difference scores, of at most 0.04. Performance in the generated test set was better because the models successfully classify abusive samples regardless of the gender identity terms used. Hence, we can assume that abt dataset is less gender-biased than the st dataset, presumably due to its larger size, balance in classes, and systematic collection method.\n\nInterestingly, the architecture of the models also influenced the biases. Models that “attend” to certain words, such as CNN's max-pooling or INLINEFORM0 -GRU's self-attention, tended to result in higher false positive equality difference scores in st dataset. These models show effectiveness in catching not only the discriminative features for classification, but also the “unintended” ones causing the model biases.\n\n[Passage 5 | Reducing Gender Biases]\nWe experiment and discuss various methods to reduce gender biases identified in Section SECREF13 .\n\n[Passage 6 | Results & Discussion]\nTable TABREF16 shows the results of experiments using the three methods proposed. The first rows are the baselines without any method applied. We can see from the second rows of each section that debiased word embeddings alone do not effectively correct the bias of the whole system that well, while gender swapping significantly reduced both the equality difference scores. Meanwhile, fine-tuning bias with a larger, less biased source dataset helped to decrease the equality difference scores and greatly improve the AUC scores from the generated unbiased test set. The latter improvement shows that the model significantly reduced errors on the unbiased set in general.\n\nTo our surprise, the most effective method was applying both debiased embedding and gender swap to GRU, which reduced the equality differences by 98% & 89% while losing only 1.5% of the original performance. We assume that this may be related to the influence of “attending” model architectures on biases as discussed in Section SECREF13 . On the other hand, using the three methods together improved both generated unbiased set performance and equality differences, but had the largest decrease in the original performance.\n\nAll methods involved some performance loss when gender biases were reduced. Especially, fine-tuning had the largest decrease in original test set performance. This could be attributed to the difference in the source and target tasks (abusive & sexist). However, the decrease was marginal (less than 4%), while the drop in bias was significant. We assume the performance loss happens because mitigation methods modify the data or the model in a way that sometimes deters the models from discriminating important “unbiased” features.\n\n[Passage 7 | Conclusion & Future Work]\nWe discussed model biases, especially toward gender identity terms, in abusive language detection. We found out that pre-trained word embeddings, model architecture, and different datasets all can have influence. Also, we found our proposed methods can reduce gender biases up to 90-98%, improving the robustness of the models.\n\nAs shown in Section SECREF13 , some classification performance drop happens when mitigation methods. We believe that a meaningful extension of our work can be developing bias mitigation methods that maintain (or even increase) the classification performance and reduce the bias at the same time. Some previous works BIBREF17 , BIBREF18 employ adversarial training methods to make the classifiers unbiased toward certain variables. However, those works do not deal with natural language where features like gender and race are latent variables inside the language. Although those approaches are not directly comparable to our methods, it would be interesting to explore adversarial training to tackle this problem in the future.\n\nAlthough our work is preliminary, we hope that our work can further develop the discussion of evaluating NLP systems in different directions, not merely focusing on performance metrics like accuracy or AUC. The idea of improving models by measuring and correcting gender bias is still unfamiliar but we argue that they can be crucial in building systems that are not only ethical but also practical. Although this work focuses on gender terms, the methods we proposed can easily be extended to other identity problems like racial and to different tasks like sentiment analysis by following similar steps, and we hope to work on this in the future.\n\nQuestion: Are the three bias mitigation methods combined in any model?\nAnswer:",
+ "references": [
+  "Yes",
+  "Debiased Word Embeddings, Gender Swap, Bias fine-tuning"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1808.07231:8:0",
+  "semantic:1808.07231:9:0",
+  "semantic:1808.07231:0:266",
+  "semantic:1808.07231:6:0",
+  "semantic:1808.07231:7:0",
+  "semantic:1808.07231:4:380",
+  "semantic:1808.07231:1:0",
+  "semantic:1808.07231:4:0",
+  "semantic:1808.07231:5:0",
+  "semantic:1808.07231:5:200",
+  "semantic:1808.07231:0:0",
+  "semantic:1808.07231:2:0",
+  "semantic:1808.07231:3:0",
+  "semantic:1808.07231:10:0"
+ ],
+ "packed": [
+  {
+   "start": 1419,
+   "end": 2426,
+   "chunk_id": "semantic:1808.07231:0:266"
+  },
+  {
+   "start": 2428,
+   "end": 2448,
+   "chunk_id": "semantic:1808.07231:1:0"
+  },
+  {
+   "start": 6851,
+   "end": 8292,
+   "chunk_id": "semantic:1808.07231:4:380"
+  },
+  {
+   "start": 10249,
+   "end": 12034,
+   "chunk_id": "semantic:1808.07231:6:0"
+  },
+  {
+   "start": 12036,
+   "end": 12134,
+   "chunk_id": "semantic:1808.07231:7:0"
+  },
+  {
+   "start": 12136,
+   "end": 13867,
+   "chunk_id": "semantic:1808.07231:8:0"
+  },
+  {
+   "start": 13869,
+   "end": 15574,
+   "chunk_id": "semantic:1808.07231:9:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Yes",
+ "f1": 1.0,
+ "seconds": 0.6941318796249334,
+ "status": "ok"
+}

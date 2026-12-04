@@ -1,0 +1,113 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1911.12722",
+ "qid": "de0154affd86c608c457bf83d888bbd1f879df93",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What were the results of their experiment?",
+ "prompt": "Passages:\n[Passage 1 | Annotations ::: Polar Expressions ::: Polar expression span]\n-evaluative sentences. In our scheme, they are therefore annotated as part of the polar expression.\n\nCoordinated polar expressions are as a general rule treated as two separate expressions, as in the example in Figure FIGREF11 where there are two conjoined polar expressions with separate target relations to the target. In order to avoid multiple (unnecessary) discontinuous spans, conjunct expressions that share an element, are, however, included in the closest conjunct. An example of this is found in Figure FIGREF12, where the verbal construction led av `suffered from' has both syntactic and semantic scope over both the conjuncts (led av dårlig dialog `suffered from bad dialog' and led av en del overspill `suffered from some over-play'). If the coordinated expression is a fixed expression involving a coordination, the whole expression should be marked as one coherent entity.\n\nExpletive subjects are generally not included in the span of polar expressions. Furthermore, subjunctions should not be included unless excluding them alone leads to a discontinous span.\n\n[Passage 2 | Annotations ::: Polar Expressions ::: Polar expression intensity]\nThe intensity of a polar expression is indicated linguistically in several different ways. Some expressions are inherently strongly positive or negative, such as fabelaktig `fabulous', and katastrofal `catastrophic'. In other cases, various modifying elements shift the intensity towards either point of the scale, such as adverbs, e.g., uhyre `immensely' as in uhyre tynt `immensely thin'. Some examples of adverbs found with slightly positive or negative expressions are noe `somewhat', kanskje `maybe' and nok `probably'. The target of the expression can also influence the intensity, and the annotators were urged to consider the polar expressions in context.\n\n[Passage 3 | Annotations ::: General ::: Nesting]\nIn some cases, a polar expression and a target together form a polar expression directed at another target. If all targets in these cases are canonical, then the expressions are nested. Figure FIGREF22 shows an example sentence where the verb ødelegger `destroys' expresses a negative polarity towards the target spenningskurven `the tension curve' and the combination ødelegger spenningskurven `destroys the tension curve' serves as a polar expression which predicates a negative polarity of the target serien `the series'.\n\n[Passage 4 | Annotations ::: General ::: Comparatives]\nComparative sentences can pose certain challenges because they involve the same polar expression having relations to two different targets, usually (but not necessarily) with opposite polarities. Comparative sentences are indicated by the use of comparative adjectival forms, and commonly also by the use of the comparative subjunction enn `than'. In comparative sentences like X er bedre enn Y `X is better than Y', X and Y are entities, and bedre `better' is the polar expression. In general we annotate X er bedre `X is better' as a polar expression modifying Y, and bedre enn Y `better than Y' as a polar expression modifying X. Here there should be a difference in polarity as well, indicating that X is better than Y. The annotated examples in Figure FIGREF24 shows the two layers of annotation invoked by a comparative sentence.\n\n[Passage 5 | Annotations ::: Annotation Procedure]\nThe annotation was performed by several student assistants with a background in linguistics and with Norwegian as their native language. 100 documents containing 2065 sentences were annotated doubly and disagreements were resolved before moving on. The remaining documents were annotated by one annotator. The doubly annotated documents were adjudicated by a third annotator different from the two first annotators. In the single annotation phase, all annotators were given the possibility to discuss difficult choices in joint annotator meetings, but were encouraged to take independent decisions based on the guidelines if possible. Annotation was performed using the web-based annotation tool Brat BIBREF22.\n\n[Passage 6 | Corpus Statistics]\nTable TABREF31 presents some relevant statistics for the resulting NoReC$_\\text{\\textit {fine}}$ dataset, providing the distribution of sentences, as well as holders, targets and polar expressions in the train, dev and test portions of the dataset, as well as the total counts for the dataset as a whole. We also report the average length of the different annotated categories. As we can see, the total of 7451 sentences that are annotated comprise almost 6949 polar expressions, 5289 targets, and 635 holders. In the following we present and discuss some additional core statistics of the annotations.\n\n[Passage 7 | Experiments]\nTo provide an idea of the difficulty of the task, here we report some preliminary experimental results for the new dataset, intended as benchmarks for further experiments. Casting the problem as a sequence labeling task, we train a model to jointly predict holders, targets and polar expressions. Below, we first describe the evaluation metrics and the experimental setup, before finally discussing the results.\n\n[Passage 8 | Experiments ::: Experimental Setup]\nset and use the standard train/development/test split provided with the dataset (shown in Table TABREF31). All results are reported using the Proportional and Binary precision, recall and $\\text{F}_1$ scores, computed as described in Section SECREF27 above.\n\n[Passage 9 | Experiments ::: Results]\nTable TABREF37 shows the results of the proportional and binary Overlap measures for precision, recall, and $\\text{F}_1$. The baseline model achieves modest results when compared to datasets that do not involve multiple domains BIBREF11, BIBREF10, with .41, .31, and .31 Proportional $\\text{F}_1$ on Holders, Targets, and Polarity Expressions, respectively (.41, .36, .56 Binary $\\text{F}_1$). However, this is still better than previous results on cross-domain datasets BIBREF33. The domain variation between documents leads to a lower overlap between Holders, Targets, and Polar Expressions seen in training and those at test time (56%, 28%, and 50%, respectively). We argue, however, that this is a more realistic situation regarding available data, and that it is important to move away from simplifications where training and test data are taken from the same distribution.\n\n[Passage 10 | Future Work]\nIn follow-up work we plan to further enrich the annotations with additional compositional information relevant to sentiment, most importantly negation but also other forms of valence shifters. Although our data already contains multiple domains, it is still all within the genre of reviews, and while we plan to test cross-domain effects within the existing data we would also like to add annotations for other different genres and text types, like editorials.\n\nIn terms of modeling, we also aim to investigate approaches that better integrate the various types of annotated information (targets, holders, polar expressions, and more) and the relations between them when making predictions, for example in the form of multi-task learning. Modeling techniques employing attention or aspect-specific gates that have provided state-of-the-art results for English provide an additional avenue for future experimentation.\n\nQuestion: What were the results of their experiment?\nAnswer:",
+ "references": [
+  ".41, .31, and .31 Proportional $\\text{F}_1$ on Holders, Targets, and Polarity Expressions, respectively",
+  " .41, .31, and .31 Proportional $\\text{F}_1$ on Holders, Targets, and Polarity Expressions, respectively (.41, .36, .56 Binary $\\text{F}_1$)"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1911.12722:21:0",
+  "fixed:1911.12722:19:0",
+  "fixed:1911.12722:26:0",
+  "fixed:1911.12722:8:256",
+  "fixed:1911.12722:24:0",
+  "fixed:1911.12722:25:256",
+  "fixed:1911.12722:27:0",
+  "fixed:1911.12722:9:0",
+  "fixed:1911.12722:17:0",
+  "fixed:1911.12722:16:0",
+  "fixed:1911.12722:5:0",
+  "fixed:1911.12722:29:0",
+  "fixed:1911.12722:10:0",
+  "fixed:1911.12722:6:0",
+  "fixed:1911.12722:8:0",
+  "fixed:1911.12722:22:0",
+  "fixed:1911.12722:22:256",
+  "fixed:1911.12722:2:256",
+  "fixed:1911.12722:20:256",
+  "fixed:1911.12722:28:0",
+  "fixed:1911.12722:10:256",
+  "fixed:1911.12722:23:0",
+  "fixed:1911.12722:0:256",
+  "fixed:1911.12722:20:0",
+  "fixed:1911.12722:13:0",
+  "fixed:1911.12722:2:0",
+  "fixed:1911.12722:25:0",
+  "fixed:1911.12722:5:256",
+  "fixed:1911.12722:0:0",
+  "fixed:1911.12722:11:0",
+  "fixed:1911.12722:1:0",
+  "fixed:1911.12722:7:0",
+  "fixed:1911.12722:14:0",
+  "fixed:1911.12722:4:0",
+  "fixed:1911.12722:12:0",
+  "fixed:1911.12722:18:0",
+  "fixed:1911.12722:3:0",
+  "fixed:1911.12722:15:0"
+ ],
+ "packed": [
+  {
+   "start": 10089,
+   "end": 11164,
+   "chunk_id": "fixed:1911.12722:8:256"
+  },
+  {
+   "start": 11166,
+   "end": 11829,
+   "chunk_id": "fixed:1911.12722:9:0"
+  },
+  {
+   "start": 16268,
+   "end": 16792,
+   "chunk_id": "fixed:1911.12722:16:0"
+  },
+  {
+   "start": 16794,
+   "end": 17629,
+   "chunk_id": "fixed:1911.12722:17:0"
+  },
+  {
+   "start": 17990,
+   "end": 18700,
+   "chunk_id": "fixed:1911.12722:19:0"
+  },
+  {
+   "start": 20330,
+   "end": 20932,
+   "chunk_id": "fixed:1911.12722:21:0"
+  },
+  {
+   "start": 22987,
+   "end": 23398,
+   "chunk_id": "fixed:1911.12722:24:0"
+  },
+  {
+   "start": 24448,
+   "end": 24705,
+   "chunk_id": "fixed:1911.12722:25:256"
+  },
+  {
+   "start": 24707,
+   "end": 25585,
+   "chunk_id": "fixed:1911.12722:26:0"
+  },
+  {
+   "start": 25587,
+   "end": 26503,
+   "chunk_id": "fixed:1911.12722:27:0"
+  }
+ ],
+ "context_tokens": 1532,
+ "coverage": 0.732824427480916,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Table TABREF37 shows the results of the proportional and binary Overlap measures for precision, recall, and F1.",
+ "f1": 0.24242424242424243,
+ "seconds": 0.8635987891250352,
+ "status": "ok"
+}

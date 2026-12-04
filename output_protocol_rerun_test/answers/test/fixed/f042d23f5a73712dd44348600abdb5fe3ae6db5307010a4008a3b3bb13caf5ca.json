@@ -1,0 +1,95 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1707.07212",
+ "qid": "c035a011b737b0a10deeafc3abe6a282b389d48b",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are the components of the classifier?",
+ "prompt": "Passages:\n[Passage 1 | Mechanical Turk Annotation]\ntotal of INLINEFORM2 tweets. We paid $0.30\n\n[Passage 2 | Veridicality Classifier]\nThe goal of our system, TwiVer, is to automate the annotation process by predicting how veridical a tweet is toward a candidate winning a contest: is the candidate deemed to be winning, or is the author uncertain? For the purpose of our experiments, we collapsed the five labels for veridicality into three: positive veridicality (“Definitely Yes\" and “Probably Yes\"), neutral (“Uncertain about the outcome\") and negative veridicality (“Definitely No\" and “Probably No\").\n\nWe model the conditional distribution over a tweet's veridicality toward a candidate INLINEFORM0 winning a contest against a set of opponents, INLINEFORM1 , using a log-linear model: INLINEFORM2 \n\nwhere INLINEFORM0 is the veridicality (positive, negative or neutral).\n\nTo extract features INLINEFORM0 , we first preprocessed tweets retrieved for a specific event to identify named entities, using BIBREF20 's Twitter NER system. Candidate ( INLINEFORM1 ) and opponent entities were identified in the tweet as follows:\n\n- target ( INLINEFORM0 ). A target is a named entity that matches a contender name from our \n\n[Passage 3 | Features]\nWe use five feature templates: context words, distance between entities, presence of punctuation, dependency paths, and negated keyword.\n\nTarget and opponent contexts. For every target ( INLINEFORM0 ) and opponent ( INLINEFORM1 ) entities in the tweet, we extract context words in a window of one to four words to the left and right of the target (“Target context\") and opponent (“Opponent context\"), e.g., INLINEFORM2 will win, I'm going with INLINEFORM3 , INLINEFORM4 will win.\n\nKeyword context. For target and opponent entities, we also extract words between the entity and our specified keyword ( INLINEFORM0 ) (win in our case): INLINEFORM1 predicted to INLINEFORM2 , INLINEFORM3 might INLINEFORM4 .\n\nPair context. For the election type of events, in which two target entities are present (contender and state. e.g., Clinton, Ohio), we extract words between these two entities: e.g., INLINEFORM0 will win INLINEFORM1 .\n\nDistance to keyword. We also compute the distance of target and opponent entities to the keyword.\n\nWe introduce two binary features for the presence of exclamation marks \n\n[Passage 4 | Features]\nand question marks in the tweet. We also have features which check whether a tweet ends with an exclamation mark, a question mark or a period. Punctuation, especially question marks, could indicate how certain authors are of their claims.\n\nWe retrieve dependency paths between the two target entities and between the target and keyword (win) using the TweeboParser BIBREF21 after applying rules to normalize paths in the tree (e.g., “doesn't\" INLINEFORM0 “does not\").\n\nWe check whether the keyword is negated (e.g., “not win\", “never win\"), using the normalized dependency paths.\n\nWe randomly divided the annotated tweets into a training set of 2,480 tweets, a development set of 354 tweets and a test set of 709 tweets. MAP parameters were fit using LBFGS-B BIBREF22 . Table TABREF29 provides examples of high-weight features for positive and negative veridicality.\n\n[Passage 5 | Performance on held-out event types]\nTo assess the robustness of the veridicality classifier when applied to new types of events, we compared its performance when trained on all events vs. holding out one category for testing. Table TABREF37 shows the comparison: the second and third columns give F1 score when training on all events vs. removing tweets related to the category we are testing on. In most cases we see a relatively modest drop in performance after holding out training data from the target event category, with the exception of elections. This suggests our approach can be applied to new event types without requiring in-domain training data for the veridicality classifier.\n\n[Passage 6 | Error Analysis]\nTable TABREF33 shows some examples which TwiVer incorrectly classifies. These errors indicate that even though shallow features and dependency paths do a decent job at predicting veridicality, deeper text understanding is needed for some cases. The opposition between “the heart ...the mind\" in the first example is not trivial to capture. Paying attention to matrix clauses might be important too (as shown in the last tweet “There is no doubt ...\").\n\n[Passage 7 | Forecasting Contest Outcomes]\nWe now have access to a classifier that can automatically detect positive veridicality predictions about a candidate winning a contest. This enables us to evaluate the accuracy of the crowd's wisdom by retrospectively comparing popular beliefs (as extracted and aggregated by TwiVer) against known outcomes of contests.\n\nWe will do this for each award category (Best Actor, Best Actress, Best Film and Best Director) in the Oscars from 2009 – 2016, for every state for both Republican and Democratic parties in the 2016 US primaries, for both the candidates in every state for the final 2016 US presidential elections, for every country in the finals of Eurovision song contest, for every contender for the Ballon d'Or award, for every party in every state for the 2014 Indian general elections, and for the contenders in the finals for all sporting events.\n\n[Passage 8 | Prediction]\nA simple voting mechanism is used to predict contest outcomes: we collect tweets about each contender written before the date of the event, and use TwiVer to measure the veridicality of users' predictions toward the events. Then, for each contender, we count the number of tweets that are labeled as positive with a confidence above 0.64, as well as the number of tweets with positive veridicality for all other contenders. Table TABREF42 illustrates these counts for one contest, the Oscars Best Actress in 2014.\n\nWe then compute a simple prediction score, as follows: DISPLAYFORM0 \n\nwhere INLINEFORM0 is the set of tweets mentioning positive veridicality predictions toward candidate INLINEFORM1 , and INLINEFORM2 is the set of all tweets predicting any opponent will win. For each contest, we simply predict as winner the contender whose score is highest.\n\n[Passage 9 | Results]\nTable TABREF34 gives the precision, recall and max-F1 scores for veridicality, sentiment and volume-based forecasts on all the contests. The veridicality-based approach outperforms sentiment and volume-based approaches on 9 of the 10 events considered. For the Tennis Grand Slam, the three approaches perform poorly. The difference in performance for the veridicality approach is quite lower for the Tennis events than for the other events. It is well known however that winners of tennis tournaments are very hard to predict. The performance of the players in the last minutes of the match are decisive, and even professionals have a difficult time predicting tennis winners.\n\nTable TABREF39 shows the 10 top predictions made by the veridicality and sentiment-based systems on two of the events we considered - the Oscars and the presidential primaries, highlighting correct predictions.\n\nQuestion: What are the components of the classifier?\nAnswer:",
+ "references": [
+  "log-linear model,  five feature templates: context words, distance between entities, presence of punctuation, dependency paths, and negated keyword",
+  "Veridicality  class,  log-linear model for  measuring  distribution over a tweet's veridicality, Twitter NER system  to  to identify named entities,  five feature templates: context words, distance between entities, presence of punctuation, dependency paths, and negated keyword."
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1707.07212:7:0",
+  "fixed:1707.07212:8:0",
+  "fixed:1707.07212:5:256",
+  "fixed:1707.07212:9:0",
+  "fixed:1707.07212:5:0",
+  "fixed:1707.07212:4:0",
+  "fixed:1707.07212:13:0",
+  "fixed:1707.07212:10:0",
+  "fixed:1707.07212:3:256",
+  "fixed:1707.07212:0:256",
+  "fixed:1707.07212:11:0",
+  "fixed:1707.07212:17:0",
+  "fixed:1707.07212:4:256",
+  "fixed:1707.07212:12:0",
+  "fixed:1707.07212:3:0",
+  "fixed:1707.07212:16:0",
+  "fixed:1707.07212:2:0",
+  "fixed:1707.07212:2:256",
+  "fixed:1707.07212:1:0",
+  "fixed:1707.07212:6:0",
+  "fixed:1707.07212:1:256",
+  "fixed:1707.07212:0:0",
+  "fixed:1707.07212:15:0",
+  "fixed:1707.07212:14:0",
+  "fixed:1707.07212:2:512"
+ ],
+ "packed": [
+  {
+   "start": 7802,
+   "end": 7844,
+   "chunk_id": "fixed:1707.07212:3:256"
+  },
+  {
+   "start": 8636,
+   "end": 9720,
+   "chunk_id": "fixed:1707.07212:4:0"
+  },
+  {
+   "start": 10475,
+   "end": 11570,
+   "chunk_id": "fixed:1707.07212:5:0"
+  },
+  {
+   "start": 11570,
+   "end": 12436,
+   "chunk_id": "fixed:1707.07212:5:256"
+  },
+  {
+   "start": 12840,
+   "end": 13494,
+   "chunk_id": "fixed:1707.07212:7:0"
+  },
+  {
+   "start": 13496,
+   "end": 13947,
+   "chunk_id": "fixed:1707.07212:8:0"
+  },
+  {
+   "start": 13949,
+   "end": 14806,
+   "chunk_id": "fixed:1707.07212:9:0"
+  },
+  {
+   "start": 14808,
+   "end": 15666,
+   "chunk_id": "fixed:1707.07212:10:0"
+  },
+  {
+   "start": 16803,
+   "end": 17691,
+   "chunk_id": "fixed:1707.07212:13:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "The classifier models the conditional distribution over a tweet's veridicality toward a candidate winning a contest using a log-linear model.",
+ "f1": 0.25,
+ "seconds": 0.75955092387494,
+ "status": "ok"
+}

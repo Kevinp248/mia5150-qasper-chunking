@@ -1,0 +1,96 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1603.07252",
+ "qid": "f2bcfdbebb418e7da165c19b8c7167719432ee48",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What domain of text are they working with?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThe need to access and digest large amounts of textual data has provided strong impetus to develop automatic summarization systems aiming to create shorter versions of one or more documents, whilst preserving their information content. Much effort in automatic summarization has been devoted to sentence extraction, where a summary is created by identifying and subsequently concatenating the most salient text units in a document.\n\nMost extractive methods to date identify sentences based on human-engineered features. These include surface features such as sentence position and length BIBREF0 , the words in the title, the presence of proper nouns, content features such as word frequency BIBREF1 , and event features such as action nouns BIBREF2 . Sentences are typically assigned a score indicating the strength of presence of these features. \n\n[Passage 2 | Introduction]\nThe encoder reads the source sequence into a list of continuous-space representations from which the decoder generates the target sequence. An attention mechanism BIBREF11 is often used to locate the region of focus during decoding.\n\nWe develop a general framework for single-document summarization which can be used to extract sentences or words. Our model includes a neural network-based hierarchical document reader or encoder and an attention-based content extractor. The role of the reader is to derive the meaning representation of a document based on its sentences and their constituent words. Our models adopt a variant of neural attention to extract sentences or words. Contrary to previous work where attention is an intermediate step used to blend hidden units of an encoder to a vector propagating additional information to the decoder, our model applies attention directly to select sentences or words of the input document as the output summary. Similar neural attention architectures have been previously used for geometry reasoning BIBREF12 , under the name Pointer Networks.\n\nOne stumbling block to applying neural network models to extractive summarization is the lack of training data, i.e., documents with sentences (and words) labeled as summary-worthy. Inspired by previous work on summarization BIBREF7 , BIBREF13 and reading comprehension BIBREF9 we retrieve hundreds of thousands of news articles and corresponding highlights from the DailyMail website. Highlights usually appear as bullet points giving a brief overview of the information contained in the article (see Figure 1 for an example). Using a number of transformation and scoring algorithms, we are able to match highlights to document content and construct two large scale training datasets, one for sentence extraction and the other for word extraction. Previous approaches have used small scale training data in the range of a few hundred examples.\n\n\n\n[Passage 3 | Training Data for Summarization]\nApproximately 30% of the sentences in each document were deemed summary-worthy.\n\nFor the creation of the word extraction dataset, we examine the lexical overlap between the highlights and the news article. In cases where all highlight words (after stemming) come from the original document, the document-highlight pair constitutes a valid training example and is added to the word extraction dataset. For out-of-vocabulary (OOV) words, we try to find a semantically equivalent replacement present in the news article. Specifically, we check if a neighbor, represented by pre-trained embeddings, is in the original document and therefore constitutes a valid substitution. If we cannot find any substitutes, we discard the document-highlight pair. Following this procedure, we obtained a word extraction dataset containing 170K articles, again from the DailyMail.\n\n[Passage 4 | Experimental Setup]\nIn this section we present our experimental setup for assessing the performance of our summarization models. We discuss the datasets used for training and evaluation, give implementation details, briefly introduce comparison models, and explain how system output was evaluated.\n\n[Passage 5 | Results]\nTable 1 (upper half) summarizes our results on the DUC 2002 test dataset using Rouge. nn-se represents our neural sentence extraction model, nn-we our word extraction model, and nn-abs the neural abstractive baseline. The table also includes results for the lead baseline, the logistic regression classifier (lreg), and three previously published systems (ilp, tgraph, and urank).\n\nThe nn-se outperforms the lead and lreg baselines with a significant margin, while performing slightly better than the ilp model. This is an encouraging result since our model has only access to embedding features obtained from raw text. In comparison, lreg uses a set of manually selected features, while the ilp system takes advantage of syntactic information and extracts summaries subject to well-engineered linguistic constraints, which are not available to our models. Overall, our sentence extraction model achieves performance comparable to the state of the art without sophisticated constraint optimization (ilp, tgraph) or sentence ranking mechanisms (urank). We visualize the sentence weights of the nn-se model in the top half of Figure 4 . As can be seen, the model is able to locate text portions which contribute most to the overall meaning of the document.\n\n\n\n[Passage 6 | Results]\nTable 1 (lower half) shows system results on the 500 DailyMail news articles (test set). In general, we observe similar trends to DUC 2002, with nn-se performing the best in terms of all rouge metrics. Note that scores here are generally lower compared to DUC 2002. This is due to the fact that the gold standard summaries (aka highlights) tend to be more laconic and as a result involve a substantial amount of paraphrasing. More experimental results on this dataset are provided in the appendix.\n\nThe results of our human evaluation study are shown in Table 2 . Specifically, we show, proportionally, how often our participants ranked each system 1st, 2nd, and so on. Perhaps unsurprisingly, the human-written descriptions were considered best and ranked 1st 27% of the time, however closely followed by our nn-se model which was ranked 1st 22% of the time. The ilp system was mostly ranked in 2nd place (38% of the time). The rest of the systems occupied lower ranks. We further converted the ranks to ratings on a scale of 1 to 6 (assigning ratings 6 $\\dots $ 1 to rank placements 1 $\\dots $ 6). This allowed us to perform Analysis of Variance (ANOVA) which revealed a reliable effect of system type. Specifically, post-hoc Tukey tests showed that nn-se and ilp are significantly ( $p < 0.01$ ) better than lead, nn-we, and nn-abs but do not differ significantly from each other or the human goldstandard.\n\n[Passage 7 | Conclusions]\nDirections for future work are many and varied. One way to improve the word-based model would be to take structural information into account during generation, e.g., by combining it with a tree-based algorithm BIBREF31 . It would also be interesting to apply the neural models presented here in a phrase-based setting similar to lebret2015phrase. A third direction would be to adopt an information theoretic perspective and devise a purely unsupervised approach that selects summary sentences and words so as\n\n[Passage 8 | Acknowledgments]\nWe would like to thank three anonymous reviewers and members of the ILCC at the School of Informatics for their valuable feedback. The support of the European Research Council under award number 681760 “Translating Multiple Modalities into Text” is gratefully acknowledged.\n\nQuestion: What domain of text are they working with?\nAnswer:",
+ "references": [
+  "news articles",
+  "news",
+  "news articles",
+  "news"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1603.07252:10:0",
+  "semantic:1603.07252:2:340",
+  "semantic:1603.07252:8:460",
+  "semantic:1603.07252:0:0",
+  "semantic:1603.07252:8:0",
+  "semantic:1603.07252:0:302",
+  "semantic:1603.07252:7:0",
+  "semantic:1603.07252:9:131",
+  "semantic:1603.07252:2:0",
+  "semantic:1603.07252:4:0",
+  "semantic:1603.07252:0:668",
+  "semantic:1603.07252:1:0",
+  "semantic:1603.07252:0:885",
+  "semantic:1603.07252:1:281",
+  "semantic:1603.07252:3:0",
+  "semantic:1603.07252:4:522",
+  "semantic:1603.07252:5:282",
+  "semantic:1603.07252:4:890",
+  "semantic:1603.07252:8:273",
+  "semantic:1603.07252:0:156",
+  "semantic:1603.07252:5:0",
+  "semantic:1603.07252:6:484",
+  "semantic:1603.07252:5:452",
+  "semantic:1603.07252:6:0",
+  "semantic:1603.07252:11:0",
+  "semantic:1603.07252:6:282",
+  "semantic:1603.07252:9:0",
+  "semantic:1603.07252:1:657",
+  "semantic:1603.07252:4:353"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 848,
+   "chunk_id": "semantic:1603.07252:0:0"
+  },
+  {
+   "start": 1532,
+   "end": 3471,
+   "chunk_id": "semantic:1603.07252:0:302"
+  },
+  {
+   "start": 9721,
+   "end": 10582,
+   "chunk_id": "semantic:1603.07252:2:340"
+  },
+  {
+   "start": 19975,
+   "end": 20252,
+   "chunk_id": "semantic:1603.07252:7:0"
+  },
+  {
+   "start": 20254,
+   "end": 21510,
+   "chunk_id": "semantic:1603.07252:8:0"
+  },
+  {
+   "start": 22393,
+   "end": 23802,
+   "chunk_id": "semantic:1603.07252:8:460"
+  },
+  {
+   "start": 24512,
+   "end": 25020,
+   "chunk_id": "semantic:1603.07252:9:131"
+  },
+  {
+   "start": 25118,
+   "end": 25391,
+   "chunk_id": "semantic:1603.07252:10:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.7215909090909091,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "news",
+ "f1": 1.0,
+ "seconds": 0.5113462508750217,
+ "status": "ok"
+}

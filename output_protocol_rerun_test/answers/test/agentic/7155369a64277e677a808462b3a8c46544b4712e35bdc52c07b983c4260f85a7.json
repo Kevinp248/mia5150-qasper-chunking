@@ -1,0 +1,106 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1906.05685",
+ "qid": "6657ece018b1455035421b822ea2d7961557c645",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What NMT techniques did they explore?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nUnfortunately, in addition to being low-resourced, progress in machine translation of African languages has suffered a number of problems. This paper discusses the problems and reviews existing machine translation research for African languages which demonstrate those problems. To try to solve the highlighted problems, we train models to perform machine translation of English to Afrikaans, isiZulu, Northern Sotho (N. Sotho), Setswana and Xitsonga, using state-of-the-art neural machine translation (NMT) architectures, namely, the Convolutional Sequence-to-Sequence (ConvS2S) and Transformer architectures.\n\nSection SECREF2 describes the problems facing machine translation for African languages, while the target languages are described in Section SECREF3 . Related work is presented in Section SECREF4 , and the methodology for training machine translation models is discussed in Section SECREF5 . Section SECREF6 presents quantitative and qualitative results.\n\n[Passage 2 | Problems]\nThe difficulties hindering the progress of machine translation of African languages are discussed below.\n\nLow availability of resources for African languages hinders the ability for researchers to do machine translation. Institutes such as the South African Centre for Digital Language Resources (SADiLaR) are attempting to change that by providing an open platform for technologies and resources for South African languages BIBREF7 . This, however, only addresses the 11 official languages of South Africa and not the greater problems within Africa.\n\nDiscoverability: The resources for African languages that do exist are hard to find. Often one needs to be associated with a specific academic institution in a specific country to gain access to the language data available for that country. This reduces the ability of countries and institutions to combine their knowledge and datasets to achieve better performance and innovations. Often the existing research itself is hard to discover since they are often published in smaller African conferences or journals, which are not electronically available nor indexed\n\n[Passage 3 | Problems]\nThis paper aims to address some of the above problems as follows: We trained models to translate English to Afrikaans, isiZulu, N. Sotho, Setswana and Xitsonga, using modern NMT techniques. We have published the code, datasets and results for the above experiments on GitHub, and in doing so promote reproducibility, ensure discoverability and create a baseline leader board for the five languages, to begin to address the lack of benchmarks.\n\n[Passage 4 | Related Work]\nIt is evident that there is exceptionally little research available using machine translation techniques for Southern African languages. Only one of the mentioned studies provide code and datasets for their results. As a result, the BLEU scores obtained in this paper are technically incomparable to those obtained in past papers.\n\n[Passage 5 | Methodology]\nThe following section describes the methodology used to train the machine translation models for each language. Section SECREF4 describes the datasets used for training and their preparation, while the algorithms used are described in Section SECREF8 .\n\n[Passage 6 | Algorithms]\nWe trained translation models for two established NMT architectures for each language, namely, ConvS2S and Transformer. As the purpose of this work is to provide a baseline benchmark, we have not performed significant hyperparameter optimization, and have left that as future work.\n\n\n\n[Passage 7 | Quantitative Results]\nOverall, we notice that the performance of the NMT techniques on a specific target language is related to both the number of parallel sentences and the morphological typology of the language. In particular, isiZulu, N. Sotho, Setswana, and Xitsonga languages are all agglutinative languages, making them harder to translate, especially with very little data BIBREF22 . Afrikaans is not agglutinative, thus despite having less than half the number of parallel sentences as Xitsonga and Setswana, the Transformer model still achieves reasonable performance. Xitsonga and Setswana are both agglutinative, but have significantly more data, so their models achieve much higher performance than N. Sotho or isiZulu.\n\nThe translation models for isiZulu achieved the worst performance when compared to the others, with the maximum BLEU score of 3.33. We attribute the bad performance to the morphological complexity of the language (as discussed in Section SECREF3 ), the very small size of the dataset as well as the poor quality of the data (as discussed in Section SECREF4 ).\n\n[Passage 8 | Qualitative Results]\nWe examine randomly sampled sentences from the test set for each language and translate them using the trained models. In order for readers to understand the accuracy of the translations, we provide back-translations of the generated translation to English. These back-translations were performed by a speaker of the specific target language. More examples of the translations are provided in the Appendix. Additionally, attention visualizations are provided for particular translations. The attention visualizations showed how the Transformer multi-head attention captured certain syntactic rules of the target languages.\n\n\n\n[Passage 9 | Future Work]\nFuture work involves improving the current datasets, specifically the isiZulu dataset, and thus improving the performance of the current machine translation models.\n\nAs this paper only provides translation models for English to five of the South African languages and Google Translate provides translation for an additional two languages, further work needs to be done to provide translation for all 11 official languages. This would require performing data collection and incorporating unsupervised BIBREF24 , BIBREF25 , meta-learning BIBREF26 , or zero-shot techniques BIBREF23 .\n\n[Passage 10 | Conclusion]\nAfrican languages are numerous and low-resourced. Existing datasets and research for machine translation are difficult to discover, and the research hard to reproduce. Additionally, very little attention has been given to the African languages so no benchmarks or leader boards exist, and few attempts at using popular NMT techniques exist for translating African languages.\n\nThis paper reviewed existing research in machine translation for South African languages and highlighted their problems of discoverability and reproducibility. In order to begin addressing these problems, we trained models to translate English to five South African languages, using modern NMT techniques, namely ConvS2S and Transformer. The results were promising for the languages that have more higher quality data (Xitsonga, Setswana, Afrikaans), while there is still extensive work to be done for isiZulu and N. Sotho which have exceptionally little data and the data is of worse quality. Additionally, an ablation study over the number of BPE tokens was performed for each language. Given that all data and code for the experiments are published on GitHub, these benchmarks provide a starting point for other researchers to find, compare and build upon.\n\nThe source code and the data used are available at https://github.com/LauraMartinus/ukuxhumana.\n\n[Passage 11 | Appendix]\nAdditional translation results from ConvS2S and Transformer are given in Table TABREF27 along with their back-translations for Afrikaans, N. Sotho, Setswana, and Xitsonga. We include these additional sentences as we feel that the single sentence provided per language in Section SECREF10 , is not enough demonstrate the capabilities of the models. Given the scarcity of research in this field, researchers might find the additional sentences insightful into understanding the real-world capabilities and potential, even if BLEU scores are low.\n\nQuestion: What NMT techniques did they explore?\nAnswer:",
+ "references": [
+  "ConvS2S, Transformer",
+  "ConvS2S, Transformer"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1906.05685:1:332",
+  "agentic:1906.05685:12:0",
+  "agentic:1906.05685:6:0",
+  "agentic:1906.05685:8:238",
+  "agentic:1906.05685:3:519",
+  "agentic:1906.05685:4:0",
+  "agentic:1906.05685:0:149",
+  "agentic:1906.05685:9:0",
+  "agentic:1906.05685:11:0",
+  "agentic:1906.05685:14:0",
+  "agentic:1906.05685:1:0",
+  "agentic:1906.05685:3:0",
+  "agentic:1906.05685:10:0",
+  "agentic:1906.05685:3:199",
+  "agentic:1906.05685:13:0",
+  "agentic:1906.05685:9:105",
+  "agentic:1906.05685:5:0",
+  "agentic:1906.05685:9:359",
+  "agentic:1906.05685:8:0",
+  "agentic:1906.05685:7:0",
+  "agentic:1906.05685:6:264",
+  "agentic:1906.05685:9:234",
+  "agentic:1906.05685:10:252",
+  "agentic:1906.05685:6:57",
+  "agentic:1906.05685:2:0",
+  "agentic:1906.05685:0:0"
+ ],
+ "packed": [
+  {
+   "start": 788,
+   "end": 1754,
+   "chunk_id": "agentic:1906.05685:0:149"
+  },
+  {
+   "start": 1756,
+   "end": 2871,
+   "chunk_id": "agentic:1906.05685:1:0"
+  },
+  {
+   "start": 3625,
+   "end": 4067,
+   "chunk_id": "agentic:1906.05685:1:332"
+  },
+  {
+   "start": 7398,
+   "end": 7728,
+   "chunk_id": "agentic:1906.05685:3:519"
+  },
+  {
+   "start": 7730,
+   "end": 7982,
+   "chunk_id": "agentic:1906.05685:4:0"
+  },
+  {
+   "start": 9585,
+   "end": 9868,
+   "chunk_id": "agentic:1906.05685:6:0"
+  },
+  {
+   "start": 12599,
+   "end": 13669,
+   "chunk_id": "agentic:1906.05685:8:238"
+  },
+  {
+   "start": 13671,
+   "end": 14295,
+   "chunk_id": "agentic:1906.05685:9:0"
+  },
+  {
+   "start": 18443,
+   "end": 19024,
+   "chunk_id": "agentic:1906.05685:11:0"
+  },
+  {
+   "start": 19026,
+   "end": 20358,
+   "chunk_id": "agentic:1906.05685:12:0"
+  },
+  {
+   "start": 20659,
+   "end": 21202,
+   "chunk_id": "agentic:1906.05685:14:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "They explored ConvS2S and Transformer.",
+ "f1": 0.5714285714285714,
+ "seconds": 0.638727853500086,
+ "status": "ok"
+}

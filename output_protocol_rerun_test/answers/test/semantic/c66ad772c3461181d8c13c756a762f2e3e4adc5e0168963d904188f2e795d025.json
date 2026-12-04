@@ -1,0 +1,97 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1909.01720",
+ "qid": "d9a45fea8539aac01dec01f29b7d04b44b9c2ca6",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What architecture does the rest of the multi-task learning setup use?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nHowever, prominent drawback to these methods and even typical multi-task learning methods, like the shared-private model, is that the shared features in the shared layer are equally sent to their respective tasks without filtering, which causes that some useless and even adverse features are mixed in different tasks, as shown in Figure FIGREF2(a). By that the network would be confused by these features, interfering effective sharing, and even mislead the predictions.\n\nTo address the above problems, we design a sifted multi-task learning model with filtering mechanism (Figure FIGREF2(b)) to detect fake news by joining stance detection task. Specifically, we introduce a selected sharing layer into each task after the shared layer of the model for filtering shared features. \n\n[Passage 2 | Related Work]\nEspecially, shared-private model, as a popular multi-task learning model, divides the features of different tasks into private and shared spaces, where shared features, i.e., task-irrelevant features in shared space, as supplementary features are used for different tasks. Nevertheless, the shared space usually mixes some task-relevant features, which makes the learning of different tasks introduce noise. To address this issue, Liu et al. BIBREF29 explore an adversarial shared-private model to alleviate the shared and private latent feature spaces from interfering with each other. However, these models transmit all shared features in the shared layer to related tasks without distillation, which disturb specific tasks due to some useless and even harmful shared features. How to solve this drawback is the main challenge of this work.\n\n[Passage 3 | Method ::: Shared-private Feature Extractor]\nIn our setting, the query ${\\rm \\textbf {Q}}$ stems from the inputs itself, i.e., ${\\rm \\textbf {Q}}={\\rm \\textbf {K}}={\\rm \\textbf {V}}={\\rm \\textbf {E}}$.\n\nTo explore the high parallelizability of attention, transformer encoder designs a multi-head attention mechanism based on the scaled dot-product attention. More concretely, multi-head attention first linearly projects the queries, keys and values $h$ times by using different linear projections. Then $h$ projections perform the scaled dot-product attention in parallel. Finally, these results of attention are concatenated and once again projected to get the new representation. Formally, the multi-head attention can be formulated as follows:\n\nwhere ${\\rm \\textbf {W}}_i^Q \\in \\mathbb {R}^{(d_p+d_w) \\times d_k}$, ${\\rm \\textbf {W}}_i^K \\in \\mathbb {R}^{(d_p+d_w) \\times d_k}$, ${\\rm \\textbf {W}}_i^V \\in \\mathbb {R}^{(d_p+d_w) \\times d_k}$ are trainable projection parameters. $d_k$ is $(d_p+d_w)/h$, $h$ is the number of heads. \n\n[Passage 4 | Method ::: Selected Sharing Layer]\nwhere ${\\rm \\textbf {H}}_{shared}\\! \\in \\! \\mathbb {R}^{1 \\times l(d_p+d_w)}$ denotes the outputs of shared layer upstream, ${\\rm \\textbf {W}}_{fake} \\in \\mathbb {R}^{l(d_p+d_w) \\times l(d_p+d_w)}$ and ${\\rm \\textbf {b}}_{fake} \\in \\mathbb {R}^{1 \\times l(d_p+d_w)}$ are trainable parameters. $\\sigma $ is a non-linear activation - sigmoid, which makes final choices for retaining and discarding features in shared layer.\n\nThen the shared features after filtering via gated sharing cell ${\\rm \\textbf {g}}_{fake}$ for the task of fake news detection are represented as:\n\nwhere $\\odot $ denotes element-wise multiplication.\n\nSimilarly, for the auxiliary task - the task of stance detection, filtering process in the gated sharing cell is the same as the task of fake news detection, so we do not reiterate them here.\n\nAttention Sharing Cell To focus on helpful shared features that are beneficial to specific tasks from upstream shared layer, we devise an attention sharing cell based on attention mechanism. Specifically, this cell utilizes input embeddings of the specific task to weight shared features for paying more attention to helpful features. The inputs of this cell include two matrixes: the input embeddings of the specific task and the shared features of both tasks. \n\n[Passage 5 | Method ::: Selected Sharing Layer]\nThe basic attention architecture of this cell, the same as shared-private feature extractor, also adopts transformer encoder (the details in subsection SECREF8). However, in this architecture, query matrix and key matrix are not projections of the same matrix, i.e., query matrix ${\\rm \\textbf {E}}_{fake}$ is the input embeddings of fake news detection task, and key matrix ${\\rm \\textbf {K}}_{shared}$ and value matrix ${\\rm \\textbf {V}}_{shared}$ are the projections of shared features ${\\rm \\textbf {H}}_{shared}$. Formally, the attention sharing cell can be formalized as follows:\n\n\n\n[Passage 6 | Experiments ::: Discussions ::: Model Ablation]\nWe have the following observations:\n\nEffectiveness of multi-task learning. MT-trans boosts about 9% and 15% performance improvements in accuracy on both datasets compared with Single-task, which indicates that the multi-task learning method is effective to detect fake news.\n\nEffectiveness of transformer encoder. Compared with MT-lstm, MT-trans obtains more excellent performance, which explains that transformer encoder has better encoding ability than LSTM for news text on social media.\n\nEffectiveness of the selected sharing layer. Analysis of the results of the comparison with MT-trans, MT-trans-G, MT-Trans-A, and MT-trans-G-A shows that MT-trans-G-A ensures optimal performance with the help of the selected sharing layer of the model, which confirms the reasonability of selectively sharing different features for different tasks.\n\n[Passage 7 | Experiments ::: Discussions ::: Error Analysis]\nAlthough the sifted multi-task learning method outperforms previous state-of-the-art methods on two datasets (From Table TABREF27), we observe that the proposed method achieves more remarkable performance boosts on PHEME than on RumourEval. There are two reasons for our analysis according to Table TABREF24 and Table TABREF27. One is that the number of training examples in RumourEval (including 5,568 tweets) is relatively limited as compared with PHEME (including 105,354 tweets), which is not enough to train deep neural networks. Another is that PHEME includes more threads (6,425 threads) than RumourEval (325 threads) so that PHEME can offer more rich credibility features to our proposed method.\n\n[Passage 8 | Experiments ::: Case Study]\nIn order to obtain deeper insights and detailed interpretability about the effectiveness of the selected shared layer of the sifted multi-task learning method, we devise experiments to explore some ideas in depth: 1) Aiming at different tasks, what effective features can the selected sharing layer in our method obtain? 2) In the selected sharing layer, what features are learned from different cells?\n\nQuestion: What architecture does the rest of the multi-task learning setup use?\nAnswer:",
+ "references": [
+  "shared features in the shared layer are equally sent to their respective tasks without filtering",
+  "transformer"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1909.01720:13:0",
+  "semantic:1909.01720:1:370",
+  "semantic:1909.01720:0:417",
+  "semantic:1909.01720:11:270",
+  "semantic:1909.01720:4:347",
+  "semantic:1909.01720:5:569",
+  "semantic:1909.01720:12:0",
+  "semantic:1909.01720:5:214",
+  "semantic:1909.01720:5:0",
+  "semantic:1909.01720:6:0",
+  "semantic:1909.01720:10:0",
+  "semantic:1909.01720:0:572",
+  "semantic:1909.01720:16:0",
+  "semantic:1909.01720:11:0",
+  "semantic:1909.01720:9:0",
+  "semantic:1909.01720:2:0",
+  "semantic:1909.01720:1:137",
+  "semantic:1909.01720:8:0",
+  "semantic:1909.01720:15:0",
+  "semantic:1909.01720:0:278",
+  "semantic:1909.01720:4:0",
+  "semantic:1909.01720:14:0",
+  "semantic:1909.01720:15:157",
+  "semantic:1909.01720:5:736",
+  "semantic:1909.01720:3:0",
+  "semantic:1909.01720:7:0",
+  "semantic:1909.01720:1:0",
+  "semantic:1909.01720:0:147",
+  "semantic:1909.01720:3:350",
+  "semantic:1909.01720:17:0",
+  "semantic:1909.01720:4:691",
+  "semantic:1909.01720:0:0"
+ ],
+ "packed": [
+  {
+   "start": 2056,
+   "end": 2838,
+   "chunk_id": "semantic:1909.01720:0:417"
+  },
+  {
+   "start": 5743,
+   "end": 6585,
+   "chunk_id": "semantic:1909.01720:1:370"
+  },
+  {
+   "start": 9437,
+   "end": 10427,
+   "chunk_id": "semantic:1909.01720:4:347"
+  },
+  {
+   "start": 11605,
+   "end": 12884,
+   "chunk_id": "semantic:1909.01720:5:214"
+  },
+  {
+   "start": 12884,
+   "end": 13471,
+   "chunk_id": "semantic:1909.01720:5:569"
+  },
+  {
+   "start": 20868,
+   "end": 21708,
+   "chunk_id": "semantic:1909.01720:11:270"
+  },
+  {
+   "start": 21710,
+   "end": 22413,
+   "chunk_id": "semantic:1909.01720:12:0"
+  },
+  {
+   "start": 22415,
+   "end": 22817,
+   "chunk_id": "semantic:1909.01720:13:0"
+  }
+ ],
+ "context_tokens": 1526,
+ "coverage": 0.568,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Transformer encoder",
+ "f1": 0.6666666666666666,
+ "seconds": 0.8876602291250038,
+ "status": "ok"
+}

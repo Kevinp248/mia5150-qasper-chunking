@@ -1,0 +1,101 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1911.09247",
+ "qid": "2280ed1e2b3e99921e2bca21231af43b58ca04f0",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is the baseline method?",
+ "prompt": "Passages:\n[Passage 1 | MQR Dataset Construction and Analysis]\nTo ensure there are no sentences written in non-English languages, we keep questions that contain 80% or more of valid English characters, including punctuation.\n\nThis yields the MQR dataset. We use the following heuristic criteria to split MQR into TRAIN, DEV, and TEST sets:\n\nThe BLEU scores between well-formed and ill-formed questions (excluding punctuation) are lower than 0.3 in DEV and TEST to ensure large variations after rewriting.\n\nThe lists of verbs and nouns between well-formed and ill-formed questions have a Jaccard similarity greater than 0.8 in DEV and TEST. We split DEV and TEST randomly and equally. This yields 2,112 instances in DEV and 2,113 instances in TEST.\n\nThe rest of the question edit pairs (423,495 instances) are placed in the TRAIN set.\n\nExamples are shown in Table TABREF2. We release our TRAIN/DEV/TEST splits of the MQR dataset to encourage research in question rewriting.\n\n[Passage 2 | MQR Dataset Construction and Analysis ::: Dataset Quality]\nTo understand the quality of the question rewriting examples in the MQR dataset, we ask human annotators to judge the quality of the questions in the DEV and TEST splits (abbreviated as DEVTEST onward). Specifically, we take both ill-formed and well-formed questions in DEVTEST and ask human annotators to annotate the following three aspects regarding each question BIBREF0:\n\nIs the question grammatically correct?\n\nIs the spelling correct? Misuse of third person singular or past tense in verbs are considered grammatical errors instead of spelling errors. Missing question mark in the end of a question is also considered as spelling errors.\n\nIs the question an explicit question, rather than a search query, a command, or a statement?\n\nThe annotators were asked to annotate each aspect with a binary (0/1) answer. Examples of questions provided to the annotators are in Table TABREF13. We consider all “How to” questions (“How to unlock GT90 in Gran Turismo 2?”) as grammatical.\n\n[Passage 3 | Models and Experiments]\nIn this section, we describe the models and methods we benchmarked to perform the task of question rewriting.\n\nTo evaluate model performance, we apply our trained models to rewrite the ill-formed questions in TEST and treat the well-formed question in each pair as the reference sentence. We then compute BLEU-4 BIBREF28, ROUGE-1, ROUGE-2, ROUGE-L BIBREF29, and METEOR BIBREF30 scores. As a baseline, we also evaluate the original ill-formed question using the automatic metrics.\n\n[Passage 4 | Models and Experiments ::: Models Trained on MQR ::: Transformer.]\nWe use the Tensor2Tensor BIBREF31 implementation of the transformer model BIBREF3. We use their “transformer_base” hyperparameter setting. The details are as follows: batch size 4096, hidden size 512, 8 attention heads, 6 transformer encoder and decoder layers, learning rate 0.1 and 4000 warm-up steps. We train the model for 250,000 steps and perform early stopping using the loss values on the DEV set.\n\nIn following sections, when a transformer model is used, we follow the same setting as described above.\n\n[Passage 5 | Models and Experiments ::: Methods Built from Other Resources]\nWe also benchmark other methods involving different training datasets and models. All the methods in this subsection use transformer models.\n\n[Passage 6 | Models and Experiments ::: Results]\nTable TABREF30 shows the performance of the models and methods described above. Among these methods models trained on MQR work best. GEC corrects grammatical errors and spelling errors, so it also improves the question quality in rewriting. Round trip neural machine translation is a faithful rewrite of the questions, and it naturally corrects some spelling and grammatical errors during both rounds of translation due to the strong language models present in the NMT models. However, it fails in converting commands and statements into questions.\n\nThe paraphrase generator trained on ParaNMT does not perform well, likely because of domain difference (there are not many questions in ParaNMT). It also is unlikely to convert non-question sentences into explicit questions.\n\n[Passage 7 | Models and Experiments ::: Combining Methods]\nIn addition to the aforementioned methods, we also try combining multiple approaches. Table TABREF32 shows results when combining GEC and the Quora-augmented transformer model. We find that combining GEC and a transformer question rewriting model achieves better results than each alone. In particular, it is best to first rewrite the question using the transformer trained on MQR + Quora, then run GEC on the output.\n\nWe also tried applying the transformer (trained on MQR) twice, but it hurts the performance compared to applying it only once (see Table TABREF32).\n\n[Passage 8 | Models and Experiments ::: Human Evaluation]\nTo better evaluate model performance, we conduct a human evaluation on the model rewritten questions following the same guidelines from the “Dataset Quality” subsection. Among the 300 questions annotated earlier, we chose the ill-formed questions from the TEST split, which yields 75 questions. We evaluate questions rewritten by three methods (Transformer (MQR + Quora), GEC, and Transformer (MQR + Quora) $\\rightarrow $ GEC), and ask annotators to determine the qualities of the rewritten questions. To understand if question meanings change after rewriting, we also annotate whether a model rewritten question is semantically equivalent to the ill-formed question or equivalent to the well-formed one.\n\nTable TABREF33 shows the annotations from two annotators. When the two annotators disagree, a judge makes a final decision. Note that the examples annotated here are a subset of those annotated in Table TABREF15, so the first row is different from the ill-formed questions in Table TABREF15. According to the annotations, the GEC method slightly improves the question quality scores. Although Table TABREF30 shows that GE\n\n[Passage 9 | Models and Experiments ::: Human Evaluation]\nC improves the question quality by some automatic metrics, it simply corrects a few grammatical errors and the rewritten questions still do not meet the standards of human annotators. However, the GEC model is good at preserving question semantics.\n\nThe Transformer (MQR + Quora) model and Transformer (MQR + Quora) $\\rightarrow $ GEC excel at improving question quality in all three aspects, but they suffer from semantic drift. This suggests that future work should focus on solving the problem of semantic drift when building question rewriting models.\n\nTable TABREF34 shows two example questions rewritten by different methods. The questions rewritten by GEC remain unchanged but are still of low quality, whereas ParaNMT and round trip NMT make a variety of changes, resulting in large variations in question quality and semantics. Methods trained on MQR excel at converting ill-formed questions into explicit ones (e.g., adding “What is” in the first example and “How to” in the second example), but sometimes make grammatical errors (e.g., Trans. (MQR + Quora) misses “a” in the second example). According to Table TABREF32, combining \n\nQuestion: What is the baseline method?\nAnswer:",
+ "references": [
+  "evaluate the original ill-formed question using the automatic metrics",
+  "we also evaluate the original ill-formed question using the automatic metrics"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1911.09247:8:0",
+  "fixed:1911.09247:11:0",
+  "fixed:1911.09247:15:0",
+  "fixed:1911.09247:17:0",
+  "fixed:1911.09247:18:256",
+  "fixed:1911.09247:18:0",
+  "fixed:1911.09247:9:0",
+  "fixed:1911.09247:5:512",
+  "fixed:1911.09247:6:0",
+  "fixed:1911.09247:19:0",
+  "fixed:1911.09247:5:256",
+  "fixed:1911.09247:6:256",
+  "fixed:1911.09247:5:0",
+  "fixed:1911.09247:3:0",
+  "fixed:1911.09247:16:256",
+  "fixed:1911.09247:0:512",
+  "fixed:1911.09247:14:0",
+  "fixed:1911.09247:1:0",
+  "fixed:1911.09247:12:0",
+  "fixed:1911.09247:6:512",
+  "fixed:1911.09247:16:0",
+  "fixed:1911.09247:18:512",
+  "fixed:1911.09247:0:0",
+  "fixed:1911.09247:7:0",
+  "fixed:1911.09247:10:0",
+  "fixed:1911.09247:4:0",
+  "fixed:1911.09247:0:256",
+  "fixed:1911.09247:2:0",
+  "fixed:1911.09247:13:0",
+  "fixed:1911.09247:12:256",
+  "fixed:1911.09247:20:0"
+ ],
+ "packed": [
+  {
+   "start": 8926,
+   "end": 9835,
+   "chunk_id": "fixed:1911.09247:5:512"
+  },
+  {
+   "start": 9837,
+   "end": 10819,
+   "chunk_id": "fixed:1911.09247:6:0"
+  },
+  {
+   "start": 14109,
+   "end": 14588,
+   "chunk_id": "fixed:1911.09247:8:0"
+  },
+  {
+   "start": 14590,
+   "end": 15100,
+   "chunk_id": "fixed:1911.09247:9:0"
+  },
+  {
+   "start": 15367,
+   "end": 15507,
+   "chunk_id": "fixed:1911.09247:11:0"
+  },
+  {
+   "start": 17266,
+   "end": 18040,
+   "chunk_id": "fixed:1911.09247:15:0"
+  },
+  {
+   "start": 20183,
+   "end": 20749,
+   "chunk_id": "fixed:1911.09247:17:0"
+  },
+  {
+   "start": 20751,
+   "end": 21878,
+   "chunk_id": "fixed:1911.09247:18:0"
+  },
+  {
+   "start": 21878,
+   "end": 23020,
+   "chunk_id": "fixed:1911.09247:18:256"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Yes",
+ "f1": 0.0,
+ "seconds": 0.6892408952500091,
+ "status": "ok"
+}

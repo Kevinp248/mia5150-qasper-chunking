@@ -1,0 +1,91 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1702.02367",
+ "qid": "860257956b83099cccf1359e5d960289d7d50265",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which neural network architecture do they use?",
+ "prompt": "Passages:\n[Passage 1 | Encoding phase]\nThe input of the encoding phase is given by a query INLINEFORM0 and a set of documents INLINEFORM1 . Both queries and documents are represented by a sequence of words INLINEFORM2 , drawn from a vocabulary INLINEFORM3 . Each word is represented by a continuous INLINEFORM4 -dimensional word embedding INLINEFORM5 stored in a word embedding matrix INLINEFORM6 .\n\nThe sequences of dense representations for INLINEFORM0 and INLINEFORM1 are encoded using a bidirectional recurrent neural network encoder with Gated Recurrent Units (GRU) as in BIBREF3 which represents each word INLINEFORM2 as the concatenation of a forward encoding INLINEFORM3 and a backward encoding INLINEFORM4 . From now on, we denote the contextual representation for the word INLINEFORM5 by INLINEFORM6 and the contextual representation for the word INLINEFORM7 in the document INLINEFORM8 by INLINEFORM9 . Differently from BIBREF3 , we build a unique representation for the whole set of documents INLINEFORM10 related to the query INLINEFORM11 by stacking each contextual representation INLINEFORM12 obtaining a matrix INLINEFORM13 , where INLINEFORM14 .\n\n[Passage 2 | Prediction phase]\nThe prediction phase, which is completely different from the pointer-sum loss reported in BIBREF3 , is able to generate, given the query INLINEFORM0 , a relevance score for each candidate answer INLINEFORM1 by using the\n\n[Passage 3 | Prediction phase]\nThe outer sigmoid activation function is used to treat the problem as a multi-label classification problem, so that each candidate answer is independent and not mutually exclusive. In this way the neural network generates a score which represents the probability that the candidate answer is correct. Moreover, differently from BIBREF3 , the candidate answer INLINEFORM0 can be any word, even those which not belong to the documents related to the query.\n\nThe model is trained by minimizing the binary cross-entropy loss function comparing the neural network output INLINEFORM0 with the target answers for the given query INLINEFORM1 represented as a binary vector, in which there is a 1 in the corresponding position of the correct answer, 0 otherwise.\n\n[Passage 4 | Experimental evaluation]\nAll GRU output sizes are fixed to 128. The number of inference steps INLINEFORM8 is set to 3. The size of the prediction neural network hidden layer INLINEFORM9 is fixed to 4096. Biases INLINEFORM10 and INLINEFORM11 are initialized to zero vectors. All weight matrices are initialized sampling from the normal distribution INLINEFORM12 . The ReLU activation function in the prediction neural network has been experimentally chosen comparing different activation functions such as sigmoid and tanh and taking the one which leads to the best performance. The model is implemented in TensorFlow BIBREF10 and executed on an NVIDIA TITAN X GPU.\n\n\n\n[Passage 5 | Experimental evaluation]\nFollowing the experimental design, the results in Table TABREF10 are promising because our model outperforms all other systems on both tasks except for the QA SYSTEM on the QA task. Despite the advantage of the QA SYSTEM, it is a carefully designed system to handle knowledge base data in the form of triples, but our model can leverage data in the form of documents, without making any assumption about the form of the input data and can be applied to different kind of tasks. Additionally, the model MEMN2N is a neural network whose weights are pre-trained on the same dataset without using the long-term memory and the models JOINT SUPERVISED EMBEDDINGS and JOINT MEMN2N are models trained across all the tasks of the dataset in order to boost performance. \n\n[Passage 6 | Experimental evaluation]\nDespite that, our model outperforms the three above-mentioned ones without using any supplementary trick. Even though our model performance is higher than all the others on the Recs task, we believe that the obtained result may be improved and so we plan a further investigation. Moreover, the need for further investigation can be justified by the work reported in BIBREF11 which describes some issues regarding the Recs task.\n\nFigure FIGREF11 shows the attention weights computed in the last inference step of the iterative attention mechanism used by the model to answer to a given question. Attention weights, represented as red boxes with variable color shades around the tokens, can be used to interpret the reasoning mechanism applied by the model because higher shades of red are associated to more relevant tokens on which the model focus its attention. It is worth to notice that the attention weights associated to each token are the result of the inference mechanism uncovered by the model which progressively tries to focus on the relevant aspects of the query and the documents which are exploited to generate the answers.\n\nGiven the question “what does Larenz Tate act in?” shown in the above-mentioned figure, the model is able to understand that “Larenz Tate” is the subject of the question and “act in” represents the intent of the question. Reading the related documents, the model associates higher attention weights to the most relevant tokens needed to answer the question, such as “The Postman”, “A Man Apart” and so on.\n\n[Passage 7 | Related work]\nWe think that it is necessary to consider models and techniques coming from research both in QA and recommender systems in order to pursue our desire to build an intelligent agent able to assist the user in decision-making tasks. We cannot fill the gap between the above-mentioned research areas if we do not consider the proposed models in a synergic way by virtue of the proposed analogy between the user profile (the set of user preferences) and the items to be recommended, as the question and the correct answers. The first work which goes in this direction is reported in BIBREF12 , which exploits movie descriptions to suggest appealing movies for a given user using an architecture tipically used for QA tasks. In fact, most of the research in the recommender systems field presents ad-hoc systems which exploit neighbourhood information like in Collaborative Filtering techniques BIBREF13 , item descriptions and metadata like in Content-based systems BIBREF14 . Recently presented neural network models BIBREF15 , BIBREF16 systems are able to learn latent representations in the network weights leveraging information coming from user preferences and item information.\n\n\n\n[Passage 8 | Related work]\nAccording to the experimental evaluations conducted on the above-mentioned datasets, high-level performance can be obtained exploiting complex attention mechanisms which are able to focus on relevant evidences in the processed content. One of the earlier approaches used to solve these tasks is given by the general Memory Network BIBREF21 , BIBREF22 framework which is one of the first neural network models able to access external memories to extract relevant information through an attention mechanism and to use them to provide the correct answer. A deep Recurrent Neural Network with Long Short-Term Memory units is presented in BIBREF18 , which solves CNN/Daily Mail datasets by designing two different attention mechanisms called Impatient Reader and Attentive Reader. Another way to incorporate attention in neural network models is proposed in BIBREF23 which defines a pointer-sum loss whose aim is to maximize the attention weights which lead to the correct answer.\n\n[Passage 9 | Acknowledgments]\nThis work is supported by the IBM Faculty Award \"Deep Learning to boost Cognitive Question Answering\". The Titan X GPU used for this research was donated by the NVIDIA Corporation.\n\nQuestion: Which neural network architecture do they use?\nAnswer:",
+ "references": [
+  "bidirectional recurrent neural network encoder with Gated Recurrent Units (GRU), additional recurrent neural network with GRU units",
+  "Gated Recurrent Units"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1702.02367:4:349",
+  "semantic:1702.02367:5:413",
+  "semantic:1702.02367:6:440",
+  "semantic:1702.02367:5:547",
+  "semantic:1702.02367:2:0",
+  "semantic:1702.02367:5:710",
+  "semantic:1702.02367:6:0",
+  "semantic:1702.02367:8:0",
+  "semantic:1702.02367:4:0",
+  "semantic:1702.02367:7:193",
+  "semantic:1702.02367:3:363",
+  "semantic:1702.02367:7:0",
+  "semantic:1702.02367:3:0",
+  "semantic:1702.02367:0:672",
+  "semantic:1702.02367:6:225",
+  "semantic:1702.02367:0:142",
+  "semantic:1702.02367:0:0",
+  "semantic:1702.02367:5:163",
+  "semantic:1702.02367:5:0",
+  "semantic:1702.02367:1:0",
+  "semantic:1702.02367:0:482"
+ ],
+ "packed": [
+  {
+   "start": 6043,
+   "end": 7166,
+   "chunk_id": "semantic:1702.02367:2:0"
+  },
+  {
+   "start": 10118,
+   "end": 10337,
+   "chunk_id": "semantic:1702.02367:4:0"
+  },
+  {
+   "start": 11885,
+   "end": 12638,
+   "chunk_id": "semantic:1702.02367:4:349"
+  },
+  {
+   "start": 14555,
+   "end": 15196,
+   "chunk_id": "semantic:1702.02367:5:413"
+  },
+  {
+   "start": 15196,
+   "end": 15956,
+   "chunk_id": "semantic:1702.02367:5:547"
+  },
+  {
+   "start": 15956,
+   "end": 17499,
+   "chunk_id": "semantic:1702.02367:5:710"
+  },
+  {
+   "start": 17501,
+   "end": 18681,
+   "chunk_id": "semantic:1702.02367:6:0"
+  },
+  {
+   "start": 19789,
+   "end": 20764,
+   "chunk_id": "semantic:1702.02367:6:440"
+  },
+  {
+   "start": 23641,
+   "end": 23821,
+   "chunk_id": "semantic:1702.02367:8:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.5069767441860465,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "They use a neural network whose weights are pre-trained on the same dataset without using the long-term memory.",
+ "f1": 0.125,
+ "seconds": 0.555538270624993,
+ "status": "ok"
+}

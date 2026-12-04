@@ -1,0 +1,95 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1805.04833",
+ "qid": "f2dba5bf75967407cce5d0a9c2618269225081f5",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Are the stories in the dataset fictional stories?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nStory-telling is on the frontier of current text generation technology: stories must remain thematically consistent across the complete document, requiring modeling very long range dependencies; stories require creativity; and stories need a high level plot, necessitating planning ahead rather than word-by-word generation BIBREF0 .\n\nWe tackle the challenges of story-telling with a hierarchical model, which first generates a sentence called the prompt describing the topic for the story, and then conditions on this prompt when generating the story. Conditioning on the prompt or premise makes it easier to generate consistent stories because they provide grounding for the overall plot. It also reduces the tendency of standard sequence models to drift off topic.\n\nWe find that standard sequence-to-sequence (seq2seq) models BIBREF1 applied to hierarchical story generation are prone to degenerating into language models that pay little attention to the writing prompt (a problem that has been noted in other domains, such as dialogue response generation BIBREF2 ). This failure is due to the complex and underspecified dependencies between the prompt and the story, which are much harder to model than the closer dependencies required for language modeling (for example, consider the subtle relationship between the first sentence and prompt in Figure FIGREF1 ).\n\nTo improve the relevance of the generated story to its prompt, we introduce a fusion mechanism BIBREF3 where our model is trained on top of an pre-trained seq2seq model. To improve over the pre-trained model, the second model must focus on the link between the prompt and the story. For the first time, we show that fusion mechanisms can help seq2seq models build dependencies between their input and output.\n\n\n\n[Passage 2 | Introduction]\nTo train our models, we gathered a large dataset of 303,358 human generated stories paired with writing prompts from an online forum. Evaluating free form text is challenging, so we also introduce new evaluation metrics which isolate different aspects of story generation.\n\nExperiments show that our fusion and self-attention mechanisms improve over existing techniques on both automated and human evaluation measures. Our new dataset and neural architectures allow for models which can creatively generate longer, more consistent and more fluent passages of text. Human judges prefer our hierarchical model's stories twice as often as those of a non-hierarchical baseline.\n\n[Passage 3 | Writing Prompts Dataset]\nWe collect a hierarchical story generation dataset from Reddit's WritingPrompts forum. WritingPrompts is a community where online users inspire each other to write by submitting story premises, or prompts, and other users freely respond. Each prompt can have multiple story responses. The prompts have a large diversity of topic, length, and detail. The stories must be at least 30 words, avoid general profanity and inappropriate content, and should be inspired by the prompt (but do not necessarily have to fulfill every requirement). Figure FIGREF1 shows an example.\n\nWe scraped three years of prompts and their associated stories using the official Reddit API. We clean the dataset by removing automated bot posts, deleted posts, special announcements, comments from moderators, and stories shorter than 30 words. We use NLTK for tokenization. The dataset models full text to generate immediately human-readable stories. We reserve 5% of the prompts for a validation set and 5% for a test set, and present additional statistics about the dataset in Table TABREF4 .\n\nFor our experiments, we limit the length of the stories to 1000 words maximum and limit the vocabulary size for the prompts and the stories to words appearing more than 10 times each. We model an unknown word token and an end of document token. This leads to a vocabulary size of 19,025 for the prompts and 104,960 for the stories. As the dataset is scraped from an online forum, the number of rare words and misspellings is quite large, so modeling the full vocabulary is challenging and computationally intensive.\n\n[Passage 4 | Story Generation]\nSequence-to-sequence neural networks BIBREF1 have achieved state of the art performance on a variety of text generation tasks, such as machine translation BIBREF1 and summarization BIBREF11 . Recent work has applied these models to more open-ended generation tasks, including writing Wikipedia articles BIBREF12 and poetry BIBREF13 .\n\nPrevious work on story generation has explored seq2seq RNN architectures BIBREF14 , but has focused largely on using various content to inspire the stories. For instance, BIBREF15 uses photos to inspire short paragraphs trained on romance novels, and BIBREF16 chain a series of independent descriptions together into a short story. BIBREF17 decompose story generation into two steps, first converting text into event representations, then modeling stories as sequences of events before translating back to natural language. Similarly, BIBREF18 generate summaries of movies as sequences of events using an RNN, then sample event representations using MCMC. They find this technique can generate text of the desired genre, but the movie plots are not interpretable (as the model outputs events, not raw text). However, we are not aware of previous work that has used hierarchical generation from a textual premise to improve the coherence and structure of stories.\n\n[Passage 5 | Baselines]\nWe evaluate a number of baselines:\n\n(1) Language Models: Non-hierarchical models for story generation, which do not condition on the prompt. We use both the gated convolutional language (GCNN) model of BIBREF4 and our additional self-attention mechanism.\n\n(2) seq2seq: using LSTMs and convolutional seq2seq architectures, and Conv seq2seq with decoder self-attention.\n\n(3) Ensemble: an ensemble of two Conv seq2seq with self-attention models.\n\n(4) KNN: we also compare with a KNN model to find the closest prompt in the training set for each prompt in the test set. A TF-IDF vector for each prompt was created using fasttext BIBREF24 and faiss BIBREF25 was used for KNN search. The retrieved story from the training set is limited to 150 words to match the length of generated stories.\n\n[Passage 6 | Generation]\nWe generate stories from our\n\n[Passage 7 | Evaluation]\nFor human evaluation, we use Amazon Mechanical Turk to conduct a triple pairing task. We use each model to generate stories based on held-out prompts from the test set. Then, groups of three stories are presented to the human judges. The stories and their corresponding prompts are shuffled, and human evaluators are asked to select the correct pairing for all three prompts. 105 stories per model are grouped into questions, and each question is evaluated by 15 judges.\n\nLastly, we conduct human evaluation to evaluate the importance of hierarchical generation for story writing. We use Amazon Mechanical Turk to compare the stories from hierarchical generation from a prompt with generation without a prompt. 400 pairs of stories were evaluated by 5 judges each in a blind test.\n\n[Passage 8 | Conclusion]\nWe have collected the first dataset for creative text generation based on short writing prompts. This new dataset pushes the boundaries of text generation by requiring longer range dependencies and conditioning on an abstract premise. Building on this dataset, we show through automatic and human evaluation that novel hierarchical models, self-attention mechanisms and model fusion significantly improves the fluency, topicality, and overall quality of the generated stories.\n\nQuestion: Are the stories in the dataset fictional stories?\nAnswer:",
+ "references": [
+  "No",
+  "No",
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1805.04833:1:0",
+  "agentic:1805.04833:10:0",
+  "agentic:1805.04833:0:457",
+  "agentic:1805.04833:18:0",
+  "agentic:1805.04833:0:0",
+  "agentic:1805.04833:7:0",
+  "agentic:1805.04833:14:247",
+  "agentic:1805.04833:13:0",
+  "agentic:1805.04833:0:353",
+  "agentic:1805.04833:16:0",
+  "agentic:1805.04833:14:107",
+  "agentic:1805.04833:3:0",
+  "agentic:1805.04833:4:0",
+  "agentic:1805.04833:2:0",
+  "agentic:1805.04833:14:0",
+  "agentic:1805.04833:16:152",
+  "agentic:1805.04833:6:0",
+  "agentic:1805.04833:15:0",
+  "agentic:1805.04833:8:0",
+  "agentic:1805.04833:11:0",
+  "agentic:1805.04833:9:0",
+  "agentic:1805.04833:21:0",
+  "agentic:1805.04833:12:0",
+  "agentic:1805.04833:5:0",
+  "agentic:1805.04833:17:0",
+  "agentic:1805.04833:22:0",
+  "agentic:1805.04833:5:380",
+  "agentic:1805.04833:19:0",
+  "agentic:1805.04833:20:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1779,
+   "chunk_id": "agentic:1805.04833:0:0"
+  },
+  {
+   "start": 2297,
+   "end": 2970,
+   "chunk_id": "agentic:1805.04833:0:457"
+  },
+  {
+   "start": 2972,
+   "end": 4557,
+   "chunk_id": "agentic:1805.04833:1:0"
+  },
+  {
+   "start": 10013,
+   "end": 11310,
+   "chunk_id": "agentic:1805.04833:7:0"
+  },
+  {
+   "start": 12395,
+   "end": 13180,
+   "chunk_id": "agentic:1805.04833:10:0"
+  },
+  {
+   "start": 13858,
+   "end": 13886,
+   "chunk_id": "agentic:1805.04833:13:0"
+  },
+  {
+   "start": 16551,
+   "end": 17331,
+   "chunk_id": "agentic:1805.04833:14:247"
+  },
+  {
+   "start": 19744,
+   "end": 20220,
+   "chunk_id": "agentic:1805.04833:18:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Yes",
+ "f1": 1.0,
+ "seconds": 0.5573967310000398,
+ "status": "ok"
+}

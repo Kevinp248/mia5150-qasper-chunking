@@ -1,0 +1,88 @@
+{
+ "split": "dev",
+ "condition": "semantic",
+ "pid": "1909.09587",
+ "qid": "009ce6f2bea67e7df911b3f93443b23467c9f4a1",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What model is used as a baseline?  ",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThe state-of-the-art model BIBREF12 on SQuAD, one of the most widely used RC benchmarks, even surpasses human-level performance. Nonetheless, RC on languages other than English has been limited due to the absence of sufficient training data. Although some efforts have been made to create RC datasets for Chinese BIBREF13, BIBREF14 and Korean BIBREF15, it is not feasible to collect RC datasets for every language since annotation efforts to collect a new RC dataset are often far from trivial. Therefore, the setup of transfer learning, especially zero-shot learning, is of extraordinary importance.\n\nExisting methods BIBREF16 of cross-lingual transfer learning on RC datasets often count on machine translation (MT) to translate data from source language into target language, or vice versa. These methods may not require a well-annotated RC dataset for the target language, whereas a high-quality MT model is needed as a trade-off, which might not be available when it comes to low-resource languages.\n\nIn this paper, we leverage pre-trained multilingual language representation, for example, BERT learned from multilingual un-annotated sentences (multi-BERT), in cross-lingual zero-shot RC. We fine-tune multi-BERT on the training set in source language, then test the model in target language, with a number of combinations of source-target language pair to explore the cross-lingual ability of multi-BERT. Surprisingly, we find that the models have the ability to transfer between low lexical similarity language pair, such as English and Chinese. \n\n[Passage 2 | Introduction]\nRecent studies BIBREF17, BIBREF12, BIBREF18 show that cross-lingual language models have the ability to enable preliminary zero-shot transfer on simple natural language understanding tasks, but zero-shot transfer of RC has not been studied. To our knowledge, this is the first work systematically exploring the cross-lingual transferring ability of multi-BERT on RC tasks.\n\n[Passage 3 | Zero-shot Transfer with Multi-BERT ::: Experimental Results]\nTable TABREF6 shows the result of different models trained on either Chinese or English and tested on Chinese. In row (f), multi-BERT is fine-tuned on English but tested on Chinese, which achieves competitive performance compared with QANet trained on Chinese. We also find that multi-BERT trained on English has relatively lower EM compared with the model with comparable F1 scores. This shows that the model learned with zero-shot can roughly identify the answer spans in context but less accurate. In row (c), we fine-tuned a BERT model pre-trained on English monolingual corpus (English BERT) on Chinese RC training data directly by appending fastText-initialized Chinese word embeddings to the original word embeddings of English-BERT. Its F1 score is even lower than that of zero-shot transferring multi-BERT (rows (c) v.s. \n\n[Passage 4 | Zero-shot Transfer with Multi-BERT ::: Experimental Results]\nFirst, we found that when testing on English and Chinese, translation always degrades the performance (En v.s. En-XX, Zh v.s. Zh-XX). Even though we translate the training data into the same language as testing data, using the untranslated data still yield better results. For example, when testing on English, the F1 score of the model training on Chinese (Zh) is 53.8, while the F1 score is only 44.1 for the model training on Zh-En. This shows that translation degrades the quality of data. There are some exceptions when testing on Korean. Translating the English training data into Chinese, Japanese and Korean still improve the performance on Korean. We also found that when translated into the same language, the English training data is always better than the Chinese data (En-XX v.s. Zh-XX), with only one exception (En-Fr v.s. Zh-Fr when testing on KorQuAD). This may be because we have less Chinese training data than English. These results show that the quality and the size of dataset are much more important than whether the training and testing are in the same language or not.\n\n[Passage 5 | Zero-shot Transfer with Multi-BERT ::: Discussion ::: The Effect of Machine Translation]\nTable TABREF8 shows that fine-tuning on un-translated target language data achieves much better performance than data translated into the target language. Because the above statement is true across all the languages, it is a strong evidence that translation degrades the performance.We notice that the translated corpus and untranslated corpus are not the same. This may be another factor that influences the results. Conducting an experiment between un-translated and back-translated data may deal with this problem.\n\n[Passage 6 | Zero-shot Transfer with Multi-BERT ::: Discussion ::: The Effect of Other Factors]\nHere we discuss the case that the training data are translated. We consider each result is affected by at least three factors: (1) training corpus, (2) data size, (3) whether the source corpus is translated into the target language. To study the effect of data-size, we conducted an extra experiment where we down-sampled the size of English data to be the same as Chinese corpus, and used the down-sampled corpus to train. Then We carried out one-way ANOVA test and found out the significance of the three factors are ranked as below: (1) > (2) >> (3). The analysis supports that the characteristics of training data is more important than translated into target language or not. Therefore, although translation degrades the performance, whether translating the corpus into the target language is not critical.\n\n[Passage 7 | What Does Zero-shot Transfer Model Learn? ::: Unseen Language Dataset]\nIt has been shown that extractive QA tasks like SQuAD may be tackled by some language independent strategies, for example, matching words in questions and context BIBREF20. Is zero-shot learning feasible because the model simply learns this kind of language independent strategies on one language and apply to the other?\n\nTo verify whether multi-BERT largely counts on a language independent strategy, we test the model on the languages unseen during pre-training. To make sure the languages have never been seen before, we artificially make unseen languages by permuting the whole vocabulary of existing languages. That is, all the words in the sentences of a specific language are replaced by other words in the same language to form the sentences in the created unseen language. It is assumed that if multi-BERT used to find answers by language independent strategy, then multi-BERT should also do well on unseen languages. Table TABREF14 shows that the performance of multi-BERT drops drastically on the dataset. It implies that multi-BERT might not totally rely on pattern matching when finding answers.\n\n[Passage 8 | Supplemental Material ::: Internal Representation of multi-BERT]\nThe architecture of multi-BERT is a Transformer encoder BIBREF25. While fine-tuning on SQuAD-like dataset, the bottom layers of multi-BERT are initialized from Google-pretrained parameters, with an added output layer initialized from random parameters. Tokens representations from the last layer of bottom-part of multi-BERT are inputs to the output layer and then the output layer outputs a distribution over all tokens that indicates the probability of a token being the START/END of an answer span.\n\nQuestion: What model is used as a baseline?  \nAnswer:",
+ "references": [
+  "pre-trained multi-BERT",
+  "QANet , BIBREF14,  fine-tuned a BERT model"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1909.09587:3:324",
+  "semantic:1909.09587:5:0",
+  "semantic:1909.09587:3:0",
+  "semantic:1909.09587:6:0",
+  "semantic:1909.09587:0:109",
+  "semantic:1909.09587:11:0",
+  "semantic:1909.09587:4:0",
+  "semantic:1909.09587:0:451",
+  "semantic:1909.09587:17:0",
+  "semantic:1909.09587:0:0",
+  "semantic:1909.09587:2:0",
+  "semantic:1909.09587:16:0",
+  "semantic:1909.09587:9:0",
+  "semantic:1909.09587:1:0",
+  "semantic:1909.09587:13:0",
+  "semantic:1909.09587:15:0",
+  "semantic:1909.09587:2:147",
+  "semantic:1909.09587:8:0",
+  "semantic:1909.09587:14:0",
+  "semantic:1909.09587:12:0",
+  "semantic:1909.09587:7:0",
+  "semantic:1909.09587:10:0",
+  "semantic:1909.09587:3:185"
+ ],
+ "packed": [
+  {
+   "start": 375,
+   "end": 1929,
+   "chunk_id": "semantic:1909.09587:0:109"
+  },
+  {
+   "start": 1929,
+   "end": 2301,
+   "chunk_id": "semantic:1909.09587:0:451"
+  },
+  {
+   "start": 4359,
+   "end": 5189,
+   "chunk_id": "semantic:1909.09587:3:0"
+  },
+  {
+   "start": 5878,
+   "end": 6970,
+   "chunk_id": "semantic:1909.09587:3:324"
+  },
+  {
+   "start": 6972,
+   "end": 7489,
+   "chunk_id": "semantic:1909.09587:4:0"
+  },
+  {
+   "start": 7491,
+   "end": 8302,
+   "chunk_id": "semantic:1909.09587:5:0"
+  },
+  {
+   "start": 8304,
+   "end": 9412,
+   "chunk_id": "semantic:1909.09587:6:0"
+  },
+  {
+   "start": 12781,
+   "end": 13282,
+   "chunk_id": "semantic:1909.09587:11:0"
+  }
+ ],
+ "context_tokens": 1522,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "QANet trained on Chinese",
+ "f1": 0.2222222222222222,
+ "seconds": 0.6581713312500028,
+ "status": "ok"
+}

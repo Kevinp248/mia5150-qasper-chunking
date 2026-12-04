@@ -1,0 +1,90 @@
+{
+ "split": "dev",
+ "condition": "agentic",
+ "pid": "1809.06537",
+ "qid": "06cc8fcafc0880cf69a2514bb7341642b9833041",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what is the size of the real-world civil case dataset?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nPrevious works BIBREF1 , BIBREF2 , BIBREF3 , BIBREF4 formalize judgment prediction as the text classification task, regarding either charge names or binary judgments, i.e., support or reject, as the target classes. These works focus on the situation where only one result is expected, e.g., the US Supreme Court's decisions BIBREF2 , and the charge name prediction for criminal cases BIBREF3 . Despite these recent efforts and their progress, automatic judgment prediction in civil law system is still confronted with two main challenges:\n\n\n\n[Passage 2 | Introduction]\nFor experiments, we train and evaluate our models in the civil law system of mainland China. We collect and construct a large-scale real-world data set of INLINEFORM0 case documents that the Supreme People's Court of People's Republic of China has made publicly available. Fact description, pleas, and results can be extracted easily from these case documents with regular expressions, since the original documents have special typographical characteristics indicating the discourse structure. We also take into account law articles and their corresponding juridical interpretations. We also implement and evaluate previous methods on our dataset, which prove to be strong baselines.\n\nOur experiment results show significant improvements over previous methods. Further experiments demonstrate that our model also achieves considerable improvement over other off-the-shelf state-of-the-art models under classification and question answering framework respectively. Ablation tests carried out by taking off some components of our model further prove its robustness and effectiveness.\n\n\n\n[Passage 3 | Legal Reading Comprehension]\nExisting works usually formalize judgment prediction as a text classification task and focus on extracting well-designed features of specific cases. Such simplification ignores that the judgment of a case is determined by its fact description and multiple pleas. Moreover, the final judgment should act up to the legal provisions, especially in civil law systems. Therefore, how to integrate the information (i.e., fact descriptions, pleas, and law articles) in a reasonable way is critical for judgment prediction.\n\nInspired by the successful application of RC, we propose a framework of Legal Reading Comprehension(LRC) for judgment prediction in the legal area. As illustrated in Fig. FIGREF1 , for each plea in a given case, the prediction of judgment result is made based the fact description and the potentially relevant law articles.\n\nIn a nutshell, LRC can be formalized as the following quadruplet task: DISPLAYFORM0 \n\nwhere INLINEFORM0 is the fact description, INLINEFORM1 is the plea, INLINEFORM2 is the law articles and INLINEFORM3 is the result. Given INLINEFORM4 , LRC aims to predict the judgment result as DISPLAYFORM0 \n\nThe probability is calculated with respect to the interaction among the triple INLINEFORM0 , which will draw on the experience of the interaction between INLINEFORM1 pairs in RC.\n\n\n\n[Passage 4 | Dataset Construction for Evaluation]\nSince none of the datasets from previous works have been published, we decide to build a new one. We randomly collect INLINEFORM0 cases from China Judgments Online, among which INLINEFORM1 cases are for training, INLINEFORM2 each for validation and testing. Among the original cases, INLINEFORM3 are granted divorce and others not. There are INLINEFORM4 valid pleas in total, with INLINEFORM5 supported and INLINEFORM6 rejected. Note that, if the divorce plea in a case is not granted, the other pleas of this case will not be considered by the judge. Case materials are all natural language sentences, with averagely INLINEFORM7 tokens per fact description and INLINEFORM8 per plea. There are 62 relevant law articles in total, each with INLINEFORM9 tokens averagely. Note that the case documents include special typographical signals, making it easy to extract labeled data with regular expression.\n\nWe apply some rules with legal prior to preprocess the dataset according to previous works BIBREF33 , BIBREF34 , BIBREF35 , which have proved effective in our experiments.\n\n\n\n[Passage 5 | Dataset Construction for Evaluation]\nLaw Article Filtration : Since most accessible divorce proceeding documents do not contain ground-truth fine-grained articles, we use an unsupervised method instead. First, we extract all the articles from the law text with regular expression. Afterwards, we select the most relevant 10 articles according to the fact descriptions as follows. We obtain sentence representation with CBOW BIBREF36 , BIBREF37 weighted by inverse document frequency, and calculate cosine distance between cases and law articles. Word embeddings are pre-trained with Chinese Wikipedia pages. As the final step, we extract top 5 relevant articles for each sample respectively from the main marriage law articles and their interpretations, which are\n\n[Passage 6 | Ablation Test]\nIt's intuitive that the quality of the retrieved law articles would affect the final performance. As is shown in Table TABREF38 , feeding the whole law text without filtration results in worse performance. However, when we train and evaluate our model with ground truth articles, the performance is boosted by nearly INLINEFORM0 in both F1 and Acc. The performance improvement is quite limited compared to that in previous work BIBREF3 for the following reasons: (1) As mentioned above, most case documents only contain coarse-grained articles, and only a small number of them contain fine-grained ones, which has limited information in themselves. (2) Unlike in criminal cases where the application of an article indicates the corresponding crime, law articles in civil cases work as reference, and can be applied in both the cases of supports and rejects. As law articles cut both ways for the judgment result, this is one of the characteristics that distinguishes civil cases from criminal ones. We also need to remember that, the performance of INLINEFORM1 in accuracy or INLINEFORM2 in F1 score is unattainable in real-world setting for automatic prediction where ground-truth articles are not available.\n\nIn the area of civil cases, the understanding of the case materials and how they interact is a critical factor. The inclusion of law articles is not enough. As is shown in Table TABREF38 , compared to feeding the model with an un-selected set of law articles, taking away the reading mechanism results in greater performance drop. Therefore, the ability to read, understand and select relevant information from the complex multi-sourced case materials is necessary. It's even more important in real world since we don't have access to ground-truth law articles to make predictions.\n\n[Passage 7 | Conclusion]\nIn this paper, we explore the task of predicting judgments of civil cases. Comparing with conventional text classification framework, we propose Legal Reading Comprehension framework to handle multiple and complex textual inputs. Moreover, we present a novel neural model, AutoJudge, to incorporate law articles for judgment prediction. In experiments, we compare our model on divorce proceedings with various state-of-the-art baselines of various frameworks. Experimental results show that our model achieves considerable improvement than all the baselines. Besides, visualization results also demonstrate the effectiveness and interpretability of our proposed model.\n\nIn the future, we can explore the following directions: (1) Limited by the datasets, we can only verify our proposed model on divorce proceedings. A more general and larger dataset will benefit the research on judgment prediction. (2) Judicial decisions in some civil cases are not always binary, but more diverse and flexible ones, e.g. compensation amount. Thus, it is critical for judgment prediction to manage various judgment forms.\n\nQuestion: what is the size of the real-world civil case dataset?\nAnswer:",
+ "references": [
+  "100 000 documents",
+  " INLINEFORM1 cases"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1809.06537:0:752",
+  "agentic:1809.06537:11:0",
+  "agentic:1809.06537:15:370",
+  "agentic:1809.06537:17:0",
+  "agentic:1809.06537:0:220",
+  "agentic:1809.06537:5:0",
+  "agentic:1809.06537:11:297",
+  "agentic:1809.06537:0:0",
+  "agentic:1809.06537:1:0",
+  "agentic:1809.06537:5:264",
+  "agentic:1809.06537:10:0",
+  "agentic:1809.06537:15:0",
+  "agentic:1809.06537:13:0",
+  "agentic:1809.06537:0:943",
+  "agentic:1809.06537:0:434",
+  "agentic:1809.06537:14:0",
+  "agentic:1809.06537:3:0",
+  "agentic:1809.06537:0:339",
+  "agentic:1809.06537:0:583",
+  "agentic:1809.06537:12:0",
+  "agentic:1809.06537:16:92",
+  "agentic:1809.06537:2:0",
+  "agentic:1809.06537:9:0",
+  "agentic:1809.06537:16:0",
+  "agentic:1809.06537:6:0",
+  "agentic:1809.06537:7:0",
+  "agentic:1809.06537:11:228",
+  "agentic:1809.06537:4:0",
+  "agentic:1809.06537:8:150",
+  "agentic:1809.06537:8:0"
+ ],
+ "packed": [
+  {
+   "start": 1186,
+   "end": 1726,
+   "chunk_id": "agentic:1809.06537:0:220"
+  },
+  {
+   "start": 3812,
+   "end": 4895,
+   "chunk_id": "agentic:1809.06537:0:752"
+  },
+  {
+   "start": 8456,
+   "end": 9773,
+   "chunk_id": "agentic:1809.06537:5:0"
+  },
+  {
+   "start": 15374,
+   "end": 16449,
+   "chunk_id": "agentic:1809.06537:11:0"
+  },
+  {
+   "start": 16735,
+   "end": 17461,
+   "chunk_id": "agentic:1809.06537:11:297"
+  },
+  {
+   "start": 23290,
+   "end": 25082,
+   "chunk_id": "agentic:1809.06537:15:370"
+  },
+  {
+   "start": 26023,
+   "end": 27130,
+   "chunk_id": "agentic:1809.06537:17:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "There are 62 valid pleas in total, with 26 supported and 36 rejected.",
+ "f1": 0.0,
+ "seconds": 0.5915926901249691,
+ "status": "ok"
+}

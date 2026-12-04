@@ -1,0 +1,89 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1805.04558",
+ "qid": "0bd3bea892c34a3820e98c4a42cdeda03753146b",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what domain-specific features did they train on?",
+ "prompt": "Passages:\n[Passage 1 | Features]\nThe classification model leverages a variety of general textual features as well as sentiment and domain-specific features described below. Many features were inspired by previous work\n\n[Passage 2 | Features]\nword clusters generated with the Brown clustering algorithm on 56 million English-language tweets; BIBREF11 \n\nNegation: presence of simple negators (e.g., not, never); negation also affects the INLINEFORM0 -gram features—a term INLINEFORM1 becomes INLINEFORM2 if it occurs after a negator and before a punctuation mark;\n\nTwitter-specific features: the number of tokens with all characters in upper case, the number of hashtags, presence of positive and negative emoticons, whether the last token is a positive or negative emoticon, the number of elongated words (e.g., soooo);\n\nPunctuation: presence of exclamation and question marks, whether the last token contains an exclamation or question mark.\n\nDomain-Specific Features\n\nTo generate domain-specific features, we used the following domain resources:\n\nMedication list: we compiled a medication list by selecting all one-word medication names from RxNorm (e.g, acetaminophen, nicorette, zoloft) since most of the medications mentioned in the training datasets were one-word strings.\n\nPronoun Lexicon: we compiled a lexicon \n\n[Passage 3 | Official Submissions]\nFor each task, our team submitted three sets of predictions. The submissions differed in the sets of features and parameters used to train the classification models (Table TABREF32 ).\n\nWhile developing the system for Task 1 we noticed that the results obtained through cross-validation on the training data were almost 13 percentage points higher than the results obtained by the model trained on the full training set and applied on the development set. This drop in performance was mostly due to a drop in precision. This suggests that the datasets had substantial differences in the language use, possibly because they were collected and annotated at separate times. Therefore, we decided to optimize the parameters and features for submission 1 and submission 2 using two different strategies. The models for the three submissions were trained as follows:\n\nSubmission 1: we randomly split the development set into 5 equal folds. We trained a classification model on the combination of four folds and the full training set, and tested the model on the remaining fifth fold of the development set. The procedure was repeated five times, each time testing on a different fold. The feature set and the classification parameters that resulted in the best INLINEFORM0 were used to train the final model.\n\nSubmission 2: the features and parameters were selected based on the performance of the \n\n[Passage 4 | Results and Discussion]\nINLINEFORM0 ) due to the small proportion of class 1 instances in the test set. The second baseline is an SVM classifier trained only on the unigram features (row a.2). Its performance is much higher than the performance of the first baseline, but substantially lower than that of our system. By adding a variety of textual and domain-specific features as well as applying under-sampling, we are able to improve the classification performance by almost ten percentage points in F-measure.\n\nTo investigate the impact of each feature group on the overall performance, we conduct ablation experiments where we repeat the same classification process but remove one feature group at a time. Table TABREF40 shows the results of these ablation experiments for our best system (submission 1). Comparing the two major groups of features, general textual features (row b) and domain-specific features (row c), we observe that they both have a substantial impact on the performance. Removing one of these groups leads to a two percentage points drop in INLINEFORM0 . The general textual features mostly affect recall of the ADR class (row b) while the domain-specific features impact precision (row c). Among the general textual features, the most influential feature is general-domain word \n\n[Passage 5 | Results and Discussion]\nembeddings (row b.2). Among the domain-specific features, INLINEFORM1 -grams generalized over domain terms (row c.1) and domain word embeddings (row c.3) provide noticeable contribution to the overall performance. In the Appendix, we provide a list of top 25 INLINEFORM2 -gram features (including INLINEFORM3 -grams generalized over domain terms) ranked by their importance in separating the two classes.\n\nAs mentioned before, the data for Task 1 has high class imbalance, which significantly affects performance. Not applying any of the techniques for handling class imbalance, results in a drop of more than ten percentage points in F-measure—the model assigns most of the instances to the majority (non-ADR) class (row d). Also, applying under-sampling with the balanced class distribution results in performance significantly worse ( INLINEFORM0 ) than the performance of the submission 1 where under-sampling with class distribution of 1:2 was applied.\n\nError analysis on our best submission showed that there were 395 false negative errors (tweets that report ADRs, but classified as non-ADR) and 582 false positives (non-ADR tweets classified as ADR). Most \n\n[Passage 6 | Results and Discussion]\ntask, the general textual features (row b) played a bigger role in the overall performance than the domain-specific (row c) or sentiment lexicon (row d) features. Removing this group of features results in more than 2.5 percentage points drop in the F-measure affecting both precision and recall (row b). However, removing any one feature subgroup in this group (e.g., general INLINEFORM0 -grams, general clusters, general embeddings, etc.) results only in slight drop or even increase in the performance (rows b.1–b.4). This indicates that the features in this group capture similar information. Among the domain-specific features, the INLINEFORM1 -grams generalized over domain terms are the most useful. The model trained without these INLINEFORM2 -grams features performs almost one percentage point worse than the model that uses all the features (row c.1). The sentiment lexicon features were not helpful (row d).\n\nOur strategy of handling class imbalance through class weights did not prove successful on the test set (even though it resulted in increase of one point in F-measure in the cross-validation experiments). The model trained with the default class weights of 1 for all classes \n\n[Passage 7 | Conclusion]\nOur submissions to the 2017 SMM4H Shared Tasks Workshop obtained the first and third ranks in Task1 and Task 2, respectively. In Task 1, the systems had to determine whether a given tweet mentions an adverse drug reaction. In Task 2, the goal was to label a given tweet with one of the three classes: personal medication intake, possible medication intake, or non-intake. For both tasks, we trained an SVM classifier leveraging a number of textual, sentiment, and domain-specific features. Our post-competition experiments demonstrate that the most influential features in our system for Task 1 were general-domain word embeddings, domain-specific word embeddings, and INLINEFORM0 -grams generalized over domain terms. Moreover, under-sampling the majority class (non-ADR) to reduce class imbalance to 1:2 proved crucial to the success of our submission. Similarly, INLINEFORM1 -grams generalized over domain terms improved results significantly in Task 2. On the other hand, sentiment lexicon features were not helpful in both tasks.\n\n.2\n\nQuestion: what domain-specific features did they train on?\nAnswer:",
+ "references": [
+  "INLINEFORM0 -grams generalized over domain terms, Pronoun Lexicon features, domain word embeddings, domain word clusters",
+  "INLINEFORM0 -grams generalized over domain terms, Pronoun Lexicon features, domain word embeddings, domain word clusters"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1805.04558:6:256",
+  "fixed:1805.04558:7:0",
+  "fixed:1805.04558:6:1280",
+  "fixed:1805.04558:5:0",
+  "fixed:1805.04558:6:512",
+  "fixed:1805.04558:4:256",
+  "fixed:1805.04558:4:0",
+  "fixed:1805.04558:5:256",
+  "fixed:1805.04558:4:768",
+  "fixed:1805.04558:4:512",
+  "fixed:1805.04558:6:1024",
+  "fixed:1805.04558:2:0",
+  "fixed:1805.04558:8:0",
+  "fixed:1805.04558:0:512",
+  "fixed:1805.04558:3:0",
+  "fixed:1805.04558:1:256",
+  "fixed:1805.04558:6:0",
+  "fixed:1805.04558:1:0",
+  "fixed:1805.04558:6:768",
+  "fixed:1805.04558:4:1024",
+  "fixed:1805.04558:3:256",
+  "fixed:1805.04558:3:512",
+  "fixed:1805.04558:1:512",
+  "fixed:1805.04558:5:512",
+  "fixed:1805.04558:0:256",
+  "fixed:1805.04558:6:1536",
+  "fixed:1805.04558:0:0",
+  "fixed:1805.04558:8:256",
+  "fixed:1805.04558:1:768"
+ ],
+ "packed": [
+  {
+   "start": 10079,
+   "end": 10263,
+   "chunk_id": "fixed:1805.04558:4:0"
+  },
+  {
+   "start": 11206,
+   "end": 12282,
+   "chunk_id": "fixed:1805.04558:4:256"
+  },
+  {
+   "start": 14770,
+   "end": 16161,
+   "chunk_id": "fixed:1805.04558:5:0"
+  },
+  {
+   "start": 18578,
+   "end": 19858,
+   "chunk_id": "fixed:1805.04558:6:256"
+  },
+  {
+   "start": 19858,
+   "end": 21022,
+   "chunk_id": "fixed:1805.04558:6:512"
+  },
+  {
+   "start": 23219,
+   "end": 24415,
+   "chunk_id": "fixed:1805.04558:6:1280"
+  },
+  {
+   "start": 25324,
+   "end": 26362,
+   "chunk_id": "fixed:1805.04558:7:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.43333333333333335,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "the number of tokens with all characters in upper case, the number of hashtags, presence of positive and negative emoticons, whether the last token is a positive or negative emoticon, the number of elongated words (e.g., soooo);",
+ "f1": 0.0,
+ "seconds": 0.7718060186666662,
+ "status": "ok"
+}

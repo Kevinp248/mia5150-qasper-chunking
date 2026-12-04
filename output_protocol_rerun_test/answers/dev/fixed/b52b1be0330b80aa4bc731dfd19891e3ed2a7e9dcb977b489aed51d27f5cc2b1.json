@@ -1,0 +1,94 @@
+{
+ "split": "dev",
+ "condition": "fixed",
+ "pid": "1905.11268",
+ "qid": "8910ee2236a497c92324bbbc77c596dba39efe46",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What end tasks do they evaluate on?",
+ "prompt": "Passages:\n[Passage 1 | ScRNN with Backoff]\ncharacters individually, and is agnostic to the ordering of the internal characters. Each word, represented accordingly, is then fed into a BiLSTM cell. At each sequence step, the training target is the correct corresponding word (output dimension equal to vocabulary size), and the model is optimized with cross-entropy loss.\n\nWhile BIBREF7 demonstrate strong word recognition performance, a drawback of their evaluation setup is that they only attack and evaluate on the subset of words that are a part of their training vocabulary. In such a setting, the word recognition performance is unreasonably dependent on the chosen vocabulary size. In principle, one can design models to predict (correctly) only a few chosen words, and ignore the remaining majority and still reach 100% accuracy. For the adversarial setting, rare and unseen words in the wild are particularly critical, as they provide opportunities for the attackers. A reliable word-recognizer should handle these cases gracefully. Below, we explore different ways to back off when the ScRNN predicts UNK (a frequent outcome for rare and unseen words):\n\nPass-through:\n\n[Passage 2 | Model Sensitivity]\nIn computer vision, an important factor determining the success of an adversary is the norm constraint on the perturbations allowed to an image ( $|| \\bf x - \\bf x^{\\prime }||_{\\infty } < \\epsilon $ ). Higher values of $\\epsilon $ lead to a higher chance of mis-classification for at least one $\\bf x^{\\prime }$ . Defense methods such as quantization BIBREF22 and thermometer encoding BIBREF23 try to reduce the space of perturbations available to the adversary by making the model invariant to small changes in the input.\n\nIn NLP, we often get such invariance for free, e.g., for a word-level model, most of the perturbations produced by our character-level adversary lead to an UNK at its input. If the model is robust to the presence of these UNK tokens, there is little room for an adversary to manipulate it. Character-level models, on the other hand, despite their superior performance in many tasks, do not enjoy such invariance. This characteristic invariance could be exploited by an attacker. Thus, to limit the number of different \n\n[Passage 3 | Synthesizing Adversarial Attacks]\nSuppose we are given a classifier $C: \\mathcal {S} \\rightarrow \\mathcal {Y}$ which maps natural language sentences $s \\in \\mathcal {S}$ to a label from a predefined set $y \\in \\mathcal {Y}$ . An adversary for this classifier is a function $A$ which maps a sentence $s$ to its perturbed versions $\\lbrace s^{\\prime }_1, s^{\\prime }_2, \\ldots , s^{\\prime }_{n}\\rbrace $ such that each $s^{\\prime }_i$ is close to $s$ under some notion of distance between sentences. We define the robustness of classifier $C$ to the adversary $A$ as: \n\n$$R_{C,A} = \\mathbb {E}_s \\left[\\min _{s^{\\prime } \\in A(s)} \\mathbb {1}[C(s^{\\prime }) = y]\\right],$$   (Eq. 14) \n\nwhere $y$ represents the ground truth label for $\n\n[Passage 4 | Experiments and Results]\nIn this section, we first discuss our experiments on the word recognition systems.\n\n[Passage 5 | Word Error Correction]\nData: We evaluate the spell correctors from § \"Robust Word Recognition\" on movie reviews from the Stanford Sentiment Treebank (SST) BIBREF24 . The SST dataset consists of 8544 movie reviews, with a vocabulary of over 16K words. As a background corpus, we use the IMDB movie reviews BIBREF25 , which contain 54K movie reviews, and a vocabulary of over 78K words. The two datasets do not share any reviews in common. The spell-correction models are evaluated on their ability to correct misspellings. The test setting consists of reviews where each word (with length $\\ge 4$ , barring stopwords) is attacked by one of the attack types (from swap, add, drop and keyboard attacks). In the all attack setting, we mix all attacks by randomly choosing one for each word. This most closely resembles a real world attack setting.\n\nIn addition to our word recognition models, we also compare to After The Deadline (ATD), an open-source spell corrector. We found ATD to be the best freely-available corrector. We refer the reader to BIBREF7 for comparisons of ScRNN to other anonymized commercial spell checkers.\n\nFor \n\n[Passage 6 | Word Error Correction]\noff strategy. We can attribute the improved performance to the fact that there are $5.25\\%$ words in the test corpus that are unseen in the training corpus, and are thus only recoverable by backing off to a larger corpus. Notably, only training on the larger background corpus does worse, at $8.7\\%$ , since the distribution of word frequencies is different in the background corpus compared to the foreground corpus.\n\n[Passage 7 | Understanding Model Sensitivity]\nTo study model sensitivity, for each sentence, we perturb one randomly-chosen word and replace it with all possible perturbations under a given attack type. The resulting set of perturbed sentences is then fed to the word recognizer (whose sensitivity is to be estimated). As described in equation 12 , we count the number of unique predictions from the output sentences. Two corrections are considered unique if they are mapped differently by the downstream classifier.\n\nThe neutral backoff variant has the lowest sensitivity (Table 5 ). This is expected, as it returns a fixed neutral word whenever the ScRNN predicts an UNK, therefore reducing the number of unique outputs it predicts. Open vocabulary (i.e. char-only, word+char, word-piece) downstream classifiers consider every unique combination of characters differently, whereas word-only classifiers internally treat all out of vocabulary (OOV) words alike. Hence, for char-only, word+char, and word-piece models, the pass-through version is more sensitive than the background variant, as it passes words as is (and each combination is considered uniquely). However, for word-only models, pass-through is less sensitive as all the OOV character combinations are \n\n[Passage 8 | Understanding Model Sensitivity]\nrendered identical.\n\nIdeally, a preferred defense is one with low sensitivity and word error rate. In practice, however, we see that a low error rate often comes at the cost of sensitivity. We see this trade-off in Figure 2 , where we plot WER and sensitivity on the two axes, and depict the robustness when using different backoff variants. Generally, sensitivity is the more dominant factor out of the two, as the error rates of the considered variants are reasonably low.\n\nWe verify if the sentiment (of the reviews) is preserved with char-level attacks. In a human study with 50 attacked (and subsequently misclassified), and 50 unchanged reviews, it was noted that 48 and 49, respectively, preserved the sentiment.\n\nQuestion: What end tasks do they evaluate on?\nAnswer:",
+ "references": [
+  "Sentiment analysis and paraphrase detection under adversarial attacks"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1905.11268:9:256",
+  "fixed:1905.11268:7:0",
+  "fixed:1905.11268:9:0",
+  "fixed:1905.11268:5:0",
+  "fixed:1905.11268:7:512",
+  "fixed:1905.11268:4:0",
+  "fixed:1905.11268:6:0",
+  "fixed:1905.11268:3:256",
+  "fixed:1905.11268:8:0",
+  "fixed:1905.11268:8:1024",
+  "fixed:1905.11268:4:256",
+  "fixed:1905.11268:3:512",
+  "fixed:1905.11268:1:0",
+  "fixed:1905.11268:11:0",
+  "fixed:1905.11268:8:1280",
+  "fixed:1905.11268:8:256",
+  "fixed:1905.11268:4:512",
+  "fixed:1905.11268:5:512",
+  "fixed:1905.11268:1:256",
+  "fixed:1905.11268:8:768",
+  "fixed:1905.11268:0:256",
+  "fixed:1905.11268:5:256",
+  "fixed:1905.11268:0:512",
+  "fixed:1905.11268:0:0",
+  "fixed:1905.11268:7:256",
+  "fixed:1905.11268:3:0",
+  "fixed:1905.11268:8:512",
+  "fixed:1905.11268:2:0",
+  "fixed:1905.11268:0:768",
+  "fixed:1905.11268:10:0"
+ ],
+ "packed": [
+  {
+   "start": 8051,
+   "end": 9183,
+   "chunk_id": "fixed:1905.11268:3:256"
+  },
+  {
+   "start": 10214,
+   "end": 11256,
+   "chunk_id": "fixed:1905.11268:4:0"
+  },
+  {
+   "start": 12977,
+   "end": 13676,
+   "chunk_id": "fixed:1905.11268:5:0"
+  },
+  {
+   "start": 15248,
+   "end": 15330,
+   "chunk_id": "fixed:1905.11268:6:0"
+  },
+  {
+   "start": 15332,
+   "end": 16439,
+   "chunk_id": "fixed:1905.11268:7:0"
+  },
+  {
+   "start": 17551,
+   "end": 17968,
+   "chunk_id": "fixed:1905.11268:7:512"
+  },
+  {
+   "start": 23947,
+   "end": 25168,
+   "chunk_id": "fixed:1905.11268:9:0"
+  },
+  {
+   "start": 25168,
+   "end": 25887,
+   "chunk_id": "fixed:1905.11268:9:256"
+  }
+ ],
+ "context_tokens": 1533,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Word recognition systems",
+ "f1": 0.0,
+ "seconds": 0.5981794264999962,
+ "status": "ok"
+}

@@ -1,0 +1,120 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1908.06259",
+ "qid": "fea9b4d136156f23a88e5c7841874a467f2ba86d",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they determine that a decoder handles an easier task than the encoder?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThe decoder handles an easier task than the encoder. 1) We find that adding more layers to the encoder achieves larger improvements than adding more layers to the decoder. 2) We also compare the training time of the encoder and decoder by fixing the parameters of a well-trained decoder (encoder), and just update the parameters of the encoder (decoder). We found that the decoder converges faster than the encoder. These two results suggest that the decoder handles an easier task than the encoder in NMT.\n\n\n\n[Passage 2 | Introduction]\nThe decoder is more sensitive to the input noise than the encoder. We randomly add different level of noise to the input of the encoder and decoder respectively during inference, and find that adding noise to the input of the decoder leads to better accuracy drop than that of the encoder.\n\n\n\n[Passage 3 | Hard for Encoder, Easy for Decoder]\nIn general, the encoder and decoder perform different functionalities in an NMT model. In this section, we compare the characteristics between the encoder and decoder by analyzing the difficulty of the corresponding task they handle in NMT. We investigate the task difficulty by comparing the training effort of the encoder and decoder from two perspectives: the number of layers and the convergence speed for the encoder and decoder respectively.\n\nWe train the Transformer BIBREF3 on IWSLT14 German$\\leftrightarrow $English (De$\\leftrightarrow $En) and Romanian$\\leftrightarrow $English (Ro$\\leftrightarrow $En) translation. The translation quality is measured by BLEU score. More details on datasets, model configurations and evaluation metrics can be found in the supplementary materials (Section 1.1).\n\n[Passage 4 | Hard for Encoder, Easy for Decoder ::: Deeper Encoder Brings More Gains Than Deeper Decoder]\nWe vary the number of layers for the encoder and decoder respectively, to investigate which can achieve more gains with deeper layers. Deeper encoder (decoder) with more gains can indicate the task that encoder (decoder) handles needs more representation capability, which is harder to learn. We consider two different strategies when varying the number of layers: 1) increasing the number of layers for the encoder and decoder respectively based on a baseline model with a 2-layer encoder and a 2-layer decoder; 2) adjusting the number of layers for the encoder and decoder under the constraint that the total number of layers for encoder and decoder is fixed (totally 12 layers in our experiments).\n\nThe results are demonstrated in Figure FIGREF6 and FIGREF6. We have two observations: 1) adding more layers to the encoder brings more gain than the decoder (Figure FIGREF6); 2) the model with a shallow encoder typically performs worse than the model with a shallow decoder (Figure FIGREF6).\n\n[Passage 5 | Hard for Encoder, Easy for Decoder ::: Encoder Converges Slower than Decoder]\nWe further investigate the difficulty of the task for the encoder and decoder by comparing their convergence speed. Encoder (decoder) that needs more training time indicates the task that encoder (decoder) handles is more difficult.\n\nWe evaluate the convergence speed for the encoder by initializing the model with the parameters of a well-trained decoder and fixing them during training, and initializing other components with random variables. We follow the opposite practice when evaluating the convergence speed for the decoder. We show the BLEU scores along the training process on all the four datasets in Figure FIGREF6, which demonstrates that the decoder converges faster than the encoder.\n\n[Passage 6 | Hard for Encoder, Easy for Decoder ::: Encoder Converges Slower than Decoder ::: Discussion]\nFrom the analyses in the last two subsections, it can be seen that increasing the layer of encoder brings more gains than increasing the layer of the decoder, and encoder needs more training time than the decoder, which demonstrate that the encoder of the NMT model handles a more difficult task than the decoder.\n\n[Passage 7 | Robust Encoder, Sensitive Decoder]\nIn this section, we compare the characteristics between the encoder and decoder by analyzing their robustness according to the input noise in the inference phase. We simulate the input noise with three typical operations BIBREF20, BIBREF21: 1) random dropping: we randomly drop the input tokens of encoder and decoder respectively with different drop rates; 2) random noising: we randomly select tokens and replace its embedding with random noise; 3) random swapping: we randomly reverse the order for the adjacent tokens. The decoder in NMT model typically generates the current token one-by-one conditioned on the previous generated tokens, which suffers from error propagation BIBREF22: if\n\n[Passage 8 | Robust Encoder, Sensitive Decoder ::: Discussion]\nThe consistent observations above suggest that the decoder is much more sensitive to the input noise than the encoder. Intuitively, the encoder aims at extracting abstract representations of the source sentence instead of depending on certain input tokens for prediction as the decoder does, demonstrating that the encoder is more robust than the decoder.\n\n[Passage 9 | Further Analysis]\nGiven the observations in Section SECREF3 and SECREF4, we find that the decoder is more sensitive to the input tokens compared with the encoder, and the task that decoder handles is easier. In this section, we give an explanation on this phenomenon. More details on experimental configurations are described in supplementary materials (Section 1.3). Besides, we also investigate which kind of input tokens the encoder and decoder are more sensitive to, from the perspective of Part-Of-Speech (POS), and show the results in the supplementary materials (Section 2) due to space limitation.\n\n[Passage 10 | Conclusions and Future Work]\nIn this paper, we conducted a series of experiments to compare the characteristics of the encoder and decoder in NMT. We found that the decoder handles an easier task than the encoder, and the decoder is more sensitive to the input noise than the encoder. We further investigated why the decoder is more sensitive and the task it handles is easier, by analyzing the dependence of the decoder, and comparing the sensitivity to the input with non-autoregressive NMT. We hope our analyses inspire future research on NMT.\n\nFor future work, we will study the encoder-decoder framework in other machine learning tasks, such as text summarization, question answering and image captioning.\n\n[Passage 11 | Supplemental Material ::: Detailed Experimental Settings ::: Experimental Settings for Section 3 ::: Model Adaption]\nWe investigate the task difficulty by comparing the training effort of the encoder and decoder from two perspectives in the paper: 1) We vary the number of layers for the encoder and decoder respectively. All models are trained with the same configuration as described before except for the number of layers. 2) For training the encoder side, we initialize the decoder side with the parameters of a well-trained decoder, and initialize other components with random variable. For training decoder side, we follow the opposite operation.\n\n[Passage 12 | Supplemental Material ::: How POS Influences the Encoder and Decoder]\nThe results are shown in Figure FIGREF48. It can be seen that both the encoder and decoder are more sensitive to noun (NN) and adjective (JJ). However, compared with the encoder, the decoder is less sensitive to preposition (IN), determiner (DT), pronoun (PRP), adverb (RB), verb (VB) and coordinating conjunction (CC) but much more sensitive to EOS, which is used to determine the end of a sentence.\n\nQuestion: How do they determine that a decoder handles an easier task than the encoder?\nAnswer:",
+ "references": [
+  "adding more layers to the encoder achieves larger improvements than adding more layers to the decoder, the decoder converges faster than the encoder",
+  "adding more layers to the encoder achieves larger improvements than adding more layers to the decoder, decoder converges faster than the encoder"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1908.06259:0:271",
+  "agentic:1908.06259:17:0",
+  "agentic:1908.06259:7:0",
+  "agentic:1908.06259:4:0",
+  "agentic:1908.06259:11:0",
+  "agentic:1908.06259:5:0",
+  "agentic:1908.06259:2:0",
+  "agentic:1908.06259:28:350",
+  "agentic:1908.06259:0:394",
+  "agentic:1908.06259:3:0",
+  "agentic:1908.06259:8:0",
+  "agentic:1908.06259:6:0",
+  "agentic:1908.06259:23:0",
+  "agentic:1908.06259:0:457",
+  "agentic:1908.06259:0:523",
+  "agentic:1908.06259:10:0",
+  "agentic:1908.06259:9:0",
+  "agentic:1908.06259:27:0",
+  "agentic:1908.06259:1:0",
+  "agentic:1908.06259:22:0",
+  "agentic:1908.06259:28:0",
+  "agentic:1908.06259:0:0",
+  "agentic:1908.06259:18:0",
+  "agentic:1908.06259:28:173",
+  "agentic:1908.06259:21:0",
+  "agentic:1908.06259:20:0",
+  "agentic:1908.06259:25:0",
+  "agentic:1908.06259:16:0",
+  "agentic:1908.06259:15:0",
+  "agentic:1908.06259:26:0",
+  "agentic:1908.06259:19:0",
+  "agentic:1908.06259:14:0",
+  "agentic:1908.06259:13:0",
+  "agentic:1908.06259:24:0",
+  "agentic:1908.06259:12:0"
+ ],
+ "packed": [
+  {
+   "start": 1113,
+   "end": 1621,
+   "chunk_id": "agentic:1908.06259:0:271"
+  },
+  {
+   "start": 1621,
+   "end": 1912,
+   "chunk_id": "agentic:1908.06259:0:394"
+  },
+  {
+   "start": 3895,
+   "end": 4700,
+   "chunk_id": "agentic:1908.06259:2:0"
+  },
+  {
+   "start": 4702,
+   "end": 5695,
+   "chunk_id": "agentic:1908.06259:3:0"
+  },
+  {
+   "start": 5697,
+   "end": 6395,
+   "chunk_id": "agentic:1908.06259:4:0"
+  },
+  {
+   "start": 6397,
+   "end": 6710,
+   "chunk_id": "agentic:1908.06259:5:0"
+  },
+  {
+   "start": 6712,
+   "end": 7404,
+   "chunk_id": "agentic:1908.06259:6:0"
+  },
+  {
+   "start": 8380,
+   "end": 8735,
+   "chunk_id": "agentic:1908.06259:7:0"
+  },
+  {
+   "start": 8737,
+   "end": 9324,
+   "chunk_id": "agentic:1908.06259:8:0"
+  },
+  {
+   "start": 11321,
+   "end": 12002,
+   "chunk_id": "agentic:1908.06259:11:0"
+  },
+  {
+   "start": 13790,
+   "end": 14325,
+   "chunk_id": "agentic:1908.06259:17:0"
+  },
+  {
+   "start": 19610,
+   "end": 20010,
+   "chunk_id": "agentic:1908.06259:28:350"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Adding more layers to the encoder achieves larger improvements than adding more layers to the decoder.",
+ "f1": 0.8484848484848485,
+ "seconds": 0.7436787102500375,
+ "status": "ok"
+}

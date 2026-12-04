@@ -1,0 +1,98 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1708.01065",
+ "qid": "9536e4a2455008007067f23cc873768374c8f664",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "did they use a crowdsourcing platform?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nWith the development of social media and mobile equipments, more and more user generated content is available. Figure FIGREF2 is a snapshot of reader comments under the news report “The most important announcements from Google's big developers' conference”. The content of the original news report talks about some new products based on AI techniques. The news report generally conveys an enthusiastic tone. However, while some readers share similar enthusiasms, some others express their worries about new products and technologies and these comments can also reflect their interests which may not be very salient in the original news reports. Unfortunately, existing MDS approaches cannot handle this issue. We investigate this problem known as reader-aware multi-document summarization (RA-MDS). Under the RA-MDS setting, one should jointly consider news documents and reader comments when generating the summaries.\n\n\n\n[Passage 2 | Introduction]\nOne challenge of the RA-MDS problem is how to conduct salience estimation by jointly considering the focus of news reports and the reader interests revealed by comments. Meanwhile, the model should be insensitive to the availability of diverse aspects of reader comments. Another challenge is that reader comments are very noisy, not fully grammatical and often expressed in informal expressions. Some previous works explore the effect of comments or social contexts in single document summarization such as blog summarization BIBREF7 , BIBREF8 . However, the problem setting of RA-MDS is more challenging because the considered comments are about an event which is described by multiple documents spanning a time period. Another challenge is that reader comments are very diverse and noisy. Recently, BIBREF9 employed a sparse coding based framework for RA-MDS jointly considering news documents and reader comments via an unsupervised data reconstruction strategy. However, they only used the bag-of-words method to represent texts, which cannot capture the complex relationship between documents and comments.\n\n\n\n[Passage 3 | Introduction]\nOur contributions are as follows: (1) We investigate the RA-MDS problem and introduce a new dataset for the problem of RA-MDS. To our best knowledge, it is the first dataset for RA-MDS. (2) To tackle the RA-MDS, we extend a VAEs-based MDS framework by jointly considering news documents and reader comments. (3) Experimental results show that reader comments can improve the summarization performance, which also demonstrates the usefulness of the dataset.\n\n[Passage 4 | Reader-Aware Salience Estimation]\nBy feeding both the news documents and the reader comments into VAEs, we equip the model a ability of capturing the information from them jointly. However, there is a large amount of noisy information hidden in the comments. Hence we design a weighted combination mechanism for fusing news and comments in the VAEs. Precisely, we split the variational lower bound INLINEFORM0 into two parts and fuse them using the comment weight INLINEFORM1 : DISPLAYFORM0 \n\nThe calculation of INLINEFORM0 will be discussed later.\n\n\n\n[Passage 5 | Reader-Aware Salience Estimation]\nVAESum BIBREF6 employs an alignment mechanism BIBREF12 , BIBREF13 to recall the lost detailed information from the input sentence. Inspired this idea, we design a jointly weighted alignment mechanism by considering the news sentence and the comment sentence simultaneously. For each decoder hidden state\n\n[Passage 6 | Data Collection]\nThe first step is to select topics. The selected topics should be in one of the above categories. We make use of several ways to find topics. The first way is to search the category name using Google News. The second way is to follow the related tags on Twitter. One more useful method is to scan the list of event archives on the Web, such as earthquakes happened in 2017 .\n\nFor some news websites, in addition to provide news articles, they offer a platform to allow readers to enter comments. Regarding the collection of news documents, for a particular topic, one consideration is that reader comments can be easily found. Another consideration is that all the news documents under a topic must be collected from different websites as far as possible. Similar to the methods used in DUC and TAC, we also capture and store the content using XML format.\n\n\n\n[Passage 7 | Data Collection]\nEach topic is assigned to 4 experts, who are major in journalism, to conduct the summary writing. The task of summary writing is divided into two phases, namely, aspect facet identification, and summary generation. For the aspect facet identification, the experts read and digested all the news documents and reader comments under the topic. Then for each aspect, the experts extracted the related facets from the news document. The summaries were generated based on the annotated aspect facets. When selecting facets, one consideration is those facets that are popular in both news documents and reader comments have higher priority. Next, the facets that are popular in news documents have the next priority. The generated summary should cover as many aspects as possible, and should be well-organized using complete sentences with a length restriction of 100 words.\n\nAfter finishing the summary writing procedure, we employed another expert for scrutinizing the summaries. Each summary is checked from five linguistic quality perspectives: grammaticality, non-redundancy, referential clarity, focus, and coherence. Finally, all the model summaries are stored in XML files.\n\n[Passage 8 | Further Investigation of Our Framework ]\nTo further investigate the effectiveness of our proposed RAVAESum framework, we adjust our framework by removing the comments related components. Then the model settings of RAVAESum-noC are similar to VAESum BIBREF6 . The evaluation results are shown in Table TABREF42 , which illustrate that our framework with reader comments RAVAESum is better than RAVAESum-noC significantly( INLINEFORM0 ).\n\nMoreover, as mentioned in VAESum BIBREF6 , the output aspect vectors contain the word salience information. Then we select the top-10 terms for event “Sony Virtual Reality PS4”, and “`Bitcoin Mt. Gox Offlile”' for model RAVAESum (+C) and RAVAESum-noC (-C) respectively, and the results are shown in Table TABREF43 . It is obvious that the rank of the top salience terms are different. We check from the news documents and reader comments and find that some terms are enhanced by the reader comments successfully. For example, for the topic “Sony Virtual Reality PS4”, many readers talked about the product of “Oculus”, hence the word “oculus” is assigned a high salience by our model.\n\n[Passage 9 | Case Study]\nBased on the news and comments of the topic “Sony Virtual Reality PS4”, we generate two summaries with our model considering comments (RAVAESum) and ignoring comments (RAVAESum-noC) respectively. The summaries and ROUGE evaluation are given in Table TABREF45 . All the ROUGE values of our model considering comments are better than those ignoring comments with large gaps. The sentences in italic bold of the two summaries are different. By reviewing the comments of this topic, we find that many readers talked about “Oculus”, the other product with virtual reality techniques. This issue is well identified by our model and select the sentence “Mr. Yoshida said that Sony was inspired and encouraged to do its own virtual reality project after the enthusiastic response to the efforts of Oculus VR and Valve, another game company working on the technology.”.\n\nQuestion: did they use a crowdsourcing platform?\nAnswer:",
+ "references": [
+  "No",
+  "No",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1708.01065:13:0",
+  "agentic:1708.01065:12:0",
+  "agentic:1708.01065:6:0",
+  "agentic:1708.01065:0:295",
+  "agentic:1708.01065:0:119",
+  "agentic:1708.01065:2:250",
+  "agentic:1708.01065:6:168",
+  "agentic:1708.01065:0:789",
+  "agentic:1708.01065:2:444",
+  "agentic:1708.01065:9:0",
+  "agentic:1708.01065:1:0",
+  "agentic:1708.01065:2:353",
+  "agentic:1708.01065:10:0",
+  "agentic:1708.01065:2:834",
+  "agentic:1708.01065:0:700",
+  "agentic:1708.01065:14:0",
+  "agentic:1708.01065:2:966",
+  "agentic:1708.01065:7:0",
+  "agentic:1708.01065:3:0",
+  "agentic:1708.01065:11:0",
+  "agentic:1708.01065:8:0",
+  "agentic:1708.01065:2:658",
+  "agentic:1708.01065:0:505",
+  "agentic:1708.01065:2:0",
+  "agentic:1708.01065:0:0",
+  "agentic:1708.01065:5:0",
+  "agentic:1708.01065:4:0"
+ ],
+ "packed": [
+  {
+   "start": 491,
+   "end": 1411,
+   "chunk_id": "agentic:1708.01065:0:119"
+  },
+  {
+   "start": 1411,
+   "end": 2525,
+   "chunk_id": "agentic:1708.01065:0:295"
+  },
+  {
+   "start": 3859,
+   "end": 4315,
+   "chunk_id": "agentic:1708.01065:0:789"
+  },
+  {
+   "start": 6342,
+   "end": 6858,
+   "chunk_id": "agentic:1708.01065:2:250"
+  },
+  {
+   "start": 7289,
+   "end": 7592,
+   "chunk_id": "agentic:1708.01065:2:444"
+  },
+  {
+   "start": 13395,
+   "end": 14252,
+   "chunk_id": "agentic:1708.01065:6:0"
+  },
+  {
+   "start": 14252,
+   "end": 15427,
+   "chunk_id": "agentic:1708.01065:6:168"
+  },
+  {
+   "start": 18829,
+   "end": 19909,
+   "chunk_id": "agentic:1708.01065:12:0"
+  },
+  {
+   "start": 19911,
+   "end": 20771,
+   "chunk_id": "agentic:1708.01065:13:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Yes",
+ "f1": 0.0,
+ "seconds": 0.640164181749924,
+ "status": "ok"
+}

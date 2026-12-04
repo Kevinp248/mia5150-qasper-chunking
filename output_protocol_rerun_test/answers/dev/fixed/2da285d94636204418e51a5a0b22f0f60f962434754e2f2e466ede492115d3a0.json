@@ -1,0 +1,77 @@
+{
+ "split": "dev",
+ "condition": "fixed",
+ "pid": "1606.03676",
+ "qid": "3ddff6b707767c3dd54d7104fe88b628765cae58",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "which datasets did they experiment with?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nmodels that rely on morphosyntactic resources (lexicons or morphological analysers). In this paper, we report on larger comparison, carried out in a larger multilingual setting and comparing different tagging models. Using different 16 datasets, we compare the performances of two feature-based models enriched with external lexicons and of two LSTM-based models enriched with word vector representations. A secondary goal of our work is to compare the relative improvements linked to the use of external lexical information in the two feature-based models, which use different models (MEMM vs. CRF) and feature sets.\n\nMore specifically, our starting point is the MElt system\n\n[Passage 2 | Introduction]\nBREF22 , BIBREF18 , retrained on the same corpora and the same external morphosyntactic lexicons. We also compare our results to those obtained by the best bidirectional LSTM models described by BIBREF20 , which both make use of Polyglot word vector representations published by BIBREF23 . We will show that an optimised enrichment of feature-based models with morphosyntactic lexicon results in significant accuracy gains. The macro-averaged accuracy of our enriched MElt models is above that of enriched MarMoT models and virtually identical to that of LSTMs enriched with word vector representations. More precisely, per-language results indicate that lexicons provide more useful information for languages with a high lexical variability (such as morphologically rich languages), whereas word vectors are more informative for languages with a lower lexical variability (such as English).\n\n[Passage 3 | MElt]\nway to integrate lexical information extracted from large-scale morphosyntactic lexical resources into their models, on top of the training data BIBREF12 . They showed that performances are better when this external lexical information is integrated in the form of additional lexical features than when the external lexicon is used as constraints at tagging time. These lexical features can also be divided into local lexical features (for example the list of possible tags known to the external lexicon for the current word) and contextual lexical features (for example the list of possible tags known to the external lexicon for surrounding words). In particular, lexical contextual features provide a means to model the right context of the current word, made of words that have not yet been tagged by the system but for which the lexicon often provides a list of possible tags. Moreover, tagging accuracy for out-of-vocabulary (OOV) words is improved, as a result of the fact that words unknown to the training corpus might be known to the external lexicon.\n\nDespite a few experiments published with MElt on languages other than French BIBREF12 , BIBREF40 , BIBREF41 , the original feature set used by MElt (standard and lexical \n\n[Passage 4 | MElt]\nfeatures) was designed and tested mostly on this language, by building and evaluating tagging models on a variant of the French TreeBank. Since our goal was to carry out experiments in a multilingual setting, we have decided to design our own set of features, using the standard MElt features as a starting point. With respect to the original MElt feature set, we have added new ones, such as prefixes and suffixes of the following word, as well as a hybrid contextual feature obtained by concatenating the tag predicted for the preceding word and the tag(s) provided by the external lexicon for the following word.\n\nIn order to select the best performing feature set, we carried out a series of experiments using the multilingual dataset provided during the SPMRL parsing shared task BIBREF42 . This included discarding useless or harmful features and selecting the maximal length of the prefixes and suffixes to be used as features, both for the current word and for the following word.\n\nWe incorporated in MElt the best performing feature set, described in Table TABREF1 . All models discussed in this paper are based on this feature set.\n\n[Passage 5 | Baseline models]\nIn order to assess the respective contributions of external lexicons and word vector representations, we first compared the results of the three above-mentioned systems when trained without such additional lexical information. Table TABREF11 provides the results of MElt and MarMoT retrained on UD1.2 corpora, together with the results publised on the same corpora by BIBREF20 , using their best model not enhanced by external word vector representations —i.e. the model they call INLINEFORM0 , which is a bidirectional LSTM that combines both word and character embeddings.\n\nThese results show that Plank et al.'s (2016) bi-LSTM performs extremely well, surpassed by MarMoT on only 3 out of 16 datasets (Czech, French and Italian), and by MElt only once (Indonesian).\n\n[Passage 6 | Models enriched with external lexical information]\nset to another, on which we shall comment shortly. The best performing system in terms of macro-average is MElt (96.60%). Both bi-LSTM systems reach the same score (96.58%), the difference with MElt's results being non significant, whereas MarMoT is only 0.14% behind (96.46%). Given the better baseline scores of the neural approaches, these results show that the benefit of using external lexicons in the feature-based models MElt and MarMoT are much higher than those using Polyglot word vector representations as initialisations for bi-LSTMs.\n\nYet these very similar overall results reflect a different picture when focusing on OOV tagging accuracy. The best models for OOV tagging accuracy are, by far, FREQBIN models, which are beaten by MarMoT and by MElt only once each (on English and Danish respectively). The comparison on OOV tagging between MElt and MarMoT shows that MElt performs better on average than MarMoT, despite the fact that MarMoT's baseline results were better than those reached by MElt. This shows that the information provided by external morphosyntactic lexicons is better exploited by MElt's lexi\n\n[Passage 7 | Models enriched with external lexical information]\ncal features than by those used by MarMoT. On the other hand, the comparison of both bi-LSTM-based approaches confirm that the FREQBIN models is better by over 10% absolute on OOV tagging accuracy (94.28% vs. 83.59%), with 65% lower error rate.\n\nOne of the important differences between the lexical information provided by an external lexicon and word vectors built from raw corpora, apart from the very nature of the lexical information provided, is the coverage and accuracy of this lexical information on rare words. All words in a morphosyntactic lexicon are associated with information of a same granularity and quality, which is not the case with word representations such as provided by Polyglot. Models that take advantage of external lexicons should therefore perform comparatively better on datasets containing a higher proportion of rarer words, provided the lexicons' coverage is high. In order to confirm this intuition, we have used a lexical richness metric based on the type/token ratio. Since this ratio is well-known for being sensitive to corpus length, we normalised it by computing it over the 60,000 first tokens of each training set. When \n\nQuestion: which datasets did they experiment with?\nAnswer:",
+ "references": [
+  "Universal Dependencies v1.2 treebanks for the following 16 languages: Bulgarian, Croatian, Czech, Danish, English, French, German,\nIndonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish, and Swedish",
+  "Universal Dependencies v1.2 treebanks BIBREF21 , hereafter UD1.2"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1606.03676:1:512",
+  "fixed:1606.03676:4:0",
+  "fixed:1606.03676:5:256",
+  "fixed:1606.03676:5:512",
+  "fixed:1606.03676:1:256",
+  "fixed:1606.03676:0:1024",
+  "fixed:1606.03676:0:768",
+  "fixed:1606.03676:6:0",
+  "fixed:1606.03676:2:0",
+  "fixed:1606.03676:5:0",
+  "fixed:1606.03676:5:768",
+  "fixed:1606.03676:0:256",
+  "fixed:1606.03676:6:256",
+  "fixed:1606.03676:0:0",
+  "fixed:1606.03676:3:0",
+  "fixed:1606.03676:0:512",
+  "fixed:1606.03676:1:0"
+ ],
+ "packed": [
+  {
+   "start": 3419,
+   "end": 4094,
+   "chunk_id": "fixed:1606.03676:0:768"
+  },
+  {
+   "start": 4596,
+   "end": 5487,
+   "chunk_id": "fixed:1606.03676:0:1024"
+  },
+  {
+   "start": 6666,
+   "end": 7899,
+   "chunk_id": "fixed:1606.03676:1:256"
+  },
+  {
+   "start": 7899,
+   "end": 9040,
+   "chunk_id": "fixed:1606.03676:1:512"
+  },
+  {
+   "start": 11182,
+   "end": 11950,
+   "chunk_id": "fixed:1606.03676:4:0"
+  },
+  {
+   "start": 13088,
+   "end": 14214,
+   "chunk_id": "fixed:1606.03676:5:256"
+  },
+  {
+   "start": 14214,
+   "end": 15376,
+   "chunk_id": "fixed:1606.03676:5:512"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "using different 16 datasets",
+ "f1": 0.06896551724137931,
+ "seconds": 0.6826998551250085,
+ "status": "ok"
+}

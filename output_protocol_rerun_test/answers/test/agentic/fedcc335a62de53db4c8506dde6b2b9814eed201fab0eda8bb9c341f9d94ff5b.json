@@ -1,0 +1,77 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1707.05589",
+ "qid": "6c6e06f7bfb6d30003fd3801fdaf34649ef1b8f4",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what were their results on the hutter prize dataset?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThe scientific process by which the deep learning research community operates is guided by empirical studies that evaluate the relative quality of models. Complicating matters, the measured performance of a model depends not only on its architecture (and data), but it can strongly depend on hyperparameter values that affect learning, regularisation, and capacity. This hyperparameter dependence is an often inadequately controlled source of variation in experiments, which creates a risk that empirically unsound claims will be reported.\n\nIn this paper, we use a black-box hyperparameter optimisation technique to control for hyperparameter effects while comparing the relative performance of language modelling architectures based on LSTMs, Recurrent Highway Networks BIBREF0 and NAS BIBREF1 . We specify flexible, parameterised model families with the ability to adjust embedding and recurrent cell sizes for a given parameter budget and with fine grain control over regularisation and learning hyperparameters.\n\nOnce hyperparameters have been properly controlled for, we find that LSTMs outperform the more recent models, contra the published claims. Our result is therefore a demonstration that replication failures can happen due to poorly controlled hyperparameter variation, and this paper joins other recent papers in warning of the under-acknowledged existence of replication failure in deep learning BIBREF2 , BIBREF3 . However, we do show that careful controls are possible, albeit at considerable computational cost.\n\nSeveral remarks can be made in light of these results. First, as (conditional) language models serve as the central building block of many tasks, including machine translation, there is little reason to expect that the problem of unreliable evaluation is unique to the tasks discussed here. However, in machine translation, carefully controlling for hyperparameter effects would be substantially more expensive because standard datasets are much larger. \n\n[Passage 2 | Datasets]\nWe compare models on three datasets. The smallest of them is the Penn Treebank corpus by BIBREF13 with preprocessing from BIBREF14 . We also include another word level corpus: Wikitext-2 by BIBREF15 . It is about twice the size of Penn Treebank with a larger vocabulary and much lighter preprocessing. The third corpus is Enwik8 from the Hutter Prize dataset BIBREF16 . Following common practice, we use the first 90 million characters for training, and the remaining 10 million evenly split between validation and test.\n\n[Passage 3 | Wikitext-2]\nWikitext-2 is not much larger than Penn Treebank, so it is not surprising that even models tuned for Penn Treebank perform reasonably on this dataset, and this is in fact how results in previous works were produced. For a fairer comparison, we also tune hyperparameters on the same dataset. In Table TABREF14 , we report numbers for both approaches. All our results are well below the previous state of the are for models without dynamic evaluation or caching. That said, our best result, exp(4.188) [fixed,zerofill,precision=1] compares favourably even to the Neural Cache BIBREF6 whose innovations are fairly orthogonal to the base model.\n\nShallow LSTMs do especially well here. Deeper models have gradually degrading perplexity, with RHNs lagging all of them by a significant margin. NAS is not quite up there with the LSTM suggesting its architecture might have overfitted to Penn Treebank, but data for deeper variants would be necessary to draw this conclusion.\n\n[Passage 4 | Analysis]\nOn two of the three datasets, we improved previous results substantially by careful model specification and hyperparameter optimisation, but the improvement for RHNs is much smaller compared to that for LSTMs. While it cannot be ruled out that our particular setup somehow favours LSTMs, we believe it is more likely that this effect arises due to the original RHN experimental condition having been tuned more extensively (this is nearly unavoidable during model development).\n\nNaturally, NAS benefitted only to a limited degree from our tuning, since the numbers of BIBREF1 were already produced by employing similar regularisation methods and a grid search. The small edge can be attributed to the suboptimality of grid search (see Section SECREF23 ).\n\nIn summary, the three recurrent cell architectures are closely matched on all three datasets, with minuscule differences on Enwik8 where regularisation matters the least. These results support the claims of BIBREF21 , that capacities of various cells are very similar and their apparent differences result from trainability and regularisation. While comparing three similar architectures cannot prove this point, the inclusion of NAS certainly gives it more credence. This way we have two of the best human designed and one machine optimised cell that was the top performer among thousands of candidates.\n\n[Passage 5 | Model Selection]\nTo assess the severity of these issues, we conducted the following experiment: models with the best hyperparameter settings for Penn Treebank and Wikitext-2 were retrained from scratch with various initialisation seeds and the validation and test scores were recorded. If during tuning, a model just got a lucky run due to a combination of UID19 and UID20 , then retraining with the same hyperparameters but with different seeds would fail to reproduce the same good results.\n\nThere are a few notable things about the results. First, in our environment (Tensorflow with a single GPU) even with the same seed as the one used by the tuner, the effect of UID19 is almost as large as that of UID19 and UID20 combined. Second, the variance induced by UID19 and UID20 together is roughly equivalent to an absolute difference of 0.4 in perplexity on Penn Treebank and 0.5 on Wikitext-2. Third, the validation perplexities of the best checkpoints are about one standard deviation lower than the sample mean of the reruns, so the tuner could fit the noise only to a limited degree.\n\nBecause we treat our corpora as a single sequence, test set contents are not i.i.d., and we cannot apply techniques such as the bootstrap to assess UID21 . Instead, we looked at the gap between validation and test scores as a proxy and observed that it is very stable, contributing variance of 0.12–0.3 perplexity to the final results on Penn Treebank and Wikitext-2, respectively.\n\nWe have not explicitly dealt with the unknown uncertainty remaining in the Gaussian Process that may affect model comparisons, apart from running it until apparent convergence. \n\n[Passage 6 | Conclusion]\nDuring the transitional period when deep neural language models began to supplant their shallower predecessors, effect sizes tended to be large, and robust conclusions about the value of the modelling innovations could be made, even in the presence of poorly controlled “hyperparameter noise.” However, now that the neural revolution is in full swing, researchers must often compare competing deep architectures. In this regime, effect sizes tend to be much smaller, and more methodological care is required to produce reliable results. Furthermore, with so much work carried out in parallel by a growing research community, the costs of faulty conclusions are increased.\n\nAlthough we can draw attention to this problem, this paper does not offer a practical methodological solution beyond establishing reliable baselines that can be the benchmarks for subsequent work. Still, we demonstrate how, with a huge amount of computation, noise levels of various origins can be carefully estimated and models meaningfully compared. This\n\nQuestion: what were their results on the hutter prize dataset?\nAnswer:",
+ "references": [
+  "slightly off the state of the art",
+  "1.30 and 1.31",
+  "1.30 BPC is their best result"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1707.05589:11:70",
+  "agentic:1707.05589:2:0",
+  "agentic:1707.05589:7:0",
+  "agentic:1707.05589:0:0",
+  "agentic:1707.05589:9:0",
+  "agentic:1707.05589:14:0",
+  "agentic:1707.05589:12:0",
+  "agentic:1707.05589:10:105",
+  "agentic:1707.05589:10:0",
+  "agentic:1707.05589:8:0",
+  "agentic:1707.05589:11:442",
+  "agentic:1707.05589:4:0",
+  "agentic:1707.05589:5:0",
+  "agentic:1707.05589:11:0",
+  "agentic:1707.05589:6:0",
+  "agentic:1707.05589:1:115",
+  "agentic:1707.05589:0:373",
+  "agentic:1707.05589:1:0",
+  "agentic:1707.05589:3:0",
+  "agentic:1707.05589:13:0",
+  "agentic:1707.05589:1:467"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1986,
+   "chunk_id": "agentic:1707.05589:0:0"
+  },
+  {
+   "start": 4771,
+   "end": 5291,
+   "chunk_id": "agentic:1707.05589:2:0"
+  },
+  {
+   "start": 9513,
+   "end": 10480,
+   "chunk_id": "agentic:1707.05589:7:0"
+  },
+  {
+   "start": 10916,
+   "end": 12276,
+   "chunk_id": "agentic:1707.05589:9:0"
+  },
+  {
+   "start": 14131,
+   "end": 15765,
+   "chunk_id": "agentic:1707.05589:11:70"
+  },
+  {
+   "start": 18235,
+   "end": 19264,
+   "chunk_id": "agentic:1707.05589:14:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.5214723926380368,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Our best result, exp(4.188) [fixed,zerofill,precision=1], compares favourably even to the Neural Cache BIBREF6 whose innovations are fairly orthogonal to the base model.",
+ "f1": 0.15384615384615385,
+ "seconds": 0.6937829618749447,
+ "status": "ok"
+}

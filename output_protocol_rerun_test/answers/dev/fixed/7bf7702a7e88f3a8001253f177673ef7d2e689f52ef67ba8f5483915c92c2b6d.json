@@ -1,0 +1,80 @@
+{
+ "split": "dev",
+ "condition": "fixed",
+ "pid": "1709.10367",
+ "qid": "777217e025132ddc173cf33747ee590628a8f62f",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What experiments are used to demonstrate the benefits of this approach?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nWord embeddings BIBREF0 , BIBREF1 , BIBREF2 , BIBREF3 , BIBREF4 , BIBREF5 , BIBREF6 are unsupervised learning methods for capturing latent semantic structure in language. Word embedding methods analyze text data to learn distributed representations of the vocabulary that capture its co-occurrence statistics. These representations are useful for reasoning about word usage and meaning BIBREF7 , BIBREF8 . Word embeddings have also been extended to data beyond text BIBREF9 , BIBREF10 , such as items in a grocery store or neurons in the brain. efe is a probabilistic perspective on embeddings that encompasses many existing methods and opens the door to bringing expressive probabilistic modeling BIBREF11 , BIBREF12 to the problem of learning distributed representations.\n\nWe develop sefe, an extension of efe for studying how embeddings can vary across groups of related data. We will study several examples: in U.S. Congressional speeches, word usage can vary across states or party affiliations; in scientific literature, the usage patterns of technical terms can vary across fields; in supermarket shopping data, co-\n\n[Passage 2 | Introduction]\npurchase patterns of items can vary across seasons of the year. We will see that sefe discovers a per-group embedding representation of objects. While the naïve approach of fitting an individual embedding model for each group would typically suffer from lack of data—especially in groups for which fewer observations are available—we develop two methods that can share information across groups.\n\nFigure FIGREF1 illustrates the kind of variation that we can capture. We fit an sefe to ArXiv abstracts grouped into different sections, such as computer science (cs), quantitative finance (q-fin), and nonlinear sciences (nlin). sefe results in a per-section embedding of each term in the vocabulary. Using the fitted embeddings, we illustrate similar words to the word 1.10intelligence. We can see that how 1.10intelligence is used varies by field: in computer science the most similar words include 1.10artificial and 1.10ai; in finance, similar words include 1.10abilities and 1.10consciousness.\n\nIn more detail, embedding methods posit two representation vectors for each term in the vocabulary; an embedding vector and a context vector. \n\n[Passage 3 | Background: Exponential Family Embeddings]\nwords in a fixed-size window centered at location INLINEFORM2 .\n\nGiven the context INLINEFORM0 and the corresponding observations INLINEFORM1 indexed by INLINEFORM2 , the distribution for INLINEFORM3 is in the exponential family, DISPLAYFORM0 \n\n with sufficient statistics INLINEFORM0 and natural parameter INLINEFORM1 . The parameter vectors interact in the conditional probability distributions of each observation INLINEFORM2 as follows. The embedding vectors INLINEFORM3 and the context vectors INLINEFORM4 are combined to form the natural parameter, DISPLAYFORM0 \n\n where INLINEFORM0 is the link function. Exponential family embeddings can be understood as a bank of glm. The context vectors are combined to give the covariates, and the “regression coefficients” are the embedding vectors. In Eq. EQREF6 , the link function INLINEFORM1 plays the same role as in glm and is a modeling choice. We use the identity link function.\n\nThe third ingredient of the efe model is the parameter sharing structure, which indicates how the embedding vectors are shared across observations. In the standard efe model, we use INLINEFORM0 and INLINEFORM1 for all columns of INLINEFORM2 . That is, each unique object INLINEFORM3 has a shared \n\n[Passage 4 | Structured Exponential Family Embeddings]\nis to reuse inferences about past experiences when presented with a new task, leveraging the accumulated knowledge to quickly solve the new problem. Here, we use amortization to control the number of parameters of the sefe model. In particular, we set the per-group embeddings INLINEFORM0 to be the output of a deterministic function of the global embedding vectors, INLINEFORM1 . We use a different function INLINEFORM2 for each group INLINEFORM3 , and we parameterize them using neural networks, similarly to other works on amortized inference BIBREF28 , BIBREF29 ,\n\n[Passage 5 | Structured Exponential Family Embeddings]\n-hot constraint for computational efficiency, and consider that the observations are generated following a set of conditional Bernoulli distributions BIBREF2 , BIBREF10 . Given that most of the entries in INLINEFORM4 are zero, embedding models typically downweigh the contribution of the zeros to the objective function. BIBREF2 use negative sampling, which consists in randomly choosing a subset of the zero observations. This corresponds to a biased estimate of the gradient in a Bernoulli exponential family embedding model BIBREF10 .\n\nThe context INLINEFORM0 is given at each position INLINEFORM1 by the set of surrounding words in the document, according to a fixed-size window.\n\nExample: structured Poisson embeddings for grouped shopping data. efe and sefe extend to applications beyond text and we use sefe to model supermarket purchases broken down by month. For each market basket INLINEFORM0 , we have access to the month INLINEFORM1 in which that shopping trip happened. Now, the rows of the data matrix INLINEFORM2 index items, while columns index shopping trips. Each element INLINEFORM3 denotes the number of units of item INLINEFORM4 purchased at trip INLINEFORM5 . Unlike text, each column of INLINEFORM6 may contain \n\n[Passage 6 | Structured Exponential Family Embeddings]\nmore than one non-zero element. The context INLINEFORM7 corresponds to the set of items purchased in trip INLINEFORM8 , excluding INLINEFORM9 .\n\nIn this case, we use the Poisson conditional distribution, which is more appropriate for count data. In Poisson sefe, we also downweigh the contribution of the zeros in the objective function, which provides better results because it allows the inference to focus on the positive signal of the actual purchases BIBREF10 , BIBREF2 .\n\n[Passage 7 | Empirical Study]\nIn this section, we describe the experimental study. We fit the sefe model on three datasets and compare it against the efe BIBREF10 . Our quantitative results show that sharing the context vectors provides better results, and that amortization and hierarchical structure give further improvements.\n\nData. We apply the sefe on three datasets: ArXiv papers, U.S. Senate speeches, and purchases on supermarket grocery shopping data. We describe these datasets below, and we provide a summary of the datasets in Table TABREF17 .\n\nArXiv papers: This dataset contains the abstracts of papers published on the ArXiv under the 19 different tags between April 2007 and June 2015. We treat each tag as a group and fit sefe with the goal of uncovering which words have the strongest shift in usage. We split the abstracts into training, validation, and test sets, with proportions of INLINEFORM0 , INLINEFORM1 , and INLINEFORM2 , respectively.\n\nSenate speeches: This dataset contains U.S. Senate speeches from 1994 to mid 2009. In contrast to the ArXiv collection, it is a transcript of spoken language. We group the data into state of origin of the speaker and his or her party \n\nQuestion: What experiments are used to demonstrate the benefits of this approach?\nAnswer:",
+ "references": [
+  "On each dataset, we compare four approaches based on sefe with two efe BIBREF10 baselines. All are fit using sgd BIBREF34 . In particular, we compare the following methods:",
+  "Calculate test log-likelihood on the three considered datasets"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1709.10367:2:256",
+  "fixed:1709.10367:0:0",
+  "fixed:1709.10367:3:1792",
+  "fixed:1709.10367:0:256",
+  "fixed:1709.10367:3:1536",
+  "fixed:1709.10367:4:0",
+  "fixed:1709.10367:3:768",
+  "fixed:1709.10367:3:512",
+  "fixed:1709.10367:0:512",
+  "fixed:1709.10367:0:768",
+  "fixed:1709.10367:2:512",
+  "fixed:1709.10367:4:512",
+  "fixed:1709.10367:3:256",
+  "fixed:1709.10367:1:0",
+  "fixed:1709.10367:2:0",
+  "fixed:1709.10367:3:1280",
+  "fixed:1709.10367:3:1024",
+  "fixed:1709.10367:3:0",
+  "fixed:1709.10367:4:256",
+  "fixed:1709.10367:1:256"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1122,
+   "chunk_id": "fixed:1709.10367:0:0"
+  },
+  {
+   "start": 1122,
+   "end": 2261,
+   "chunk_id": "fixed:1709.10367:0:256"
+  },
+  {
+   "start": 7003,
+   "end": 8232,
+   "chunk_id": "fixed:1709.10367:2:256"
+  },
+  {
+   "start": 12338,
+   "end": 12905,
+   "chunk_id": "fixed:1709.10367:3:768"
+  },
+  {
+   "start": 15984,
+   "end": 17218,
+   "chunk_id": "fixed:1709.10367:3:1536"
+  },
+  {
+   "start": 17218,
+   "end": 17694,
+   "chunk_id": "fixed:1709.10367:3:1792"
+  },
+  {
+   "start": 17696,
+   "end": 18865,
+   "chunk_id": "fixed:1709.10367:4:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.40764331210191085,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Our quantitative results show that sharing the context vectors provides better results, and that amortization and hierarchical structure give further improvements.",
+ "f1": 0.0,
+ "seconds": 0.6936741997499212,
+ "status": "ok"
+}

@@ -1,0 +1,83 @@
+{
+ "split": "dev",
+ "condition": "semantic",
+ "pid": "1905.11268",
+ "qid": "bc01853512eb3c11528e33003ceb233d7c1d7038",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Why is the adversarial setting appropriate for misspelling recognition?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nDespite the rapid progress of deep learning techniques on diverse supervised learning tasks, these models remain brittle to subtle shifts in the data distribution. Even when the permissible changes are confined to barely-perceptible perturbations, training robust models remains an open challenge. Following the discovery that imperceptible attacks could cause image recognition models to misclassify examples BIBREF0 , a veritable sub-field has emerged in which authors iteratively propose attacks and countermeasures.\n\nFor all the interest in adversarial computer vision, these attacks are rarely encountered outside of academic research. However, adversarial misspellings constitute a longstanding real-world problem. Spammers continually bombard email servers, subtly misspelling words in efforts to evade spam detection while preserving the emails' intended meaning BIBREF1 , BIBREF2 . As another example, programmatic censorship on the Internet has spurred communities to adopt similar methods to communicate surreptitiously BIBREF3 .\n\nIn this paper, we focus on adversarially-chosen spelling mistakes in the context of text classification, addressing the following attack types: dropping, adding, and swapping internal characters within words. These perturbations are inspired by psycholinguistic studies BIBREF4 , BIBREF5 which demonstrated that humans can comprehend text altered by jumbling internal characters, provided that the first and last characters of each word remain unperturbed.\n\nFirst, in experiments addressing both BiLSTM and fine-tuned BERT models, comprising four different input formats: word-only, char-only, word+char, and word-piece BIBREF6 , we demonstrate that an adversary can degrade a classifier's performance to that achieved by random guessing. This requires altering just two characters per sentence. \n\n[Passage 2 | Introduction]\nSuch modifications might flip words either to a different word in the vocabulary or, more often, to the out-of-vocabulary token UNK. Consequently, adversarial edits can degrade a word-level model by transforming the informative words to UNK. Intuitively, one might suspect that word-piece and character-level models would be less susceptible to spelling attacks as they can make use of the residual word context. However, our experiments demonstrate that character and word-piece models are in fact more vulnerable. We show that this is due to the adversary's effective capacity for finer grained manipulations on these models. While against a word-level model, the adversary is mostly limited to UNK-ing words, against a word-piece or character-level model, each character-level add, drop, or swap produces a distinct input, providing the adversary with a greater set of options.\n\nSecond, we evaluate first-line techniques including data augmentation and adversarial training, demonstrating that they offer only marginal benefits here, e.g., a BERT model achieving $90.3$ accuracy on a sentiment classification task, is degraded to $64.1$ by an adversarially-chosen 1-character swap in the sentence, which can only be restored to $69.2$ by adversarial training.\n\nThird (our primary contribution), we propose a task-agnostic defense, attaching a word recognition model that predicts each word in a sentence given a full sequence of (possibly misspelled) inputs. \n\n[Passage 3 | Robust Word Recognition]\nTo tackle character-level adversarial attacks, we introduce a simple two-stage solution, placing a word recognition model ( $W$ ) before the downstream classifier ( $C$ ). Under this scheme, all inputs are classified by the composed model $C \\circ W$ . This modular approach, with $W$ and $C$ trained separately, offers several benefits: (i) we can deploy the same word recognition model for multiple downstream classification tasks/models; and (ii) we can train the word recognition model with larger unlabeled corpora.\n\nAgainst adversarial mistakes, two important factors govern the robustness of this combined model: $W$ 's accuracy in recognizing misspelled words and $W$ 's sensitivity to adversarial perturbations on the same input. We discuss these aspects in detail below.\n\n[Passage 4 | ScRNN with Backoff]\nEach word, represented accordingly, is then fed into a BiLSTM cell. At each sequence step, the training target is the correct corresponding word (output dimension equal to vocabulary size), and the model is optimized with cross-entropy loss.\n\nWhile BIBREF7 demonstrate strong word recognition performance, a drawback of their evaluation setup is that they only attack and evaluate on the subset of words that are a part of their training vocabulary. In such a setting, the word recognition performance is unreasonably dependent on the chosen vocabulary size. In principle, one can design models to predict (correctly) only a few chosen words, and ignore the remaining majority and still reach 100% accuracy. For the adversarial setting, rare and unseen words in the wild are particularly critical, as they provide opportunities for the attackers. A reliable word-recognizer should handle these cases gracefully. \n\n[Passage 5 | Model Sensitivity]\nIn computer vision, an important factor determining the success of an adversary is the norm constraint on the perturbations allowed to an image ( $|| \\bf x - \\bf x^{\\prime }||_{\\infty } < \\epsilon $ ). Higher values of $\\epsilon $ lead to a higher chance of mis-classification for at least one $\\bf x^{\\prime }$ . Defense methods such as quantization BIBREF22 and thermometer encoding BIBREF23 try to reduce the space of perturbations available to the adversary by making the model invariant to small changes in the input.\n\nIn NLP, we often get such invariance for free, e.g., for a word-level model, most of the perturbations produced by our character-level adversary lead to an UNK at its input. If the model is robust to the presence of these UNK tokens, there is little room for an adversary to manipulate it. Character-level models, on the other hand, despite their superior performance in many tasks, do not enjoy such invariance. This characteristic invariance could be exploited by an attacker. Thus, to limit the number of different inputs to the classifier, we wish to reduce the number of distinct word recognition outputs that an attacker can induce, not just the number of words on which the model is “fooled”. We denote this property of a model\n\n[Passage 6 | Robustness to adversarial attacks]\nWe observed that despite a low training error, these models were not able to generalize to attacks on newer words at test time. ATD spell corrector is the most effective on keyboard attacks, but performs poorly on other attack types, particularly the add attack strategy.\n\nThe ScRNN model with pass-through backoff offers better protection, bringing back the adversarial accuracy within $5\\%$ range for the swap attack. It is also effective under other attack classes, and can mitigate the adversarial effect in word-piece models by $21\\%$ , character-only models by $19\\%$ , and in word, and word+char models by over $4.5\\%$ . This suggests that the direct training signal of word error correction is more effective than the indirect signal of sentiment classification available to DA and Adv for model robustness.\n\nWe observe additional gains by using background models as a backoff alternative, because of its lower word error rate (WER), especially, under the swap and drop attacks. \n\nQuestion: Why is the adversarial setting appropriate for misspelling recognition?\nAnswer:",
+ "references": [
+  "Adversarial misspellings are a real-world problem"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1905.11268:2:0",
+  "semantic:1905.11268:0:0",
+  "semantic:1905.11268:8:855",
+  "semantic:1905.11268:3:271",
+  "semantic:1905.11268:0:374",
+  "semantic:1905.11268:4:0",
+  "semantic:1905.11268:1:0",
+  "semantic:1905.11268:7:177",
+  "semantic:1905.11268:8:1071",
+  "semantic:1905.11268:5:243",
+  "semantic:1905.11268:8:450",
+  "semantic:1905.11268:0:694",
+  "semantic:1905.11268:10:0",
+  "semantic:1905.11268:9:0",
+  "semantic:1905.11268:3:451",
+  "semantic:1905.11268:4:476",
+  "semantic:1905.11268:7:0",
+  "semantic:1905.11268:3:0",
+  "semantic:1905.11268:8:225",
+  "semantic:1905.11268:7:305",
+  "semantic:1905.11268:1:328",
+  "semantic:1905.11268:8:0",
+  "semantic:1905.11268:5:0",
+  "semantic:1905.11268:5:392",
+  "semantic:1905.11268:9:274",
+  "semantic:1905.11268:4:341",
+  "semantic:1905.11268:8:670",
+  "semantic:1905.11268:6:0",
+  "semantic:1905.11268:11:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1838,
+   "chunk_id": "semantic:1905.11268:0:0"
+  },
+  {
+   "start": 1838,
+   "end": 3300,
+   "chunk_id": "semantic:1905.11268:0:374"
+  },
+  {
+   "start": 6418,
+   "end": 7198,
+   "chunk_id": "semantic:1905.11268:2:0"
+  },
+  {
+   "start": 8136,
+   "end": 9048,
+   "chunk_id": "semantic:1905.11268:3:271"
+  },
+  {
+   "start": 10214,
+   "end": 11472,
+   "chunk_id": "semantic:1905.11268:4:0"
+  },
+  {
+   "start": 21634,
+   "end": 22621,
+   "chunk_id": "semantic:1905.11268:8:855"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Adversarial misspellings constitute a longstanding real-world problem.",
+ "f1": 0.7272727272727273,
+ "seconds": 0.8808076197499304,
+ "status": "ok"
+}

@@ -1,0 +1,83 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1706.08568",
+ "qid": "a526c63fc8dc1b79702b481b77e3922d7002d973",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Are answers in this dataset guaranteed to be substrings of the text? If not, what is the coverage of answers being substrings?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nBioASQ is a semantic indexing, question answering (QA) and information extraction challenge BIBREF0 . We participated in Task B of the challenge which is concerned with biomedical QA. More specifically, our system participated in Task B, Phase B: Given a question and gold-standard snippets (i.e., pieces of text that contain the answer(s) to the question), the system is asked to return a list of answer candidates.\n\nThe fifth BioASQ challenge is taking place at the time of writing. Five batches of 100 questions each were released every two weeks. Participating systems have 24 hours to submit their results. At the time of writing, all batches had been released.\n\nThe questions are categorized into different question types: factoid, list, summary and yes/no. Our work concentrates on answering factoid and list questions. For factoid questions, the system's responses are interpreted as a ranked list of answer candidates. They are evaluated using mean-reciprocal rank (MRR). For list questions, the system's responses are interpreted as a set of answers to the list question. Precision and recall are computed by comparing the given answers to the gold-standard answers. F1 score, i.\n\n[Passage 2 | Introduction]\non the BioASQ training set.\n\nNote that by using an extractive QA network as our central component, we restrict our system's responses to substrings in the provided snippets. This also implies that the network will not be able to answer yes/no questions. We do, however, generalize the FastQA output layer in order to be able to answer list questions in addition to factoid questions.\n\n[Passage 3 | Model]\nOur system is a neural network which takes as input a question and a context (i.e., the snippets) and outputs start and end pointers to tokens in the context. At its core, we use FastQA BIBREF2 , a state-of-the-art neural QA system. In the following, we describe our changes to the architecture and how the network is trained.\n\n[Passage 4 | Network architecture]\nIn the input layer, the context and question tokens are mapped to high-dimensional word vectors. Our word vectors consists of three components, which are concatenated to form a single vector:\n\nGloVe embedding: We use 300-dimensional GloVe embeddings BIBREF4 which have been trained on a large collection of web documents.\n\nCharacter embedding: This embedding is computed by a 1-dimensional convolutional neural network from the characters of the words, as introduced by seo2016bidirectional.\n\nBiomedical Word2Vec embeddings: We use the biomedical word embeddings provided by biomedicalword2vec. These are 200-dimensional Word2Vec embeddings BIBREF5 which were trained on $\\approx 10$ million PubMed abstracts.\n\nTo the embedding vectors, we concatenate a one-hot encoding of the question type (list or factoid). Note that these features are identical for all tokens.\n\nFollowing our embedding layer, we invoke FastQA in order to compute start and end scores for all context tokens. Because end scores are conditioned on the chosen start, there are $O(n^2)$ end scores \n\n[Passage 5 | Network architecture]\nwhere $n$ is the number of context tokens. We denote the start index by $i \\in [1, n]$ , the end index by $j \\in [i, n]$ , the start scores by $y_{start}^{i}$ , and end scores by $y_{end}^{i, j}$ .\n\nIn our output layer, the start, end, and span probabilities are computed as: \n\n$$p_{start}^i = \\sigma (y_{start}^i)$$   (Eq. 8) \n\n$$p_{end}^{i, \\cdot } = softmax(y_{end}^{i, \\cdot })$$   (Eq. 9) \n\nwhere $\\sigma $ denotes the sigmoid function. By computing the start probability via the sigmoid rather than softmax function (as used in FastQA), we enable the model to output multiple spans as likely answer spans. This generalizes the factoid QA network to list questions.\n\n[Passage 6 | Training & decoding]\nWe define our loss as the cross-entropy of the correct start and end indices. In the case of multiple occurrences of the same answer, we only minimize the span of the lowest loss.\n\nWe train the network in two steps: First, the network is trained on SQuAD, following the procedure by\n\n[Passage 7 | Training & decoding]\nsnippets for a given question, we process all snippets independently and then aggregate the answer spans, sorting globally according to their probability $p_{span}^{i, j}$ .\n\nDuring the inference phase, we retrieve the top 20 answers span via beam search with beam size 20. From this sorted list of answer strings, we remove all duplicate strings. For factoid questions, we output the top five answer strings as our ranked list of answer candidates. For list questions, we use a probability cutoff threshold $t$ , such that $\\lbrace (i, j)|p_{span}^{i, j} \\ge t\\rbrace $ is the set of answers. We set $t$ to be the threshold for which the list F1 score on the development set is optimized.\n\nIn order to further tweak the performance of our systems, we built a model ensemble. For this, we trained five single models using 5-fold cross-validation on the entire training set. These models are combined by averaging their start and end scores before computing the span probabilities (Equations 8 - 10 ). As a result, we submit two systems to the challenge: The best single model (according \n\n[Passage 8 | Results & discussion]\nWe report the results for all five test batches of BioASQ 5 (Task 5b, Phase B) in Table 1 . Note that the performance numbers are not final, as the provided synonyms in the gold-standard answers will be updated as a manual step, in order to reflect valid responses by the participating systems. This has not been done by the time of writing. Note also that – in contrast to previous BioASQ challenges – systems are no longer allowed to provide an own list of synonyms in this year's challenge.\n\nIn general, the single and ensemble system are performing very similar relative to the rest of field: Their ranks are almost always right next to each other. Between the two, the ensemble model performed slightly better on average.\n\nOn factoid questions, our system has been very successful, winning three out of five batches. On list questions, however, the relative performance varies significantly. We expect our system to perform better on factoid questions than list questions, because our pre-training dataset (SQuAD) does not contain any list questions.\n\nStarting with batch 3, we also submitted responses to yes/no questions by always answering yes. Because of a very skewed class distribution in the BioASQ dataset, this is a \n\n[Passage 9 | Conclusion]\nIn this paper, we summarized the system design of our BioASQ 5B submission for factoid and list questions. We use a neural architecture which is trained end-to-end on the QA task. This approach has not been applied to BioASQ questions in previous challenges. Our results show that our approach achieves state-of-the art results on factoid questions and competitive results on list questions.\n\nQuestion: Are answers in this dataset guaranteed to be substrings of the text? If not, what is the coverage of answers being substrings?\nAnswer:",
+ "references": [
+  "Yes",
+  "No, the answers can also be summaries or yes/no.",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1706.08568:0:512",
+  "fixed:1706.08568:2:0",
+  "fixed:1706.08568:3:256",
+  "fixed:1706.08568:1:0",
+  "fixed:1706.08568:0:0",
+  "fixed:1706.08568:4:0",
+  "fixed:1706.08568:2:256",
+  "fixed:1706.08568:5:0",
+  "fixed:1706.08568:3:0",
+  "fixed:1706.08568:0:256",
+  "fixed:1706.08568:4:256",
+  "fixed:1706.08568:3:512"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1189,
+   "chunk_id": "fixed:1706.08568:0:0"
+  },
+  {
+   "start": 2337,
+   "end": 2720,
+   "chunk_id": "fixed:1706.08568:0:512"
+  },
+  {
+   "start": 2722,
+   "end": 3048,
+   "chunk_id": "fixed:1706.08568:1:0"
+  },
+  {
+   "start": 3050,
+   "end": 4116,
+   "chunk_id": "fixed:1706.08568:2:0"
+  },
+  {
+   "start": 4116,
+   "end": 4786,
+   "chunk_id": "fixed:1706.08568:2:256"
+  },
+  {
+   "start": 4788,
+   "end": 5070,
+   "chunk_id": "fixed:1706.08568:3:0"
+  },
+  {
+   "start": 5869,
+   "end": 6956,
+   "chunk_id": "fixed:1706.08568:3:256"
+  },
+  {
+   "start": 7107,
+   "end": 8337,
+   "chunk_id": "fixed:1706.08568:4:0"
+  },
+  {
+   "start": 8521,
+   "end": 8912,
+   "chunk_id": "fixed:1706.08568:5:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "No",
+ "f1": 0.2222222222222222,
+ "seconds": 0.7928962256249861,
+ "status": "ok"
+}

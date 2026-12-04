@@ -1,0 +1,106 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1805.09960",
+ "qid": "74a17eb3bf1d4f36e2db1459a342c529b9785f6e",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what were the evaluation metrics?",
+ "prompt": "Passages:\n[Passage 1 | Word Recommendation Set]\nThe first step is to derive a candidate target phrase set for a source sentence. The recommendation words are selected from this set.\n\nGiven a source sentence INLINEFORM0 and a phrase translation table (as shown in upper right of Fig. 2), we can traverse the phrase translation table and get all the phrase pairs whose source side matches the input source sentence. Then, for each phrase pair, we add the target phrases with the top INLINEFORM1 highest phrase translation probabilities into the candidate target phrase set.\n\nIn order to improve efficiency of the next step, we represent this candidate target phrase set in a form of prefix tree. If the phrases contain the same prefix (Definition 1), the prefix tree can merge them and represent them using the same non-terminal nodes. The root of this prefix tree is an empty node. \n\n[Passage 2 | Word Recommendation Set]\nFig. 2 shows an example to illustrate how we get the candidate target phrase set for a source sentence. In this example, In phrase table (upper right), we find four phrases whose source side matches the source sentence (upper left). We add the target phrases into candidate target phrase set (middle). Finally, we use a prefix tree (bottom) to represent the candidate target phrases.\n\nWith above preparations, we can start to construct the word recommendation set. In our method, we need to construct a word recommendation set INLINEFORM0 at each decoding step INLINEFORM1 . The basic idea is that if a prefix INLINEFORM2 (Definition 1) of a phrase in candidate target phrase set matches a suffix INLINEFORM3 (Definition 2) of the partial translation INLINEFORM4 , the next word of INLINEFORM5 in the phrase may be the next target word INLINEFORM6 to be predicted and thus is worthy to recommend.\n\nHere, we take Fig. \n\n[Passage 3 | Word Recommendation Set]\nOutput: word recommendation set INLINEFORM0 [1] INLINEFORM1 Get all suffixes of INLINEFORM2 (denote each suffix by INLINEFORM3 ) Get all prefixes of each target phrase in candidate target phrase set (denote every prefix by INLINEFORM4 ) each suffix INLINEFORM5 and each prefix INLINEFORM6 INLINEFORM7 Add the next word of INLINEFORM8 into INLINEFORM9 INLINEFORM10 \n\nNow we already know which word is worthy to recommend. In order to facilitate the calculation of the bonus value (section 3.2), we also need to maintain the origin of each recommendation word. Here, the origin of a recommendation word contains two parts: 1) the phrase pair this word belongs to and 2) the phrase translation probability between the source and target phrases. Formally, for a recommendation word INLINEFORM0 , we can denote it by: DISPLAYFORM0 \n\nwhere INLINEFORM0 denotes the INLINEFORM1 -th phrase pair the recommendation word INLINEFORM2 belongs to (some words may belong to different phrase pairs and INLINEFORM3 denotes the number of phrase pairs). INLINEFORM4 is the source phrase and INLINEFORM5 is the target phrase. INLINEFORM6 is the phrase translation probability between the source and target phrases. Take Fig. 2 as an example. When the partial translation is “he”, word “settled” can be recommended according to algorithm 1. Word “settled” is contained in two phrase pairs and the translation probabilities are respectively 0.6 and 0.4. Thus, we can denote the word \"settled\" as follows: DISPLAYFORM0 \n\n[Passage 4 | Bonus Value Calculation]\nThe next task is to calculate the bonus value for each recommendation word. For a recommendation word INLINEFORM0 denoted by Eq. (8), its bonus value is calculated as follows:\n\nStep1: Extracting each phrase translation probability INLINEFORM0 .\n\nStep2: For each phrase pair INLINEFORM0 , we convert the attention weight INLINEFORM1 in NMT (Eq. (6)) between target word INLINEFORM2 and source word INLINEFORM3 to phrase alignment probability INLINEFORM4 between target word INLINEFORM5 and source phrase INLINEFORM6 as follows: DISPLAYFORM0 \n\nwhere INLINEFORM0 is the number of words in phrase INLINEFORM1 . As shown in Eq. \n\n[Passage 5 | Bonus Value Calculation]\n(10), our conversion method is making an average of word alignment probability INLINEFORM2 whose source word INLINEFORM3 belongs to source phrase INLINEFORM4 .\n\nStep3: Calculating the bonus value for each recommendation word as follows: DISPLAYFORM0 \n\nFrom Eq. (11), the bonus value is determined by two factors, i.e., 1) alignment information INLINEFORM0 and 2) translation probability INLINEFORM1 . The process of involving INLINEFORM2 is important because the bonus value will be influenced by different source phrases that systems focus on. And we take INLINEFORM3 into consideration with a hope that the larger INLINEFORM4 is, the larger its bonus value is.\n\n[Passage 6 | Experimental Settings]\nIn this section, we describe the experiments to evaluate our proposed methods.\n\n[Passage 7 | Dataset]\nWe test the proposed methods on Chinese-to-English (CH-EN) translation and English-to-Japanese (EN-JA) translation. In CH-EN translation, we test the proposed methods with two data sets: 1) small data set, which includes 0.63M sentence pairs; 2) large-scale data set, which contains about 2.1M sentence pairs. NIST 2003 (MT03) dataset is used for validation. NIST2004-2006 (MT04-06) and NIST 2008 (MT08) datasets are used for testing. In EN-JA translation, we use KFTT dataset, which includes 0.44M sentence pairs for training, 1166 sentence pairs for validation and 1160 sentence pairs for testing.\n\n[Passage 8 | Translation Results]\nTable 1 reports the detailed translation results for different methods. Comparing the first two rows in Table 1,\n\n[Passage 9 | Lexicon vs. Phrase]\nThe subjective evaluation is conducted on CH-EN translation. As our method tries to solve the problem that NMT system cannot reflect the true meaning of the source sentence, the criterion of the subjective evaluation is the faithfulness of translation results. Specifically, five human evaluators, who are native Chinese and expert in English, are asked to evaluate the translations of 500 source sentences randomly sampled from the test sets without knowing which system a translation is selected from. The score ranges from 0 to 5. For a translation result, the higher its score is, the more faithful it is. Table 2 shows the average results of five subjective evaluations on CH-EN translation. As shown in Table 2，the faithfulness of translation results produced by our method is better than Arthur and baseline NMT system.\n\n[Passage 10 | Translation Results on Large Data]\nWe also conduct another experiment to find out whether or not our methods are still effective when much more sentence pairs are available. Therefore, the CH-EN experiments on millions of sentence pairs are conducted and Table 3 reports the results. We can conclude from Table 3 that our model can also improve the NMT translation quality on all of the test sets and the average improvement is up to 1.83 BLEU points.\n\nQuestion: what were the evaluation metrics?\nAnswer:",
+ "references": [
+  "BLEU ",
+  "BLEU"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1805.09960:13:362",
+  "semantic:1805.09960:4:0",
+  "semantic:1805.09960:6:0",
+  "semantic:1805.09960:3:0",
+  "semantic:1805.09960:4:139",
+  "semantic:1805.09960:7:0",
+  "semantic:1805.09960:15:0",
+  "semantic:1805.09960:3:166",
+  "semantic:1805.09960:3:735",
+  "semantic:1805.09960:11:0",
+  "semantic:1805.09960:2:0",
+  "semantic:1805.09960:5:0",
+  "semantic:1805.09960:14:0",
+  "semantic:1805.09960:13:0",
+  "semantic:1805.09960:1:0",
+  "semantic:1805.09960:3:360",
+  "semantic:1805.09960:12:0",
+  "semantic:1805.09960:0:502",
+  "semantic:1805.09960:10:0",
+  "semantic:1805.09960:8:0",
+  "semantic:1805.09960:17:0",
+  "semantic:1805.09960:13:157",
+  "semantic:1805.09960:0:307",
+  "semantic:1805.09960:16:0",
+  "semantic:1805.09960:12:128",
+  "semantic:1805.09960:0:131",
+  "semantic:1805.09960:9:0",
+  "semantic:1805.09960:16:327",
+  "semantic:1805.09960:2:135",
+  "semantic:1805.09960:0:0",
+  "semantic:1805.09960:18:0"
+ ],
+ "packed": [
+  {
+   "start": 6012,
+   "end": 6845,
+   "chunk_id": "semantic:1805.09960:3:0"
+  },
+  {
+   "start": 6845,
+   "end": 7762,
+   "chunk_id": "semantic:1805.09960:3:166"
+  },
+  {
+   "start": 9532,
+   "end": 11028,
+   "chunk_id": "semantic:1805.09960:3:735"
+  },
+  {
+   "start": 11030,
+   "end": 11653,
+   "chunk_id": "semantic:1805.09960:4:0"
+  },
+  {
+   "start": 11653,
+   "end": 12315,
+   "chunk_id": "semantic:1805.09960:4:139"
+  },
+  {
+   "start": 12822,
+   "end": 12900,
+   "chunk_id": "semantic:1805.09960:6:0"
+  },
+  {
+   "start": 12902,
+   "end": 13501,
+   "chunk_id": "semantic:1805.09960:7:0"
+  },
+  {
+   "start": 15085,
+   "end": 15197,
+   "chunk_id": "semantic:1805.09960:11:0"
+  },
+  {
+   "start": 18346,
+   "end": 19172,
+   "chunk_id": "semantic:1805.09960:13:362"
+  },
+  {
+   "start": 20596,
+   "end": 21012,
+   "chunk_id": "semantic:1805.09960:15:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.8871791582500919,
+ "status": "ok"
+}

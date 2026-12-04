@@ -1,0 +1,650 @@
+{
+ "source_sha256": "ea8caf2443284fefec088e5534cc091c99346663b7c2ae51836243f9d76ef8b7",
+ "paper_id": "1908.07721",
+ "method": "agentic",
+ "chunks": [
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 0,
+   "chunk_id": "agentic:1908.07721:0:0",
+   "start": 0,
+   "end": 1305,
+   "section": "Introduction",
+   "paragraph_ids": [
+    0
+   ],
+   "text": "UTF8gkai With the widespread of electronic health records (EHRs) in recent years, a large number of EHRs can be integrated and shared in different medical environments, which further support the clinical decision making and government health policy formulationBIBREF0. However, most of the information in current medical records is stored in natural language texts, which makes data mining algorithms unable to process these data directly. To extract relational entity triples from the text, researchers generally use entity and relation extraction algorithm, and rely on the central word to convert the triples into key-value pairs, which can be processed by conventional data mining algorithms directly. Fig. FIGREF1 shows an example of entity and relation extraction in the text of EHRs. The text contains three relational entity triples, i.e., $<$咳嗽, 程度等级, 反复$>$ ($<$cough, degree, repeated$>$), $<$咳痰, 程度等, 反复$>$ ($<$expectoration, degree, repeated$>$) and $<$发热, 存在情况, 无$>$ ($<$fever, presence, nonexistent$>$). By using the symptom as the central word, these triples can then be converted into three key-value pairs, i.e., $<$咳嗽的程度等级, 反复$>$ ($<$degree of cough, repeated$>$), $<$咳痰的程度等级, 反复$>$ ($<$degree of expectoration, repeated$>$) and $<$发热的存在情况, 无$>$ ($<$presence of fever, nonexistent$>$).\n\n",
+   "tokens": 379,
+   "bge_token_count": 379,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 0,
+   "chunk_id": "agentic:1908.07721:0:379",
+   "start": 1305,
+   "end": 1555,
+   "section": "Introduction",
+   "paragraph_ids": [
+    1
+   ],
+   "text": "UTF8gkai To solve the task of entity and relation extraction, researchers usually follows pipeline processing and split the task into two sub-tasks, namely named entity recognition (NER)BIBREF1 and relation classification (RC)BIBREF2, respectively.\n\n",
+   "tokens": 55,
+   "bge_token_count": 55,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 0,
+   "chunk_id": "agentic:1908.07721:0:434",
+   "start": 1555,
+   "end": 2769,
+   "section": "Introduction",
+   "paragraph_ids": [
+    2,
+    3
+   ],
+   "text": "However, this pipeline method usually fails to capture joint features between entity and relationship types. For example, for a valid relation “存在情况(presence)” in Fig. FIGREF1, the types of its two relational entities must be “疾病(disease)”, “症状(symptom)” or “存在词(presence word)”. To capture these joint features, a large number of joint learning models have been proposed BIBREF3, BIBREF4, among which bidirectional long short term memory (Bi-LSTM) BIBREF5, BIBREF6 are commonly used as the shared parameter layer. However, compared with the language models that benefit from abundant knowledge from pre-training and strong feature extraction capability, Bi-LSTM model has relatively lower generalization performance.\n\nTo improve the performance, a simple solution is to incorporate language model into joint learning as a shared parameter layer. However, the existing models only introduce language models into the NER or RC task separately BIBREF7, BIBREF8. Therefore, the joint features between entity and relationship types still can not be captured. Meanwhile, BIBREF9 considered the joint features, but it also uses Bi-LSTM as the shared parameter layer, resulting the same problem as discussed previously.\n\n",
+   "tokens": 273,
+   "bge_token_count": 273,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 0,
+   "chunk_id": "agentic:1908.07721:0:707",
+   "start": 2769,
+   "end": 3515,
+   "section": "Introduction",
+   "paragraph_ids": [
+    4
+   ],
+   "text": "Given the aforementioned challenges and current researches, we propose a focused attention model based on widely known BERT language model BIBREF10 to jointly for NER and RC tasks. Specifically, through the dynamic range attention mechanism, we construct task-specific MASK matrix to control the attention range of the last $K$ layers in BERT language model, leading to the model focusing on the words of the task. This process helps obtain the corresponding task-specific context-dependent representations. In this way, the modified BERT language model can be used as the shared parameter layer in joint learning NER and RC task. We call the modified BERT language model shared task representation encoder (STR-encoder) in the following paper.\n\n",
+   "tokens": 145,
+   "bge_token_count": 145,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 0,
+   "chunk_id": "agentic:1908.07721:0:852",
+   "start": 3515,
+   "end": 4366,
+   "section": "Introduction",
+   "paragraph_ids": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "text": "To sum up, the main contributions of our work are summarized as follows:\n\nWe propose a focused attention model to jointly learn NER and RC task. The model integrates BERT language model as a shared parameter layer to achieve better generalization performance.\n\nIn the proposed model, we incorporate a novel structure, called STR-encoder, which changes the attention range of the last $K$ layers in BERT language model to obtain task-specific context-dependent representations. It can make full use of the original structure of BERT to produce the vector of the task, and can directly use the prior knowledge contained in the pre-trained language model.\n\nFor RC task, we proposed two different MASK matrices to extract the required feature representation of RC task. The performances of these two matrices are analyzed and compared in the experiment.\n\n",
+   "tokens": 163,
+   "bge_token_count": 163,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 0,
+   "chunk_id": "agentic:1908.07721:0:1015",
+   "start": 4366,
+   "end": 4812,
+   "section": "Introduction",
+   "paragraph_ids": [
+    9
+   ],
+   "text": "The rest of the paper is organized as follows. We briefly review the related work on NER, RC and joint entity and relation extraction in Section SECREF2. In Section SECREF3, we present the proposed focused attention model. We report the experimental results in Section SECREF4. Section SECREF5 is dedicated to studying several key factors that affect the performance of our model. Finally, conclusion and future work are given in Section SECREF6.",
+   "tokens": 96,
+   "bge_token_count": 96,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 1,
+   "chunk_id": "agentic:1908.07721:1:0",
+   "start": 4814,
+   "end": 5224,
+   "section": "Related Work",
+   "paragraph_ids": [
+    10
+   ],
+   "text": "Entity and relation extraction is to extract relational entity triplets which are composed of two entities and their relationship. Pipeline and joint learning are two kinds of methods to handle this task. Pipeline methods try to solve it as two subsequent tasks, namely named entity recognition (NER) and relation classification (RC), while joint learning methods attempt to solve the two tasks simultaneously.",
+   "tokens": 73,
+   "bge_token_count": 73,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 2,
+   "chunk_id": "agentic:1908.07721:2:0",
+   "start": 5226,
+   "end": 6253,
+   "section": "Related Work ::: Named Entity Recognition",
+   "paragraph_ids": [
+    11
+   ],
+   "text": "NER is a primary task in information extraction. In generic domain, we recognize name, location and time from text, while in medical domain, we are interested in disease and symptom. Generally, NER is solved as a sequence tagging task by using BIEOS(Begin, Inside, End, Outside, Single) BIBREF11 tagging strategy. Conventional NER in medical domain can be divided into two categories, i.e., statistical and neural network methods. The former are generally based on conditional random fields (CRF)BIBREF12 and hidden Markov models BIBREF13, BIBREF14, which relies on hand-crafted features and external knowledge resources to improve the accuracy. Neural network methods typically use neural network to calculate the features without tedious feature engineering, e.g., bidirectional long short term memory neural network BIBREF15 and residual dilated convolutional neural network BIBREF16. However, none of the above methods can make use of a large amount of unsupervised corpora, resulting in limited generalization performance.",
+   "tokens": 229,
+   "bge_token_count": 229,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 3,
+   "chunk_id": "agentic:1908.07721:3:0",
+   "start": 6255,
+   "end": 7594,
+   "section": "Related Work ::: Relation Classification",
+   "paragraph_ids": [
+    12,
+    13
+   ],
+   "text": "RC is closely related to NER task, which tries to classify the relationship between the entities identified in the text, e.g, “70-80% of the left main coronary artery opening has stenosis\" in the medical text, there is “modifier\" relation between the entity “left main coronary artery\" and the entity “stenosis\". The task is typically formulated into a classification problem that takes a piece of text and two entities in the text as inputs, and the possible relation between the entities as output.\n\nThe existing methods of RC can be roughly divided into two categories, i.e., traditional methods and neural network approaches. The former are based on feature-basedBIBREF17, BIBREF18, BIBREF19 or kernel-basedBIBREF20 approaches. These models usually spend a lot of time on feature engineering. Neural network methods can extract the relation features without complicated feature engineering. e.g., convolutional neural network BIBREF21, BIBREF22, BIBREF23, recurrent neural network BIBREF24 and long short term memory BIBREF25, BIBREF26. In medical domain, there are recurrent capsule network BIBREF27 and domain invariant convolutional neural network BIBREF28. However, These methods cannot utilize the joint features between entity and relation, resulting in lower generalization performance when compared with joint learning methods.",
+   "tokens": 296,
+   "bge_token_count": 296,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 4,
+   "chunk_id": "agentic:1908.07721:4:0",
+   "start": 7596,
+   "end": 8668,
+   "section": "Related Work ::: Joint Entity and Relation Extraction",
+   "paragraph_ids": [
+    14,
+    15
+   ],
+   "text": "Joint entity and relation extraction tasks solve NER and RC simultaneously. Compared with pipeline methods, joint learning methods are able to capture the joint features between entities and relations BIBREF29.\n\nState-of-the-art joint learning methods can be divided into two categories, i.e., joint tagging and parameter sharing methods. Joint tagging transforms NER and RC tasks into sequence tagging tasks through a specially designed tagging scheme, e.g., novel tagging scheme proposed by Zheng et al. BIBREF3. Parameter sharing mechanism shares the feature extraction layer in the models of NER and RC. Compared to joint tagging methods, parameter sharing methods are able to effectively process multi-map problem. The most commonly shared parameter layer in medical domain is the Bi-LSTM network BIBREF9. However, compared with language model, the feature extraction ability of Bi-LSTM is relatively weaker, and the model cannot obtain pre-training knowledge through a large amount of unsupervised corpora, which further reduces the robustness of extracted features.",
+   "tokens": 221,
+   "bge_token_count": 221,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 5,
+   "chunk_id": "agentic:1908.07721:5:0",
+   "start": 8670,
+   "end": 8875,
+   "section": "Proposed Method",
+   "paragraph_ids": [
+    16
+   ],
+   "text": "In this section, we introduce classic BERT language model and how to dynamically adjust the range of attention. On this basis, we propose a focused attention model for joint entity and relation extraction.",
+   "tokens": 38,
+   "bge_token_count": 38,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 6,
+   "chunk_id": "agentic:1908.07721:6:0",
+   "start": 8877,
+   "end": 9792,
+   "section": "Proposed Method ::: BERT Language Model",
+   "paragraph_ids": [
+    17
+   ],
+   "text": "BERT is a language model that utilizes bidirectional attention mechanism and large-scale unsupervised corpora to obtain effective context-sensitive representations of each word in a sentence, e.g. ELMO BIBREF30 and GPT BIBREF31. Since its effective structure and a rich supply of large-scale corporas, BERT has achieved state-of-the-art results on various natural language processing (NLP) tasks, such as question answering and language inference. The basic structure of BERT includes self attention encoder (SA-encoder) and downstream task layer. To handle a variety of downstream tasks, a special classification token called ${[CLS]}$ is added before each input sequence to summarize the overall representation of the sequence. The final hidden state corresponding to the token is the output for classification tasks. Furthermore, SA-encoder includes one embedded layer and $N$ multi-head self-attention layers.\n\n",
+   "tokens": 198,
+   "bge_token_count": 198,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 6,
+   "chunk_id": "agentic:1908.07721:6:198",
+   "start": 9792,
+   "end": 10506,
+   "section": "Proposed Method ::: BERT Language Model",
+   "paragraph_ids": [
+    18,
+    19
+   ],
+   "text": "The embedding layer is used to obtain the vector representations of all the words in the sequence, and it consists of three components: word embedding (${e}_{word}$), position embedding (${e}_{pos}$), and type embedding (${e}_{type}$). Specifically, word embeddings are obtained through the corresponding embedding matrices. Positional embedding is used to capture the order information of the sequence which is ignored during the self-attention process. Type embedding is used to distinguish two different sequences of the input. Given an input sequence (${S}$), the initial vector representations of all the words in the sequence (${H}_0$) are as follows:\n\nwhere ${LN}$ stands for layer normalization BIBREF32.\n\n",
+   "tokens": 187,
+   "bge_token_count": 187,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 6,
+   "chunk_id": "agentic:1908.07721:6:385",
+   "start": 10506,
+   "end": 11306,
+   "section": "Proposed Method ::: BERT Language Model",
+   "paragraph_ids": [
+    20,
+    21,
+    22
+   ],
+   "text": "$N$ multi-head self-attention layers are applied to calculate the context-dependent representations of words (${H}_N$) based on the initial representations (${H}_0$). To solve the problems of gradient vanishing and exploding, ResNet architectureBIBREF33 is applied in the layer. In $N$ multi-head self-attention layers, every layer can produce the output (${H}_{m}$) given the previous output of $(m-1)$-th layer (${H}_{m-1}$):\n\nwhere ${H}_{m}^{\\prime }$ indicates intermediate result in the calculation process of $m$-th layer, ${MHSA}_{h}$ and ${PosFF}$ represent multi-head self-attention and feed-forward that are defined as follows:\n\nwhere $h$ represents the number of self-attention mechanisms in multi-head self-attention layer and ${Att}$ is a single attention mechanism defined as follows:\n\n",
+   "tokens": 228,
+   "bge_token_count": 228,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 6,
+   "chunk_id": "agentic:1908.07721:6:613",
+   "start": 11306,
+   "end": 11981,
+   "section": "Proposed Method ::: BERT Language Model",
+   "paragraph_ids": [
+    23,
+    24,
+    25
+   ],
+   "text": "where $Q$, $K$ and $V$ represent “query”, “key” and “value” in the attention calculation process, respectively. Additionally, MASK matrix is used to control the range of attention, which will be analyzed in detail in Section SECREF14.\n\nIn summary, SA-encoder obtains the corresponding context-dependent representation by inputting the sequence $S$ and the MASK matrix:\n\nFinally, the output of SA-encoder is passed to the corresponding downstream task layer to get the final results. In BERT, SA-encoder can connect several downstream task layers. In terms of the content in the paper, the tasks are NER and RC, which will be further detailed in Section SECREF25 and SECREF32.",
+   "tokens": 160,
+   "bge_token_count": 160,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 7,
+   "chunk_id": "agentic:1908.07721:7:0",
+   "start": 11983,
+   "end": 12807,
+   "section": "Proposed Method ::: Dynamic Range Attention Mechanism",
+   "paragraph_ids": [
+    26,
+    27
+   ],
+   "text": "In BERT, MASK matrix is originally used to mask the padding portion of the text. However, we found that by designing a specific MASK matrix, we can directly control the attention range of each word, thus obtaining specific context-sensitive representations. Specially, when calculating the attention (i.e., Equation (DISPLAY_FORM12)), the parameter matrix $MASK\\in {\\lbrace 0,1\\rbrace }^{T\\times T}$, where $T$ is the length of the sequence. If $MASK_{i,j} = 0$, then we have $(MASK_{i,j}-1)\\times \\infty = -\\infty $ and the Equation (DISPLAY_FORM15), which indicates that the $i$-th word ignores the $j$-th word when calculating attention.\n\nWhile $MASK_{i,j} = 1$, we have $(MASK_{i,j}-1)\\times \\infty = 0$ and the Equation (DISPLAY_FORM16), which means the $i$-th word considers the $j$-th word when calculating attention.",
+   "tokens": 248,
+   "bge_token_count": 248,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 8,
+   "chunk_id": "agentic:1908.07721:8:0",
+   "start": 12809,
+   "end": 13922,
+   "section": "Proposed Method ::: Focused Attention Model",
+   "paragraph_ids": [
+    28,
+    29
+   ],
+   "text": "The architecture of the proposed model is demonstrated in the Fig. FIGREF18. The focused attention model is essentially a joint learning model of NER and RC based on shared parameter approach. It contains layers of shared parameter, NER downstream task and RC downstream task.\n\nThe shared parameter layer, called shared task representation encoder (STR-encoder), is improved from BERT through dynamic range attention mechanism. It contains an embedded layer and $N$ multi-head self-attention layers which are divided into two blocks. The former $N-K$ layers are only responsible for capturing the context information, and the context-dependent representations of words are expressed as $H_{N-K}$. According to characteristics of NER and RC, the remaining K layers use the $MASK^{task}$ matrix setting by the dynamic range attention mechanism to focus the attention on the words. In this manner, we can obtain task-specific representations $H_N^{task}$ and then pass them to corresponding downstream task layer. In addition, the segmentation point $K$ is a hyperparameter, which is discussed in Section SECREF47.\n\n",
+   "tokens": 240,
+   "bge_token_count": 240,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 8,
+   "chunk_id": "agentic:1908.07721:8:240",
+   "start": 13922,
+   "end": 15206,
+   "section": "Proposed Method ::: Focused Attention Model",
+   "paragraph_ids": [
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "text": "Given a sequence, we add a $[CLS]$ token in front of the sequence as BERT does, and a $[SEP]$ token at the end of the sequence as the end symbol. After the Embedding layer, the initial vector of each word in the sequence $S$ is represented as $H_0$, and is calculated by Equation (DISPLAY_FORM9). Then we input $H_0$ to the former $N-K$ multi-head self-attention layers. In theses layers, attention of a single word is evenly distributed on all the words in the sentence to capture the context information. Given the output (${H}_{m-1}$) from the $(m-1)$-th layer, the output of current layer is calculated as:\n\nwhere $MASK^{all}\\in {\\lbrace 1\\rbrace }^{T\\times T}$ indicates each word calculates attention with all the other words of the sequence.\n\nThe remaining $K$ layers focus on words of downstream task by task-specific matrix $MASK^{task}$ based on dynamic range attention mechanism. Given the output ($H_{m-1}^{task}$) of previous $(m-1)$-th layer, the model calculate the current output ($H_m^{task}$) as:\n\nwhere $H_{N-K}^{task} =H_{N-K}$ and $task\\in \\lbrace ner,rc\\rbrace $.\n\nAs for STR-encoder, we only input different $MASK^{task}$ matrices, which calculate various representations of words required by different downstream task ($H_N^{task}$) with the same parameters:\n\n",
+   "tokens": 375,
+   "bge_token_count": 375,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 8,
+   "chunk_id": "agentic:1908.07721:8:615",
+   "start": 15206,
+   "end": 15748,
+   "section": "Proposed Method ::: Focused Attention Model",
+   "paragraph_ids": [
+    35,
+    36,
+    37,
+    38
+   ],
+   "text": "This structure has two advantages:\n\nIt obtains the representation vector of the task through the strong feature extraction ability of BERT. Compared with the complex representation conversion layer, the structure is easier to optimize.\n\nIt does not significantly adjust the structure of the BERT language model, so the structure can directly use the prior knowledge contained in the parameters of pre-trained language model.\n\nSubsequently, we will introduce the construction of $MASK^{task}$ and downstream task layer of NER and RC in blocks.",
+   "tokens": 101,
+   "bge_token_count": 101,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 9,
+   "chunk_id": "agentic:1908.07721:9:0",
+   "start": 15750,
+   "end": 16268,
+   "section": "Proposed Method ::: Focused Attention Model ::: The Construction of @!START@$MASK^{ner}$@!END@",
+   "paragraph_ids": [
+    39
+   ],
+   "text": "In NER, the model needs to output the corresponding $BIEOS$ tag of each word in the sequence. In order to improve the accuracy, the appropriate attention weight should be learned through parameter optimization rather than limiting the attention range of each word. Therefore, according to the dynamic range attention mechanism, the value of the $MASK^{ner}$ matrix should be set to $MASK_{ner}\\in {\\lbrace 1\\rbrace }^{T\\times T}$, indicating that each word can calculate attention with any other words in the sequence.",
+   "tokens": 120,
+   "bge_token_count": 120,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 10,
+   "chunk_id": "agentic:1908.07721:10:0",
+   "start": 16270,
+   "end": 17089,
+   "section": "Proposed Method ::: Focused Attention Model ::: The Construction of NER Downstream Task Layer",
+   "paragraph_ids": [
+    40
+   ],
+   "text": "In NER, the downstream task layer needs to convert the representation vector of each word in the output of STR-encoder into the probability distribution of the corresponding $BIEOS$ tag. Compared with the single-layer neural network, CRF model can capture the link relation between two tags BIBREF34. As a result, we perform CRF layer to get the probability distribution of tags. Specifically, the representation vectors of all the words except $[CLS]$ token in the output of STR-encoder are sent to the CRF layer after self attention layer. Firstly, CRF layer calculates the emission probabilities by linearly transforming these vectors. Afterwards, layer ranks the sequence of tags by means of transition probabilities of the CRF layer. Finally, the probability distribution of tags is obtained by softmax function:\n\n",
+   "tokens": 173,
+   "bge_token_count": 173,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 10,
+   "chunk_id": "agentic:1908.07721:10:173",
+   "start": 17089,
+   "end": 17898,
+   "section": "Proposed Method ::: Focused Attention Model ::: The Construction of NER Downstream Task Layer",
+   "paragraph_ids": [
+    41,
+    42
+   ],
+   "text": "$H_N^{ner}$ is the output of STR-encoder when given $MASK^{ner}$, $H_N^{ner}[1:T]$ denotes the representation of all words except $[CLS]$ token. $H_p^{ner}$ is the emission probability matrix of CRF layer, $Score(L|H_p^{ner})$ represents the score of the tag sequence $L$, $A_{L_{t-1},L_t}$ means the probability of the $(t-1)$-th tag transfering to the $t$-th tag, and ${H_p^{ner}}_{t,L_t}$ represents the probability that the $t$-th word is predicted as an $L_t$ tag. $p_{ner}(L|S,MASK^{ner},MASK^{all})$ indicates the probabilities of the tag sequence $L$ when given $S$, $MASK^{ner}$ and $MASK^{all}$, and $J$ is the possible tag sequence.\n\nThe loss function of NER is shown as Equation (DISPLAY_FORM29), and the training goal is to minimize $L_{ner}$, where $L^{\\prime }$ indicates the real tag sequence.",
+   "tokens": 309,
+   "bge_token_count": 309,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 11,
+   "chunk_id": "agentic:1908.07721:11:0",
+   "start": 17900,
+   "end": 19044,
+   "section": "Proposed Method ::: Focused Attention Model ::: The Construction of @!START@$MASK^{rc}$@!END@",
+   "paragraph_ids": [
+    43,
+    44,
+    45
+   ],
+   "text": "In RC, the relation between two entities are represented by a vector. In order to obtain the vector, we confine the attention range of $[CLS]$ token, which is originally used to summarize the overall representation of the sequence, to two entities. Thus, the vector of $[CLS]$ token can accurately summarize the relation between two entities. Based on the dynamic range attention mechanism, we propose two kinds of $MASK^{rc}$, denoted as Equation (DISPLAY_FORM31) and ().\n\nwhere $P_{CLS}$, $P_{EN1}$ and $P_{EN2}$ represent the positions of $[CLS]$, entity 1 and 2 in sequence S, respectively.\n\nThe difference between the two matrices is whether the attention range of entity 1 and 2 is confined. In Equation (DISPLAY_FORM31), the attention range of entity 1 and 2 is not confined, which leads to the vector of RC shifting to the context information of entity. Relatively, in Equation (), only $[CLS]$, entity 1 and 2 are able to pay attention to each other, leading the vector of RC shifting to the information of entity itself. Corresponding to the RC task on medical text, the two MASK matrices will be further analyzed in Section SECREF47.",
+   "tokens": 268,
+   "bge_token_count": 268,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 12,
+   "chunk_id": "agentic:1908.07721:12:0",
+   "start": 19046,
+   "end": 20009,
+   "section": "Proposed Method ::: Focused Attention Model ::: The Construction of RC Downstream Task Layer",
+   "paragraph_ids": [
+    46,
+    47,
+    48
+   ],
+   "text": "For RC, the downstream task layer needs to convert the representation vector of $[CLS]$ token in the output of STR-encoder into the probability distribution of corresponding relation type. In this paper, we use multilayer perceptron (MLP) to carry out this conversion. Specifically, the vector is converted to the probability distribution through two perceptrons with $Tanh$ and $Softmax$ as the activation function, respectively:\n\n$H_N^{rc}$ is the output of STR-encoder when given $MASK^{rc}$, $H_N^{rc}[0]$ denotes the representation of $[CLS]$ in the output of STR-encoder, $H_p^{rc}$ is the output of the first perceptron. $p_{rc}(R|S,MASK^{rc},MASK^{all})$ is the output of the second perceptron and represents the probabilities of the relation type $R$ when given the sequence $S$, $MASK^{rc}$ and $MASK^{all}$.\n\nThe training is to minimize loss function $L_{rc}$, denoted as Equation (DISPLAY_FORM34), where $R^{\\prime }$ indicates the real relation type.",
+   "tokens": 282,
+   "bge_token_count": 282,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 13,
+   "chunk_id": "agentic:1908.07721:13:0",
+   "start": 20011,
+   "end": 20434,
+   "section": "Proposed Method ::: Joint Learning",
+   "paragraph_ids": [
+    49
+   ],
+   "text": "Note that, the parameters are shared in the model except the downstream task layers of NER and RC, which enables STR-encoder to learn the joint features of entities and relations. Moreover, compared with the existing parameter sharing model (e.g., Joint-Bi-LSTMBIBREF6), the feature representation ability of STR-encoder is improved by the feature extraction ability of BERT and its knowledge obtained through pre-training.",
+   "tokens": 96,
+   "bge_token_count": 96,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 14,
+   "chunk_id": "agentic:1908.07721:14:0",
+   "start": 20436,
+   "end": 20704,
+   "section": "Proposed Method ::: Additional Instructions for MASK",
+   "paragraph_ids": [
+    50,
+    51
+   ],
+   "text": "Due to the limitation of deep learning framework, we have to pad sequences to the same length. Therefore, all MASK matrices need to be expanded. The formula for expansion is as follows:\n\nwhere $maxlen$ is the uniform length of the sequence after the padding operation.",
+   "tokens": 55,
+   "bge_token_count": 55,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 15,
+   "chunk_id": "agentic:1908.07721:15:0",
+   "start": 20706,
+   "end": 20925,
+   "section": "Experimental Studies",
+   "paragraph_ids": [
+    52
+   ],
+   "text": "In this section, we compare the proposed model with NER, RC and joint models. Dataset description and evaluation metrics are first introduced in the following contents, followed by the experimental settings and results.",
+   "tokens": 41,
+   "bge_token_count": 41,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 16,
+   "chunk_id": "agentic:1908.07721:16:0",
+   "start": 20927,
+   "end": 21702,
+   "section": "Experimental Studies ::: Dataset and Evaluation Metrics",
+   "paragraph_ids": [
+    53,
+    54
+   ],
+   "text": "The dataset of entity and relation extraction is collected from coronary arteriography reports in Shanghai Shuguang Hospital. There are five types of entities, i.e., Negation, Body Part, Degree, Quantifier and Location. Five relations are included, i.e., Negative, Modifier, Position, Percentage and No Relation. 85% of “No Relation\" in the dataset are discarded for balance purpose. The statistics of the entities and relations are demonstrated in Table TABREF39 and TABREF40, respectively.\n\nIn order to ensure the effectiveness of the experiment, we divide the dataset into training, development and test in the ratio of 8:1:1. In the following experiments, we use common performance measures such as Precision, Recall, and F$_1$-score to evaluate NER, RC and joint models.",
+   "tokens": 178,
+   "bge_token_count": 178,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 17,
+   "chunk_id": "agentic:1908.07721:17:0",
+   "start": 21704,
+   "end": 22768,
+   "section": "Experimental Studies ::: Experimental Setup",
+   "paragraph_ids": [
+    55,
+    56,
+    57
+   ],
+   "text": "The training of focused attention model proposed in this paper can be divided into two stages. In the first stage, we need to pre-train the shared parameter layer. Due to the high cost of pre-training BERT, we directly adopted parameters pre-trained by Google in Chinese general corpus. In the second stage, we need to fine-tune NER and RC tasks jointly. Parameters of the two downstream task layers are randomly initialized. The parameters are optimized by Adam optimization algorithmBIBREF35 and its learning rate is set to $10^{-5}$ in order to retain the knowledge learned from BERT. Batch size is set to 64 due to graphics memory limitations. The loss function of the model (i.e., $L_{all}$) will be obtained as follows:\n\nwhere $L_{ner}$ is defined in Equation (DISPLAY_FORM29), and $L_{rc}$ is defined in Equation (DISPLAY_FORM34).\n\nThe two hyperparameters $K$ and $MASK^{rc}$ in the model will be further studied in Section SECREF47. Within a fixed number of epochs, we select the model corresponding to the best relation performance on development dataset.",
+   "tokens": 258,
+   "bge_token_count": 258,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 18,
+   "chunk_id": "agentic:1908.07721:18:0",
+   "start": 22770,
+   "end": 22943,
+   "section": "Experimental Studies ::: Experimental Result",
+   "paragraph_ids": [
+    58
+   ],
+   "text": "In order to fully verify the performance of focused attention model, we will compare the different methods on the task of NER, RC and joint entity and relation extraction.\n\n",
+   "tokens": 33,
+   "bge_token_count": 33,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 18,
+   "chunk_id": "agentic:1908.07721:18:33",
+   "start": 22943,
+   "end": 23697,
+   "section": "Experimental Studies ::: Experimental Result",
+   "paragraph_ids": [
+    59
+   ],
+   "text": "Based on NER, we experimentally compare our focused attention model with other reference algorithms. These algorithms consist of two NER models in medical domain (i.e., Bi-LSTMBIBREF36 and RDCNNBIBREF16) and one joint model in generic domain (i.e., Joint-Bi-LSTM BIBREF6). In addition, we originally plan to use the joint modelBIBREF9 in the medical domain, but the character-level representations cannot be implemented in Chinese. Therefore, we replace it with a generic domain model BIBREF6 with similar structure. As demonstrated in Table TABREF44, the proposed model achieves the best performance, and its precision, recall and F$_1$-score reach 96.69%, 97.09% and 96.89%, which outperforms the second method by 0.2%, 0.40% and 1.20%, respectively.\n\n",
+   "tokens": 201,
+   "bge_token_count": 201,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 18,
+   "chunk_id": "agentic:1908.07721:18:234",
+   "start": 23697,
+   "end": 24341,
+   "section": "Experimental Studies ::: Experimental Result",
+   "paragraph_ids": [
+    60
+   ],
+   "text": "To further investigate the effectiveness of the proposed model on RC, we use two RC models in medical domain (i.e., RCN BIBREF27 and CNN BIBREF37) and one joint model in generic domain (i.e., Joint-Bi-LSTMBIBREF6) as baseline methods. Since RCN and CNN methods are only applied to RC tasks and cannot extract entities from the text, so we directly use the correct entities in the text to evaluate the RC models. Table TABREF45 illustrate that focused attention model achieves the best performance, and its precision, recall and F$_1$-score reach 96.06%, 96.83% and 96.44%, which beats the second model by 1.57%, 1.59% and 1.58%, respectively.\n\n",
+   "tokens": 172,
+   "bge_token_count": 172,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 18,
+   "chunk_id": "agentic:1908.07721:18:406",
+   "start": 24341,
+   "end": 24893,
+   "section": "Experimental Studies ::: Experimental Result",
+   "paragraph_ids": [
+    61,
+    62
+   ],
+   "text": "In the task of joint entity and relation extraction, we use Joint-Bi-LSTMBIBREF6 as baseline method. Since both of the models are joint learning, we can use the entities predicted in NER as the input for RC. From Table TABREF46, we can observe that focused attention model achieves the best performance, and its F$_1$-scores reaches 96.89% and 88.51%, which is 1.65% and 1.22% higher than the second method.\n\nIn conclusion, the experimental results indicate that the feature representation of STR-encoder is indeed stronger than existing common models.",
+   "tokens": 134,
+   "bge_token_count": 134,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 19,
+   "chunk_id": "agentic:1908.07721:19:0",
+   "start": 24895,
+   "end": 25074,
+   "section": "Experimental Analysis",
+   "paragraph_ids": [
+    63
+   ],
+   "text": "In this section, we perform additional experiments to analyze the influence of different settings on segmentation points $K$, different settings on $MASK^{rc}$ and joint learning.",
+   "tokens": 37,
+   "bge_token_count": 37,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 20,
+   "chunk_id": "agentic:1908.07721:20:0",
+   "start": 25076,
+   "end": 26313,
+   "section": "Experimental Analysis ::: Hyperparameter Analysis",
+   "paragraph_ids": [
+    64,
+    65,
+    66
+   ],
+   "text": "In the development dataset, we further study the impacts of different settings on segmentation points $K$ defined in Section SECREF17 and different settings on $MASK^{rc}$ defined in Section SECREF30.\n\nAs shown in Table TABREF48, when $K=4$ and $MASK^{rc}$ use Equation (), RC reached the best F$_1$-score of 92.18%. When $K=6$ and $MASK^{rc}$ use Equation (DISPLAY_FORM31), NER has the best F$_1$-score of 96.77%. One possible reason is that $MASK^{rc}$ defined in Equation (DISPLAY_FORM31) doesn't confine the attention range of entity 1 and 2, which enables the model to further learn context information in shared parameter layer, leading to a higher F$_1$-score for NER. In contrast, $MASK^{rc}$ defined in Equation () only allows $[CLS]$, entity 1 and 2 to pay attention to each other, which makes the learned features shift to the entities themselves, leading to a higher F$_1$-score of RC.\n\nFor RC, the F$_1$-score with $K=4$ is the lowest when $MASK^{rc}$ uses Equation (DISPLAY_FORM31), and reaches the highest when $MASK^{rc}$ uses Equation (). One possible reason is that the two hyperparameters are closely related to each other. However, how they interact with each other in focus attention model is still an open question.",
+   "tokens": 344,
+   "bge_token_count": 344,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 21,
+   "chunk_id": "agentic:1908.07721:21:0",
+   "start": 26315,
+   "end": 27223,
+   "section": "Experimental Analysis ::: Ablation Analysis",
+   "paragraph_ids": [
+    67,
+    68
+   ],
+   "text": "In order to evaluate the influence of joint learning, we train NER and RC models separately as an ablation experiment. In addition, we use correct entities to evaluate RC, exclude the effect of NER results on the RC results, and independently compare the NRE and RC tasks.\n\nAs shown in Table TABREF49, compared with training separately, the results are improved by 0.52% score in F$_1$score for NER and 2.37% score in F$_1$score for RC. It shows that joint learning can help to learn the joint features between NER and RC and improves the accuracy of two tasks at the same time. For NER, precision score is improved by 1.55%, but recall score is reduced by 0.55%. One possible reason is that, although the relationship type can guide the model to learn more accurate entity types, it also introduces some uncontrollable noise. In summary, joint learning is an effective method to obtain the best performance.",
+   "tokens": 208,
+   "bge_token_count": 208,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 22,
+   "chunk_id": "agentic:1908.07721:22:0",
+   "start": 27225,
+   "end": 28054,
+   "section": "Conclusion and Future Work",
+   "paragraph_ids": [
+    69,
+    70
+   ],
+   "text": "In order to structure medical text, Entity and relation extraction is an indispensable step. In this paper, We propose a focused attention model to jointly learn NER and RC task based on a shared task representation encoder which is transformed from BERT through dynamic range attention mechanism. Compared with existing models, the model can extract the entities and relations from the medical text more accurately. The experimental results on the dataset of coronary angiography texts verify the effectiveness of our model.\n\nFor future work, the pre-training parameters of BRET used in this paper are pre-trained in the corpus of the generic field so that it cannot fully adapt to the tasks in the medical field. We believe that retrain BRET in the medical field can improve the performance of the model in the specific domain.",
+   "tokens": 159,
+   "bge_token_count": 159,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1908.07721",
+   "section_id": 23,
+   "chunk_id": "agentic:1908.07721:23:0",
+   "start": 28056,
+   "end": 28296,
+   "section": "Acknowledgment",
+   "paragraph_ids": [
+    71
+   ],
+   "text": "The authors would like to appreciate the efforts of the editors and valuable comments from the anonymous reviewers. This work is supported by the National Key R&D Program of China for “Precision Medical Research\" under grant 2018YFC0910500.",
+   "tokens": 49,
+   "bge_token_count": 49,
+   "fallback_status": false
+  }
+ ],
+ "index_seconds": 3.062785836999865
+}

@@ -1,0 +1,80 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1605.05156",
+ "qid": "dc473819b196c0ea922773e173a6b283fa778791",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what classifier had better performance?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nUnfortunately, these methods do not map well to Twitter, given the noisy and unconventional nature of the language used on the platform. In this work, we created a supervised speech act classifier for Twitter, using a manually annotated dataset of a few thousand tweets, in order to be better understand the meaning and intention behind tweets and uncover the rich interactions between the users of Twitter. Knowing the speech acts behind a tweet can help improve analysis of tweets and give us a better understanding of the state of mind of the users. Moreover, ws we have shown in our previous works BIBREF5 , BIBREF6 , speech act classification is essential for detection of rumors on Twitter. Finally, knowing the distribution of speech acts of tweets about a particular topic can reveal a lot about the general attitude of users about that topic (e.g., are they confused and are asking a lot of questions? Are they outraged and demanding action? Etc).\n\n[Passage 2 | Problem Statement]\nSpeech act recognition is a multi-class classification problem. As with any other supervised classification problem, a large labelled dataset is needed. In order to create such a dataset we first created a taxonomy of speech acts for Twitter by identifying and defining a set of commonly occurring speech acts. Next, we manually annotated a large collection of tweets using our taxonomy. Our primary task was to use the expertly annotated dataset to analyse and select various syntactic and semantic features derived from tweets that are predictive of their corresponding speech acts. Using our labelled dataset and robust features we trained standard, off-the-shelf classifiers (such as SVMs, Naive Bayes, etc) for our speech act recognition task.\n\nUsing Searle's speech act taxonomy BIBREF3 , we established a list of six speech act categories that are commonly seen on Twitter: Assertion, Recommendation Expression, Question, Request, and Miscellaneous. Table TABREF1 shows an example tweet for each of these categories.\n\n[Passage 3 | Data Collection and Datasets]\nThe distribution of speech acts for each of the six topics and three types is shown in Figure FIGREF2 . There is much greater similarity between the distribution of speech acts of topics of the same type (e.g, Ashton Kutcher and Red Sox) compared to topics of different types. Though each topic type seems to have its own distinct distribution, Entity and Event types have much closer resemblance to each other than Long-standing. Assertions and expressions dominate in Entity and Event types with questions beings a distant third, while in Long-standing, recommendations are much more dominant with assertions being less so. This agrees with Zhao et al.'s BIBREF7 findings that tweets about Long-standings topics tend to be more opinionated which would result in more recommendations and expressions and fewer assertions.\n\nThe great variance across types and the small variance within types suggests that a type-specific classifier might be the correct granularity for Twitter speech act classification (with topic-specific being too narrow and Twitter-wide being too general). We will explore this in greater detail in the next sections of this paper.\n\n[Passage 4 | Features]\nWe studied many features before settling on the features below. Our features can be divided into two general categories: Semantic and Syntactic. Some of these features were motivated by various works on speech act classification, while others are novel features. Overall we selected 3313 binary features, composed of 1647 semantic and 1666 syntactic features.\n\n[Passage 5 | Syntactic Features]\nDependency Sub-trees: Much can be gained from the inclusion of sophisticated syntactic features such as dependency sub-trees in our speech act classifier. We used Kong et al.'s BIBREF13 Twitter dependency parser for English (called the TweeboParser) to generate dependency trees for our tweets. Dependency trees capture the relationship between words in a sentence. Each node in a dependency tree is a word with edges between words capturing the relationship between the words (a word either modifies or is modified by other words). In contrast to other syntactic trees such as constituency trees, there is a one-to-one correspondence between words in a sentence and the nodes in the tree (so there are only as many nodes as there are words). Figure FIGREF8 shows the dependency tree of an example tweet.\n\nWe extracted sub-trees of length one and two (the length refers to the number of edges) from each dependency tree. Overall we collected 5,484 sub-trees that appeared at least five times. We then used a filtering process identical\n\n[Passage 6 | Supervised Speech Act Classifier]\nWe trained four different classifiers on our 3,313 binary features using the following methods: naive bayes (NB), decision tree (DT), logistic regression (LR), SVM, and a baseline max classifier BL. We trained classifiers across three granularities: Twitter-wide, Type-specific, and Topic-specific. All of our classifiers are evaluated using 20-fold cross validation. Table TABREF9 shows the performance of our five classifiers trained and evaluated on all of the data. We report the F1 score for each class. As shown in Table TABREF9 , the logistic regression was the performing classifier with a weighted average F1 score of INLINEFORM0 . Thus we picked logistic regression as our classier and the rest of the results reported will be for LR only. Table TABREF10 shows the average performance of the LR classifier for Twitter-wide, type and topic specific classifiers.\n\nThe topic-specific classifiers' average performance was better than that of the type-specific classifiers ( INLINEFORM0 and INLINEFORM1 respectively) which was in turn marginally better than the performance of the Twitter-wide classifier ( INLINEFORM2 ). This confirms our earlier hypothesis that the more granular type and topic specific classifiers would be superior to a more general Twitter-wide classifier.\n\n\n\n[Passage 7 | Supervised Speech Act Classifier]\nNext, we wanted to measure the contributions of our semantic and syntactic features. To do so, we trained two versions of our Twitter-wide logistic regression classifier, one using only semantic features and the other using syntactic features. As shown in Table TABREF11 , the semantic and syntactic classifiers' performance was fairly similar, both being on average significantly worse than the combined classifier. The combined classifier outperformed the semantic and syntactic classifiers on all other categories, which strongly suggests that both feature categories contribute to the classification of speech acts.\n\nFinally, we compared the performance of our classifier (called TweetAct) to a logistic regression classifier trained on features proposed by, as far as we know, the only other supervised Twitter speech act classifier by Zhang et al. (called Zhang). Table TABREF12 shows the results. Not only did our classifier outperform the Zhang classifier for every class, both the semantic and syntactic classifiers (see Table TABREF11 ) also generally outperformed the Zhang classifier.\n\n[Passage 8 | Conclusions and Future Work]\nIn this paper, we presented a supervised speech act classifier for Twitter. We treated speech act classification on Twitter as a multi-class classification problem and came up with a taxonomy of speech acts on Twitter with six distinct classes. We then proposed a set of semantic and syntactic features for supervised Twitter speech act classification. Using these features we were able to achieve state-of-the-art performance for Twitter speech act classification, with an average F1 score of INLINEFORM0 . Speech act classification has many applications; for instance we have used our classifier to detect rumors on Twitter in a companion paper BIBREF14 .\n\nQuestion: what classifier had better performance?\nAnswer:",
+ "references": [
+  "logistic regression",
+  "topic-specific classifier"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1605.05156:6:0",
+  "agentic:1605.05156:6:282",
+  "agentic:1605.05156:7:0",
+  "agentic:1605.05156:1:0",
+  "agentic:1605.05156:0:363",
+  "agentic:1605.05156:2:252",
+  "agentic:1605.05156:3:0",
+  "agentic:1605.05156:5:241",
+  "agentic:1605.05156:2:0",
+  "agentic:1605.05156:4:0",
+  "agentic:1605.05156:4:429",
+  "agentic:1605.05156:0:0",
+  "agentic:1605.05156:5:0",
+  "agentic:1605.05156:5:500",
+  "agentic:1605.05156:4:238"
+ ],
+ "packed": [
+  {
+   "start": 1732,
+   "end": 2688,
+   "chunk_id": "agentic:1605.05156:0:363"
+  },
+  {
+   "start": 2690,
+   "end": 3713,
+   "chunk_id": "agentic:1605.05156:1:0"
+  },
+  {
+   "start": 4783,
+   "end": 5936,
+   "chunk_id": "agentic:1605.05156:2:252"
+  },
+  {
+   "start": 5938,
+   "end": 6297,
+   "chunk_id": "agentic:1605.05156:3:0"
+  },
+  {
+   "start": 10485,
+   "end": 11520,
+   "chunk_id": "agentic:1605.05156:5:241"
+  },
+  {
+   "start": 12066,
+   "end": 13351,
+   "chunk_id": "agentic:1605.05156:6:0"
+  },
+  {
+   "start": 13351,
+   "end": 14447,
+   "chunk_id": "agentic:1605.05156:6:282"
+  },
+  {
+   "start": 14449,
+   "end": 15106,
+   "chunk_id": "agentic:1605.05156:7:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "logistic regression",
+ "f1": 1.0,
+ "seconds": 0.5303438541250216,
+ "status": "ok"
+}

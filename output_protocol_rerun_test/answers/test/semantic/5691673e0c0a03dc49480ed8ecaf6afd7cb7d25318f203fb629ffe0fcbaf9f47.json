@@ -1,0 +1,85 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1909.06708",
+ "qid": "2711ae6dd532d136295c95253dbf202e37ecd3e7",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do you know the word alignments are correct?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nNeural machine translation has attracted much attention in recent years BIBREF0, BIBREF1, BIBREF2, BIBREF3. Given a sentence $x=(x_1, \\dots ,x_{T_x})$ from the source language, the straight-forward way for translation is to generate the target words $y=(y_1, \\dots , y_{T_y})$ one by one from left to right. This is also known as the AutoRegressive Translation (ART) models, in which the joint probability is decomposed into a chain of conditional probabilities:\n\nWhile the ART models have achieved great success in terms of translation quality, the time consumption during inference is still far away from satisfactory. \n\n[Passage 2 | Approach ::: Observation: Illed States and Attentions]\nAccording to the case study in BIBREF5, the translations of the NART models contain incoherent phrases (e.g. repetitive words) and miss meaningful tokens on the source side, while these patterns do not commonly appear in ART models. After some empirical study, we find two non-obvious facts that lead to this phenomenon.\n\n\n\n[Passage 3 | Approach ::: Observation: Illed States and Attentions]\nFirst, we visualize the cosine similarities between decoder hidden states of a certain layer in both ART and NART models for sampled cases. Mathematically, for a set of hidden states $r_1, \\ldots , r_T$, the pairwise cosine similarity can be derived by $\\cos _{ij} = {\\left<r_i, r_j\\right>}/{(\\Vert r_i\\Vert \\cdot \\Vert r_j\\Vert )}.$ We then plot the heatmap of the resulting matrix $\\cos $. A typical example is shown in Figure FIGREF4, where the cosine similarities in the NART model are larger than those of the ART model, indicating that the hidden states across positions in the NART model are “similar”. Positions with highly-correlated hidden states tend to generate the same word and make the NART model output repetitive tokens, e.g., the yellow area on the top-left of Figure FIGREF4(b), while this does not happen in the ART model (Figure FIGREF4(a)). According to our statistics, 70% of the cosine similarities between hidden states in the ART model are less than 0.25, and 95% are less than 0.5.\n\nSecond, we visualize the encoder-decoder attentions for sampled cases, shown in Figure FIGREF6. Good attentions between the source and target sentences are usually considered to lead to accurate translation while poor ones may cause wrong output tokens BIBREF0. \n\n[Passage 4 | Approach ::: Hints from the ART teacher Model]\nOur study motivates us to leverage the intermediate hidden information from an ART model to improve the NART model. We focus on how to define hints from a well-trained ART teacher model and use it to guide the training process of a NART student model. We study layer-to-layer hints and assume both the teacher and student models have an $M$-layer encoder and an $N$-layer decoder, despite the difference in stacked components.\n\nWithout the loss of generality, we discuss our method on a given paired sentence $(x,y)$. In real experiments, losses are averaged over all training data. For the teacher model, we use $a_{t,l,h}^\\mathit {tr}$ as the encoder-to-decoder attention distribution of $h$-th head in the $l$-th decoder layer at position $t$, and\n\n[Passage 5 | Approach ::: Hints from the ART teacher Model ::: Hints from word alignments]\nWe observe that meaningful words in the source sentence are sometimes untranslated by the NART model, and the corresponding positions often suffer from ambiguous attention distributions. Therefore, we use the word alignment information from the ART model to help the training of the NART model.\n\nIn particular, we minimize KL-divergence between the per-head encoder-to-decoder attention distributions of the teacher and the student to encourage the student to have similar word alignments to the teacher model, i.e.\n\nOur final training loss $\\mathcal {L}$ is a weighted sum of two parts stated above and the negative log-likelihood loss $\\mathcal {L}_\\mathit {nll}$ defined on bilingual sentence pair $(x, y)$, i.e.\n\nwhere $\\lambda $ and $\\mu $ are hyperparameters controlling the weight of different loss terms.\n\n[Passage 6 | Experiments ::: Experimental Settings]\nFollowing BIBREF5, BIBREF12, we replace the target sentences by the decoded output of the teacher models.\n\nHyperparameters ($\\gamma _\\mathit {st}, \\gamma _\\mathit {tr}, \\lambda , \\mu $) for hint-based learning are determined to make the scales of three loss components similar after initialization. We also employ label smoothing of value $\\epsilon _\\mathit {ls}=0.1$ BIBREF13 in all experiments. We use Adam optimizer and follow the setting in BIBREF8. Models for WMT14/IWSLT14 tasks are trained on 8/1 NVIDIA M40 GPUs respectively. The model is based on the open-sourced tensor2tensor BIBREF14. More settings can be found in Appendix.\n\n[Passage 7 | Experiments ::: Inference]\nDuring training, $T_y$ does not need to be predicted as the target sentence is given. During testing, we have to predict the length of the target sentence for each source sentence. In many languages, the length of the target sentence can be roughly estimated from the length of the source sentence. We choose a simple method to avoid the computational overhead, which uses input length to determine target sentence length: $T_y = T_x + C$, where $C$ is a constant bias determined by the average length differences between the source and target training sentences. We can also predict the target length ranging from $[(T_x+C)-B, (T_x+C)+B]$, where $B$ is the halfwidth. By doing this, we can obtain multiple translation results with different lengths. Note that we choose this method only to show the effectiveness of our proposed method and a more advanced length estimation method can be used to further improve the performance.\n\nOnce we have multiple translation results, we additionally use our ART teacher model to evaluate each result and select the one that achieves the highest probability. As the evaluation is fully parallelizable (since it is identical to the parallel training of the ART model), this rescoring operation will not hurt the non-autoregressive property of the NART model.\n\n[Passage 8 | Experiments ::: Experimental Results]\nThis shows that our proposed method effectively improve the quality of the translation outputs. We also provide several case studies in Appendix.\n\nFinally, we conduct an ablation study on IWSLT14 De-En task. As shown in Table TABREF18, the hints from word alignments provide an improvement of about 1.6 BLEU points, and the hints from hidden states improve the results by about 0.8 BLEU points. We also test these models on a subsampled set whose source sentence lengths are at least 40. Our model outperforms the baseline model by more than 3 BLEU points (20.63 v.s. 17.48).\n\nQuestion: How do you know the word alignments are correct?\nAnswer:",
+ "references": [
+  "we use the word alignment information from the ART model",
+  "In particular, we minimize KL-divergence between the per-head encoder-to-decoder attention distributions of the teacher and the student to encourage the student to have similar word alignments to the teacher model,",
+  "we conduct an ablation study on IWSLT14 De-En task. As shown in Table TABREF18, the hints from word alignments provide an improvement of about 1.6 BLEU points, and the hints from hidden states improve the results by about 0.8 BLEU points. We also test these models on a subsampled set whose source sentence lengths are at least 40. Our model outperforms the baseline model by more than 3 BLEU points (20.63 v.s. 17.48)."
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1909.06708:5:0",
+  "semantic:1909.06708:8:422",
+  "semantic:1909.06708:2:0",
+  "semantic:1909.06708:7:0",
+  "semantic:1909.06708:0:0",
+  "semantic:1909.06708:2:71",
+  "semantic:1909.06708:6:201",
+  "semantic:1909.06708:3:0",
+  "semantic:1909.06708:2:415",
+  "semantic:1909.06708:1:0",
+  "semantic:1909.06708:6:0",
+  "semantic:1909.06708:0:160",
+  "semantic:1909.06708:8:0",
+  "semantic:1909.06708:8:224",
+  "semantic:1909.06708:9:0",
+  "semantic:1909.06708:0:523",
+  "semantic:1909.06708:4:0",
+  "semantic:1909.06708:10:0",
+  "semantic:1909.06708:4:236"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 621,
+   "chunk_id": "semantic:1909.06708:0:0"
+  },
+  {
+   "start": 3032,
+   "end": 3354,
+   "chunk_id": "semantic:1909.06708:2:0"
+  },
+  {
+   "start": 3354,
+   "end": 4626,
+   "chunk_id": "semantic:1909.06708:2:71"
+  },
+  {
+   "start": 5001,
+   "end": 5751,
+   "chunk_id": "semantic:1909.06708:3:0"
+  },
+  {
+   "start": 7272,
+   "end": 8084,
+   "chunk_id": "semantic:1909.06708:5:0"
+  },
+  {
+   "start": 8744,
+   "end": 9380,
+   "chunk_id": "semantic:1909.06708:6:201"
+  },
+  {
+   "start": 9382,
+   "end": 10678,
+   "chunk_id": "semantic:1909.06708:7:0"
+  },
+  {
+   "start": 12478,
+   "end": 13053,
+   "chunk_id": "semantic:1909.06708:8:422"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The word alignments are correct because they are evaluated against the ART teacher model.",
+ "f1": 0.3,
+ "seconds": 1.2743412255000521,
+ "status": "ok"
+}

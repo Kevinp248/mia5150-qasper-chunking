@@ -1,0 +1,120 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1707.07568",
+ "qid": "e0b8a2649e384bbdb17472f8da2c3df4134b1e57",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What data preparation steps were used to construct the dataset?",
+ "prompt": "Passages:\n[Passage 1 | Challenge Description]\nIn this section we describe the steps taken during the organisation of the challenge. We begin by introducing the general guidelines for participation and then proceed to the description of the dataset.\n\n[Passage 2 | Guidelines for Participation]\nLastly, in order to enable participants from various research domains to participate, we allowed the use of any external data or resources. On one hand, this choice would enable the participation of teams who would develop systems using the provided data or teams with previously developed systems capable of setting the state-of-the-art performance. On the other hand, our goal was to motivate approaches that would apply transfer learning or domain adaptation techniques on already existing systems to adapt them for the task of NER for French tweets.\n\n[Passage 3 | The Released Dataset]\nFor the purposes of the CAp 2017 challenge we constructed a dataset for NER of French tweets. Overall, the dataset comprises 6,685 annotated tweets with the 13 types of entities presented in the previous section. The data were released in two parts: first, a training part was released for development purposes (dubbed “Training” hereafter). Then, to evaluate the performance of the developed systems a “Test” dataset was released that consists of 3,685 tweets. For compatibility with previous research, the data were released tokenized using the CoNLL format and the BIO encoding.\n\n\n\n[Passage 4 | The Released Dataset]\nTo collect the tweets that were used to construct the dataset we relied on the Twitter streaming API. The API makes available a part of Twitter flow and one may use particular keywords to filter the results. In order to collect tweets written in French and obtain a sample that would be unbiased towards particular types of entities we used common French words like articles, pronouns, and prepositions: “le”,“la”,“de”,“il”,“elle”, etc.. In total, we collected 10,000 unique tweets from September 1st until September the 15th of 2016.\n\n\n\n[Passage 5 | The Released Dataset]\nComplementary to the collection of tweets using the Twitter API, we used 886 tweets provided by the “Société Nationale des Chemins de fer Français”\n\n[Passage 6 | Annotation]\nIn the framework of the challenge, we were required to first identify the entities occurring in the dataset and, then, annotate them with of the 13 possible types. Table TABREF12 provides a description for each type of entity that we made available both to the annotators and to the participants of the challenge.\n\n\n\n[Passage 7 | Annotation]\nIn the example given in Figure FIGREF20 :\n\n[name=M1, matrix of nodes, row sep=10pt, column sep=3pt,ampersand replacement=&] schema) [text=black] Il; & schema-spezifisch) [text=black] rejoint; & nutzerinfo) [text=frenchrose] Pierre; & host) [text=frenchrose] Fabre;\n\nquery) [text=black] comme; & fragment) [text=black] directeur; & text=black] des; & text=black] marques;\n\nducray) [text=magenta] Ducray; & text=black] et; & a) [text=magenta] A;& text=magenta] -; & derma) [text=magenta] Derma;\n\n; [overbrace style] (nutzerinfo.north west) – (host.north east) node [overbrace text style,rectangle,draw,color=white,rounded corners,inner sep=4pt, fill=frenchrose] Group; [underbrace style] (ducray.south west) – (ducray.south east) node [underbrace text style,rectangle,draw=black,color=white,rounded corners,inner sep=4pt, fill=magenta] Brand; [underbrace style] (a.south west) – (derma.south east) node [underbrace text style,rectangle,draw,color=white,rounded corners,inner sep=4pt, fill=magenta] Brand;\n\n\n\n[Passage 8 | Annotation]\nAs shown in Figure 1, the training and the test set have a similar distribution in terms of named entity types. The training set contains 2,902 entities among 1,656 unique entities (i.e. 57,1%). The test set contains 3,660 entities among 2,264 unique entities (i.e. 61,8%). Only 15,7% of named entities are in both datasets (i.e. 307 named entities). Finally we notice that less than 2% of seen entities are ambiguous on the testset.\n\n[Passage 9 | Description of the Systems]\nOverall, the results of 8 systems were submitted for evaluation. Among them, 7 submitted a paper discussing their implementation details. The participants proposed a variety of approaches principally using Deep Neural Networks (DNN) and Conditional Random Fields (CRF). In the rest of the section we provide a short overview for the approaches used by each system and discuss the achieved scores.\n\n\n\n[Passage 10 | Description of the Systems]\nSubmission 1 BIBREF2 The system relies on a recurrent neural network (RNN). More precisely, a bi-directional GRU network is used and a CRF layer is adde on top of the network to improve label prediction given information from the context of a word, that is the previous and next tags.\n\n\n\n[Passage 11 | Description of the Systems]\nSubmission 3 BIBREF4 , ranked first, employ CRF as a learning model. In the feature engineering process they use morphosyntactic features, distributional ones as well as word clusters based on these learned representations.\n\n\n\n[Passage 12 | Description of the Systems]\nSubmission 6 BIBREF7 The approach proposed here used adaptations for tailoring a generic NER system in the context of tweets. Specifically, the system is based on CRF and relies on features provided by context, POS tags, and lexicon. Training has been done using CAP data but also ESTER2 and DECODA available data. Among possible combinations, the best one used CAP data only and largely relied on a priori data.\n\n\n\n[Passage 13 | Description of the Systems]\nSubmission 7 Lastly, BIBREF8 uses a rule based system which performs several linguistic analysis like morphological and syntactic as well as the extraction of relations. The dictionaries used by the system was augmented with new entities from the Web. Finally, linguistics rules were applied in order to tag the detected entities.\n\n[Passage 14 | Results]\nTable TABREF22 presents the ranking of the systems with respect to their F1-score as well as the precision and recall scores.\n\nThe approach proposed by BIBREF4 topped the ranking showing how a standard CRF approach can benefit from high quality features. On the other hand, the second best approach does not require heavy feature engineering as it relies on DNNs BIBREF2 .\n\nWe also observe that the majority of the systems obtained good scores in terms of F1-score while having important differences in precision and recall. For example, the Lattice team achieved the highest precision score.\n\nQuestion: What data preparation steps were used to construct the dataset?\nAnswer:",
+ "references": [
+  "The tweets were gathered using Twitter API plus tweets provided by the French National Railway Corporation; the tweets were split into training and test sets, and then annotated.",
+  "collecting tweets both from the Twitter API and from SNCF to the identifying and annotating entities occurring in the tweets"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1707.07568:1:0",
+  "agentic:1707.07568:4:0",
+  "agentic:1707.07568:5:0",
+  "agentic:1707.07568:3:0",
+  "agentic:1707.07568:2:395",
+  "agentic:1707.07568:5:412",
+  "agentic:1707.07568:6:0",
+  "agentic:1707.07568:3:129",
+  "agentic:1707.07568:5:213",
+  "agentic:1707.07568:4:741",
+  "agentic:1707.07568:5:503",
+  "agentic:1707.07568:4:235",
+  "agentic:1707.07568:5:73",
+  "agentic:1707.07568:3:257",
+  "agentic:1707.07568:2:0",
+  "agentic:1707.07568:5:139",
+  "agentic:1707.07568:0:296",
+  "agentic:1707.07568:0:0",
+  "agentic:1707.07568:5:260",
+  "agentic:1707.07568:5:341",
+  "agentic:1707.07568:4:579",
+  "agentic:1707.07568:4:169",
+  "agentic:1707.07568:7:0",
+  "agentic:1707.07568:4:66",
+  "agentic:1707.07568:2:359"
+ ],
+ "packed": [
+  {
+   "start": 2397,
+   "end": 2599,
+   "chunk_id": "agentic:1707.07568:1:0"
+  },
+  {
+   "start": 4399,
+   "end": 4952,
+   "chunk_id": "agentic:1707.07568:2:395"
+  },
+  {
+   "start": 4954,
+   "end": 5537,
+   "chunk_id": "agentic:1707.07568:3:0"
+  },
+  {
+   "start": 5537,
+   "end": 6073,
+   "chunk_id": "agentic:1707.07568:3:129"
+  },
+  {
+   "start": 6073,
+   "end": 6220,
+   "chunk_id": "agentic:1707.07568:3:257"
+  },
+  {
+   "start": 6845,
+   "end": 7160,
+   "chunk_id": "agentic:1707.07568:4:0"
+  },
+  {
+   "start": 7861,
+   "end": 8865,
+   "chunk_id": "agentic:1707.07568:4:235"
+  },
+  {
+   "start": 9534,
+   "end": 9967,
+   "chunk_id": "agentic:1707.07568:4:741"
+  },
+  {
+   "start": 9969,
+   "end": 10367,
+   "chunk_id": "agentic:1707.07568:5:0"
+  },
+  {
+   "start": 10367,
+   "end": 10653,
+   "chunk_id": "agentic:1707.07568:5:73"
+  },
+  {
+   "start": 10938,
+   "end": 11163,
+   "chunk_id": "agentic:1707.07568:5:213"
+  },
+  {
+   "start": 11845,
+   "end": 12259,
+   "chunk_id": "agentic:1707.07568:5:412"
+  },
+  {
+   "start": 12259,
+   "end": 12589,
+   "chunk_id": "agentic:1707.07568:5:503"
+  },
+  {
+   "start": 12591,
+   "end": 13183,
+   "chunk_id": "agentic:1707.07568:6:0"
+  }
+ ],
+ "context_tokens": 1534,
+ "coverage": 0.425414364640884,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "We relied on the Twitter streaming API to collect 10,000 unique tweets from September 1st until September the 15th of 2016.",
+ "f1": 0.2777777777777778,
+ "seconds": 0.8609287892500106,
+ "status": "ok"
+}

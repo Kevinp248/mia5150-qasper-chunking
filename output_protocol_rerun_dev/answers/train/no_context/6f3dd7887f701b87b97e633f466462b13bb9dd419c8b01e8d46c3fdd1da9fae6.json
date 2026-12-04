@@ -1,0 +1,22 @@
+{
+ "split": "train",
+ "condition": "no_context",
+ "pid": "1912.09152",
+ "qid": "601f96770726a0063faf9bacd5db01c4af5add1f",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What does their system consist of?",
+ "prompt": "Question: What does their system consist of?\nAnswer:",
+ "references": [
+  "rule-based and dictionary-based methods "
+ ],
+ "ranked_chunk_ids": [],
+ "packed": [],
+ "context_tokens": 0,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable. The provided text does not contain information about what the system consists of.",
+ "f1": 0.0,
+ "seconds": 0.20204147487498858,
+ "status": "ok"
+}

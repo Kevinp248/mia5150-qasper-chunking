@@ -1,0 +1,104 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1805.07882",
+ "qid": "47d54a6dd50cab8dab64bfa1f9a1947a8190080c",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what datasets where used?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\narchitecture of our model, Section 4 describes the three tasks and datasets, Section 5 describes the experiment setting, Section 6 reports and discusses the results of the experiments, and Section 7 concludes our work.\n\n[Passage 2 | Related work]\nMost prior research on modeling textual similarity relied on feature engineering. BIBREF7 extract INLINEFORM0 -gram overlap features and dependency-based features, while BIBREF8 employ features based on machine translation metrics. BIBREF9 propose a method using corpus-based and knowledge-based measures of similarity. BIBREF10 design a model which incorporates both syntax and lexical semantics using dependency grammars. BIBREF11 combine the fine-grained n-gram overlap features with the latent representation from matrix factorization. BIBREF12 develop a latent variable model which jointly learns paraphrase relations between word and sentence pairs. Using Dependency trees, BIBREF13 propose a robust monolingual aligner and successfully applied it for STS tasks.\n\nThe recent emergence of deep learning models has provided an efficient way to learn continuous vectors representing words/sentences. By using a neural network in the context of a word prediction task, BIBREF14 and BIBREF15 generate word embedding vectors carrying semantic meanings. The embedding vectors of words which share similar meanings are close to each other. To capture the morphology of words, BIBREF16 enrich the word embedding with character n-grams information. Closest to this approach, \n\n[Passage 3 | Related work]\nBIBREF17 also propose to represent a word or sentence using a character n-gram count vector. However, the objective function for learning these embeddings is based on paraphrase pairs.\n\nFor modeling sentences, composition approach attracted many studies. BIBREF18 model each word as a matrix and used iterated matrix multiplication to present a phrase. BIBREF19 design a Dependency Tree-Structured LSTM for modeling sentences. This model outperforms the linear chain LSTM in STS tasks. Convolutional neural network (CNN) has recently been applied efficiently for semantic composition BIBREF0 , BIBREF20 , BIBREF5 . This technique uses convolutional filters to capture local dependencies in term of context windows and applies a pooling layer to extract global features. BIBREF21 use CNN to extract features at multiple level of granularity. The authors then compare their sentence representations via\n\n[Passage 4 | Related work]\ntrain a sentence encoder on a textual entailment recognition database using a BiLSTM-Maxpooling network. This encoder achieves competitive results on a wide range of transfer tasks.\n\nAt SemEval-2017 STS task, hybrid approaches obtain strong performances. BIBREF24 train a linear regression model with WordNet, alignment features and the word embedding word2vec. BIBREF6 develop an ensemble model with multiple boosting techniques (i.e., Random Forest, Gradient Boosting, and XGBoost). This model incorporates traditional features (i.e., n-gram overlaps, syntactic features, alignment features, bag-of-words) and sentence modeling methods (i.e., Averaging Word Vectors, Projecting Averaging Word Vectors, LSTM).\n\nMVCNN model BIBREF25 and MGNC-CNN model BIBREF26 are close to our approach. In MVCNN, the authors use variable-size convolution filters on various pre-trained word embeddings for extracting features. However, MVCNN requires word embeddings to have the same size. In MGNC-CNN, the authors apply independently CNN on each pre\n\n[Passage 5 | Related work]\n-trained word embedding for extracting features and then concatenate these features for sentence classification. By contrast, our M-MaxLSTM-CNN model jointly applies CNN on all pre-trained word embeddings to learn a multi-aspect word embedding. From this word representation, we encode sentences via the max-pooling and LSTM. To learn the similarity/relation between two sentences, we employ Multi-level comparison.\n\n[Passage 6 | Tasks & Datasets]\nWe evaluate our model on three tasks:\n\nTable TABREF30 shows the statistic of the three datasets. Because of not dealing with name entities and multi-word idioms, the vocabulary size of SICK is quite small compared to the others.\n\n[Passage 7 | Pre-trained word embeddings]\nWe study five pre-trained word embeddings for our model:\n\nword2vec is trained on Google News dataset (100 billion tokens). The model contains 300-dimensional vectors for 3 million words and phrases.\n\nfastText is learned via skip-gram with subword information on Wikipedia text. The embedding representations in fastText are 300-dimensional vectors.\n\nGloVe is a 300-dimensional word embedding model learned on aggregated global word-word co-occurrence statistics from Common Crawl (840 billion tokens).\n\nBaroni uses a context-predict approach to learn a 400-dimensional semantic embedding model. It is trained on 2.8 billion tokens constructed from ukWaC, the English Wikipedia and the British National Corpus.\n\nSL999 is trained under the skip-gram objective with negative sampling on word pairs from the paraphrase database PPDB. This 300-dimensional embedding model is tuned on SimLex-999 dataset BIBREF27 .\n\n[Passage 8 | Model configuration]\nIn all of the tasks, we used the same model configuration as follows:\n\nConvolutional filters: we used 1600 filters. It is also the dimension of the word embedding concatenated from the five pre-trained word embeddings.\n\nLSTM dimension: we also selected 1600 for LSTM dimension.\n\nNeural similarity layers: the dimension of INLINEFORM0 , INLINEFORM1 , INLINEFORM2 and INLINEFORM3 are respectively 50, 5, 5 and 100.\n\nPenultimate fully-connected layer: has the dimension of 250 and is followed by a drop-out layer ( INLINEFORM0 ).\n\nWe conducted a grid search on 30% of STSB dataset to select these optimal hyper-parameters.\n\n[Passage 9 | Experiments and Discussion]\nThis section describes two experiments: i) compare our model against recent systems; ii) evaluate the efficiency of using multiple pre-trained word embeddings.\n\n[Passage 10 | Evaluation of exploiting multiple pre-trained word embeddings]\nIn this section, we evaluate the efficiency of using multiple pre-trained word embeddings. We compare our multiple pre-trained word embeddings model against models using only one pre-trained word embedding. The same objective function and Multi-level comparison are applied for these models. In case of using one pre-trained word embedding, the dimension of LSTM and the number of convolutional filters are set to the length of the corresponding word embedding. Table TABREF57 shows the experimental results of this comparison. Because the approach using five word embeddings outperforms the approaches using two, three, or four word embeddings, we only report the performance of using five word embeddings. We also report INLINEFORM0 which is the proportion of vocabulary available in a pre-trained word embedding. SICK dataset ignores idiomatic multi-word expressions, and named entities, consequently the INLINEFORM1 of SICK is quite high.\n\nWe observed that no word embedding has strong results on all the tasks. Although trained on the paraphrase database and having the highest INLINEFORM0 , the SL999 embedding could not outperform the Glove em\n\nQuestion: what datasets where used?\nAnswer:",
+ "references": [
+  "STSB , SICK, MRPC",
+  "STSB, SICK, MRPC",
+  "SICK, STSB, MRPC"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1805.07882:6:0",
+  "fixed:1805.07882:0:768",
+  "fixed:1805.07882:10:0",
+  "fixed:1805.07882:1:512",
+  "fixed:1805.07882:12:0",
+  "fixed:1805.07882:7:0",
+  "fixed:1805.07882:1:768",
+  "fixed:1805.07882:8:0",
+  "fixed:1805.07882:1:0",
+  "fixed:1805.07882:1:256",
+  "fixed:1805.07882:0:256",
+  "fixed:1805.07882:0:0",
+  "fixed:1805.07882:12:256",
+  "fixed:1805.07882:11:256",
+  "fixed:1805.07882:5:0",
+  "fixed:1805.07882:11:0",
+  "fixed:1805.07882:9:256",
+  "fixed:1805.07882:12:512",
+  "fixed:1805.07882:11:512",
+  "fixed:1805.07882:3:0",
+  "fixed:1805.07882:13:0",
+  "fixed:1805.07882:2:0",
+  "fixed:1805.07882:9:0",
+  "fixed:1805.07882:0:512",
+  "fixed:1805.07882:5:256",
+  "fixed:1805.07882:4:0",
+  "fixed:1805.07882:4:256",
+  "fixed:1805.07882:14:0"
+ ],
+ "packed": [
+  {
+   "start": 3593,
+   "end": 3811,
+   "chunk_id": "fixed:1805.07882:0:768"
+  },
+  {
+   "start": 3813,
+   "end": 5084,
+   "chunk_id": "fixed:1805.07882:1:0"
+  },
+  {
+   "start": 5084,
+   "end": 5984,
+   "chunk_id": "fixed:1805.07882:1:256"
+  },
+  {
+   "start": 6257,
+   "end": 7292,
+   "chunk_id": "fixed:1805.07882:1:512"
+  },
+  {
+   "start": 7292,
+   "end": 7707,
+   "chunk_id": "fixed:1805.07882:1:768"
+  },
+  {
+   "start": 12759,
+   "end": 12987,
+   "chunk_id": "fixed:1805.07882:6:0"
+  },
+  {
+   "start": 12989,
+   "end": 13897,
+   "chunk_id": "fixed:1805.07882:7:0"
+  },
+  {
+   "start": 13899,
+   "end": 14518,
+   "chunk_id": "fixed:1805.07882:8:0"
+  },
+  {
+   "start": 15759,
+   "end": 15918,
+   "chunk_id": "fixed:1805.07882:10:0"
+  },
+  {
+   "start": 19123,
+   "end": 20273,
+   "chunk_id": "fixed:1805.07882:12:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Because of not dealing with name entities and multi-word idioms, the vocabulary size of SICK is quite small compared to the others.",
+ "f1": 0.08695652173913043,
+ "seconds": 0.7342011136249766,
+ "status": "ok"
+}

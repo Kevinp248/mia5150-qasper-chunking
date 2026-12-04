@@ -1,0 +1,22 @@
+{
+ "split": "train",
+ "condition": "no_context",
+ "pid": "1910.06061",
+ "qid": "8951fde01b1643fcb4b91e51f84e074ce3b69743",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How they evaluate their approach?",
+ "prompt": "Question: How they evaluate their approach?\nAnswer:",
+ "references": [
+  "They  evaluate newly proposed models in several low-resource settings across different languages with real, distantly supervised data with non-synthetic noise"
+ ],
+ "ranked_chunk_ids": [],
+ "packed": [],
+ "context_tokens": 0,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable. The given text does not provide information on how the approach was evaluated.",
+ "f1": 0.0,
+ "seconds": 0.3320273314998303,
+ "status": "ok"
+}

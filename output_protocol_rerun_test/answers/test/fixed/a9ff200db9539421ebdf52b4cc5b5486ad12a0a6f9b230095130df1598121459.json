@@ -1,0 +1,79 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1911.03854",
+ "qid": "552b1c813f25bf39ace6cd5eefa56f4e4dd70c84",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What classification tasks do they experiment on?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nto the study of fake news detection are:\n\nWe create a large-scale multimodal fake\n\n[Passage 2 | Related Work]\nA variety of datasets for fake news detection have been published in recent years. These are listed in Table TABREF1, along with their specific characteristics. When comparing these datasets, a few trends can be seen. Most of the datasets are small in size, which can be ineffective for current machine learning models that require large quantities of training data. Only four contain over half a million samples, with CREDBANK and FakeNewsCorpus being the largest with millions of samples BIBREF2. In addition, many of the datasets separate their data into a small number of classes, such as fake vs. true. However, fake news can be categorized into many different types BIBREF3. Datasets such as NELA-GT-2018, LIAR, and FakeNewsCorpus provide more fine-grained labels BIBREF4, BIBREF5. While some datasets include data from a variety of categories BIBREF6, BIBREF7, many contain data from specific areas, such as politics and celebrity gossip BIBREF8, BIBREF9, BIBREF10, BIBREF11. These data samples may contain limited styles of writing due to this categorization. \n\n[Passage 3 | Related Work]\nFinally, most of the existing fake news datasets collect only text data, which is not the only mode that fake news can appear in. Datasets such as image-verification-corpus, Image Manipulation, BUZZFEEDNEWS, and BUZZFACE can be utilized for fake image detection, but contain small sample sizesBIBREF12, BIBREF13, BIBREF14. It can be seen from the table that compared to other existing datasets, Fakeddit contains a large quantity of data, while also annotating for three different types of classification labels (2-way, 3-way, and 5-way) and comparing both text and image data.\n\n[Passage 4 | Fakeddit]\nimage, comments made by users who engaged with the submission, as well as other submission metadata including the score, the username of the author, subreddit source, sourced domain, number of comments, and up-vote to down-vote ratio. 63% of the samples contains both text and images, while the rest contain only text. For our experiments, we utilize these multimodal samples. The samples span over many years and are posted on highly active and popular pages by tens of thousands of diverse individual users from across the world. Because of the variety of the chosen subreddits, our data also varies in its content, ranging from political news stories to simple everyday posts by Reddit users.\n\nWe provide three labels for each sample, allowing us to train for 2-way, 3-way, and 5-way classification. Having this hierarchy of labels will enable researchers to train for fake news detection at a high level or a more fine-grained one. The 2-way classification determines whether a sample is fake or true. The 3-way classification determines whether a sample is completely true, the sample is fake news with true text (text that is true in the real world), or the sample is fake news with false text. Our final 5\n\n[Passage 5 | Fakeddit]\n-way classification was created to categorize different types of fake news rather than just doing a simple binary or trinary classification. This can help in pinpointing the degree and variation of fake news for applications that require this type of fine-grained detection. The first label is true and the other four are defined within the seven types of fake news BIBREF3. We provide examples from each class for 5-way classification in Figure SECREF3. The 5-way classification labels are explained below:\n\nTrue: True content is accurate in accordance with fact. Eight of the subreddits fall into this category, such as usnews and mildlyinteresting. The former consists of posts from various news sites. The latter encompasses real photos with accurate captions. The other subreddits include photoshopbattles, nottheonion, neutralnews, pic, usanews, and upliftingnews.\n\nSatire/Parody: This category consists of content that spins true contemporary content with a satirical tone or information that makes it false. One of the four subreddits that make up this label is theonion, with headlines such as “Man Lowers Carbon Footprint By Bringing Reusable Bags Every Time He Buys Gas\"\n\n[Passage 6 | Experiments ::: Fake News Detection]\nMultiple methods were employed for text and image feature extraction. We used InferSent and BERT to generate text embeddings for the title of the Reddit submissions BIBREF15, BIBREF16. VGG16, EfficientNet, and ResNet50 were utilized to extract the features of the Reddit submission thumbnails BIBREF17, BIBREF18, BIBREF19.\n\nWe used the InferSent model because it performs very well as a universal sentence embeddings generator. For this model, we loaded a vocabulary of 1 million of the most common words in English and used fastText as opposed to ELMO embeddings because fastText can perform relatively well for rare words and words that do not appear in the vocabulary BIBREF20, BIBREF21. We obtained encoded sentence features of length 4096 for each submission title using InferSent.\n\nThe BERT model achieves state-of-the-art results on many classification tasks, including Q&A and named entity recognition. To obtain fixed-length BERT embedding vectors, we used the bert-as-service tool, which maps variable-length text/sentences into a 768 element array for each Reddit submission title BIBREF22\n\n[Passage 7 | Experiments ::: Fake News Detection]\n. For our experiments, we utilized the pretrained BERT-Large, Uncased model.\n\nWe utilized VGG16, ResNet50, and EfficientNet models for encoding images. VGG16 and ResNet50 are widely used by many researchers, while EfficientNet is a relatively newer model. For EfficientNet, we used the smallest variation: B0. For all three image models, we preloaded weights of models trained on ImageNet and included the top layer and used its penultimate layer for feature extraction.\n\nFor our experiments, we excluded submissions that did not have an image associated with them and solely used submission image and title data. We performed 2-way, 3-way, and 5-way classification for each of the three types of inputs: image only, text only, and multimodal (text and image).\n\nBefore training, we performed preprocessing on the images and text. We constrained sizes of the images to 224x224. From the text, we removed all punctuation, numbers, and revealing words such as “PsBattle” that automatically reveal the subreddit source. For the savedyouaclick subreddit, we removed text following the “” character and classified it as misleading content.\n\nWhen combining the features \n\n[Passage 8 | Experiments ::: Fake News Detection]\nin multimodal classification, we first condensed the features into 256-element vectors through a trainable dense layer and then merged them through four different methods: add, concatenate, maximum, average. These features were then passed through a fully connected softmax predictor.\n\nQuestion: What classification tasks do they experiment on?\nAnswer:",
+ "references": [
+  "fake news detection through text, image and text+image modes",
+  "They experiment on 3 types of classification tasks with different inputs:\n2-way: True/False\n3-way: True/False news with text true in real world/False news with false text\n5-way: True/Parody/Missleading/Imposter/False Connection"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1911.03854:3:512",
+  "fixed:1911.03854:2:256",
+  "fixed:1911.03854:1:256",
+  "fixed:1911.03854:1:0",
+  "fixed:1911.03854:2:512",
+  "fixed:1911.03854:3:0",
+  "fixed:1911.03854:3:256",
+  "fixed:1911.03854:0:256",
+  "fixed:1911.03854:5:0",
+  "fixed:1911.03854:4:0",
+  "fixed:1911.03854:2:0",
+  "fixed:1911.03854:0:0",
+  "fixed:1911.03854:2:768",
+  "fixed:1911.03854:6:0"
+ ],
+ "packed": [
+  {
+   "start": 1292,
+   "end": 1373,
+   "chunk_id": "fixed:1911.03854:0:256"
+  },
+  {
+   "start": 1976,
+   "end": 3044,
+   "chunk_id": "fixed:1911.03854:1:0"
+  },
+  {
+   "start": 3044,
+   "end": 3621,
+   "chunk_id": "fixed:1911.03854:1:256"
+  },
+  {
+   "start": 4813,
+   "end": 6025,
+   "chunk_id": "fixed:1911.03854:2:256"
+  },
+  {
+   "start": 6025,
+   "end": 7206,
+   "chunk_id": "fixed:1911.03854:2:512"
+  },
+  {
+   "start": 8047,
+   "end": 9147,
+   "chunk_id": "fixed:1911.03854:3:0"
+  },
+  {
+   "start": 9147,
+   "end": 10310,
+   "chunk_id": "fixed:1911.03854:3:256"
+  },
+  {
+   "start": 10310,
+   "end": 10594,
+   "chunk_id": "fixed:1911.03854:3:512"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Q&A and named entity recognition",
+ "f1": 0.14285714285714285,
+ "seconds": 0.7005058326249127,
+ "status": "ok"
+}

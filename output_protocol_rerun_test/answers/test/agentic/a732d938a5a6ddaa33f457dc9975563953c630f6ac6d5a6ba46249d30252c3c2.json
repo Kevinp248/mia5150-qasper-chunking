@@ -1,0 +1,89 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1708.07690",
+ "qid": "7ba6330d105f49c7f71dba148bb73245a8ef2966",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what are the performance metrics?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nIn order to keep the method efficient, we outline different methods to select a small number of candidate sentences from each document in the input collection before constructing the summary.\n\nWe test these modifications on the DUC2004 dataset for multi-document summarization. The results show an improvement of Rouge scores over the original centroid method. The performance is on par with state-of-the-art methods which shows that the similarity between a summary centroid and the input centroid is a well-suited function for global summary optimization.\n\nThe summarization approach presented in this paper is\n\n[Passage 2 | Original Centroid-based Method]\nThe original centroid-based model is described by BIBREF5 . It represents sentences as BOW vectors with TF-IDF weighting. The centroid vector is the sum of all sentence vectors and each sentence is scored by the cosine similarity between its vector representation and the centroid vector. Cosine similarity measures how close two vectors INLINEFORM0 and INLINEFORM1 are based on their angle and is defined as follows: DISPLAYFORM0 \n\nA summary is selected by de-queuing the ranked list of sentences in decreasing order until the desired summary length is reached.\n\n \n\n[Passage 3 | Original Centroid-based Method]\nBIBREF7 implement this original model with the following modifications:\n\nIn order to avoid redundant sentences in the summary, a new sentence is only included if it does not exceed a certain maximum similarity to any of the already included sentences.\n\nTo focus on only the most important terms of the input documents, the values in the centroid vector which fall below a tuned threshold are set to zero.\n\nThis model, which includes the anti-redundancy filter and the selection of top-ranking features, is treated as the \"original\" centroid-based model in this paper.\n\nWe implement the selection of top-ranking features for both the original and modified models slightly differently to BIBREF7 : all words in the vocabulary are ranked by their value in the centroid vector. On a development dataset, a parameter is tuned that defines the proportion of the ranked vocabulary that is represented in the centroid vector and the rest is set to zero. This variant resulted in more stable behavior for different amounts of input documents.\n\n[Passage 4 | Modified Summary Selection]\nThe similarity to the centroid vector can also be used to score a summary instead of a sentence. By representing a summary as the sum of its sentence vectors, it can be compared to the centroid, which is different from adding centroid-similarity scores of individual sentences.\n\nWith this modification, the summarization task is explicitly modelled as finding a combination of sentences that summarize the input well together instead of finding sentences that summarize the input well independently. This strategy should also be less dependent on anti-redundancy filtering since a combination of redundant sentences is probably less similar to the centroid than a more diverse selection that covers different prevalent topics.\n\nIn the experiments, we will therefore call this modification the \"global\" variant of the centroid model. The same principle is used by the KLSum model BIBREF3 in which the optimal summary minimizes the KL-divergence of the probability distribution of words in the input from the distribution in the summary. KLSum uses a greedy algorithm to find the best summary. Starting with an empty summary, the algorithm includes at each iteration the sentence that maximizes the similarity to the centroid when added to the already selected sentences. We also use this algorithm for sentence selection. The procedure is depicted in Algorithm SECREF5 below. [H] [1] Input: INLINEFORM0 Output: INLINEFORM1 INLINEFORM2 INLINEFORM3 INLINEFORM4 INLINEFORM5 INLINEFORM6 INLINEFORM7 INLINEFORM8 Greedy Sentence Selection\n\n[Passage 5 | Preselection of Sentences]\nThe modified sentence selection method is less efficient than the orginal method since at each iteration the score of a possible summary has to be computed for all remaining candidate sentences. It may not be noticeable for a small number of input sentences. However, it would have an impact if the amount of input documents was larger, e.g. for the summarization of top-100 search results in document retrieval.\n\nTherefore, we explore different methods for reducing the number of input sentences before applying the greedy sentence selection algorithm to make the model more suited for larger inputs. It is also important to examine how this affects Rouge scores.\n\n\n\n[Passage 6 | Baselines & Evaluation]\n BIBREF6 published SumRepo, a repository of summaries for the DUC2004 dataset generated by several baseline and state-of-the-art methods . We evaluate summaries generated by a selection of these methods on the same data that we use for testing. We calculate Rouge scores with the Rouge toolkit BIBREF9 . In order to compare our results to BIBREF6 we use the same Rouge settings as they do and report results for Rouge-1, Rouge-2 and Rouge-4 recall. The baselines include a basic centroid-based model without an anti-redundancy filter and feature reduction.\n\n[Passage 7 | Parameter Tuning]\nThe similarity threshold for avoiding redundancy ( INLINEFORM0 ) and the vocabulary-included-in-centroid ratio ( INLINEFORM1 ) are tuned with the original centroid model on our development set. Values from 0 to 1 with step size INLINEFORM2 were tested using a grid search. The optimal values for INLINEFORM3 and INLINEFORM4 were INLINEFORM5 and INLINEFORM6 , respectively. These values were used for all tested variants of the centroid model. For the different methods of choosing INLINEFORM7 sentences of each document before summarization, we tuned INLINEFORM8 separately for each, with values from 1 to 10, using the global model. The best INLINEFORM9 found for INLINEFORM10 -first, INLINEFORM11 -best, new-tfidf were 7, 2 and 3 respectively.\n\n[Passage 8 | Results]\nTable TABREF9 shows the Rouge scores measured in our experiments.\n\nThe first two sections show results for baseline and SOTA summaries from SumRepo. The third section shows the summarization variants presented in this paper. \"G\" indicates that the global greedy algorithm was used instead of sentence-level ranking. In the last section, \"- R\" indicates that the method was tested without the anti-redundancy filter.\n\nBoth the global optimization and the sentence preselection have a positive impact on the performance.\n\nThe global + new-TF-IDF variant outperforms all but the DPP model in Rouge-1 recall. The global + N-first variant outperforms all other models in Rouge-2 recall. However, the Rouge scores of the SOTA methods and the introduced centroid variants are in a very similar range.\n\n\n\n[Passage 9 | Results]\nInterestingly, the original centroid-based model, without any of the new modifications introduced in this paper, already shows quite high Rouge scores in comparison to the other baseline methods. This is due to the anti-redundancy filter and the selection of top-ranking features.\n\nIn order to see whether the global sentence selection alleviates the need for an anti-redundancy filter, the original method and the global method (without INLINEFORM0 sentences per document selection) were tested without it (section 4 in Table TABREF9 ). In terms of Rouge-1 recall, the original model is clearly very dependent on checking for redundancy when including sentences, while the global variant does not change its performance much without the anti-redundancy filter. This matches the expectation that the globally motivated method handles redundancy implicitly.\n\nQuestion: what are the performance metrics?\nAnswer:",
+ "references": [
+  "Rouge-1, Rouge-2 and Rouge-4 recall",
+  "Rouge-1 recall, Rouge-2 recall, Rouge-4 recall",
+  "Rouge-1, Rouge-2 and Rouge-4 recall"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1708.07690:7:0",
+  "agentic:1708.07690:8:0",
+  "agentic:1708.07690:5:0",
+  "agentic:1708.07690:1:0",
+  "agentic:1708.07690:2:0",
+  "agentic:1708.07690:3:0",
+  "agentic:1708.07690:8:174",
+  "agentic:1708.07690:1:116",
+  "agentic:1708.07690:0:393",
+  "agentic:1708.07690:10:0",
+  "agentic:1708.07690:11:0",
+  "agentic:1708.07690:0:0",
+  "agentic:1708.07690:0:230",
+  "agentic:1708.07690:9:0",
+  "agentic:1708.07690:3:123",
+  "agentic:1708.07690:4:0",
+  "agentic:1708.07690:6:0",
+  "agentic:1708.07690:3:265"
+ ],
+ "packed": [
+  {
+   "start": 1850,
+   "end": 2462,
+   "chunk_id": "agentic:1708.07690:0:393"
+  },
+  {
+   "start": 2743,
+   "end": 3308,
+   "chunk_id": "agentic:1708.07690:1:0"
+  },
+  {
+   "start": 3308,
+   "end": 4341,
+   "chunk_id": "agentic:1708.07690:1:116"
+  },
+  {
+   "start": 4343,
+   "end": 5874,
+   "chunk_id": "agentic:1708.07690:2:0"
+  },
+  {
+   "start": 5876,
+   "end": 6542,
+   "chunk_id": "agentic:1708.07690:3:0"
+  },
+  {
+   "start": 8264,
+   "end": 8820,
+   "chunk_id": "agentic:1708.07690:5:0"
+  },
+  {
+   "start": 8960,
+   "end": 9705,
+   "chunk_id": "agentic:1708.07690:7:0"
+  },
+  {
+   "start": 9707,
+   "end": 10502,
+   "chunk_id": "agentic:1708.07690:8:0"
+  },
+  {
+   "start": 10502,
+   "end": 11358,
+   "chunk_id": "agentic:1708.07690:8:174"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Rouge scores",
+ "f1": 0.0,
+ "seconds": 0.9193955889999188,
+ "status": "ok"
+}

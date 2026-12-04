@@ -1,0 +1,81 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1912.06905",
+ "qid": "de84972c5d1bbf664d0f8b702fce5f161449ec23",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How is the text segmented?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nRepresentations from Transformers (BERT; BIBREF4) can be distilled and yet achieve similar performance scores. In addition, BIBREF5 shows that complex architectures are more sensitive to hyperparameter fluctuations and are susceptible to domains that consist of data with dissimilar characteristics. In this study, rather than employing an overly complex neural architecture, we focus on a relatively simpler neural structure that, in short, creates text embeddings using Doc2Vec BIBREF6 and then passes them through a Bi-directional LSTM (BiLSTM) with attention before making the final prediction.\n\nFurthermore, an important contribution of this paper to automatic document classification is the concept of dividing documents into chunks before processing. It is demonstrated that the segmentation of lengthy documents into smaller chunks of text allows the context of each document to be encapsulated in an improved way, leading to enhanced results. The intuition behind this idea was formed by investigating automatic audio segmentation research. Audio segmentation (also known as audio classification) is an essential pre-processing step in audio analysis that separates different types of sound (e.g. speech, music, silence etc.) and splits audio signals into chunks in order to further improve the comprehension of these signals BI\n\n[Passage 2 | Related Work]\nIn several industries that produce or handle colossal amounts of text data such as the legal industry, document\n\n[Passage 3 | Methods]\nThe novelty of this work is the application of audio segmentation used for speech recognition BIBREF13 in document classification. The ultimate purpose of audio segmentation is to divide the signal into segments, each of which contains distinct audio information. In our case, the same occurs during the document segmentation, where the split chunks become the inputs of our neural network.\n\nFrom a human perspective, when reading a rather long document or book, we are constantly storing and updating our memory with the essential parts or information of that record. Once enough information is stored in our memory we can form connections so as to gain a deeper understanding of the context and potentially extract valuable insight. In the same way, instead of passing the whole document to Doc2Vec, we split the document into multiple chunks (Figure FIGREF5). Hence, the machine can imitate human behaviour by identifying and determining the relevance of each chunk.\n\nWe create different models with respect to the number of chunks that we divide the initial text into, in order to observe how the different number of chunks affect the efficiency of the final model. These chunks are then used to train Doc2Vec. In short, the intuition behind Doc2Vec is analogous to the intuition behind Word2Vec, where the\n\n\n\n[Passage 4 | Methods]\nwords are used to make predictions about the target word (central word). The additional part of Doc2Vec is that it also considers the document ID when predicting a word. Ultimately, after the training each chunk has the form of an embedding.\n\nIn the next phase, we aggregate the different chunk embeddings of a document into one vector through the use of a BiLSTM (see Figure FIGREF10). First, the different chunk embeddings $E_{i}^1, E_{i}^2,..., E_{i}^n$ of a document are sequentially fed to the BiLSTM model. Then, the outputs of the forward and the backward layer are concatenated; $h_{it}=[\\overrightarrow{h_{it}}\\overleftarrow{h_{it}}]$. $h_{it}$ denotes the resulting vectors.\n\nThe final classification is subjected to the various features that each chunk contains. Thus, the attention mechanisms are introduced so as to enable the assignment of different weights to each chunk, depending on how strong of a class indicator this chunk is. In particular, the attention \n\n[Passage 5 | Methods]\nscores are assigned to the corresponding hidden state outputs as follows:\n\nHere $\\alpha _{it}$ is the attention score assigned to hidden state $h_{it}$ of document $i$ at time step $t$. This score is determined by the similarity between $u_{it}$ and $u_{w}$, where $u_{it}$ is a mere non-linear transformation of $h_{it}$ and $u_{w}$ is the context (category) vector BIBREF1. During the following steps, the products of the hidden states and their corresponding attention scores are calculated and the document vector $d_{i}$ is formed from the summation of those products. Note that $u_{w}$ is randomly initialised and then constantly updated during the training process.\n\nUltimately, we try different classifiers in order to assess the impact of the segmentation method. As part of the models of the first type, the resulting document vector is output from a batch normalisation layer. A linear transformation is then applied to that and this output is passed through a softmax classifier in order to acquire the multi-class probabilities. This final process is summarised \n\n[Passage 6 | Experimental Setup ::: Dataset]\nThe data we use to evaluate our model is a set of documents downloaded from EDGAR, an online public database from the U.S. Securities and Exchange Commission (SEC). EDGAR is the primary system for submissions by companies and others who are required by law to file information with the SEC. These documents can be grouped according to filing types, which determines the substantial content to fulfill their filing obligation. To work on as many documents as possible, we choose the following types: “10-Q”, “10-K”, “EX-99.1”, “EX-10.1” and “EX-101.INS”. The total number of documents is 28,445 and there are 5,689 documents for each filing type. We summarise the statistics of this dataset in Table TABREF11.\n\nAlmost all documents of type “10-K” begin with lines that contain identical headings. In order to enable the machine to truly comprehend why a document of type “10-K” should be categorised to that filing type, we remove the first six lines where the identical text is located. The model is then able to focus on finding common features that exist in documents of the same filing type, rather than focusing \n\n[Passage 7 | Results and Discussion]\nmethod.\n\nMore specifically, splitting the document into chunks yields higher test accuracy than having the whole document as input. Our first model with the BiLSTM based framework and the linear classifier reaches a 97.97% accuracy with a 1.1% improvement upon the benchmark model. Similarly, the second model with the SVM classifier reaches a remarkable 98.11% accuracy with a 0.4% improvement upon the benchmark model.\n\nA more thorough investigation of the test accuracy scores indicate that documents of type “EX-99.1\" are the ones that get misclassified the most, whereas the remaining four types of documents are in general classified correctly at a considerably higher rate. As confusion matrix plot in Figure FIGREF18 highlights, there are cases that documents of type “EX-10.1\" are misclassified as “EX-99.1\", however, the reverse occurs more frequently. Further exploration of documents of type “EX-99.1\" reveals that these documents often contain homogeneous agreements or clauses with the ones embodied in documents of type “EX-10.1\".\n\nUltimately, Figure FIGREF16 and Figure FIGREF17 demonstrate the increase of the efficiency of the document embeddings after the use of Bi\n\nQuestion: How is the text segmented?\nAnswer:",
+ "references": [
+  "dividing documents into chunks before processing",
+  "Unanswerable",
+  "They simply split document in chunks, get embedding for each chunk and train BiLSTM models with embeddings."
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1912.06905:4:0",
+  "fixed:1912.06905:8:256",
+  "fixed:1912.06905:0:256",
+  "fixed:1912.06905:4:512",
+  "fixed:1912.06905:4:256",
+  "fixed:1912.06905:6:0",
+  "fixed:1912.06905:1:0",
+  "fixed:1912.06905:8:0",
+  "fixed:1912.06905:9:0",
+  "fixed:1912.06905:4:768",
+  "fixed:1912.06905:2:0",
+  "fixed:1912.06905:7:0",
+  "fixed:1912.06905:0:512",
+  "fixed:1912.06905:0:0",
+  "fixed:1912.06905:6:256",
+  "fixed:1912.06905:3:256",
+  "fixed:1912.06905:3:0",
+  "fixed:1912.06905:8:512",
+  "fixed:1912.06905:5:0",
+  "fixed:1912.06905:7:256"
+ ],
+ "packed": [
+  {
+   "start": 1333,
+   "end": 2670,
+   "chunk_id": "fixed:1912.06905:0:256"
+  },
+  {
+   "start": 2830,
+   "end": 2941,
+   "chunk_id": "fixed:1912.06905:1:0"
+  },
+  {
+   "start": 5904,
+   "end": 7216,
+   "chunk_id": "fixed:1912.06905:4:0"
+  },
+  {
+   "start": 7216,
+   "end": 8192,
+   "chunk_id": "fixed:1912.06905:4:256"
+  },
+  {
+   "start": 8192,
+   "end": 9267,
+   "chunk_id": "fixed:1912.06905:4:512"
+  },
+  {
+   "start": 10985,
+   "end": 12101,
+   "chunk_id": "fixed:1912.06905:6:0"
+  },
+  {
+   "start": 15054,
+   "end": 16238,
+   "chunk_id": "fixed:1912.06905:8:256"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The novel approach divides the document into chunks.",
+ "f1": 0.3333333333333333,
+ "seconds": 0.47178632187501535,
+ "status": "ok"
+}

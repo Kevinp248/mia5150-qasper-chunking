@@ -1,0 +1,72 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1803.07828",
+ "qid": "1f40adc719d8ccda81e7e90525b577f5698b5aad",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What context is used when computing the embedding for an entity?",
+ "prompt": "Passages:\n[Passage 1 | Related Work]\nAn early effort to automatically generate features from structured knowledge was proposed in BIBREF6 . RESCAL BIBREF7 is a relational-learning algorithm based on Tensor Factorization using Alternating Least-Squares which has showed to scale to large RDF datasets such as YAGO BIBREF8 and reach good results in the tasks of link prediction, entity resolution, or collective classification BIBREF9 . Manifold approaches which rely on translations have been implemented so far BIBREF10 , BIBREF11 , BIBREF12 , BIBREF2 , BIBREF13 , BIBREF0 . TransE is the first method where relationships are interpreted as translations operating on the low-dimensional embeddings of the entities BIBREF10 . On the other hand, TransH models a relation as a hyperplane together with a translation operation on it BIBREF11 . TransA explores embedding methods for entities and relations belonging to two different knowledge graphs finding the optimal loss function BIBREF12 , whilst PTransE relies on paths to build the final vectors BIBREF1 . The algorithms TransR and CTransR proposed in BIBREF2 aim at building entity and relation embeddings in separate entity space and relation spaces, so as to learn embeddings through projected translations in the relation space; an extension of this algorithm makes use of rules to learn embeddings BIBREF13 . An effort to jointly embed structured and unstructured data (such as text) was proposed in BIBREF14 . The idea behind the DistMult approach is to consider entities as low-dimensional vectors learned from a neural network and relations as bilinear and/or linear mapping functions BIBREF15 . \n\n[Passage 2 | KG2Vec]\nFormally, let $t = (s,p,o)$ be a triple containing a subject, a predicate, and an object in a knowledge base $K$ . For any triple, $(s,p,o) \\subseteq E \\times R \\times (E \\cap L)$ , where $E$ is the set of all entities, $R$ is the set of all relations, and $L$ is the set of all literals (i.e., string or numerical values). A representation function $F$ defined as \n\n$$F : (E \\cap R \\cap L) \\rightarrow \\mathbb {R}^d$$   (Eq. 7) \n\nassigns a vector of dimensionality $d$ to an entity, a relation, or a literal. However, some approaches consider only the vector representations of entities or subjects (i.e, $\\lbrace s \\in E : \\exists (s, p, o) \\in K \\rbrace $ ). For instance, in approaches based on Tensor Factorization, given a relation, its subjects and objects are processed and transformed into sparse matrices; all the matrices are then combined into a tensor whose depth is the number of relations. For the final embedding, current approaches rely on dimensionality reduction to decrease the overall complexity BIBREF9 , BIBREF12 , BIBREF2 . The reduction is performed through an embedding map $\\Phi : \\mathbb {R}^d \\rightarrow \\mathbb {R}^k$ , which is a homomorphism that maps the initial vector space into a smaller, reduced space. The positive value $k < d$ is called the rank of the embedding. \n\n[Passage 3 | Scoring functions]\nSeveral methods have been proposed to evaluate word embeddings. The most common ones are based on analogies BIBREF22 , BIBREF23 , where word vectors are summed up together, e.g.: \n\n$$v[\"queen\"] \\approx v[\"king\"] + v[\"woman\"] - v[\"man\"]$$   (Eq. 13) \n\nAn analogy where the approximation above is satisfied within a certain threshold can thus predict hidden relationships among words, which in our environment means to predict new links among entities BIBREF4 . The analogy-based score function for a given triple $(\\bar{s},\\bar{p},\\bar{o})$ is defined as follows. \n\n$$score(\\bar{s},\\bar{p},\\bar{o}) = \\frac{1}{\\left|\\lbrace  (s,\\bar{p},o) \\in K \\rbrace  \\right|} \\sum _{(s,\\bar{p},o) \\in K} {\n{\\left\\lbrace \\begin{array}{ll}\n1 & \\text{if } \\left\\Vert v_{\\bar{s}} + v_o - v_s - v_{\\bar{o}} \\right\\Vert \\le \\epsilon \\\\\n0 & \\text{otherwise}\n\\end{array}\\right.}\n}$$   (Eq. 14) \n\nwhere $\\epsilon $ is an arbitrarily small positive value. In words, given a predicate $\\bar{p}$ , we select all triples where it occurs. For each triple, we compute the relation vector as the difference between the object and the subject vectors. \n\n[Passage 4 | Metrics]\nAs recently highlighted by several members of the ML and NLP communities, KGEs are rarely evaluated on downstream tasks different from link prediction (also known as knowledge base completion). Achieving high performances on link prediction does not necessarily mean that the generated embeddings are good, since the inference task is often carried out in combination with an external algorithm such as a neural network or a scoring function. The complexity is thus approach-dependent and distributed between the latent structure in the vector model and the parameters (if any) of the inference algorithm. For instance, a translational model such as TransE BIBREF10 would likely feature very complex embeddings, since in most approaches the inference function is a\n\n[Passage 5 | Runtime]\nIn this study, we aim at generating embeddings at a high rate while preserving accuracy. In Table 1 , we already showed that our simple pipeline can achieve a rate of almost $11,000$ triples per second on a large dataset such as DBpedia 2016-04. In Table 2 , we compare KG2Vec with three other scalable approaches for embedding knowledge bases. We selected the best settings of RDF2Vec and KGloVe according to their respective articles, since both algorithms had already been successfully evaluated on DBpedia BIBREF4 , BIBREF18 . We also tried to compute fastText embeddings on our machine, however we had to halt the process after three days. As the goal of our investigation is efficiency, we discarded any other KGE approach that would have needed more than three days of computation to deliver the final model BIBREF18 .\n\nRDF2Vec has shown to be the most expensive in terms of disk space consumed, as the created random walks amounted to $\\sim $ 300 GB of text. Moreover, we could not measure the runtime for the first phase of KGloVe, i.e. the calculation of the Personalized PageRank values of DBpedia entities. In fact, the authors used pre-computed entity ranks from BIBREF26 and the KGloVe source code does not feature a PageRank algorithm. We estimated the runtime comparing their hardware specs with ours. Despite being unable to reproduce any experiments from the other three approaches, we managed to evaluate their embeddings by downloading the pretrained models and creating a KG2Vec embedding model of the same DBpedia dataset there employed.\n\nQuestion: What context is used when computing the embedding for an entity?\nAnswer:",
+ "references": [
+  "a subject, a predicate, and an object in a knowledge base",
+  "context window of 2"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1803.07828:2:8",
+  "agentic:1803.07828:7:0",
+  "agentic:1803.07828:4:0",
+  "agentic:1803.07828:1:0",
+  "agentic:1803.07828:5:0",
+  "agentic:1803.07828:0:0",
+  "agentic:1803.07828:6:0",
+  "agentic:1803.07828:1:356",
+  "agentic:1803.07828:5:194",
+  "agentic:1803.07828:1:464",
+  "agentic:1803.07828:9:0",
+  "agentic:1803.07828:8:0",
+  "agentic:1803.07828:5:560",
+  "agentic:1803.07828:10:0",
+  "agentic:1803.07828:2:431",
+  "agentic:1803.07828:9:344",
+  "agentic:1803.07828:3:0",
+  "agentic:1803.07828:4:437",
+  "agentic:1803.07828:2:374",
+  "agentic:1803.07828:0:360",
+  "agentic:1803.07828:4:381",
+  "agentic:1803.07828:2:0"
+ ],
+ "packed": [
+  {
+   "start": 1928,
+   "end": 3547,
+   "chunk_id": "agentic:1803.07828:1:0"
+  },
+  {
+   "start": 5266,
+   "end": 6571,
+   "chunk_id": "agentic:1803.07828:2:8"
+  },
+  {
+   "start": 8288,
+   "end": 9409,
+   "chunk_id": "agentic:1803.07828:4:0"
+  },
+  {
+   "start": 10252,
+   "end": 11016,
+   "chunk_id": "agentic:1803.07828:5:0"
+  },
+  {
+   "start": 13943,
+   "end": 15502,
+   "chunk_id": "agentic:1803.07828:7:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "The passage does not provide specific information about the context used when computing the embedding for an entity.",
+ "f1": 0.1111111111111111,
+ "seconds": 0.6937829618749447,
+ "status": "ok"
+}

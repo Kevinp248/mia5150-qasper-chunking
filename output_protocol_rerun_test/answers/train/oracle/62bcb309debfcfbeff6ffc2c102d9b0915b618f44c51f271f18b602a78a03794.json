@@ -1,0 +1,29 @@
+{
+ "split": "train",
+ "condition": "oracle",
+ "pid": "1808.00265",
+ "qid": "83f22814aaed9b5f882168e22a3eac8f5fda3882",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they measure the correlation between manual groundings and model generated ones?",
+ "prompt": "Passages:\n[Passage 1 | Results]\nWe evaluate the performance of our proposed method using two criteria: i) rank-correlation BIBREF25 to evaluate visual grounding and ii) accuracy to evaluate question answering. Intuitively, rank-correlation measures the similarity between human and model attention maps under a rank-based metric. A high rank-correlation means that the model is `looking at' image areas that agree to the visual information used by a human to answer the same question. In terms of accuracy of a predicted answer INLINEFORM0 is evaluated by: DISPLAYFORM0 \n\nQuestion: How do they measure the correlation between manual groundings and model generated ones?\nAnswer:",
+ "references": [
+  "rank-correlation BIBREF25"
+ ],
+ "ranked_chunk_ids": [
+  null
+ ],
+ "packed": [
+  {
+   "start": 21964,
+   "end": 22502
+  }
+ ],
+ "context_tokens": 116,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Intuitively, rank-correlation measures the similarity between human and model attention maps under a rank-based metric.",
+ "f1": 0.13333333333333333,
+ "seconds": 0.40509736537495655,
+ "status": "ok"
+}

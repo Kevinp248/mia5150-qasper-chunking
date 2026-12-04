@@ -1,0 +1,88 @@
+{
+ "split": "dev",
+ "condition": "fixed",
+ "pid": "1604.00727",
+ "qid": "7705dd04acedaefee30d8b2c9978537afb2040dc",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What word level and character level model baselines are used?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\ncoder-decoder framework that significantly improves performance over state-of-the-art word-level neural models, while also providing a much more compact model that can be learned from less data.\n\nFirst, we use a long short-term memory (LSTM) BIBREF4 encoder to embed the question. Second, to make our model robust to unseen KB entries, we extract embeddings for questions, predicates and entities purely from their character-level representations. Character-level modeling has been previously shown to generalize well to new words not seen during training BIBREF5 , BIBREF6 , which makes it ideal for this task. Third, to scale our model to handle the millions of entities and thousands of predicates in the KB, instead of using a large output layer in the decoder to directly predict the entity and predicate, we use a general interaction function between the question embeddings and KB embeddings that measures their semantic relevance to determine the output. The combined use of character-level modeling and a semantic relevance function allows us to successfully produce likelihood scores for the KB entries that are not present in our vocabulary, a challenging task for standard encoder-decoder frameworks.\n\n\n\n[Passage 2 | Introduction]\nOur novel, character-level encoder-decoder model is compact, requires significantly less data to train than previous work, and is able to generalize well to unseen entities in test time. In particular, without use of ensembles, we achieve 70.9% accuracy in the Freebase2M setting and 70.3% accuracy in the Freebase5M setting on the SimpleQuestions dataset, outperforming the previous state-of-arts of 62.7% and 63.9% BIBREF0 by 8.2% and 6.4% respectively. Moreover, we only use the training questions provided in SimpleQuestions to train our model, which cover about 24% of words in entity aliases on the test set. This demonstrates the robustness of the character-level model to unseen entities. In contrast, data augmentation is usually necessary to provide more coverage for unseen entities and predicates, as done in previous work BIBREF0 , BIBREF1 .\n\n[Passage 3 | Related Work]\nthe question and determine the most likely KB query.\n\nMost of these approaches use word-level embeddings to encode entities and predicates, and therefore might suffer from the out-of-vocabulary (OOV) problem when they encounter unseen words during test time. Consequently, they often rely on significant data augmentation from sources such as Paralex BIBREF2 , which contains 18 million question-paraphrase pairs scraped from WikiAnswers, to have sufficient examples for each word they encounter BIBREF11 , BIBREF1 , BIBREF0 .\n\nAs opposed to word-level modeling, character-level modeling can be used to handle the OOV issue. While character-level modeling has not been applied to factoid question answering before, it has been successfully applied to information retrieval, machine translation, sentiment analysis, classification, and named entity recognition BIBREF12 , BIBREF13 , BIBREF6 , BIBREF14 , BIBREF15 , BIBREF16 , BIBREF17 , BIBREF18 , BIBREF19 . Moreover, gflstm demonstrate that gated-feedback LSTMs on top of character-level embeddings can capture long-term dependencies \n\n[Passage 4 | End-to-end Results on SimpleQuestions]\nFollowing babidataset, we report results on the SimpleQuestions dataset in terms of SQ accuracy, for both FB2M and FB5M settings in Table 1. SQ accuracy is defined as the percentage of questions for which the model generates a correct KB query (i.e., both the topic entity and predicate are correct). Our single character-level model achieves SQ accuracies of 70.9% and 70.3% on the FB2M and FB5M settings, outperforming the previous state-of-art results by 8.2% and 6.4%, respectively. Compared to the character-level model, which only has 1.2M parameters, our word-level model has 19.9M parameters, and only achieves a best SQ accuracy of 53.9%. In addition, in contrast to previous work, the OOV issue is much more severe for our word-level model, since we use no data augmentation to cover entities unseen in the train set.\n\n[Passage 5 | Ablation and Embedding Experiments]\nWe carry out ablation studies in Sections 5.2.1 and 5.2.2 through a set of random-sampling experiments. In these experiments, for each question, we randomly sample 200 entities and predicates from the test set as noise samples. We then mix the gold entity and predicate into these negative samples, and evaluate the accuracy of our model in predicting the gold predicate or entity from this mixed set.\n\nWe first explore using word-level models as an alternative to character-level models to construct embeddings for questions, entities and predicates.\n\nBoth word-level and character-level models perform comparably well when predicting the predicate, reaching an accuracy of around 80% (Table 3). However, the word-level model has considerable difficulty generalizing to unseen entities, and is only able to predict 45% of the entities accurately from the mixed set. These results clearly demonstrate that the OOV issue is much more severe for entities than predicates, and the difficulty word-level models have when generalizing to new entities.\n\nIn contrast, character-level models have no such issues, and achieve a 96.6% accuracy in predicting the correct entity on the mixed set. This demonstrates that character-level models en\n\n[Passage 6 | Attention Mechanisms]\nIn order to further understand how the model performs question answering, we visualize the attention distribution over question characters in the decoding process. In each sub-figure of Figure 2, the x-axis is the character sequence of the question, and the y-axis is the attention weight distribution $\\lbrace \\alpha _i\\rbrace $ . The blue curve is the attention distribution when generating the entity, and green curve is the attention distribution when generating the predicate.\n\nInterestingly, as the examples show, the attention distribution typically peaks at empty spaces. This indicates that the character-level model learns that a space defines an ending point of a complete linguistic unit. That is, the hidden state of the LSTM encoder at a space likely summarizes content about the character sequence before that space, and therefore contains important semantic information that the decoder needs to attend to.\n\nAlso, we observe that entity attention distributions are usually less sharp and span longer portions of words, such as john or rutters, than predicate attention distributions (e.g., Figure 2a). For entities, semantic information may accumulate gradually when seeing more and more characters, while for predicates, semantic information will become clear only after seeing the complete word. For example\n\n[Passage 7 | Attention Mechanisms]\n, it may only be clear that characters such as song by refer to a predicate after a space, as opposed to the name of a song such as song bye bye love (Figures 2a, 2b). In contrast, a sequence of characters starts to become a likely entity after seeing an incomplete name such as joh or rutt.\n\nIn addition, a character-level model can identify entities whose English aliases were never seen in training, such as phrenology (Figure 2d). The model apparently learns that words ending\n\nQuestion: What word level and character level model baselines are used?\nAnswer:",
+ "references": [
+  "None",
+  "Word-level Memory Neural Networks (MemNNs) proposed in Bordes et al. (2015)"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1604.00727:1:256",
+  "fixed:1604.00727:10:0",
+  "fixed:1604.00727:9:0",
+  "fixed:1604.00727:0:256",
+  "fixed:1604.00727:0:512",
+  "fixed:1604.00727:11:0",
+  "fixed:1604.00727:11:256",
+  "fixed:1604.00727:13:0",
+  "fixed:1604.00727:7:0",
+  "fixed:1604.00727:5:256",
+  "fixed:1604.00727:3:0",
+  "fixed:1604.00727:5:768",
+  "fixed:1604.00727:1:512",
+  "fixed:1604.00727:8:256",
+  "fixed:1604.00727:5:512",
+  "fixed:1604.00727:8:0",
+  "fixed:1604.00727:2:0",
+  "fixed:1604.00727:10:256",
+  "fixed:1604.00727:0:0",
+  "fixed:1604.00727:4:0",
+  "fixed:1604.00727:11:512",
+  "fixed:1604.00727:12:0",
+  "fixed:1604.00727:1:0",
+  "fixed:1604.00727:4:256",
+  "fixed:1604.00727:5:0",
+  "fixed:1604.00727:6:0",
+  "fixed:1604.00727:5:1024",
+  "fixed:1604.00727:6:256"
+ ],
+ "packed": [
+  {
+   "start": 1138,
+   "end": 2352,
+   "chunk_id": "fixed:1604.00727:0:256"
+  },
+  {
+   "start": 2352,
+   "end": 3206,
+   "chunk_id": "fixed:1604.00727:0:512"
+  },
+  {
+   "start": 4390,
+   "end": 5475,
+   "chunk_id": "fixed:1604.00727:1:256"
+  },
+  {
+   "start": 15743,
+   "end": 16570,
+   "chunk_id": "fixed:1604.00727:9:0"
+  },
+  {
+   "start": 16572,
+   "end": 17805,
+   "chunk_id": "fixed:1604.00727:10:0"
+  },
+  {
+   "start": 18459,
+   "end": 19784,
+   "chunk_id": "fixed:1604.00727:11:0"
+  },
+  {
+   "start": 19784,
+   "end": 20264,
+   "chunk_id": "fixed:1604.00727:11:256"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "word-level and character-level",
+ "f1": 0.14285714285714285,
+ "seconds": 0.6936741997499212,
+ "status": "ok"
+}

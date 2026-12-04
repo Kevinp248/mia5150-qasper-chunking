@@ -1,0 +1,91 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1806.09652",
+ "qid": "fb06ed5cf9f04ff2039298af33384ca71ddbb461",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How much data do they manage to gather online?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nBoth neural and statistical machine translation approaches are highly reliant on the availability of large amounts of data and are known to perform poorly in low resource settings. Recent crowd-sourcing efforts and workshops on machine translation have resulted in small amounts of parallel texts for building viable machine translation systems for low-resource pairs BIBREF0 . But, they have been shown to suffer from low accuracy (incorrect translation) and low coverage (high out-of-vocabulary rates), due to insufficient training data. In this project, we try to address the high OOV rates in low-resource machine translation systems by leveraging the increasing amount of multilingual content available on the Internet for enriching the bilingual lexicon.\n\nComparable corpora such as Wikipedia, are collections of topic-aligned but non-sentence-aligned multilingual documents which are rich resources for extracting parallel sentences from. \n\n[Passage 2 | Introduction]\nFor example, Figure FIGREF1 shows that there are equivalent sentences on the page about Donald Trump in Tamil and English, and the phrase alignment for an example sentence is shown in Table TABREF4 .\n\nTable TABREF2 shows that there are at least tens of thousands of bilingual articles on Wikipedia which could potentially have at least as many parallel sentences that could be mined to address the scarcity of parallel sentences as indicated in column 2 which shows the number of sentence-pairs in the largest available bilingual corpora for xx-en. As shown by BIBREF1 ( BIBREF1 ), the illustrated data sparsity can be addressed by extending the scarce parallel sentence-pairs with those automatically extracted from Wikipedia and thereby improving the performance of statistical machine translation systems.\n\nIn this paper, we will propose a neural approach to parallel sentence extraction and compare the BLEU scores of machine translation systems with and without the use of the extracted sentence pairs to justify the effectiveness of this method. Compared to previous approaches which require specialized meta-data from document structure or significant amount of hand-engineered features, the neural model for extracting parallel sentences is learned end-to-end using only a small bootstrap set of parallel sentence pairs.\n\n[Passage 3 | Related Work]\nSMT systems were trained on the extracted sentence pairs using the additional features from the comparable corpora like distortion and position of current and previously aligned sentences. This resulted in a state of the art approach with respect to the translation performance of low resource languages.\n\nSimilar to our proposed approach, BIBREF5 ( BIBREF5 ) showed how using parallel documents from Wikipedia for domain specific alignment would improve translation quality of SMT systems on in-domain data. In this method, similarity between all pairs of cross-language sentences with different text similarity measures are estimated. The issue of domain definition is overcome by the use of IR techniques which use the characteristic vocabulary of the domain to query a Lucene search engine over the entire corpus. The candidate sentences are defined based on word overlap and the decision whether a sentence pair is parallel or not using the maximum entropy classifier. \n\n[Passage 4 | Related Work]\nThe difference in the BLEU scores between out of domain and domain-specific translation is proved clearly using the word embeddings from characteristic vocabulary extracted using the extracted additional bitexts.\n\n BIBREF2 ( BIBREF2 ) extract parallel sentences without the use of a classifier. Target language candidate sentences are found using the translation of source side comparable corpora. Sentence tail removal is used to strip the tail parts of sentence pairs which differ only at the end. This, along with the use of parallel sentences enhanced the BLEU score and helped to determine if the translated source sentence and candidate target sentence are parallel by measuring the word and translation error rate. \n\n[Passage 5 | Approach]\nIn this section, we will describe the entire pipeline, depicted in Figure FIGREF5 , which is involved in training a parallel sentence extraction system, and also to infer and decode high-precision nearly-parallel sentence-pairs from bilingual article pages collected from Wikipedia.\n\n[Passage 6 | Bootstrap Dataset]\nThe parallel sentence extraction system needs a sentence aligned corpus which has been curated. These sentences were used as the ground truth pairs when we trained the model to classify parallel sentence pair from non-parallel pairs.\n\n[Passage 7 | Model]\nWe estimate the probability that the sentences are translations of each other by feeding the matching vectors into fully connected layers: DISPLAYFORM0 \n\nwhere INLINEFORM0 is the sigmoid function, INLINEFORM1 , INLINEFORM2 , INLINEFORM3 , INLINEFORM4 and INLINEFORM5 are model parameters. The model is trained by minimizing the cross entropy of our labeled sentence pairs: DISPLAYFORM0 \n\nwhere INLINEFORM0 is the number of source sentences and INLINEFORM1 is the number of candidate target sentences being considered.\n\nFor prediction, a sentence pair is classified as parallel if the probability score is greater than or equal to a decision threshold INLINEFORM0 that we need to fix. We found that to get high precision sentence pairs, we had to use INLINEFORM1 , and if we were able to sacrifice some precision for recall, a lower INLINEFORM2 of 0.80 would work in the favor of reducing OOV rates. DISPLAYFORM0 \n\n[Passage 8 | Evaluation Metrics]\nFor the evaluation of the performance of our sentence extraction models, we looked at a few sentences manually, and have done a qualitative analysis, as there was no gold standard evaluation set for sentences extracted from Wikipedia. In Table TABREF13 , we can see the qualitative accuracy for some parallel sentences extracted from Tamil. The sentences extracted from Tamil, have been translated to English using Google Translate, so as to facilitate a comparison with the sentences extracted from English.\n\nFor the statistical machine translation and neural machine translation evaluation we use the BLEU score BIBREF13 as an evaluation metric, computed using the multi-bleu script from Moses BIBREF14 .\n\n[Passage 9 | Sentence Alignment]\nFigures FIGREF16 shows the number of high precision sentences that were extracted at INLINEFORM0 without greedy decoding. Greedy decoding could be thought of as sampling without replacement, where a sentence that's already been extracted on one side of the extraction system, is precluded from being considered again. Hence, the number of sentences without greedy decoding, are of an order of magnitude higher than with decoding, as can be seen in Figure FIGREF16 .\n\n[Passage 10 | Conclusion]\nIn this paper, we evaluated the benefits of using a neural network procedure to extract parallel sentences. Unlike traditional translation systems which make use of multi-step classification procedures, this method requires just a parallel corpus to extract parallel sentence pairs using a Siamese BiRNN encoder using GRU as the activation function.\n\nThis method is extremely beneficial for translating language pairs with very little parallel corpora. These parallel sentences facilitate significant improvement in machine translation quality when compared to a generic system as has been shown in our results.\n\nThe experiments are shown for English-Tamil and English-Hindi language pairs. Our model achieved a marked percentage increase in the BLEU score for both en–ta and en–hi language pairs. We demonstrated a percentage increase in BLEU scores of 11.03% and 14.7% for en–ta and en–hi pairs respectively, due to the use of parallel-sentence pairs extracted from comparable corpora using the neural architecture.\n\nAs a follow-up to this work, we would be comparing our framework against other sentence alignment methods described in BIBREF20 , BIBREF21 , BIBREF22 and BIBREF23 . It has also been interesting to\n\nQuestion: How much data do they manage to gather online?\nAnswer:",
+ "references": [
+  "INLINEFORM0 bilingual English-Tamil and INLINEFORM1 English-Hindi titles on the Wikimedia",
+  "INLINEFORM0 bilingual English-Tamil, INLINEFORM1 English-Hindi titles"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1806.09652:0:0",
+  "semantic:1806.09652:5:333",
+  "semantic:1806.09652:8:0",
+  "semantic:1806.09652:2:0",
+  "semantic:1806.09652:3:0",
+  "semantic:1806.09652:7:0",
+  "semantic:1806.09652:1:218",
+  "semantic:1806.09652:0:178",
+  "semantic:1806.09652:1:390",
+  "semantic:1806.09652:10:0",
+  "semantic:1806.09652:6:0",
+  "semantic:1806.09652:4:0",
+  "semantic:1806.09652:1:525",
+  "semantic:1806.09652:9:0",
+  "semantic:1806.09652:5:0",
+  "semantic:1806.09652:1:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 946,
+   "chunk_id": "semantic:1806.09652:0:0"
+  },
+  {
+   "start": 946,
+   "end": 2274,
+   "chunk_id": "semantic:1806.09652:0:178"
+  },
+  {
+   "start": 3389,
+   "end": 4363,
+   "chunk_id": "semantic:1806.09652:1:218"
+  },
+  {
+   "start": 4363,
+   "end": 5085,
+   "chunk_id": "semantic:1806.09652:1:390"
+  },
+  {
+   "start": 5896,
+   "end": 6178,
+   "chunk_id": "semantic:1806.09652:2:0"
+  },
+  {
+   "start": 6180,
+   "end": 6413,
+   "chunk_id": "semantic:1806.09652:3:0"
+  },
+  {
+   "start": 8819,
+   "end": 9731,
+   "chunk_id": "semantic:1806.09652:5:333"
+  },
+  {
+   "start": 10582,
+   "end": 11288,
+   "chunk_id": "semantic:1806.09652:7:0"
+  },
+  {
+   "start": 11290,
+   "end": 11755,
+   "chunk_id": "semantic:1806.09652:8:0"
+  },
+  {
+   "start": 12854,
+   "end": 14069,
+   "chunk_id": "semantic:1806.09652:10:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Comparable corpora such as Wikipedia, are collections of topic-aligned but non-sentence-aligned multilingual documents which are rich resources for extracting parallel sentences from.",
+ "f1": 0.0,
+ "seconds": 0.6113057183749788,
+ "status": "ok"
+}

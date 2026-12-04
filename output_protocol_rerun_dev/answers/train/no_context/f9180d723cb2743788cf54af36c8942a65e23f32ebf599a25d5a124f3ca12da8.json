@@ -1,0 +1,22 @@
+{
+ "split": "train",
+ "condition": "no_context",
+ "pid": "1805.12032",
+ "qid": "b161febf86cdd58bd247a934120410068b24b7d1",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are the nine types?",
+ "prompt": "Question: What are the nine types?\nAnswer:",
+ "references": [
+  "agreement, answer, appreciation, disagreement, elaboration, humor, negative reaction, question, other"
+ ],
+ "ranked_chunk_ids": [],
+ "packed": [],
+ "context_tokens": 0,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable. The text does not provide information on the number of types.",
+ "f1": 0.0,
+ "seconds": 0.20204147487498858,
+ "status": "ok"
+}

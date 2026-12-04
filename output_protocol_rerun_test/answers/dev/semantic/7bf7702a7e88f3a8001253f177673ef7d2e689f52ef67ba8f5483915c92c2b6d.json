@@ -1,0 +1,72 @@
+{
+ "split": "dev",
+ "condition": "semantic",
+ "pid": "1709.10367",
+ "qid": "777217e025132ddc173cf33747ee590628a8f62f",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What experiments are used to demonstrate the benefits of this approach?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nWord embeddings BIBREF0 , BIBREF1 , BIBREF2 , BIBREF3 , BIBREF4 , BIBREF5 , BIBREF6 are unsupervised learning methods for capturing latent semantic structure in language. Word embedding methods analyze text data to learn distributed representations of the vocabulary that capture its co-occurrence statistics. These representations are useful for reasoning about word usage and meaning BIBREF7 , BIBREF8 . Word embeddings have also been extended to data beyond text BIBREF9 , BIBREF10 , such as items in a grocery store or neurons in the brain. efe is a probabilistic perspective on embeddings that encompasses many existing methods and opens the door to bringing expressive probabilistic modeling BIBREF11 , BIBREF12 to the problem of learning distributed representations.\n\nWe develop sefe, an extension of efe for studying how embeddings can vary across groups of related data. We will study several examples: in U.S. Congressional speeches, word usage can vary across states or party affiliations; in scientific literature, the usage patterns of technical terms can vary across fields; in supermarket shopping data, co-purchase patterns of items can vary across seasons of the year. We will see that sefe discovers a per-group embedding representation of objects. While the naïve approach of fitting an individual embedding model for each group would typically suffer from lack of data—especially in groups for which fewer observations are available—we develop two methods that can share information across groups.\n\nFigure FIGREF1 illustrates the kind of variation that we can capture. \n\n[Passage 2 | Introduction]\nWe fit an sefe to ArXiv abstracts grouped into different sections, such as computer science (cs), quantitative finance (q-fin), and nonlinear sciences (nlin). sefe results in a per-section embedding of each term in the vocabulary. Using the fitted embeddings, we illustrate similar words to the word 1.10intelligence. We can see that how 1.10intelligence is used varies by field: in computer science the most similar words include 1.10artificial and 1.10ai; in finance, similar words include 1.10abilities and 1.10consciousness.\n\nIn more detail, embedding methods posit two representation vectors for each term in the vocabulary; an embedding vector and a context vector. (We use the language of text for concreteness; as we mentioned, efe extend to other types of data.) The idea is that the conditional probability of each observed word depends on the interaction between the embedding vector and the context vectors of the surrounding words. In sefe, we posit a separate set of embedding vectors for each group but a shared set of context vectors; this ensures that the embedding vectors are in the same space.\n\nWe propose two methods to share statistical strength among the embedding vectors. The first approach is based on hierarchical modeling BIBREF13 , which assumes that the group-specific embedding representations are tied through a global embedding. The second approach is based on amortization BIBREF14 , BIBREF15 , which considers that the individual embeddings are the output of a deterministic function of a global embedding representation. We use stochastic optimization to fit large data sets.\n\n\n\n[Passage 3 | Background: Exponential Family Embeddings]\nThe definition of the context varies across applications. In text, it corresponds to the set of words in a fixed-size window centered at location INLINEFORM2 .\n\nGiven the context INLINEFORM0 and the corresponding observations INLINEFORM1 indexed by INLINEFORM2 , the distribution for INLINEFORM3 is in the exponential family, DISPLAYFORM0 \n\n with sufficient statistics INLINEFORM0 and natural parameter INLINEFORM1 . The parameter vectors interact in the conditional probability distributions of each observation INLINEFORM2 as follows. The embedding vectors INLINEFORM3 and the context vectors INLINEFORM4 are combined to form the natural parameter, DISPLAYFORM0 \n\n where INLINEFORM0 is the link function. Exponential family embeddings can be understood as a bank of glm. The context vectors are combined to give the covariates, and the “regression coefficients” are the embedding vectors. \n\n[Passage 4 | Background: Exponential Family Embeddings]\nIn Eq. EQREF6 , the link function INLINEFORM1 plays the same role as in glm and is a modeling choice. We use the identity link function.\n\nThe third ingredient of the efe model is the parameter sharing structure, which indicates how the embedding vectors are shared across observations. In the standard efe model, we use\n\n[Passage 5 | Structured Exponential Family Embeddings]\nAmortization. The idea of amortization has been applied in the literature to develop amortized inference algorithms BIBREF14 , BIBREF15 . The main insight behind amortization is to reuse inferences about past experiences when presented with a new task, leveraging the accumulated knowledge to quickly solve the new problem. Here, we use amortization to control the number of parameters of the sefe model. In particular, we set the per-group embeddings INLINEFORM0 to be the output of a deterministic function of the global embedding vectors, INLINEFORM1 . We use a different function INLINEFORM2 for each group INLINEFORM3 , and we parameterize them using neural networks, similarly to other works on amortized inference BIBREF28 , BIBREF29 , BIBREF30 , BIBREF31 . Unlike standard uses of amortized inference, in sefe the input to the functions INLINEFORM4 is unobserved and must be estimated together with the parameters of the functions INLINEFORM5 .\n\nDepending on the architecture of the neural networks, the amortization can significantly reduce the number of parameters in the model (as compared to the non-amortized model), while still having the flexibility to model different embedding vectors for each group. The number of parameters in the sefe model is INLINEFORM0 , where INLINEFORM1 is the number of groups, INLINEFORM2 is the dimensionality of the embedding vectors, and INLINEFORM3 is the number of objects (e.g., the vocabulary size). With amortization, we reduce the number of parameters to INLINEFORM4 , where INLINEFORM5 is the number of parameters of the neural network. Since typically INLINEFORM6 , this corresponds to a significant reduction in the number of parameters, even when INLINEFORM7 scales linearly with INLINEFORM8 .\n\n\n\n[Passage 6 | Empirical Study]\nIn this section, we describe the experimental study. We fit the sefe model on three datasets and compare it against the efe BIBREF10 . Our quantitative results show that sharing the context vectors provides better results, and that amortization and hierarchical structure give further improvements.\n\nData. We apply the sefe on three datasets: ArXiv papers, U.S. Senate speeches, and purchases on supermarket grocery shopping data. We describe these datasets below, and we provide a summary of the datasets in Table TABREF17 .\n\nArXiv papers: This dataset contains the abstracts of papers published on the ArXiv under the 19 different tags between April 2007 and June 2015. We treat each tag as a group and fit sefe with the goal of uncovering which words have the strongest shift in usage. We split the abstracts into training, validation, and test sets, with proportions of INLINEFORM0 , INLINEFORM1 , and INLINEFORM2 , respectively.\n\n\n\nQuestion: What experiments are used to demonstrate the benefits of this approach?\nAnswer:",
+ "references": [
+  "On each dataset, we compare four approaches based on sefe with two efe BIBREF10 baselines. All are fit using sgd BIBREF34 . In particular, we compare the following methods:",
+  "Calculate test log-likelihood on the three considered datasets"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1709.10367:4:0",
+  "semantic:1709.10367:0:0",
+  "semantic:1709.10367:0:345",
+  "semantic:1709.10367:2:238",
+  "semantic:1709.10367:3:729",
+  "semantic:1709.10367:2:412",
+  "semantic:1709.10367:3:1646",
+  "semantic:1709.10367:0:712",
+  "semantic:1709.10367:3:1374",
+  "semantic:1709.10367:1:0",
+  "semantic:1709.10367:4:352",
+  "semantic:1709.10367:3:583",
+  "semantic:1709.10367:2:0",
+  "semantic:1709.10367:3:1113",
+  "semantic:1709.10367:3:236",
+  "semantic:1709.10367:3:0",
+  "semantic:1709.10367:4:204"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1589,
+   "chunk_id": "semantic:1709.10367:0:0"
+  },
+  {
+   "start": 1589,
+   "end": 3202,
+   "chunk_id": "semantic:1709.10367:0:345"
+  },
+  {
+   "start": 6907,
+   "end": 7798,
+   "chunk_id": "semantic:1709.10367:2:238"
+  },
+  {
+   "start": 7798,
+   "end": 8117,
+   "chunk_id": "semantic:1709.10367:2:412"
+  },
+  {
+   "start": 12163,
+   "end": 13915,
+   "chunk_id": "semantic:1709.10367:3:729"
+  },
+  {
+   "start": 17696,
+   "end": 18631,
+   "chunk_id": "semantic:1709.10367:4:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 0.3184713375796178,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "In this section, we describe the experimental study. We fit the sefe model on three datasets and compare it against the efe BIBREF10 .",
+ "f1": 0.3829787234042553,
+ "seconds": 0.8808076197499304,
+ "status": "ok"
+}

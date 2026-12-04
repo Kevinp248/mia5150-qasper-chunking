@@ -1,0 +1,92 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1906.05506",
+ "qid": "a28c73a6a8c46a43a1eec2b42b542dd7fde1e30e",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which dataset do they evaluate on for headline generation?",
+ "prompt": "Passages:\n[Passage 1 | Datasets]\nWe used the standard benchmark datasets for the word-level language modeling: Penn Treebank (PTB) BIBREF16 , WikiText-2 (WT2), and WikiText-103 (WT103) BIBREF17 . BIBREF18 and BIBREF17 published pre-processed PTB, WT2, and WT103. Following the previous studies, we used these pre-processed datasets for our experiments.\n\nTable TABREF14 describes the statistics of the datasets. Table TABREF14 demonstrates that the vocabulary size of WT103 is too large, and thus it is impractical to compute char INLINEFORM0 -MS-vec for all words at every step. Therefore, we did not use INLINEFORM1 for word tying. In other words, we used only word embeddings INLINEFORM2 as the weight matrix INLINEFORM3 in WT103.\n\n\n\n[Passage 2 | Datasets]\nFor machine translation, we used two kinds of language pairs: English-French and English-German sentences in the IWSLT 2016 dataset. The dataset contains about 208K English-French pairs and 189K English-German pairs. We conducted four translation tasks: from English to each language (En-Fr and En-De), and their reverses (Fr-En and De-En).\n\nFor headline generation, we used sentence-headline pairs extracted from the annotated English Gigaword corpus BIBREF35 in the same manner as BIBREF2 . The training set contains about 3.8M sentence-headline pairs. For evaluation, we exclude the test set constructed by BIBREF2 because it contains some invalid instances, as reported in BIBREF33 . We instead used the test sets constructed by BIBREF33 and BIBREF34 .\n\n[Passage 3 | Results]\nTable TABREF15 shows perplexities of the baselines and the proposed method. We varied INLINEFORM0 for char INLINEFORM1 -MS-vec from 2 to 4. For the baseline, we also applied two word embeddings to investigate the performance in the case where we use more kinds of word embeddings. In detail, we prepared INLINEFORM2 and used INLINEFORM3 instead of INLINEFORM4 in Equation . Table TABREF15 also shows the number of character INLINEFORM5 -grams in each dataset. This table indicates that char INLINEFORM6 -MS-vec improved the performance of state-of-the-art models except for char4-MS-vec on WT103. These results indicate that char INLINEFORM7 -MS-vec can raise the quality of word-level language models. In particular, Table TABREF15 shows that char3-MS-vec achieved the best scores consistently. In contrast, an additional word embedding did not improve the performance. This fact implies that the improvement of char INLINEFORM8 -MS-vec is caused by using character INLINEFORM9 -grams. Thus, we answer yes to the first research question.\n\n\n\n[Passage 4 | Results]\nWe explored the effectiveness of multi-dimensional self-attention for word embedding construction. Table TABREF24 shows perplexities of using several encoders on the PTB dataset. As in BIBREF8 , we applied CNN to construct word embeddings (charCNN in Table TABREF24 ). Moreover, we applied the summation and standard self-attention, which computes the scalar value as a weight for a character INLINEFORM0 -gram embedding, to construct word embeddings (char INLINEFORM1 -Sum-vec and char INLINEFORM2 -SS-vec, respectively). For CNN, we used hyperparameters identical to BIBREF8 (“Original Settings” in Table TABREF24 ) but the setting has two differences from other architectures: 1. The dimension of the computed vectors is much larger than the dimension of the baseline word embeddings and 2. The dimension of the input character embeddings is much smaller than the dimension of the baseline word embeddings. Therefore, we added two configurations: assigning the dimension of the computed vectors and input character embeddings a value identical to the baseline word embeddings (in Table TABREF24 , “Small CNN result dims” and “Large embedding dims”, respectively).\n\nTable TABREF24 shows that the proposed char INLINEFORM0 -MS-vec outperformed charCNN even though the original settings of charCNN had much larger parameters. Moreover, we trained charCNN with two additional settings but CNN did not improve the baseline performance. This result implies that char INLINEFORM1 -MS-vec is better embeddings than ones constructed by applying CNN to character embeddings. \n\n[Passage 5 | Results]\nFinally,\n\n[Passage 6 | Results]\nTables TABREF31 and TABREF32 show the results of machine translation and headline generation, respectively. These tables show that EncDec+char3-MS-vec outperformed EncDec in all test data. In other words, these results indicate that our proposed method also has a positive effect on the neural encoder-decoder model. Moreover, it is noteworthy that char3-MS-vec improved the performance of EncDec even though the vocabulary set constructed by BPE contains subwords. This implies that character INLINEFORM0 -gram embeddings improve the quality of not only word embeddings but also subword embeddings.\n\nIn addition to the results of our implementations, the lower portion of Table TABREF32 contains results reported in previous studies. Table TABREF32 shows that EncDec+char3-MS-vec also outperformed the methods proposed in previous studies. Therefore, EncDec+char3-MS-vec achieved the top scores in the test sets constructed by BIBREF33 and BIBREF34 even though it does not have a task-specific architecture such as the selective gate proposed by BIBREF33 .\n\n\n\n[Passage 7 | Experiments on Applications]\nAs described in Section SECREF1 , neural encoder-decoder models can be interpreted as conditional neural language models. Therefore, to investigate if the proposed method contributes to encoder-decoder models, we conduct experiments on machine translation and headline generation tasks.\n\n[Passage 8 | Experimental Settings]\nWe employed the neural encoder-decoder with attention mechanism described in BIBREF34 as the base model. Its encoder consists of a 2-layer bidirectional LSTM and its decoder consists of a 2-layer LSTM with attention mechanism proposed by BIBREF36 . We refer to this neural encoder-decoder as EncDec. To investigate the effect of the proposed method, we introduced char3-MS-vec into EncDec. Here, we applied char3-MS-vec to both the encoder and decoder. Moreover, we did not apply word tying technique to EncDec because it is default setting in the widely-used encoder-decoder implementation.\n\nWe set the embedding size and dimension of the LSTM hidden state to 500 for machine translation and 400 for headline generation. The mini-batch size is 64 for machine translation and 256 for headline generation. For other hyperparameters, we followed the configurations described in BIBREF34 . We constructed the vocabulary set by using Byte-Pair-Encoding (BPE) BIBREF37 because BPE is a currently widely-used technique for vocabulary construction. We set the number of BPE merge operations to 16K for machine translation and 5K for headline generation.\n\nQuestion: Which dataset do they evaluate on for headline generation?\nAnswer:",
+ "references": [
+  "English Gigaword corpus",
+  "English Gigaword corpus BIBREF35",
+  " the annotated English Gigaword corpus"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1906.05506:6:202",
+  "agentic:1906.05506:6:0",
+  "agentic:1906.05506:9:0",
+  "agentic:1906.05506:8:1417",
+  "agentic:1906.05506:8:405",
+  "agentic:1906.05506:10:0",
+  "agentic:1906.05506:8:0",
+  "agentic:1906.05506:8:1235",
+  "agentic:1906.05506:1:0",
+  "agentic:1906.05506:7:0",
+  "agentic:1906.05506:11:0",
+  "agentic:1906.05506:8:864",
+  "agentic:1906.05506:0:0",
+  "agentic:1906.05506:8:308",
+  "agentic:1906.05506:0:263",
+  "agentic:1906.05506:4:0",
+  "agentic:1906.05506:3:375",
+  "agentic:1906.05506:0:445",
+  "agentic:1906.05506:2:0",
+  "agentic:1906.05506:5:0",
+  "agentic:1906.05506:8:779",
+  "agentic:1906.05506:8:252",
+  "agentic:1906.05506:3:0",
+  "agentic:1906.05506:8:1667",
+  "agentic:1906.05506:8:975",
+  "agentic:1906.05506:12:0"
+ ],
+ "packed": [
+  {
+   "start": 8358,
+   "end": 9059,
+   "chunk_id": "agentic:1906.05506:6:0"
+  },
+  {
+   "start": 9059,
+   "end": 9815,
+   "chunk_id": "agentic:1906.05506:6:202"
+  },
+  {
+   "start": 10612,
+   "end": 11652,
+   "chunk_id": "agentic:1906.05506:8:0"
+  },
+  {
+   "start": 12365,
+   "end": 13933,
+   "chunk_id": "agentic:1906.05506:8:405"
+  },
+  {
+   "start": 15726,
+   "end": 15734,
+   "chunk_id": "agentic:1906.05506:8:1235"
+  },
+  {
+   "start": 16373,
+   "end": 17432,
+   "chunk_id": "agentic:1906.05506:8:1417"
+  },
+  {
+   "start": 17700,
+   "end": 17986,
+   "chunk_id": "agentic:1906.05506:9:0"
+  },
+  {
+   "start": 17988,
+   "end": 19134,
+   "chunk_id": "agentic:1906.05506:10:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The dataset used for headline generation is the annotated English Gigaword corpus.",
+ "f1": 0.5714285714285714,
+ "seconds": 0.9193955889999188,
+ "status": "ok"
+}

@@ -1,0 +1,79 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1903.04329",
+ "qid": "8b8adb1d5a1824c8995b3eba668745c44f61c9c6",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Is this analysis performed only on English data?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThe recent increase in digitally available language corpora made it possible to extend the traditional linguistic tools to a vast amount of often user-generated texts. Understanding how these corpora differ from traditional texts is crucial in developing computational methods for web search, information retrieval or machine translation BIBREF0 . The amount of these texts enables the analysis of language on a previously unprecedented scale BIBREF1 , BIBREF2 , BIBREF3 , including the dynamics, geography and time scale of language change BIBREF4 , BIBREF5 , social media cursing habits BIBREF6 , BIBREF7 , BIBREF8 or dialectal variations BIBREF9 .\n\nFrom online user activity and content, it is often possible to infer different socio-economic variables on various aggregation scales. Ranging from showing correlation between the main language features on Twitter and several demographic variables BIBREF10 , through predicting heart-disease rates of an area based on its language use BIBREF11 or relating unemployment to social media content and activity BIBREF12 , BIBREF13 , BIBREF14 to forecasting stock market moves from search semantics BIBREF15 , many studies have attempted to connect online media language and metadata to real-world outcomes. Various studies have analyzed spatial variation in the text of OSN messages and its applicability to several different questions, including user localization based on the content of their posts BIBREF16 , BIBREF17 , empirical analysis of the geographic diffusion of novel words, phrases, trends and topics of interest BIBREF18 , BIBREF19 , measuring public mood BIBREF20 .\n\nWhile many of the above cited studies exploit the fact that language use or social media activity varies in space, it is hard to capture the impact of the geographic environment on the used words or concepts. \n\n[Passage 2 | Urban scaling]\nHere we investigate scaling relations between urban area populations and various measures of Twitter activity and the language on Twitter. When fitting scaling relations on aggregate metrics or on the number of times a certain word appears in a metropolitan area, we always assume that the total number of tweets, or the total number of a certain word INLINEFORM0 must be conserved in the law. That means that we have only one parameter in our fit, the value of INLINEFORM1 , while the multiplication factor INLINEFORM2 determined by INLINEFORM3 and INLINEFORM4 as follows: INLINEFORM5 \n\nwhere the index INLINEFORM0 denotes different cities, the total number of cities is INLINEFORM1 , and INLINEFORM2 is the population of the city with index INLINEFORM3 .\n\n\n\n[Passage 3 | Individual scaling of words]\nFor the 11732 words that had at least 10000 occurrences in the dataset, we fitted scaling relationships using the Person Model. The distribution of the fitted exponents is visible in Figure FIGREF11 . There is a most probable exponent of approximately 1.02, which corresponds roughly to the scaling exponent of the overall word count. This is the exponent which we use as an alternative model for deciding nonlinearity, because a word that has a scaling law with the same exponent as the total number of words has the same relative frequency in all urban areas. The linear and inconclusive cases calculated from INLINEFORM0 values are located around this maximum, as shown in different colors in Figure FIGREF11 . In this figure, linearly and nonlinearly classified fits might appear in the same exponent bin, because of the similarity in the fitted exponents, but a difference in the goodness of fit. Words with a smaller exponent, that are \"sublinear\" do not follow the text growth, thus, their relative frequency decreases as city size increases. Words with a greater exponent, that are \"superlinear\" will relatively be more prevalent in texts in bigger cities. There are slightly more words that scale sublinearly (5271, 57% of the nonlinear words) than superlinearly (4011, 43% of the nonlinear words). Three example fits from the three scaling regime are shown in Figure FIGREF10 .\n\n\n\n[Passage 4 | Individual scaling of words]\nThus, the imprint of the physical environment appears in a quantifiable way in the growths of word occurrences as a function of urban populations. Swearwords and slang, that are quite prevalent in this type of corpus BIBREF7 , BIBREF6 , appear at both ends of the regime that suggests that some specific forms of swearing disappear with urbanization, but the share of overall swearing on Twitter grows with city size. The peak consisting of Spanish words at the superlinear end of the exponent distribution marks the stronger presence of the biggest non-English speaking ethnicity in bigger urban areas. This is confirmed by fitting the scaling relationship to the Hispanic or Latino population BIBREF53 of the MSA areas ( INLINEFORM0 , see SI), which despite the large error, is very superlinear.\n\n[Passage 5 | Zipf's law on Twitter]\nFigure FIGREF15 shows the distribution of word counts in the overall corpus. The power-law fit gave a minimum count INLINEFORM0 , and an exponent INLINEFORM1 . To check whether this law depends on city size, we fitted the same distribution for the individual cities, and according to Figure FIGREF16 , the exponent gradually decreases with city size, that is, it decreases with the length of the text.\n\nThat the relative frequency of some words changes with city size means that the frequency of words versus their rank, Zipf's law, can vary from metropolitan area to metropolitan area. We obtained that the exponent of Zipf's law depends on city size, namely that the exponent decreases as text size increases. It means that with the growth of a city, rarer words tend to appear in greater numbers. \n\n[Passage 6 | Zipf's law on Twitter]\nThe values obtained for the Zipf exponent are in line with the theoretical bounds 1.6-2.4 of BIBREF54 . In the communication efficiency framework BIBREF54 , BIBREF55 , decreasing INLINEFORM0 can be understood as decreased communication efficiency due to the increased number of different tokens, that requires more effort in the process of understanding from the reader. Using more specific words can also be a result of the 140 character limit, that was the maximum length of a tweet at the time of the data collection, and it may be a similar effect to that of texting BIBREF56 . This suggests that the carrying medium has a huge impact on the exact values of the parameters of linguistic laws.\n\nThe Zipf exponent measured in the overall corpus is also much lower than the INLINEFORM0 from the original law BIBREF39 . We do not observe the second power-law regime either, as suggested by BIBREF57 and BIBREF48 . Because most observations so far hold only for books or corpora that contain longer texts than tweets, our results suggest that the nature of communication, in our case Twitter itself affects the parameters of linguistic laws.\n\n[Passage 7 | Vocabulary size change]\nFigure FIGREF18 shows the vocabulary size as a function of the metropolitan area population, and the power-law fit. It shows that in contrary to the previous aggregate metrics, the vocabulary size grows very sublinearly ( INLINEFORM0 ) with the city size. This relationship can also be translated\n\nQuestion: Is this analysis performed only on English data?\nAnswer:",
+ "references": [
+  "No",
+  "No",
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1903.04329:0:0",
+  "semantic:1903.04329:5:890",
+  "semantic:1903.04329:5:0",
+  "semantic:1903.04329:6:0",
+  "semantic:1903.04329:2:246",
+  "semantic:1903.04329:6:171",
+  "semantic:1903.04329:7:0",
+  "semantic:1903.04329:2:397",
+  "semantic:1903.04329:5:735",
+  "semantic:1903.04329:8:0",
+  "semantic:1903.04329:3:0",
+  "semantic:1903.04329:5:439",
+  "semantic:1903.04329:0:370",
+  "semantic:1903.04329:1:0",
+  "semantic:1903.04329:5:301",
+  "semantic:1903.04329:4:0",
+  "semantic:1903.04329:1:163",
+  "semantic:1903.04329:2:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1837,
+   "chunk_id": "semantic:1903.04329:0:0"
+  },
+  {
+   "start": 6353,
+   "end": 7111,
+   "chunk_id": "semantic:1903.04329:2:246"
+  },
+  {
+   "start": 10934,
+   "end": 12323,
+   "chunk_id": "semantic:1903.04329:5:0"
+  },
+  {
+   "start": 14779,
+   "end": 15576,
+   "chunk_id": "semantic:1903.04329:5:890"
+  },
+  {
+   "start": 15578,
+   "end": 16378,
+   "chunk_id": "semantic:1903.04329:6:0"
+  },
+  {
+   "start": 16378,
+   "end": 17518,
+   "chunk_id": "semantic:1903.04329:6:171"
+  },
+  {
+   "start": 17520,
+   "end": 17816,
+   "chunk_id": "semantic:1903.04329:7:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.7378921727499801,
+ "status": "ok"
+}

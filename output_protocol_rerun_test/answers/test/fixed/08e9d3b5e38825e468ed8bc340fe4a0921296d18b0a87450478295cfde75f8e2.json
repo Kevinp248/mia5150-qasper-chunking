@@ -1,0 +1,111 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1908.07721",
+ "qid": "0b10cfa61595b21bf3ff13b4df0fe1c17bbbf4e9",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they perform the joint training?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nTo capture these joint features, a large number of joint learning models have been proposed BIBREF3, BIBREF4, among which bidirectional long short term memory (Bi-LSTM) BIBREF5, BIBREF6 are commonly used as the shared parameter layer. However, compared with the language models that benefit from abundant knowledge from pre-training and strong feature extraction capability, Bi-LSTM model has relatively lower generalization performance.\n\nTo improve the performance, a simple solution is to incorporate language model into joint learning as a shared parameter layer. However, the existing models only introduce language models into the NER or RC task separately BIBREF7, BIBREF8. Therefore, the joint features between entity and relationship types still can not be captured. Meanwhile, BIBREF9 considered the joint features, but it also uses Bi-LSTM as the shared parameter layer, resulting the same problem as discussed previously.\n\nGiven the aforementioned challenges and current researches, we propose a focused attention model based on widely known BERT language model BIBREF10 to jointly for NER and RC tasks. Specifically, through the dynamic range attention mechanism, we construct task-specific MASK matrix to control the attention range of the last $K$ \n\n[Passage 2 | Introduction]\nlayers in BERT language model, leading to the model focusing on the words of the task. This process helps obtain the corresponding task-specific context-dependent representations. In this way, the modified BERT language model can be used as the shared parameter layer in joint learning NER and RC task. We call the modified BERT language model shared task representation encoder (STR-encoder) in the following paper.\n\nTo sum\n\n[Passage 3 | Related Work]\nEntity and relation extraction is to extract relational entity triplets which are composed of two entities and their relationship. Pipeline and joint learning are two kinds of methods to handle this task. Pipeline methods try to solve it as two subsequent tasks, namely named entity recognition (NER) and relation classification (RC), while joint learning methods attempt to solve the two tasks simultaneously.\n\n[Passage 4 | Related Work ::: Joint Entity and Relation Extraction]\nJoint entity and relation extraction tasks solve NER and RC simultaneously. Compared with pipeline methods, joint learning methods are able to capture the joint features between entities and relations BIBREF29.\n\nState-of-the-art joint learning methods can be divided into two categories, i.e., joint tagging and parameter sharing methods. Joint tagging transforms NER and RC tasks into sequence tagging tasks through a specially designed tagging scheme, e.g., novel tagging scheme proposed by Zheng et al. BIBREF3. Parameter sharing mechanism shares the feature extraction layer in the models of NER and RC. Compared to joint tagging methods, parameter sharing methods are able to effectively process multi-map problem. The most commonly shared parameter layer in medical domain is the Bi-LSTM network BIBREF9. However, compared with language model, the feature extraction ability of Bi-LSTM is relatively weaker, and the model cannot obtain pre-training knowledge through a large amount of unsupervised corpora, which further reduces the robustness of extracted features.\n\n[Passage 5 | Proposed Method ::: BERT Language Model]\n${H}_{m}^{\\prime }$ indicates intermediate result in the calculation process of $m$-th layer, ${MHSA}_{h}$ and ${PosFF}$ represent multi-head self-attention and feed-forward that are defined as follows:\n\nwhere $h$ represents the number of self-attention mechanisms in multi-head self-attention layer and ${Att}$ is a single attention mechanism defined as follows:\n\nwhere $Q$, $K$ and $V$ represent “query”, “key” and “value” in the attention calculation process, respectively. Additionally, MASK matrix is used to control the range of attention, which will be analyzed in detail in Section SECREF14.\n\nIn summary, SA-encoder obtains the corresponding context-dependent representation by inputting the sequence $S$ and the MASK matrix:\n\nFinally, the output of SA-encoder is passed to the corresponding downstream task layer to get the final results. In BERT, SA-encoder can connect several downstream task layers. In terms of the content in the paper, the tasks are NER and RC, which will be further detailed in Section SECREF25 and \n\n[Passage 6 | Proposed Method ::: Joint Learning]\nNote that, the parameters are shared in the model except the downstream task layers of NER and RC, which enables STR-encoder to learn the joint features of entities and relations. Moreover, compared with the existing parameter sharing model (e.g., Joint-Bi-LSTMBIBREF6), the feature representation ability of STR-encoder is improved by the feature extraction ability of BERT and its knowledge obtained through pre-training.\n\n[Passage 7 | Experimental Studies]\nIn this section, we compare the proposed model with NER, RC and joint models. Dataset description and evaluation metrics are first introduced in the following contents, followed by the experimental settings and results.\n\n[Passage 8 | Experimental Studies ::: Experimental Result]\n.e., RCN BIBREF27 and CNN BIBREF37) and one joint model in generic domain (i.e., Joint-Bi-LSTMBIBREF6) as baseline methods. Since RCN and CNN methods are only applied to RC tasks and cannot extract entities from the text, so we directly use the correct entities in the text to evaluate the RC models. Table TABREF45 illustrate that focused attention model achieves the best performance, and its precision, recall and F$_1$-score reach 96.06%, 96.83% and 96.44%, which beats the second model by 1.57%, 1.59% and 1.58%, respectively.\n\nIn the task of joint entity and relation extraction, we use Joint-Bi-LSTMBIBREF6 as baseline method. Since both of the models are joint learning, we can use the entities predicted in NER as the input for RC. From Table TABREF46, we can observe that focused attention model achieves the best performance, and its F$_1$-scores reaches 96.89% and 88.51%, which is 1.65% and 1.22% higher than the second \n\n[Passage 9 | Experimental Analysis ::: Ablation Analysis]\nIn order to evaluate the influence of joint learning, we train NER and RC models separately as an ablation experiment. In addition, we use correct entities to evaluate RC, exclude the effect of NER results on the RC results, and independently compare the NRE and RC tasks.\n\nAs shown in Table TABREF49, compared with training separately, the results are improved by 0.52% score in F$_1$score for NER and 2.37% score in F$_1$score for RC. It shows that joint learning can help to learn the joint features between NER and RC and improves the accuracy of two tasks at the same time. For NER, precision score is improved by 1.55%, but recall score is reduced by 0.55%. One possible reason is that, although the relationship type can guide the model to learn more accurate entity types, it also introduces some uncontrollable noise. In summary, joint learning is an effective method to obtain the best performance.\n\nQuestion: How do they perform the joint training?\nAnswer:",
+ "references": [
+  "They train a single model that integrates a BERT language model as a shared parameter layer on NER and RC tasks.",
+  "They perform joint learning through shared parameters for NER and RC."
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1908.07721:21:0",
+  "fixed:1908.07721:4:0",
+  "fixed:1908.07721:1:0",
+  "fixed:1908.07721:13:0",
+  "fixed:1908.07721:15:0",
+  "fixed:1908.07721:18:256",
+  "fixed:1908.07721:0:512",
+  "fixed:1908.07721:6:512",
+  "fixed:1908.07721:0:768",
+  "fixed:1908.07721:0:256",
+  "fixed:1908.07721:6:256",
+  "fixed:1908.07721:3:0",
+  "fixed:1908.07721:8:512",
+  "fixed:1908.07721:8:256",
+  "fixed:1908.07721:10:256",
+  "fixed:1908.07721:10:0",
+  "fixed:1908.07721:12:0",
+  "fixed:1908.07721:19:0",
+  "fixed:1908.07721:8:0",
+  "fixed:1908.07721:3:256",
+  "fixed:1908.07721:18:0",
+  "fixed:1908.07721:11:0",
+  "fixed:1908.07721:22:0",
+  "fixed:1908.07721:17:256",
+  "fixed:1908.07721:2:0",
+  "fixed:1908.07721:16:0",
+  "fixed:1908.07721:9:0",
+  "fixed:1908.07721:20:0",
+  "fixed:1908.07721:18:512",
+  "fixed:1908.07721:17:0",
+  "fixed:1908.07721:0:0",
+  "fixed:1908.07721:20:256",
+  "fixed:1908.07721:5:0",
+  "fixed:1908.07721:14:0",
+  "fixed:1908.07721:0:1024",
+  "fixed:1908.07721:23:0",
+  "fixed:1908.07721:6:0",
+  "fixed:1908.07721:7:0",
+  "fixed:1908.07721:11:256",
+  "fixed:1908.07721:6:768",
+  "fixed:1908.07721:12:256"
+ ],
+ "packed": [
+  {
+   "start": 1835,
+   "end": 3097,
+   "chunk_id": "fixed:1908.07721:0:512"
+  },
+  {
+   "start": 3097,
+   "end": 3521,
+   "chunk_id": "fixed:1908.07721:0:768"
+  },
+  {
+   "start": 4814,
+   "end": 5224,
+   "chunk_id": "fixed:1908.07721:1:0"
+  },
+  {
+   "start": 7596,
+   "end": 8668,
+   "chunk_id": "fixed:1908.07721:4:0"
+  },
+  {
+   "start": 10941,
+   "end": 11972,
+   "chunk_id": "fixed:1908.07721:6:512"
+  },
+  {
+   "start": 20011,
+   "end": 20434,
+   "chunk_id": "fixed:1908.07721:13:0"
+  },
+  {
+   "start": 20706,
+   "end": 20925,
+   "chunk_id": "fixed:1908.07721:15:0"
+  },
+  {
+   "start": 23808,
+   "end": 24741,
+   "chunk_id": "fixed:1908.07721:18:256"
+  },
+  {
+   "start": 26315,
+   "end": 27223,
+   "chunk_id": "fixed:1908.07721:21:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "They train NER and RC models separately as an ablation experiment.",
+ "f1": 0.42857142857142855,
+ "seconds": 0.6584705380000742,
+ "status": "ok"
+}

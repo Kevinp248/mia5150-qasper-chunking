@@ -1,0 +1,89 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1901.09501",
+ "qid": "182eb91090017a7c8ea38a88b219b641842664e4",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they obtain structured data?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nGenerating natural language text to describe structured content, such as a database record or a table, is of ubiquitous use in real-life applications including data report generation BIBREF0 , article writing BIBREF1 , BIBREF2 , dialog systems BIBREF3 , BIBREF4 , and many others. Recent efforts have developed many techniques to improve fidelity to the source content, such as new powerful neural architectures BIBREF5 , BIBREF6 , hybrid generation and retrieval BIBREF7 , BIBREF8 , and so forth, most of which are applied in supervised context.\n\nLanguage is rich with variation–given a data record, there are diverse possible ways of saying the same content, with different word choices, expressions, transitions, tone, etc. Previous data-to-text work has largely focused only on content fidelity, while ignoring and lacking control over the rich stylistic properties of language. It can be practically useful to generate text that is not only describing the conditioning content, but also following a designated writing style, e.g., as provided in a piece of reference text.\n\nIn this work, we study the new yet practical problem in which we aim to express given content with a sentence and mimic the writing style of a reference sentence \n\n[Passage 2 | Introduction]\n(Table TABREF1 ). More specifically, we are given a structured data record containing the content to describe, along with a sentence about a similar but different matter. Our goal is to generate a new sentence that precisely depicts all content in the record, while at the same time using as much of the writing style of reference sentence as possible. As above, the problem differs critically from the supervised data-to-text BIBREF0 or retrieval-and-rewriting work BIBREF7 , BIBREF8 as we have imposed an additional goal of preserving the reference text style. The resulting problem is typically unsupervised due to lack of parallel data.\n\nThe problem also differs in important ways from the emerging task of text style transfer BIBREF9 , BIBREF10 which assumes an existing sentence of certain content, and modifies single or multiple textual attributes of the sentence (e.g., transferring negative sentiment to positive) without changing the content. Our task, on the contrary, assumes abstract style is encoded in a reference sentence and attempts to modify its concrete content to express new information from the structured record. The different setting can lead to different application scenarios in practice, and pose unique technical challenges. In particular, though the most recent style \n\n[Passage 3 | Introduction]\ntransfer research BIBREF11 , BIBREF12 has controlled multiple categorical attributes which are largely independent or loosely correlated to each other, a content record in our task, in comparison, can contain varying number of entries which are of different types (e.g., player, points, defensive/offensive rebounds, etc), having many possible values (e.g., hundreds of players), and are structurally coupled (e.g., 32 points by Lebron). A model must understand the content structure, and minimally yet sufficiently manipulate the reference sentence by rewriting, adding, or deleting text portions, with necessary polishing for grammatical correctness and fluency. We name the problem text content manipulation. Our empirical studies show the most recent models designed for style transfer fail to perform well in the task.\n\nIn this paper, we first develop a large unsupervised dataset as a testbed of the\n\n[Passage 4 | Introduction]\nreporters to describe the content record without seeing (and thus stylistically irrelevant to) the reference sentence. We also provide the structured record of the reference sentence. The side information can provide valuable clues for models to understand the content structure and text semantics at training time. We do not rely on the side information at test time.\n\nWe then propose a neural method to tackle the problem. With a hybrid attention and copy mechanism, the model effectively encodes the reference and faithfully copies content from the record. The model is learned with two competing objectives of reconstructing the auxiliary sentence (for content fidelity) and the reference sentence (for style preservation). We further improve the model with an explicit content coverage constraint which encourages to precisely and fully convey the structured content.\n\nFor empirical study, we devise automatic metrics to measure content fidelity and style preservation, respectively. We also perform human evaluations to compare different approaches. Results demonstrate the proposed method significantly improves over others, including a strong rule-based baseline and the recent style transfer models.\n\n[Passage 5 | Dataset]\nsame content as in record INLINEFORM3 . We achieve this by retrieving from the data another record-sentence pair using INLINEFORM4 , where the retrieved record is designated to have a slightly different structure than that of INLINEFORM5 by having less or more tuples and different data types. More details of the retrieval method are deferred to supplements. The retrieved record-sentence pair thus plays the role of INLINEFORM6 and is paired with INLINEFORM7 to form an instance.\n\nTable TABREF6 summarizes the statistics of the final dataset. The vocabulary size is 8.4K. We can see that the training set contains over 31K instances. Each content record contains around 5 tuples, each of which takes one of the 34 data types.\n\n[Passage 6 | Qualitative Study]\nWe take a closer look at the model performance by studying generated sentences from different models.\n\nTable TABREF33 shows example outputs on three test cases given content record INLINEFORM0 and reference sentence INLINEFORM1 . We can see that, in general, the proposed full model can manipulate the reference sentence more accurately to express the new content. For example, in the first case, the rule-based method was confused between the winning and losing teams, due to its incapacity of understanding the semantics of text such as “held off”. The style transfer model AdvST failed to comprehend the content record well and generated irrelevant data “100 - 100”. The simplified variant without explicit coverage constraint copied the content of Bulls twice. In contrast, the full model successfully generates the desired sentence. Similarly, in the second and third cases, other methods tend to keep irrelevant content originally in the reference sentence (e.g., “and 5 rebounds” in the second case), or miss necessary information in the record (e.g., one of the player names was missed in the third case). The proposed model performs better in properly adding or deleting text portions for accurate content descriptions, though sometimes it can yield sentences of lower language quality (e.g.\n\n[Passage 7 | Qualitative Study]\n, in the third case).\n\nTable TABREF34 shows some failure cases by the proposed model along with the respective desired outputs. Despite the enhanced performance over other methods, the model can still get confused in presence of complicated content records or non-straightforward correspondence between the semantic structures of content record and reference sentence. It is desirable to further improve the modeling of both content and reference to better understand the underlying semantics and achieve better manipulation results.\n\n[Passage 8 | Conclusions]\nWe have proposed a new and practical task of text content manipulation which aims to generate a sentence that describes desired content from a structured record (content fidelity) and meanwhile follows the writing style of a reference sentence (style preservation). To study the unsupervised problem, we derived a new dataset, and developed a method with competing learning objectives and an explicit coverage constraint. For empirical study, we devised two automatic metrics to measure different aspects of model performance. Both automatic and human evaluations showed superiority of the proposed approach.\n\nQuestion: How do they obtain structured data?\nAnswer:",
+ "references": [
+  "The structured data is obtained from the box-score tables.",
+  "split each game report into individual sentences, and, for each sentence, find its corresponding data in the box-score table as the content record, we found some simple rules are sufficient to obtain high-quality results"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1901.09501:0:256",
+  "fixed:1901.09501:4:256",
+  "fixed:1901.09501:10:256",
+  "fixed:1901.09501:11:0",
+  "fixed:1901.09501:0:0",
+  "fixed:1901.09501:0:768",
+  "fixed:1901.09501:10:0",
+  "fixed:1901.09501:0:512",
+  "fixed:1901.09501:4:0",
+  "fixed:1901.09501:8:0",
+  "fixed:1901.09501:7:0",
+  "fixed:1901.09501:3:256",
+  "fixed:1901.09501:1:256",
+  "fixed:1901.09501:3:0",
+  "fixed:1901.09501:1:0",
+  "fixed:1901.09501:8:512",
+  "fixed:1901.09501:7:256",
+  "fixed:1901.09501:8:256",
+  "fixed:1901.09501:9:256",
+  "fixed:1901.09501:5:0",
+  "fixed:1901.09501:9:0",
+  "fixed:1901.09501:6:0",
+  "fixed:1901.09501:7:512",
+  "fixed:1901.09501:2:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1241,
+   "chunk_id": "fixed:1901.09501:0:0"
+  },
+  {
+   "start": 1241,
+   "end": 2540,
+   "chunk_id": "fixed:1901.09501:0:256"
+  },
+  {
+   "start": 2540,
+   "end": 3445,
+   "chunk_id": "fixed:1901.09501:0:512"
+  },
+  {
+   "start": 3774,
+   "end": 4982,
+   "chunk_id": "fixed:1901.09501:0:768"
+  },
+  {
+   "start": 10998,
+   "end": 11725,
+   "chunk_id": "fixed:1901.09501:4:256"
+  },
+  {
+   "start": 21595,
+   "end": 22895,
+   "chunk_id": "fixed:1901.09501:10:0"
+  },
+  {
+   "start": 22895,
+   "end": 23428,
+   "chunk_id": "fixed:1901.09501:10:256"
+  },
+  {
+   "start": 23430,
+   "end": 24038,
+   "chunk_id": "fixed:1901.09501:11:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.35514018691588783,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "They retrieve from the data another record-sentence pair using the retrieval method described in Passage 5.",
+ "f1": 0.19047619047619047,
+ "seconds": 0.6837951803750002,
+ "status": "ok"
+}

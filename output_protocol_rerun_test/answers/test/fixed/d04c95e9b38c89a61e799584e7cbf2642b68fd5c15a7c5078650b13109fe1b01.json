@@ -1,0 +1,83 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1606.07043",
+ "qid": "ec8f39d32084996ab825debd7113c71daac38b06",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they incorporate expert knowledge into their topic model?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nA clinician can look at a patient's electronic health record (EHR) and not only decide whether the patient has diabetes but also produce a succinct summary of the clinical evidence. Replicating this feat with computational tools has been the focus of much research in clinical informatics. There are major initiatives underway to codify clinical knowledge into formal representations, most often as deterministic rules that can be applied in a semi-automated fashion BIBREF0 . However, representing the intuitive judgments of human experts can be challenging, particularly when the formal system does not match the expert's knowledge. For example, many deterministic disease classifiers used in clinical informatics rely heavily upon administrative codes not available at time of diagnosis. Further, developing and testing such systems is time- and labor-intensive.\n\nWe propose instead a lightweight information theoretic framework for codifying informal human knowledge and then use it to extract interpretable latent topics from text corpora. For example, to discover patients with diabetes in a set of clinical notes, a doctor can begin by specifying disease-specific anchor terms BIBREF1 , BIBREF2 , such as “diabetes” or “insulin.” Our framework then uses these to help discover both latent topics associated \n\n[Passage 2 | Introduction]\nwith diabetes and records in which diabetes-related topics occur. The user can then add (or remove) additional anchor terms (e.g., “metformin”) to improve the quality of the learned (diabetes) topics.\n\nIn this workshop paper, we introduce a simple approach to anchored information theoretic topic modeling using a novel combination of Correlation Explanation (CorEx) BIBREF3 and the information bottleneck BIBREF4 . This flexible framework enables the user to leverage domain knowledge to guide exploration of a collection of documents and to impose semantics onto latent factors learned by CorEx. We present preliminary experimental results on two text corpora (including a corpus of clinical notes), showing that anchors can be used to discover topics that are more specific and relevant. What is more, we demonstrate the potential for this framework to perform weakly supervised learning in settings where labeling documents is prohibitively expensive BIBREF5 , BIBREF6 .\n\nWith respect to interpretable machine learning, our contributions are twofold. First, our framework provides a way for human users to share domain knowledge with a statistical learning algorithm that is both convenient for the human user and easily digestible by the machine. Second, our experimental results confirm that the introduction of simple anchor words can improve \n\n[Passage 3 | Methods]\nterm involves the mutual information between pairs of latent factors INLINEFORM0 ) and anchor variables INLINEFORM1 specified in the set INLINEFORM2 . This is inspired by the information bottleneck BIBREF4 , BIBREF8 , a supervised information-theoretic approach to discovering latent factors. The bottleneck objective INLINEFORM3 constructs latent factors INLINEFORM4 that trade off compression of INLINEFORM5 against preserving information about relevance variables INLINEFORM6 .\n\nAnchored CorEx preserves information about anchors while also explaining as much multivariate dependence between observations in INLINEFORM0 as possible. This framework is flexible: we can attach multiple anchors to one factor or one anchor to multiple factors. We have found empirically that INLINEFORM1 works well and does not need to be tuned.\n\nAnchors allow us to both seed CorEx and impose semantics on latent factors: when analyzing medical documents, for example, we can anchor a diabetes latent factor to the word “diabetes.” The INLINEFORM0 objective then discovers other words associated with “diabetes” and includes them in this topic.\n\nWhile there is not space here for a full description of the optimization, it is similar in principle to the approaches in BIBREF3 , BIBREF7 . Two points are worth noting\n\n[Passage 4 | Related Work]\nThere is a large body of work on integrating domain knowledge into topic models and other unsupervised latent variable models, often in the form of constraints BIBREF13 , prior distributions BIBREF14 , and token labels BIBREF15 . Like Anchored CorEx, seeded latent dirichlet allocation (SeededLDA) allows the specification of word-topic relationships BIBREF16 . However, SeededLDA assumes a more complex latent structure, in which each topic is a mixture of two distributions, one unseeded and one seeded.\n\n BIBREF1 first proposed anchors in the context of topic modeling: words that are high precision indicators of underlying topics. In contrast to our approach, anchors are typically selected automatically, constrained to appear in only one topic, and used primarily to aid optimization BIBREF17 . In our information theoretic framework, anchors are specified manually and more loosely defined as words having high mutual information with one or more latent factors. The effects of anchors on the interpretability of traditional topic models are often mixed BIBREF18 , but our experiments suggest that our approach yields more coherent topics.\n\nIn health informatics, “anchor” features chosen based on domain knowledge have been used to guide statistical learning BIBREF2 . In \n\n[Passage 5 | Results and Discussion]\nTo demonstrate the utility of Anchored CorEx, we run experiments on two document collections: 20 Newsgroups and the i2b2 2008 Obesity Challenge BIBREF22 data set. Both corpora provide ground truth labels for latent classes that may be thought of as topics.\n\n[Passage 6 | 20 Newsgroups]\nThe 20 Newsgroups data set is suitable for a straightforward evaluation of anchored topic models. The latent classes represent mutually exclusive categories, and each document is known to originate from a single category. We find that the correlation structure among the latent classes is less complex than in the Obesity Challenge data. Further, each category tends to exhibit some specialized vocabulary not used extensively in other categories (thus satisfying the anchor assumption from BIBREF1 ).\n\nTo prepare the data, we removed headers, footers, and quotes and reduced the vocabulary to the most frequent 20,000 words. Each document was represented as a binary bag-of-words vector. In all experiemnts, we used the standard training/test split. All CorEx models used three layers of 40, 3, and 1 factors. fig:big shows an example hierarchical topic model extracted by Anchored CorEx.\n\n[Passage 7 | i2b2 Obesity Challenge 2008]\nterms together under a single latent factor. The sparse connection constraint mentioned in sec:methods prevents them from being connected to multiple factors. Indeed, sleep apnea appears in the obesity topic, suggesting the two topics are competing to explain OSA terms.\n\nIn the third iteration, we correct this by adding sleep apnea as a second anchor to the OSA topic, and the resulting topic is clearly associated with OSA, including terms related to respiratory problems and medications used to treat (or believed to increase risk for) OSA. There is no noticeable reduction in quality in the Obesity topic.\n\n[Passage 8 | Conclusion]\nWe have introduced a simple information theoretic approach to topic modeling that can leverage domain knowledge specified informally as anchors. Our framework uses a novel combination of CorEx and the information bottleneck. Preliminary results suggest it can extract more precise, interpretable topics through a lightweight interactive process. We next plan to perform further empirical evaluations and to extend the algorithm to handle complex latent structures present in health care data.\n\nQuestion: How do they incorporate expert knowledge into their topic model?\nAnswer:",
+ "references": [
+  "The experts define anchors and the model learns correlations between the anchors and latent topics.",
+  "anchors are specified manually and more loosely defined as words having high mutual information with one or more latent factors",
+  "They use an anchored information theoretic topic modeling using Correlation Explanation and  information bottleneck."
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1606.07043:7:0",
+  "fixed:1606.07043:2:0",
+  "fixed:1606.07043:0:256",
+  "fixed:1606.07043:4:0",
+  "fixed:1606.07043:0:0",
+  "fixed:1606.07043:5:512",
+  "fixed:1606.07043:1:256",
+  "fixed:1606.07043:3:0",
+  "fixed:1606.07043:1:0",
+  "fixed:1606.07043:0:512",
+  "fixed:1606.07043:6:0",
+  "fixed:1606.07043:5:0",
+  "fixed:1606.07043:2:256",
+  "fixed:1606.07043:5:256",
+  "fixed:1606.07043:1:512",
+  "fixed:1606.07043:6:256",
+  "fixed:1606.07043:8:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1314,
+   "chunk_id": "fixed:1606.07043:0:0"
+  },
+  {
+   "start": 1314,
+   "end": 2664,
+   "chunk_id": "fixed:1606.07043:0:256"
+  },
+  {
+   "start": 3997,
+   "end": 5296,
+   "chunk_id": "fixed:1606.07043:1:256"
+  },
+  {
+   "start": 5574,
+   "end": 6855,
+   "chunk_id": "fixed:1606.07043:2:0"
+  },
+  {
+   "start": 7385,
+   "end": 7641,
+   "chunk_id": "fixed:1606.07043:3:0"
+  },
+  {
+   "start": 7643,
+   "end": 8532,
+   "chunk_id": "fixed:1606.07043:4:0"
+  },
+  {
+   "start": 10862,
+   "end": 11472,
+   "chunk_id": "fixed:1606.07043:5:512"
+  },
+  {
+   "start": 13146,
+   "end": 13638,
+   "chunk_id": "fixed:1606.07043:7:0"
+  }
+ ],
+ "context_tokens": 1533,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "They incorporate expert knowledge by specifying anchor terms, which serve as high-mutual-information indicators of underlying topics.",
+ "f1": 0.07142857142857142,
+ "seconds": 0.7928962256249861,
+ "status": "ok"
+}

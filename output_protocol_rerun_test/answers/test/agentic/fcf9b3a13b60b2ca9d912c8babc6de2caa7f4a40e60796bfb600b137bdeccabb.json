@@ -1,0 +1,96 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1910.01160",
+ "qid": "0a70af6ba334dfd3574991b1dd06f54fc6a700f2",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What nuances between fake news and satire were discovered?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThe efforts by social media platforms to reduce the exposure of users to misinformation have resulted, on several occasions, in flagging legitimate satire stories. To avoid penalizing publishers of satire, which is a protected form of speech, the platforms have begun to add more nuance to their flagging systems. Facebook, for instance, added an option to mark content items as “Satire”, if “the content is posted by a page or domain that is a known satire publication, or a reasonable person would understand the content to be irony or humor with a social message” BIBREF0. This notion of humor and social message is also echoed in the definition of satire by Oxford dictionary as “the use of humour, irony, exaggeration, or ridicule to expose and criticize people's stupidity or vices, particularly in the context of contemporary politics and other topical issues”.\n\nThe distinction between fake news and satire carries implications with regard to the exposure of content on social media platforms. While fake news stories are algorithmically suppressed in the news feed, the satire label does not decrease the reach of such posts. This also has an effect on the experience of users and publishers. For users, incorrectly classifying satire as fake news may deprive them from desirable entertainment content, while identifying a fake news story as legitimate satire may expose them to misinformation. For publishers, the distribution of a story has an impact on their ability to monetize content.\n\n\n\n[Passage 2 | Introduction]\nMoreover, in response to these efforts to demote misinformation, fake news purveyors have begun to masquerade as legitimate satire sites, for instance, carrying small badges at the footer of each page denoting the content as satire BIBREF1. The disclaimers are usually small such that the stories are still being spread as though they were real news BIBREF2.\n\n\n\n[Passage 3 | Introduction]\nThis gives rise to the challenge of classifying fake news versus satire based on the content of a story. While previous work BIBREF1 have shown that satire and fake news can be distinguished with a word-based classification approach, our work is focused on the semantic and linguistic properties of the content. Inspired by the distinctive aspects of satire with regard to humor and social message, our hypothesis is that using semantic and linguistic cues can help to capture these nuances.\n\nOur main research questions are therefore, RQ1) are there semantic and linguistic differences between fake news and satire stories that can help to tell them apart?; and RQ2) can these semantic and linguistic differences contribute to the understanding of nuances between fake news and satire beyond differences in the language being used?\n\n\n\n[Passage 4 | Introduction]\nThe rest of paper is organized as follows: in section SECREF2, we briefly review studies on fake news and satire articles which are the most relevant to our work. In section SECREF3, we present the methods we use to investigate semantic and linguistic differences between fake and satire articles. Next, we evaluate these methods and share insights on nuances between fake news and satire in section SECREF4. Finally, we conclude the paper in section SECREF5 and outline next steps and future work.\n\n[Passage 5 | Related Work]\nPrevious work addressed the challenge of identifying fake news BIBREF3, BIBREF4, or identifying satire BIBREF5, BIBREF6, BIBREF7, in isolation, compared to real news stories.\n\nThe most relevant work to ours is that of Golbeck et al. BIBREF1. They introduced a dataset of fake news and satirical articles, which we also employ in this work. The dataset includes the full text of 283 fake news stories and 203 satirical stories, that were verified manually, and such that each fake news article is paired with a rebutting article from a reliable source. Albeit relatively small, this data carries two desirable properties. First, the labeling is based on the content and not the source, and the stories spread across a diverse set of sources. Second, both fake news and satire articles focus on American politics and were posted between January 2016 and October 2017, minimizing the possibility that the topic of the article will influence the classification.\n\nIn their work, Golbeck et al. studied whether there are differences in the language of fake news and satirical articles on the same topic that could be utilized with a word-based classification approach. A model using the Naive Bayes Multinomial algorithm is proposed in their paper which serves as the baseline in our experiments.\n\n[Passage 6 | Method]\nIn the following subsections, we investigate the semantic and linguistic differences of satire and fake news articles.\n\n[Passage 7 | Method ::: Semantic Representation with BERT]\nTo study\n\n[Passage 8 | Evaluation]\nIn the following sub sections, we evaluate our classification model and share insights on the nuances between fake news and satire, while addressing our two research questions.\n\n[Passage 9 | Evaluation ::: Insights on Linguistic Nuances]\nWith regard to research question RQ2 on the understanding of semantic and linguistic nuances between fake news and satire - a key advantage of studying the coherence metrics is explainability. While the pre-trained model of BERT gives the best result, it is not easily interpretable. The coherence metrics allow us to study the differences between fake news and satire in a straightforward manner.\n\nObserving the significant features, in bold in Table TABREF3, we see a combination of surface level related features, such as sentence length and average word frequency, as well as semantic features including LSA (Latent Semantic Analysis) overlaps between verbs and between adjacent sentences. Semantic features which are associated with the gist representation of content are particularly interesting to see among the predictors since based on Fuzzy-trace theory BIBREF13, a well-known theory of decision making under risk, gist representation of content drives individual's decision to spread misinformation online. Also among the significant features, we observe the causal connectives, that are proven to be important in text comprehension, and two indices related to the text easability and readability, both suggesting that satire articles are more sophisticated, or less easy to read, than fake news articles.\n\n[Passage 10 | Conclusion and Future Work]\nWe addressed the challenge of identifying nuances between fake news and satire. Inspired by the humor and social message aspects of satire articles, we tested two classification approaches based on a state-of-the-art contextual language model, and linguistic features of textual coherence. Evaluation of our methods pointed to the existence of semantic and linguistic differences between fake news and satire. In particular, both methods achieved a significantly better performance than the baseline language-based method. Lastly, we studied the feature importance of our linguistic-based method to help shed light on the nuances between fake news and satire. For instance, we observed that satire articles are more sophisticated, or less easy to read, than fake news articles.\n\nOverall, our contributions, with the improved classification accuracy and towards the understanding of nuances between fake news and satire, carry great implications with regard to the delicate balance of fighting misinformation while protecting free speech.\n\n\n\n[Passage 11 | Conclusion and Future Work]\nFor future work, we plan to study additional linguistic cues, and specifically humor related features, such as absurdity and incongruity, which were shown to be good indicators of satire in previous work. Another interesting line of research would be to investigate techniques of identifying whether a story carries a political or social message, for example, by comparing it with timely news information.\n\nQuestion: What nuances between fake news and satire were discovered?\nAnswer:",
+ "references": [
+  "semantic and linguistic differences between,  satire articles are more sophisticated, or less easy to read, than fake news articles",
+  "satire articles are more sophisticated, or less easy to read, than fake news articles"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1910.01160:2:0",
+  "agentic:1910.01160:8:0",
+  "agentic:1910.01160:0:380",
+  "agentic:1910.01160:0:533",
+  "agentic:1910.01160:0:0",
+  "agentic:1910.01160:5:0",
+  "agentic:1910.01160:0:298",
+  "agentic:1910.01160:7:0",
+  "agentic:1910.01160:1:0",
+  "agentic:1910.01160:8:185",
+  "agentic:1910.01160:3:0",
+  "agentic:1910.01160:6:0",
+  "agentic:1910.01160:6:313",
+  "agentic:1910.01160:4:0",
+  "agentic:1910.01160:6:223",
+  "agentic:1910.01160:6:41"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1501,
+   "chunk_id": "agentic:1910.01160:0:0"
+  },
+  {
+   "start": 1501,
+   "end": 1861,
+   "chunk_id": "agentic:1910.01160:0:298"
+  },
+  {
+   "start": 1861,
+   "end": 2695,
+   "chunk_id": "agentic:1910.01160:0:380"
+  },
+  {
+   "start": 2695,
+   "end": 3193,
+   "chunk_id": "agentic:1910.01160:0:533"
+  },
+  {
+   "start": 3195,
+   "end": 4485,
+   "chunk_id": "agentic:1910.01160:1:0"
+  },
+  {
+   "start": 4487,
+   "end": 4605,
+   "chunk_id": "agentic:1910.01160:2:0"
+  },
+  {
+   "start": 4607,
+   "end": 4615,
+   "chunk_id": "agentic:1910.01160:3:0"
+  },
+  {
+   "start": 7487,
+   "end": 7663,
+   "chunk_id": "agentic:1910.01160:5:0"
+  },
+  {
+   "start": 9857,
+   "end": 11173,
+   "chunk_id": "agentic:1910.01160:7:0"
+  },
+  {
+   "start": 11175,
+   "end": 12214,
+   "chunk_id": "agentic:1910.01160:8:0"
+  },
+  {
+   "start": 12214,
+   "end": 12619,
+   "chunk_id": "agentic:1910.01160:8:185"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Both methods achieved a significantly better performance than the baseline language-based method.",
+ "f1": 0.08333333333333333,
+ "seconds": 0.9193955889999188,
+ "status": "ok"
+}

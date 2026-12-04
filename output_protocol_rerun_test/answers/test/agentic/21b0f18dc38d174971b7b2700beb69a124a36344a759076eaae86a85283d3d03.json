@@ -1,0 +1,88 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1611.00440",
+ "qid": "a2baa8e266318f23f43321c4b2b9cf467718c94a",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what preprocessing method is introduced?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nSome of the most recent studies are BIBREF3 , BIBREF2 , BIBREF1 , BIBREF10 . Below we discuss these three recent studies and explain how our study relates to theirs. The first study is done by BIBREF3 , which analyzed the sentiment on 2008 U.S. Presidential Candidates by calculating sentiment ratio using moving average. They counted the sentiment value for Obama and McCain based on number of the positive and negative words stated on each tweet. The tweets were gathered during 2008-2009, whereas the positive and negative words were acquired from OpinionFinder. They found that the comparison between sentiment on tweets and polls were complex since people might choose \"Obama\", \"McCain\", \"have not decided\", \"not going to vote\", or any independent candidate on the polls.\n\nThe second study predicted the outcome of 2012 U.S. Presidential Election polls using Naive Bayesian models BIBREF2 . They collected over 32 million tweets from September 29 until November 16, 2012. They used Tweepy and set keywords for each candidate to collect the tweets, such as mitt romney, barack obama, us election. The collected tweets passed some preprocessing stages: (1) URL, mentions, hashtags, RT, and stop words removal; (2) tokenization; and (3) additional not_ for negation. They analyzed 10,000 randomly selected tweets which only contain a candidate name. The analysis results were compared to Huffington Post's polls and they found that Obama's popularity on Twitter represented the polls result. This research didn't use tweets with two or more candidate names since it requires more complex preprocessing methods.\n\nThe third study built a system for real-time sentiment analysis on 2012 U.S. \n\n[Passage 2 | Introduction]\nPresidential Election to show public opinion about each candidate on Twitter\n\n[Passage 3 | Introduction]\nAs far as we know, there is not any research about prediction on 2016 U.S. Presidential Election yet. Previous researches either set the sentiment of a tweet directly based on a subjectivity lexicon BIBREF3 or preprocessed the tweet using a complex preprocessing method BIBREF1 , BIBREF2 . BIBREF2 not only removed URLs, mentions, retweets, hashtags, numbers and stop words; but also tokenized the tweets and added not_ on negative words. BIBREF1 tokenized the tweets and separated URLs, emoticons, phone numbers, HTML tags, mentions, hashtags, fraction or decimals, and symbol or Unicode character repetition. This research analyzes sentiment on tweets about 2016 U.S. Presidential candidates. We will build a Naive Bayesian predictive model for each candidate and compare the prediction with RealClearPolitics.com. We expect to have a correct prediction on the leading candidates for Democratic and Republican Party. We prove that using a simpler preprocessing method can still have comparable performance to the best performing recent study BIBREF1 .\n\nWe explain our data preparation methods in the next section. It is followed by our research methodology in Section III. We present our results in Section IV, which is followed by discussion and conclusion in Section V and VI.\n\n[Passage 4 | Data Preprocessing]\nWe preprocess the data by: (1) removing URLs and pictures, also (2) by filtering tweets which have candidates' name. Hashtags, mentions, and retweets are not removed in order to maintain the original meaning of a tweet. We only save tweets which have passed the two requirements such as in Table 1. The first example shows no change in the tweet's content, since there isn't any URLs or pictures, and it contains a candidate's name: Bernie Sanders. The second example shows a removed tweet, which doesn't contain any candidates' name. The preprocessing stage changes the third tweet's contents. It removes the URLs and still keeps the tweet because it contains \"Hillary Clinton\" and \"Donald Trump\". The preprocessing stage removes 41% of the data (Figure 2).\n\n[Passage 5 | Data Labeling]\nThe preprocessed tweets are labeled manually by 11 annotators who understand English. All annotators are given either grade as part of their coursework or souvenirs for their work. The given label consists of the intended candidate and the sentiment. The annotators interpret the tweet and decide whom the tweet relates to. If they think the tweets does not relate to particular candidate nor understand the content, they can choose \"not clear\" as the label. Otherwise, they can relate it to one candidate and label it as positive or negative. We divide the tweets and annotators into three groups (Table II). They label as many tweets as they can since January 24 until April 16, 2016.\n\nThe validity of the label is determined by means of majority rule BIBREF11 . Each tweet is distributed to three or five annotators and it is valid when there is a label which occurs the most. As the final data preparation step, we remove all \"not clear\" labeled tweets. Figure 3 shows the distribution of tweet labels. Most tweets are related to Bernie Sanders, Donald Trump, and Hillary Clinton.\n\n[Passage 6 | Methodology]\nThe presidential nominees are predicted by finding candidates with the most predicted positive sentiment. The sentiments are predicted using Bayesian model. This section describes: (1) the model training, (2) model accuracy test, and (3) prediction accuracy test.\n\n[Passage 7 | Model Training]\nOur models are trained using Naive Bayes Classifier. We have one model representing each candidate, consequently we have 15 trained models. We use nltk.classify module on Natural Language Toolkit library on Python. We use the labeled data gathered since December 16, 2015 until February 2, 2016 as training data to our models. The rest of our labeled data will be used to evaluate the models.\n\n[Passage 8 | Discussion]\nUsing simple preprocessed data, our Naive Bayesian model successfully achieves 95.8% accuracy on 10-fold cross validation and gets 54.8% accuracy on predicting the poll result. The model predicts Ted Cruz and Bernie Sanders as the nominee of Republican and Democratic Party respectively. Based on the positive predictions, it predicts that Bernie Sanders will be elected as the 2016 U.S. President.\n\nAlthough it has 95.8% accuracy during the model test, the model's prediction does not represent the poll. Table III shows that model's accuracy is not dependent of its number of training data. Model with less training data (e.g. Mike Huckabee's) can perform perfectly during the model test and only misses a rank on the prediction, whereas model with more training data (e.g. Donald Trump's) can have worse performance.\n\n\n\n[Passage 9 | Conclusion]\nWe built Naive Bayesian predictive models for 2016 U.S. Presidential Election. We use the official hashtag and simple preprocessing method to prepare the data without modifying its meaning. Our model achieves 95.8% accuracy during the model test and predicts the poll with 54.8% accuracy. The model predicts that Bernie Sanders and Ted Cruz will become the nominees of Democratic and Republican Party respectively, and the election will be won by Bernie Sanders.\n\nQuestion: what preprocessing method is introduced?\nAnswer:",
+ "references": [
+  "Tweets without candidate names are removed, URLs and pictures are removed from the tweets that remain.",
+  "(1) removing URLs and pictures, (2) by filtering tweets which have candidates' name"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1611.00440:2:0",
+  "agentic:1611.00440:0:662",
+  "agentic:1611.00440:4:0",
+  "agentic:1611.00440:0:143",
+  "agentic:1611.00440:8:0",
+  "agentic:1611.00440:3:0",
+  "agentic:1611.00440:5:0",
+  "agentic:1611.00440:9:0",
+  "agentic:1611.00440:0:522",
+  "agentic:1611.00440:6:0",
+  "agentic:1611.00440:7:0",
+  "agentic:1611.00440:7:508",
+  "agentic:1611.00440:6:117",
+  "agentic:1611.00440:6:232",
+  "agentic:1611.00440:1:0",
+  "agentic:1611.00440:0:0",
+  "agentic:1611.00440:8:180",
+  "agentic:1611.00440:7:160"
+ ],
+ "packed": [
+  {
+   "start": 648,
+   "end": 2339,
+   "chunk_id": "agentic:1611.00440:0:143"
+  },
+  {
+   "start": 2339,
+   "end": 2415,
+   "chunk_id": "agentic:1611.00440:0:522"
+  },
+  {
+   "start": 2945,
+   "end": 4225,
+   "chunk_id": "agentic:1611.00440:0:662"
+  },
+  {
+   "start": 5367,
+   "end": 6125,
+   "chunk_id": "agentic:1611.00440:2:0"
+  },
+  {
+   "start": 6127,
+   "end": 7211,
+   "chunk_id": "agentic:1611.00440:3:0"
+  },
+  {
+   "start": 7213,
+   "end": 7476,
+   "chunk_id": "agentic:1611.00440:4:0"
+  },
+  {
+   "start": 7478,
+   "end": 7870,
+   "chunk_id": "agentic:1611.00440:5:0"
+  },
+  {
+   "start": 11870,
+   "end": 12691,
+   "chunk_id": "agentic:1611.00440:8:0"
+  },
+  {
+   "start": 13794,
+   "end": 14256,
+   "chunk_id": "agentic:1611.00440:9:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Tweepy and set keywords for each candidate to collect the tweets, such as mitt romney, barack obama, us election. The collected tweets passed some preprocessing stages: (1) URL, mentions, hashtags, RT, and stop words removal; (2) tokenization; and (3) additional not_ for negation.",
+ "f1": 0.14814814814814814,
+ "seconds": 0.8609287892500106,
+ "status": "ok"
+}

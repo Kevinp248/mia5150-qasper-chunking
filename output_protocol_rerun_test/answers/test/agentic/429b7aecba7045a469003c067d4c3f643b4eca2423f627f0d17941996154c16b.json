@@ -1,0 +1,102 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1808.07231",
+ "qid": "7572f6e68a2ed2c41b87c5088ba8680afa0c0a0b",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Are the three bias mitigation methods combined in any model?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nSuch model bias is important but often unmeasurable in the usual experiment settings since the validation/test sets we use for evaluation are already biased. For this reason, we tackle the issue of measuring and mitigating unintended bias. Without achieving certain level of generalization ability, abusive language detection models may not be suitable for real-life situations.\n\nIn this work, we address model biases specific to gender identities (gender bias) existing in abusive language datasets by measuring them with a generated unbiased test set and propose three reduction methods: (1) debiased word embedding, (2) gender swap data augmentation, (3) fine-tuning with a larger corpus. Moreover, we compare the effects of different pre-trained word embeddings and model architectures on gender bias.\n\n[Passage 2 | Related Work]\nSo far, many efforts were put into defining and constructing abusive language datasets from different sources and labeling them through crowd-sourcing or user moderation BIBREF2 , BIBREF3 , BIBREF4 , BIBREF5 . Many deep learning approaches have been explored to train a classifier with those datasets to develop an automatic abusive language detection system BIBREF6 , BIBREF7 ,\n\n[Passage 3 | Methodology]\nGender bias cannot be measured when evaluated on the original dataset as the test sets will follow the same biased distribution, so normal evaluation set will not suffice. Therefore, we generate a separate unbiased test set for each gender, male and female, using the identity term template method proposed in BIBREF1 .\n\nThe intuition of this template method is that given a pair of sentences with only the identity terms different (ex. “He is happy” & “She is happy”), the model should be able to generalize well and output same prediction for abusive language. This kind of evaluation has also been performed in SemEval 2018: Task 1 Affect In Tweets BIBREF12 to measure the gender and race bias among the competing systems for sentiment/emotion analysis.\n\n\n\n[Passage 4 | Experimental Setup]\nAfter identifying the degree of gender bias of each dataset, we select a source with less bias and a target with more bias. Vocabulary is extracted from training split of both sets. The model is first trained by the source dataset. We then remove final softmax layer and attach a new one initialized for training the target. The target is trained with a slower learning rate. Early stopping is decided by the valid set of the respective dataset.\n\nBased on this criterion and results from Section SECREF13 , we choose the abt dataset as source and st dataset as target for bias fine-tuning experiments.\n\n[Passage 5 | Results & Discussions]\nTables TABREF12 and TABREF14 show the bias measurement experiment results for st and abt, respectively. As expected, pre-trained embeddings improved task performance. The score on the unbiased generated test set (Gen. ROC) also improved since word embeddings can provide prior knowledge of words.\n\nHowever, the equality difference scores tended to be larger when pre-trained embeddings were used, especially in the st dataset. This confirms the result of BIBREF9 . In all experiments, direction of the gender bias was towards female identity words. We can infer that this is due to the more frequent appearances of female identities in “sexist” tweets and lack of negative samples, similar to the reports of BIBREF1 . This is problematic since not many NLP datasets are large enough to reflect the true data distribution, more prominent in tasks like abusive language where data collection and annotation are difficult.\n\n\n\n[Passage 6 | Results & Discussions]\nInterestingly, the architecture of the models also influenced the biases. Models that “attend” to certain words, such as CNN's max-pooling or INLINEFORM0 -GRU's self-attention, tended to result in higher false positive equality difference scores in st dataset. These models show effectiveness in catching not only the discriminative features for classification, but also the “unintended” ones causing the model biases.\n\n[Passage 7 | Reducing Gender Biases]\nWe experiment and discuss various methods to reduce gender biases identified in Section SECREF13 .\n\n[Passage 8 | Results & Discussion]\nTable TABREF16 shows the results of experiments using the three methods proposed. The first rows are the baselines without any method applied. We can see from the second rows of each section that debiased word embeddings alone do not effectively correct the bias of the whole system that well, while gender swapping significantly reduced both the equality difference scores. Meanwhile, fine-tuning bias with a larger, less biased source dataset helped to decrease the equality difference scores and greatly improve the AUC scores from the generated unbiased test set. The latter improvement shows that the model significantly reduced errors on the unbiased set in general.\n\n\n\n[Passage 9 | Results & Discussion]\nTo our surprise, the most effective method was applying both debiased embedding and gender swap to GRU, which reduced the equality differences by 98% & 89% while losing only 1.5% of the original performance. We assume that this may be related to the influence of “attending” model architectures on biases as discussed in Section SECREF13 . On the other hand, using the three methods together improved both generated unbiased set performance and equality differences, but had the largest decrease in the original performance.\n\nAll methods involved some performance loss when gender biases were reduced. Especially, fine-tuning had the largest decrease in original test set performance. This could be attributed to the difference in the source and target tasks (abusive & sexist). However, the decrease was marginal (less than 4%), while the drop in bias was significant. We assume the performance loss happens because mitigation methods modify the data or the model in a way that sometimes deters the models from discriminating important “unbiased” features.\n\n[Passage 10 | Conclusion & Future Work]\nWe discussed model biases, especially toward gender identity terms, in abusive language detection. We found out that pre-trained word embeddings, model architecture, and different datasets all can have influence. Also, we found our proposed methods can reduce gender biases up to 90-98%, improving the robustness of the models.\n\n\n\n[Passage 11 | Conclusion & Future Work]\nAs shown in Section SECREF13 , some classification performance drop happens when mitigation methods. We believe that a meaningful extension of our work can be developing bias mitigation methods that maintain (or even increase) the classification performance and reduce the bias at the same time. Some previous works BIBREF17 , BIBREF18 employ adversarial training methods to make the classifiers unbiased toward certain variables. However, those works do not deal with natural language where features like gender and race are latent variables inside the language. Although those approaches are not directly comparable to our methods, it would be interesting to explore adversarial training to tackle this problem in the future.\n\nAlthough our work is preliminary, we hope that our work can further develop the discussion of evaluating NLP systems in different directions, not merely focusing on performance metrics like accuracy or AUC. The idea of improving models by measuring and correcting gender bias is still unfamiliar but we argue that they can be crucial in building systems that are not only ethical but also practical. Although this work focuses on gender terms, the methods we proposed can easily be extended to other identity problems like racial and to different tasks like sentiment analysis by following similar steps, and we hope to work on this in the future.\n\nQuestion: Are the three bias mitigation methods combined in any model?\nAnswer:",
+ "references": [
+  "Yes",
+  "Debiased Word Embeddings, Gender Swap, Bias fine-tuning"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1808.07231:9:70",
+  "agentic:1808.07231:8:130",
+  "agentic:1808.07231:8:0",
+  "agentic:1808.07231:6:286",
+  "agentic:1808.07231:0:303",
+  "agentic:1808.07231:5:364",
+  "agentic:1808.07231:7:0",
+  "agentic:1808.07231:6:0",
+  "agentic:1808.07231:9:0",
+  "agentic:1808.07231:4:0",
+  "agentic:1808.07231:1:0",
+  "agentic:1808.07231:4:424",
+  "agentic:1808.07231:4:246",
+  "agentic:1808.07231:5:0",
+  "agentic:1808.07231:0:170",
+  "agentic:1808.07231:6:199",
+  "agentic:1808.07231:5:247",
+  "agentic:1808.07231:2:0",
+  "agentic:1808.07231:0:0",
+  "agentic:1808.07231:4:159",
+  "agentic:1808.07231:3:0",
+  "agentic:1808.07231:10:0"
+ ],
+ "packed": [
+  {
+   "start": 1621,
+   "end": 2426,
+   "chunk_id": "agentic:1808.07231:0:303"
+  },
+  {
+   "start": 2428,
+   "end": 2806,
+   "chunk_id": "agentic:1808.07231:1:0"
+  },
+  {
+   "start": 5122,
+   "end": 5880,
+   "chunk_id": "agentic:1808.07231:4:0"
+  },
+  {
+   "start": 9646,
+   "end": 10247,
+   "chunk_id": "agentic:1808.07231:5:364"
+  },
+  {
+   "start": 10249,
+   "end": 11170,
+   "chunk_id": "agentic:1808.07231:6:0"
+  },
+  {
+   "start": 11616,
+   "end": 12034,
+   "chunk_id": "agentic:1808.07231:6:286"
+  },
+  {
+   "start": 12036,
+   "end": 12134,
+   "chunk_id": "agentic:1808.07231:7:0"
+  },
+  {
+   "start": 12136,
+   "end": 12810,
+   "chunk_id": "agentic:1808.07231:8:0"
+  },
+  {
+   "start": 12810,
+   "end": 13867,
+   "chunk_id": "agentic:1808.07231:8:130"
+  },
+  {
+   "start": 13869,
+   "end": 14198,
+   "chunk_id": "agentic:1808.07231:9:0"
+  },
+  {
+   "start": 14198,
+   "end": 15574,
+   "chunk_id": "agentic:1808.07231:9:70"
+  }
+ ],
+ "context_tokens": 1532,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Yes",
+ "f1": 1.0,
+ "seconds": 1.2896138807500392,
+ "status": "ok"
+}

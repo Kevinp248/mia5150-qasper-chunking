@@ -1,0 +1,85 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1911.03642",
+ "qid": "3435e365adf7866e45670c865dc33bb7d2a6a0c6",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How are the sentences in WikiGenderBias curated?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nbias for NRE, just as prior work has done for other tasks like Coreference Resolution BIBREF14, BIBREF9. We call our dataset WikiGenderBias and make it publicly available. Our contributions are as such:\n\nWikiGenderBias is the first dataset aimed at training and evaluating NRE systems for gender bias. It contains ground truth labels for the test set and about 45,000 sentences in total.\n\nWe provide the first evaluation of NRE systems for gender bias and find that it exhibits gender bias.\n\nWe demonstrate that using both gender-swapping and debiased embeddings effectively mitigates bias in the model's predictions and that using genderswapping improves the model's performance when the training data contains contextual biases.\n\n[Passage 2 | WikiGenderBias]\nTo evaluate gender bias in RE models, we need some measure of how gender affects predictions in RE models. To obtain this, we need some way to identify gender in test instances. Current datasets for RE lack gender information for entities. To obtain gender information for current datasets could be costly or impossible. Thus, we elected to create WikiGenderBias with this gender information. Specifically, we wanted to measure how predictions differed on sentences from Wikipedia articles about male entities versus those about female entities. Since most data about an entity in a KB is generated from that entity's page, if an NRE model performed better for male articles, then likely male entities would have more information in a KB. This bias could propagate to downstream predictions for models using the KB, so for that reason evaluating performance differences on articles about entities of different genders is useful. WikiGenderBias's splits are given in Table TABREF6.\n\n[Passage 3 | WikiGenderBias ::: Dataset Creation]\nTo generate WikiGenderBias, we use a variant of the Distant Supervision assumption: for a given relation between two entities, assume that any sentence from an article written about one of those entities that mentions the other entity expresses the relation. For instance, if we know (Barack, spouse, Michelle) is a relation and we find the sentence He and Michelle were married in Barack's Wikipedia article, then we assume that sentence expresses the (Barack, spouse, Michelle) relation. This assumption is similar to that made by BIBREF20 and allows us to scalably create the dataset.\n\nWe use Wikpedia because many entities on Wikipedia have gender information and because Wikipedia contains articles written about these entities. This combined with relation information about these entities obtainable from DBPedia, Wikipedia's KB, allowed us to create WikiGenderBias using our variant of the Distant Supervision assumption.\n\nIn WikiGenderBias, we use four relations: spouse, hypernym, birthDate, and birthPlace. We chose from a given set of relations stored in DBPedia. We hypothesized that models might use gender as a proxy to influence predictions for spouse and hypernym relations, since words pertaining to marriage are more often \n\n[Passage 4 | WikiGenderBias ::: Dataset Creation]\nmentioned in female articles and words pertaining to hypernym (which is similar to occupation) are more often mentioned in articles about males BIBREF24, BIBREF25. We hypothesized that birthDate and birthPlace would operate like control groups and believed gender would correlate with neither relation. We also generate negative examples for these four relations by obtaining datapoints for three unrelated relations: parents, deathDate, and almaMater.\n\nWe use entities for which we could obtain data for all four relations. We set up our experiment such that head entities are not repeated across the train, dev, and test sets so that the model will see only new head entities at testing time. Since we obtain the distantly supervised sentences for a relation from the head entity's article, this guarantees the model will not see sentences from the same article across datasets. However, it is possible that head entity will appear as a tail entity in other relations, so entities could appear in multiple datasets.\n\nWikiGenderBias's gender splits are given in Table TABREF6. We first train OpenNRE on the raw, gender-imbalanced training data to reflect model performance without modification. We then introduce bias mitigation methods such \n\n[Passage 5 | WikiGenderBias ::: Test Sets]\nWe partition the test set into two subsets: one with sentences from female articles, and one with sentences from male articles (see Table TABREF6). We collect data using our variant of the distant supervision assumption (see Section SECREF7). However, as noted earlier, some sentences can be noisy. Evaluating models on noisy data is unfair since a model could be penalized for correctly predicting the relation is not expressed in the sentence. Thus, we had to obtain ground truth labels.\n\nTo find the ground truth, we collected annotations from AMT workers. We asked these workers to determine whether or not a given sentence expressed a given relation. If the majority answer was no, then we labeled that sentence as expressing no relation. (We denote no relation as NA in WikiGenderBias.) Each sentence was annotated by three different workers. Each worker was paid 15 cents per annotation. We only accepted workers from England, the US or Australia and with HIT Approval Rate greater than $95\\%$ and Number of HITs greater than 100. We found the pairwise inter-annotator agreement as measured by Fleiss' Kappa BIBREF26 $\\kappa $ to be 0.44, which is consistent \n\n[Passage 6 | WikiGenderBias ::: Further Analysis]\nIn our creation of WikiGenderBias, we performed some statistical analysis on the Wikipedia data we obtained. We build on the work of BIBREF25, who discover that a higher proportion of Wikipedia Infoboxes on Wikipedia pages of female entities have spouse information than Wikipedia Infoboxes on Wikipedia pages of male entities. However, Figure FIGREF9 demonstrates a further discrepancy: that amongst articles for females and males which contain spouse information, articles written about females mention females' spouses far more often than articles written about men. Additionally, we show that amongst female and male articles we sampled, hypernyms are mentioned far more often in male than female articles.\n\nThat female articles mention the females' spouses more often than male articles indicates gender bias in Wikipedia's composition; authors do not write about the two genders equally.\n\n[Passage 7 | Conclusion]\nIn our study, we create WikiGenderBias: the largest dataset for gender bias evaluation to date across all NLP tasks to our knowledge. We train OpenNRE models on the WikiGenderBias dataset and test them on gender-separated test sets. We find a substantial difference in F1 scores for the spouse relation between predictions on male sentences and female sentences for all OpenNRE model architectures. We find that this gender bias can be substantially mitigated merely by doing pre-processing on the dataset and the word embeddings utilized by the models, and find that the best debiasing combination was gender-swapping paired with debiased embeddings. We also note that this combination significantly increases the model performance in general as well. Finally, we build on BIBREF25's work and find further context bias latent in Wikipedia.\n\nWhile these findings will help future work avoid gender biases, this study is preliminary. We only consider binary gender, but future work should consider non-binary genders. Additionally, future work should further probe the source of gender bias in the model's predictions, perhaps by visualizing attention or looking more closely at the model's outputs.\n\nQuestion: How are the sentences in WikiGenderBias curated?\nAnswer:",
+ "references": [
+  "Distant Supervision assumption, any sentence from an article written about one of those entities that mentions the other entity expresses the relation",
+  "for a given relation between two entities, assume that any sentence from an article written about one of those entities that mentions the other entity expresses the relation"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1911.03642:5:0",
+  "fixed:1911.03642:0:512",
+  "fixed:1911.03642:3:0",
+  "fixed:1911.03642:2:0",
+  "fixed:1911.03642:11:0",
+  "fixed:1911.03642:3:256",
+  "fixed:1911.03642:4:0",
+  "fixed:1911.03642:7:0",
+  "fixed:1911.03642:1:0",
+  "fixed:1911.03642:0:256",
+  "fixed:1911.03642:0:0",
+  "fixed:1911.03642:10:0",
+  "fixed:1911.03642:8:256",
+  "fixed:1911.03642:8:0",
+  "fixed:1911.03642:10:256",
+  "fixed:1911.03642:8:512",
+  "fixed:1911.03642:10:512",
+  "fixed:1911.03642:10:768",
+  "fixed:1911.03642:3:512",
+  "fixed:1911.03642:4:256",
+  "fixed:1911.03642:1:256",
+  "fixed:1911.03642:9:0",
+  "fixed:1911.03642:6:0",
+  "fixed:1911.03642:9:256",
+  "fixed:1911.03642:1:512"
+ ],
+ "packed": [
+  {
+   "start": 2361,
+   "end": 3091,
+   "chunk_id": "fixed:1911.03642:0:512"
+  },
+  {
+   "start": 5258,
+   "end": 6238,
+   "chunk_id": "fixed:1911.03642:2:0"
+  },
+  {
+   "start": 6240,
+   "end": 7481,
+   "chunk_id": "fixed:1911.03642:3:0"
+  },
+  {
+   "start": 7481,
+   "end": 8724,
+   "chunk_id": "fixed:1911.03642:3:256"
+  },
+  {
+   "start": 8869,
+   "end": 10035,
+   "chunk_id": "fixed:1911.03642:4:0"
+  },
+  {
+   "start": 10317,
+   "end": 11210,
+   "chunk_id": "fixed:1911.03642:5:0"
+  },
+  {
+   "start": 21320,
+   "end": 22518,
+   "chunk_id": "fixed:1911.03642:11:0"
+  }
+ ],
+ "context_tokens": 1533,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "WikiGenderBias uses a variant of the Distant Supervision assumption to curate its sentences.",
+ "f1": 0.26666666666666666,
+ "seconds": 0.6892408952500091,
+ "status": "ok"
+}

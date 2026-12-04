@@ -1,0 +1,109 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1603.07252",
+ "qid": "f2bcfdbebb418e7da165c19b8c7167719432ee48",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What domain of text are they working with?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThe need to access and digest large amounts of textual data has provided strong impetus to develop automatic summarization systems aiming to create shorter versions of one or more documents, whilst preserving their information content. Much effort in automatic summarization has been devoted to sentence extraction, where a summary is created by identifying and subsequently concatenating the most salient text units in a document.\n\nMost extractive methods to date identify sentences based on human-engineered features. These include surface features such as sentence position and length BIBREF0 , the words in the title, the presence of proper nouns, content features such as word frequency BIBREF1 , and event features such as action nouns\n\n[Passage 2 | Training Data for Summarization]\nData-driven neural summarization models require a large training corpus of documents with labels indicating which sentences (or words) should be in the summary. Until now such corpora have been limited to hundreds of examples (e.g., the DUC 2002 single document summarization corpus) and thus used mostly for testing BIBREF7 . To overcome the paucity of annotated data for training, we adopt a methodology similar to hermann2015teaching and create two large-scale datasets, one for sentence extraction and another one for word extraction.\n\nIn a nutshell, we retrieved hundreds of thousands of news articles and their corresponding highlights from DailyMail (see Figure 1 for an example). The highlights (created by news editors) are genuinely abstractive summaries and therefore not readily suited to supervised training. To create the training data for sentence extraction, we reverse approximated the gold standard label of each document sentence given the summary based on their semantic correspondence BIBREF7 . Specifically, we designed a rule-based system that determines whether a document sentence matches a highlight and should be labeled with 1 (must be in the summary), and 0 otherwise. The rules take into account the position of the sentence in the document, the unigram and bigram overlap between document sentences and highlights, the number of entities appearing in the highlight and in the document sentence. We adjusted the weights of the rules on 9,000 documents with manual sentence labels created by woodsend2010automatic. The method obtained an accuracy of 85% when evaluated on a held-out set of 216 documents coming from the same dataset and was subsequently used to label 200K documents. Approximately 30% of the sentences in each document were deemed summary-worthy.\n\nFor the creation of the word extraction dataset, we examine the lexical overlap between the highlights and the news article. \n\n[Passage 3 | Training Data for Summarization]\nIn cases where all highlight words (after stemming) come from the original document, the document-highlight pair constitutes a valid training example and is added to the word extraction dataset. For out-of-vocabulary (OOV) words, we try to find a semantically equivalent replacement present in the news article. Specifically, we check if a neighbor, represented by pre-trained embeddings, is in the original document and therefore constitutes a valid substitution. If we cannot find any substitutes, we discard the document-highlight pair. Following this procedure, we obtained a word extraction dataset containing 170K articles, again from the DailyMail.\n\n[Passage 4 | Document Reader]\nThe role of the reader is to derive the meaning representation of the document from its constituent sentences, each of which is treated as a sequence of words. We first obtain representation vectors at the sentence level using a single-layer convolutional neural network (CNN) with a max-over-time pooling operation BIBREF16 , BIBREF17 , BIBREF18 . Next, we build representations for documents using a standard recurrent neural network (RNN) that recursively composes sentences. The CNN operates at the word level, leading to the acquisition of sentence-level representations that are then used as inputs to the RNN that acquires document-level representations, in a hierarchical fashion. We describe these two sub-components of the text reader below.\n\n\n\n[Passage 5 | Sentence Extractor]\nIn the standard neural sequence-to-sequence modeling paradigm BIBREF11 , an attention mechanism is used as an intermediate step to decide which input region to focus on in order to generate the next output. In contrast, our sentence extractor applies attention to directly extract salient sentences after reading them.\n\n\n\n[Passage 6 | Experimental Setup]\nIn this section we present our experimental setup for assessing the performance of our summarization models. We discuss the datasets used for training and evaluation, give implementation details, briefly introduce comparison models, and explain how system output was evaluated.\n\n[Passage 7 | Results]\nTable 1 (upper half) summarizes our results on the DUC 2002 test dataset using Rouge. nn-se represents our neural sentence extraction model, nn-we our word extraction model, and nn-abs the neural abstractive baseline. The table also includes results for the lead baseline, the logistic regression classifier (lreg), and three previously published systems (ilp, tgraph, and urank).\n\nThe nn-se outperforms the lead and lreg baselines with a significant margin, while performing slightly better than the ilp model. This is an encouraging result since our model has only access to embedding features obtained from raw text. In comparison, lreg uses a set of manually selected features, while the ilp system takes advantage of syntactic information and extracts summaries subject to well-engineered linguistic constraints, which are not available to our models. Overall, our sentence extraction model achieves performance comparable to the state of the art without sophisticated constraint optimization (ilp, tgraph) or sentence ranking mechanisms (urank). We visualize the sentence weights of the nn-se model in the top half of Figure 4 . As can be seen, the model is able to locate text portions which contribute most to the overall meaning of the document.\n\n\n\n[Passage 8 | Results]\nTable 1 (lower half) shows system results on the 500 DailyMail news articles (test set). In general, we observe similar trends to DUC 2002, with nn-se performing the best in terms of all rouge metrics. Note that scores here are generally lower compared to DUC 2002. This is due to the fact that the gold standard summaries (aka highlights) tend to be more laconic and as a result involve a substantial amount of paraphrasing. More experimental results on this dataset are provided in the appendix.\n\n\n\n[Passage 9 | Conclusions]\nDirections for future work are many and varied. One way to improve the word-based model would be to take structural information into account during generation, e.g., by combining it with a tree-based algorithm BIBREF31 . It would also be interesting to apply the neural models presented here in a phrase-based setting similar to lebret2015phrase. A third direction would be to adopt an information theoretic perspective and devise a purely unsupervised approach that selects summary sentences and words so as to minimize information loss, a task possibly achievable with the dataset created in this work.\n\n[Passage 10 | Acknowledgments]\nWe would like to thank three anonymous reviewers and members of the ILCC at the School of Informatics for their valuable feedback. The support of the European Research Council under award number 681760 “Translating Multiple Modalities into Text” is gratefully acknowledged.\n\nQuestion: What domain of text are they working with?\nAnswer:",
+ "references": [
+  "news articles",
+  "news",
+  "news articles",
+  "news"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1603.07252:10:0",
+  "agentic:1603.07252:2:379",
+  "agentic:1603.07252:8:460",
+  "agentic:1603.07252:4:0",
+  "agentic:1603.07252:8:0",
+  "agentic:1603.07252:7:0",
+  "agentic:1603.07252:2:0",
+  "agentic:1603.07252:5:0",
+  "agentic:1603.07252:9:131",
+  "agentic:1603.07252:0:0",
+  "agentic:1603.07252:0:211",
+  "agentic:1603.07252:0:668",
+  "agentic:1603.07252:4:708",
+  "agentic:1603.07252:1:0",
+  "agentic:1603.07252:4:158",
+  "agentic:1603.07252:3:0",
+  "agentic:1603.07252:5:60",
+  "agentic:1603.07252:1:283",
+  "agentic:1603.07252:0:506",
+  "agentic:1603.07252:4:564",
+  "agentic:1603.07252:0:996",
+  "agentic:1603.07252:8:273",
+  "agentic:1603.07252:6:484",
+  "agentic:1603.07252:4:805",
+  "agentic:1603.07252:6:0",
+  "agentic:1603.07252:5:434",
+  "agentic:1603.07252:8:570",
+  "agentic:1603.07252:6:362",
+  "agentic:1603.07252:11:0",
+  "agentic:1603.07252:9:0",
+  "agentic:1603.07252:1:659",
+  "agentic:1603.07252:4:522"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 741,
+   "chunk_id": "agentic:1603.07252:0:0"
+  },
+  {
+   "start": 8008,
+   "end": 9927,
+   "chunk_id": "agentic:1603.07252:2:0"
+  },
+  {
+   "start": 9927,
+   "end": 10582,
+   "chunk_id": "agentic:1603.07252:2:379"
+  },
+  {
+   "start": 11371,
+   "end": 12124,
+   "chunk_id": "agentic:1603.07252:4:0"
+  },
+  {
+   "start": 15543,
+   "end": 15863,
+   "chunk_id": "agentic:1603.07252:5:0"
+  },
+  {
+   "start": 19975,
+   "end": 20252,
+   "chunk_id": "agentic:1603.07252:7:0"
+  },
+  {
+   "start": 20254,
+   "end": 21510,
+   "chunk_id": "agentic:1603.07252:8:0"
+  },
+  {
+   "start": 22393,
+   "end": 22892,
+   "chunk_id": "agentic:1603.07252:8:460"
+  },
+  {
+   "start": 24512,
+   "end": 25116,
+   "chunk_id": "agentic:1603.07252:9:131"
+  },
+  {
+   "start": 25118,
+   "end": 25391,
+   "chunk_id": "agentic:1603.07252:10:0"
+  }
+ ],
+ "context_tokens": 1534,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "news",
+ "f1": 1.0,
+ "seconds": 0.5252503363749383,
+ "status": "ok"
+}

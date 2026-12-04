@@ -1,0 +1,5 @@
+{
+ "device": "cuda",
+ "qwen_dtype": "torch.float16",
+ "gpu": "Tesla T4"
+}

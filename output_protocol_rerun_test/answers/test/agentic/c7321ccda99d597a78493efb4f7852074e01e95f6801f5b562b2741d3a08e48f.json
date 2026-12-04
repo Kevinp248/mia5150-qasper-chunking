@@ -1,0 +1,91 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1701.03578",
+ "qid": "a3a867f7b3557c168d05c517c468ff6c7337bff9",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What dataset did they use?",
+ "prompt": "Passages:\n[Passage 1 | Measures]\nThe perplexity is one of the popular measures for a language model. It measures how well the language model predicts a sample. However, it is not good at measuring how well the output of the language model matches a target language style. Another measure, the BLEU score algorithm BIBREF4 , has been widely used for the automatic evaluation of the model output. However, it cannot be applied directly to measuring a quality of the personalized model output because it considers the similarity between one language and the target language. Other research was conducted on proving authorship and fraud in literature, for instance, Jane Austen's left-over novel with partially completed BIBREF5 . This research counted the occurrence of several words in the literature, compared their relative frequencies with those of the words in the target literature, and concluded that the target literature was a forgery. This approach could be applied to a text evaluation where a large amount of data is available and certain words are used more frequently. In spoken language, such as in the message-reply case, however, whole word distribution must be considered instead of considering the occurrence of several words, because the data is usually not enough than the literature case. So, we use a simple and efficient metric to measure the similarity between the user style and the output of the personalized model.\n\nAn output of a personalized language model can be measured by calculating the cross entropy between the word distribution of the model output and that of the target data. Word distribution can be acquired by normalizing a word histogram which is calculated based on word counts in the target corpus. Equation (3) shows the metric formulation. \n\n\n\n[Passage 2 | Literary-Style to Spoken-Style Sentence Completion]\nWe train a general language model of literary-style with the WMT'14 corpus. We then apply a transfer learning scheme with “Friends\" drama data for the model to learn the spoken-style language. Training the general language model took about 10 days then we spent another 4 hours training the personalized language model in each scheme. A “titan-X GPU\" and a “GeForce GT 730 GPU\" were used for these experiments. The latter GPU is one of the low-end GPU series of which computing power was similar to that of latest mobile GPUs such as “Qualcomm Adreno 530\" in “Samsung Galaxy S7\" or “NVIDIA Tegra K1\" in “Google Nexus 9\". For a vocabulary setting, we construct our dictionary as 50,002 words, including “ $<eos>$ \" to mark ends of sentence and “**unknown**\" to replace unconsidered vocabulary in the data. The out-of-vocabulary rate is about 3.5%.\n\nThe “general language model\" in Table 2 shows the sample output of the general language model trained with document-style data, and the “personal language model 1\" in Table 2 shows the sample output of the personalized language model trained with human-dialogue-style data. Scheme_1 to scheme_3 are\n\n[Passage 3 | Literary-Style to Spoken-Style Sentence Completion]\nWe also apply the transfer learning schemes with some of the English bible data. The same general language model, which involved previously training with the WMT'14 corpus for 10 days, is used. English bible data is added and employed in training for another 4 hours using proposed transfer learning schemes.\n\nThe “personalized language model 2\" in Table 2 shows the sample output of the personalized language model trained with another style of document data, English bible data. As shown in Table 2, the output of the personalized language model contains more bible-like vocabulary and sentence styles.\n\n[Passage 4 | General-Style to Personal-Style Message-Reply Prediction]\nTo check the influence of training data size (number of sentences) in personalized language model, we trained the general language model (trained with “Friends\" corpus, message-reply prediction model) with different sizes of personal (“chandler\" and “rachel\") dataset. The proposed scheme_2 method was used for this test. Table 4 shows evaluation results of the trained models. Dataset '0' means the model is not trained with personal dataset. The perplexity shows lower value as we use more dataset in training, and it outperforms “friends 5-gram” model from the 2,000 dataset cases.\n\n\n\n[Passage 5 | General-Style to Personal-Style Message-Reply Prediction]\nTable 5 indicates the cross entropy measure between the output of “scheme_1\" to “scheme_3\" model and that of the target corpus, the “friends\" drama corpus, the “chandler\" corpus, and the “bible\" corpus. It shows the similarity between the personalized model output and the target corpus as the number of training epoch increasing. The general model was pre-trained with the “Friends” corpus and the “Chandler” corpus was used training personalized model. Each Model is selected from various training epoch (0, 10, 20 and 40) and schemes, and test messages of 753 are used for the reply generation with the selected model used. As the table shows, the cross entropy measure has the highest value when the target corpus is the “bible” as expected because it is written in different style than dialogues in drama script. For the drama script case, the cross entropy measured with the “chandler\" corpus shows the lowest value among schemes. This result reveals that the personalized language model is trained properly from the general language model. Thus it is more similar in style to the target data corpus than the general language model. The “epoch 0\" case means the initial model state trained from general language corpus, “friends\" corpus. Thus cross entropy with “friends\" target corpus shows lower value than that of “chandler\" and “bible\" target corpus cases.\n\n[Passage 6 | Related Work]\nRecently, the RNN machine translation approach was extended to the short message generation problem BIBREF10 . Considering the message and response as a translation problem, the Neural Responding Machine achieved 40% accuracy for both contextually and syntactically proper response generations with twitter-like micro-blogging data BIBREF11 . Those studies were similar to our research in the sense that both target message-reply prediction language model using RNN. Our research, however, differs in that it updates a general language model to a personalized language model with user data separately, whereas the previous research trained a language model with the data, as a whole, in same place.\n\n\n\n[Passage 7 | Related Work]\nIn the commercial sphere, Google recently released a smart-reply service that could generate a response to a given email by using a sequence-to-sequence learning model BIBREF12 . There was another trial on the generation of responses in technical troubleshooting discourses BIBREF13 . This research also required complete data in one place and did not provide a personalized model.\n\n\n\n[Passage 8 | Related Work]\nMoreover, many researchers have conducted studies on transfer learning. BIBREF14 , BIBREF15 suggested that a base-trained model with general data could be transferred to another domain. Recently, BIBREF16 showed, through experiments, that the lower layers tended to have general features whereas the higher layer tended to have specific features. However, none of this research was applied to an RNN language model.\n\n\n\nQuestion: What dataset did they use?\nAnswer:",
+ "references": [
+  "Workshop on Statistical Machine Translation (WMT) data, script of the drama, “Friends,\", English bible data",
+  "WMT'14, English bible corpus, Drama corpus, and main character corpora"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1701.03578:8:558",
+  "agentic:1701.03578:7:384",
+  "agentic:1701.03578:9:256",
+  "agentic:1701.03578:5:0",
+  "agentic:1701.03578:9:332",
+  "agentic:1701.03578:9:123",
+  "agentic:1701.03578:8:689",
+  "agentic:1701.03578:7:0",
+  "agentic:1701.03578:6:0",
+  "agentic:1701.03578:9:0",
+  "agentic:1701.03578:8:417",
+  "agentic:1701.03578:8:0",
+  "agentic:1701.03578:1:0",
+  "agentic:1701.03578:5:502",
+  "agentic:1701.03578:9:414",
+  "agentic:1701.03578:3:0",
+  "agentic:1701.03578:10:0",
+  "agentic:1701.03578:4:0",
+  "agentic:1701.03578:0:687",
+  "agentic:1701.03578:0:341",
+  "agentic:1701.03578:3:320",
+  "agentic:1701.03578:8:305",
+  "agentic:1701.03578:5:332",
+  "agentic:1701.03578:0:0",
+  "agentic:1701.03578:2:0",
+  "agentic:1701.03578:2:188"
+ ],
+ "packed": [
+  {
+   "start": 8633,
+   "end": 10386,
+   "chunk_id": "agentic:1701.03578:5:0"
+  },
+  {
+   "start": 12471,
+   "end": 13617,
+   "chunk_id": "agentic:1701.03578:7:0"
+  },
+  {
+   "start": 14162,
+   "end": 14766,
+   "chunk_id": "agentic:1701.03578:7:384"
+  },
+  {
+   "start": 17421,
+   "end": 18007,
+   "chunk_id": "agentic:1701.03578:8:558"
+  },
+  {
+   "start": 18007,
+   "end": 19373,
+   "chunk_id": "agentic:1701.03578:8:689"
+  },
+  {
+   "start": 19915,
+   "end": 20615,
+   "chunk_id": "agentic:1701.03578:9:123"
+  },
+  {
+   "start": 20615,
+   "end": 20998,
+   "chunk_id": "agentic:1701.03578:9:256"
+  },
+  {
+   "start": 20998,
+   "end": 21415,
+   "chunk_id": "agentic:1701.03578:9:332"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 0.16286644951140064,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "WMT'14 corpus",
+ "f1": 0.3333333333333333,
+ "seconds": 0.7327053853749703,
+ "status": "ok"
+}

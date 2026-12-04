@@ -1,0 +1,81 @@
+{
+ "split": "dev",
+ "condition": "agentic",
+ "pid": "1910.07601",
+ "qid": "1e185a3b8cac1da939427b55bf1ba7e768c5dae4",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What classification baselines are used for comparison?",
+ "prompt": "Passages:\n[Passage 1 | Experimental Framework ::: Baselines]\nWork on VAE in BIBREF17 to learn acoustic embeddings conducted experiments using the TIMIT data set. In particular the tasks of phone classification and speaker recognition where chosen. As work here is an extension of such work we we follow the experimentation, however with significant extensions (see Section SECREF13). With guidance from the authors of the original workBIBREF17 our own implementation of VAE was created and compared with the published performance - yielding near identical results. This implementation then was also used as the basis for CJFS and CJFA, as introduced in § SECREF6.\n\nFor the assessment of embedded vector quality our work also follows the same task types, namely phone classification and speaker recognition (details in §SECREF13), with identical task implementations as in the reference paper. It is important to note that phone classification differs from the widely reported phone recognition experiments on TIMIT. Classification uses phone boundaries which are assumed to be known. However, no contextual information is available, which is typically used in the recognition setups, by means of triphone models, or bigram language models. Therefore the task is often more difficult than recognition. The baseline performance for VAE based phone classification experiments in BIBREF17 report an accuracy of 72.2%. The re-implementation forming the basis for our work gave an accuracy of 72.0%, a result that was considered to provide a credible basis for further work.\n\nFor the purpose of speaker recognition it is important to take into account the overlap between training and testing. Thus three different task configurations are considered, different to the setting in BIBREF17. Their baseline will be further referred as VAE baseline.\n\n[Passage 2 | Experimental Framework ::: Evaluation Tasks]\nThe phone classification implementation operates on segment level, using a convolutional network to obtain frame by frame posteriors which are then accumulated for segment decision (assuming frame independence). The phone class with the highest segment posterior is chosen as output. An identical approach is used for speaker recognition. In this setting 3 different data sets are required: a training set for learning the encoder models, a training set for learning the classification model, and an evaluation test set. For the phone classification task, both embedding and classification models are trained on the official TIMIT training set, and makes use of the provided phone boundary information. A fixed size window with a frame step size of one frame is used for all model training. As noted, phone classification makes no use of phone context, and no language model is applied.\n\n\n\n[Passage 3 | Experimental Framework ::: Evaluation Tasks]\nFor speaker recognition overlap speaker between any of the datasets (training embeddings, training classifier and test) will cause a bias. Three different configurations (Tasks a,b,c) are used to assess this bias. Task a reflects the situation where both classifier and embedding are trained on the same data. As the task is to detect a speaker the speakers present in the test set need to be present in training. Task b represents a situation where classifier and embedding are trained on independent data sets, but with speaker overlap. Finally Task c represents complete independence in training data sets and no speaker overlap. Table TABREF15 summarises the relationships.\n\nIn order to achieve these configuration the TIMIT data was split. Fig. FIGREF12 illustrates the split of the data into 8 subsets (A–H). The TIMIT dataset contains speech from 462 speakers in training and 168 speakers in the test set, with 8 utterances for each speaker. The TIMIT training and test set are split into 8 blocks, where each block contains 2 utterances per speaker, randomly chosen. Thus each block A,B,C,D contains data from 462 speakers with 924 utterances taken from the training sets, and each block E,F,G,H contains speech from 168\n\n[Passage 4 | Results and Discussion]\nTable TABREF17 shows phone classification and speaker recognition results for the three model configurations: the VAE baseline, the CJFS encoder and the CJFA encoder. In our experiments the window size was set to 30 frames, namely 10 frames for the target and 10 frames for left and right neighbours, and an embedding dimension of 150. This was used for both CJFS and CJFA models alike. Results show that the CJFA encoder obtains significantly better phone classification accuracy than the VAE baseline and also than the CJFS encoder. These results are replicated for speaker recognition tasks. The CJFA encoder performs better on all tasks than the VAE baseline by a significant margin. It is noteworthy that performance on Task b is generally significantly lower than for Task a, for reasons of training overlap but also smaller training set sizes.\n\n\n\n[Passage 5 | Results and Discussion]\nTo further explore properties of the embedding systems a change of window size ($N$) and embedding dimension ($K$) is explored. One might argue that modelling context effectively widens the input data access. Hence these experiments should explore if there is benefit in the structure beyond data size. Graphs in Fig. FIGREF14 illustrate phone classification accuracy and speaker recognition performance for all three models under variation of latent size and window sizes. It is important to note that the target window size remains the same (10 frames) with an increase of $N$. Therefore e.g. $N=70$ describes the target window size is 10 frames, and the other two neighbour windows have 30 frames at either side (30,10,30 left to right). Better speaker recognition results are consistently obtained with the CJFA encoder for any configuration with competitive performance, compared with the VAE baseline and also CJFS settings - and CJFS settings mostly outperform the baseline. However the situation for phone classification is different. It is not surprising to see CJFS perform poorly on phone classification as the target frame in not present in the input, therefore the embedding just does not have the phone segment information. However, as per speaker recognition results, speaker information is retained.\n\nA variation of the window sizes to larger windows seems detrimental in almost all cases, aside from the more difficult Task b. This may be in part the effect of the amount of training data available, however it confirms that contextual models outperform the baseline VAE model configuration, generally, and in particular also with the same amount of input data for speaker recognition. It is also noticeable that the decline or variation as a function of window size is less pronounced for the CJFA case, implying increased stability. \n\n[Passage 6 | Results and Discussion]\nA further set of experiments investigated the use of out of domain data for improving classification in a completely unsupervised setting. The RM corpus BIBREF29 was used in this case to augment the TIMIT data for training the embeddings only. All other configurations an training settings are unchanged. Table TABREF18 shows improvement after using additional out-of-domain data for training, except for in the case of CJFS and for phone classification. The improvement on all tasks with the simple addition of unlabelled audio data is remarkable. This is also true for the baseline, but the benefit of the proposed methods seems unaffected. The CJFA encoder performs better in comparison of the other two approaches and a absolute accuracy improvement of 7.9% for speaker recognition Task b is observed. The classification tasks benefits from the additional data even though the labelled data remains the same.\n\nQuestion: What classification baselines are used for comparison?\nAnswer:",
+ "references": [
+  "VAE",
+  "VAE based phone classification"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1910.07601:7:0",
+  "agentic:1910.07601:6:0",
+  "agentic:1910.07601:9:0",
+  "agentic:1910.07601:9:184",
+  "agentic:1910.07601:9:630",
+  "agentic:1910.07601:7:166",
+  "agentic:1910.07601:10:0",
+  "agentic:1910.07601:0:715",
+  "agentic:1910.07601:7:538",
+  "agentic:1910.07601:9:554",
+  "agentic:1910.07601:8:0",
+  "agentic:1910.07601:3:263",
+  "agentic:1910.07601:5:0",
+  "agentic:1910.07601:2:0",
+  "agentic:1910.07601:4:336",
+  "agentic:1910.07601:0:0",
+  "agentic:1910.07601:0:151",
+  "agentic:1910.07601:4:660",
+  "agentic:1910.07601:2:374",
+  "agentic:1910.07601:11:0",
+  "agentic:1910.07601:1:0",
+  "agentic:1910.07601:4:0",
+  "agentic:1910.07601:1:262",
+  "agentic:1910.07601:0:429",
+  "agentic:1910.07601:4:434",
+  "agentic:1910.07601:3:0"
+ ],
+ "packed": [
+  {
+   "start": 13713,
+   "end": 15491,
+   "chunk_id": "agentic:1910.07601:6:0"
+  },
+  {
+   "start": 15493,
+   "end": 16381,
+   "chunk_id": "agentic:1910.07601:7:0"
+  },
+  {
+   "start": 16381,
+   "end": 17609,
+   "chunk_id": "agentic:1910.07601:7:166"
+  },
+  {
+   "start": 19083,
+   "end": 19935,
+   "chunk_id": "agentic:1910.07601:9:0"
+  },
+  {
+   "start": 19935,
+   "end": 21787,
+   "chunk_id": "agentic:1910.07601:9:184"
+  },
+  {
+   "start": 22155,
+   "end": 23067,
+   "chunk_id": "agentic:1910.07601:9:630"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "Phone classification and speaker recognition.",
+ "f1": 0.4444444444444444,
+ "seconds": 1.0449818069999992,
+ "status": "ok"
+}

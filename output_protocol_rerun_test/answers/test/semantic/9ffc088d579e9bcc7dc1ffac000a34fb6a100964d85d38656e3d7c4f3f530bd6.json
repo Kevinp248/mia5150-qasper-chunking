@@ -1,0 +1,89 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1802.09059",
+ "qid": "4ae0b50c88a174cfc283b90cd3c9407de13fd370",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Do they use pretrained word embeddings?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nWe then present our experiments and results in Section 4 supported by a discussion on how to avoid some drawbacks of the current model in order to achieve higher accuracies and demand less number of training data which is desirable. Finally, in Section 5, we conclude with some future research directions for the construction of sense embeddings as well as applications of such model in other domains such as biomedicine.\n\n[Passage 2 | Neural Embeddings for WSD]\nIn the past few years, there has been an increasing interest in training neural word embeddings from large unlabeled corpora using neural networks BIBREF9 BIBREF10 . Word embeddings are typically represented as a dense real-valued low dimensional matrix INLINEFORM0 (i.e. a lookup table) of size INLINEFORM1 , where INLINEFORM2 is the predefined embedding dimension and INLINEFORM3 is the vocabulary size. Each column of the matrix is an embedding vector associated with a word in the vocabulary and each row of the matrix represents a latent feature. \n\n[Passage 3 | Neural Embeddings for WSD]\nThese vectors can subsequently be used to initialize the input layer of a neural network or some other NLP model. GloVe BIBREF2 is one of the existing unsupervised learning algorithms for obtaining these vector representations of the words in which training is performed on aggregated global word-word co-occurrence statistics from a corpus.\n\nBesides word embeddings, recently, computation of sense embeddings has gained the attention of numerous studies as well. For example, Chen et al. BIBREF11 adapted neural word embeddings to compute different sense embeddings (of the same word) and showed competitive performance on the SemEval-2007 data BIBREF12 .\n\n[Passage 4 | One Single BLSTM network for WSD]\nDue to the replacement of their softmax layers\n\n[Passage 5 | Model Definition]\nEq. ( EQREF7 ) will choose the column (i.e. word embeddings) from INLINEFORM6 corresponding to that word. The INLINEFORM7 (stored in the word embeddings lookup table) can be initialized using pre-trained word embeddings; in this work, GloVe vectors are used.\n\nOn the other hand, the output of the network that is examining sense INLINEFORM0 is DISPLAYFORM0 \n\n where INLINEFORM0 and INLINEFORM1 are the weights and the bias of the classification layer (sigmoid), and INLINEFORM2 is the result of the merge layer (concatenation).\n\nWhen we train the network, for an instance with the correct sense and the given context as inputs, INLINEFORM0 is set to be 1.0, and for incorrect senses they are set to be 0.0. During testing, however, among all the senses, the output of the network for a sense that gives the highest value of INLINEFORM1 will be considered as the true sense of the ambiguous term, in other words, the correct sense would be: DISPLAYFORM0 \n\n By applying softmax to the result of estimated classification values, INLINEFORM0 , we can show them as probabilities; this facilitates interpretation of the results.\n\nFurther, the hidden layer INLINEFORM0 is computed as DISPLAYFORM0 \n\n where INLINEFORM0 means rectified linear unit; INLINEFORM1 is the concatenated outputs of the right and left traversing LSTMs of the BLSTM when the last context components are met. INLINEFORM2 and INLINEFORM3 are the weights and bias for the hidden layer.\n\n[Passage 6 | Results]\nWe compare the result of our model with the top-performing and low-performing algorithms (supervised). We show our single model sits among the 5 top-performing algorithms, considering that in other algorithms for each ambiguous word one separate classifier is trained (i.e. in the same number of ambiguous words in a language there have to be classifiers; which means 57 classifiers for this specific task). Table TABREF19 shows the results of the top-performing and low-performing supervised algorithms.\n\nThe first two algorithms represent the state-of-the-art models of supervised WSD when evaluated on SensEval-3. Multi-classifier BLSTM BIBREF15 consists of deep neural networks which make use of pre-trained word embeddings. While the lower layers of these networks are shared, upper layers of each network are responsible to individually classify the ambiguous that word the network is associated with. IMS+adapted CW BIBREF16 is another WSD model that considers deep neural networks and also uses pre-trained word embeddings as inputs. In contrast to Multi-classifier BLSTM, this model relies on features such as POS tags, collocations, and surrounding words to achieve their result. For these two models, softmax constitutes the output layers of all networks. htsa3 BIBREF22 was the winner of the SensEval-3 lexical sample. It is a Naive Bayes system applied mainly to raw words, lemmas, and POS tags with correction of the a-priori frequencies. IRST-Kernels BIBREF23 utilizes kernel methods for pattern abstraction, paradigmatic and syntagmatic information and unsupervised term proximity on British National Corpus (BNC), in SVM classifiers. \n\n[Passage 7 | Results]\nLikewise, nusels BIBREF24 makes use of SVM classifiers with a combination of knowledge sources (part-of-speech of neighboring words, words in context, local collocations, syntactic relations. The second part of the table lists the low-performing supervised algorithms BIBREF3 . Considering their ranking scores we see that there are unsupervised methods that outperform these supervised algorithms.\n\nWithin-our-model comparisons - Besides several internal experiments to examine the importance of some hyper-parameters to our network, we investigated if the sequential follow of cosine similarities computed between a true sense and its preceding and succeeding context words carries a pattern-like information that can be encoded with BLSTM. Table TABREF20 presents the results of these experiments.\n\n\n\n[Passage 8 | Discussion]\nFrom the results of Table TABREF19 , we notice our single WSD network, despite eliminating the problem of having a large number of WSD classifiers, still falls short when is compared with the state-of-the-art WSD algorithms. Based on our intuition and supported by some of our preliminary experiments, this deficiency stems from an important factor in our BLSTM network. Since no sense embedding is made publicly available for use, the sense embeddings are initialized randomly; yet, word embeddings are initialized by pre-trained GloVe vectors in order to benefit from the semantic and syntactic properties of the context words conveyed by these embeddings. That is to say, the separate spaces that the sense embeddings and the (context) word embeddings come from enforces some delay for the alignment of these spaces which in turn demands more training data. Furthermore, this early misalignment does not allow the BLSTM fully take advantage of larger context sizes which can be helpful. Our first attempt to deal with such problem was to pre-train the sense embeddings by some techniques - such as taking the average of the GloVe embeddings of the (informative) definition content words of senses, or taking the average of the GloVe embeddings of the (informative) context words in their training samples - did not give us a better result than our random initialization. Our preliminary experiments though in which we replaced all GloVe embeddings in the network with sense embeddings (using a method proposed by Chen et al. BIBREF11 ), showed considerable improvements in the results of some ambiguous words. \n\nQuestion: Do they use pretrained word embeddings?\nAnswer:",
+ "references": [
+  "No",
+  "Yes",
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1802.09059:2:0",
+  "semantic:1802.09059:11:0",
+  "semantic:1802.09059:10:54",
+  "semantic:1802.09059:5:402",
+  "semantic:1802.09059:10:422",
+  "semantic:1802.09059:2:129",
+  "semantic:1802.09059:0:463",
+  "semantic:1802.09059:4:206",
+  "semantic:1802.09059:12:0",
+  "semantic:1802.09059:0:105",
+  "semantic:1802.09059:10:584",
+  "semantic:1802.09059:9:0",
+  "semantic:1802.09059:4:0",
+  "semantic:1802.09059:7:0",
+  "semantic:1802.09059:8:0",
+  "semantic:1802.09059:11:349",
+  "semantic:1802.09059:3:0",
+  "semantic:1802.09059:1:0",
+  "semantic:1802.09059:5:0",
+  "semantic:1802.09059:10:0",
+  "semantic:1802.09059:6:0",
+  "semantic:1802.09059:5:136",
+  "semantic:1802.09059:0:0"
+ ],
+ "packed": [
+  {
+   "start": 2012,
+   "end": 2433,
+   "chunk_id": "semantic:1802.09059:0:463"
+  },
+  {
+   "start": 3020,
+   "end": 3572,
+   "chunk_id": "semantic:1802.09059:2:0"
+  },
+  {
+   "start": 3572,
+   "end": 4228,
+   "chunk_id": "semantic:1802.09059:2:129"
+  },
+  {
+   "start": 5800,
+   "end": 5846,
+   "chunk_id": "semantic:1802.09059:4:206"
+  },
+  {
+   "start": 8705,
+   "end": 10153,
+   "chunk_id": "semantic:1802.09059:5:402"
+  },
+  {
+   "start": 13299,
+   "end": 14950,
+   "chunk_id": "semantic:1802.09059:10:54"
+  },
+  {
+   "start": 14950,
+   "end": 15752,
+   "chunk_id": "semantic:1802.09059:10:422"
+  },
+  {
+   "start": 17115,
+   "end": 18728,
+   "chunk_id": "semantic:1802.09059:11:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Yes.",
+ "f1": 1.0,
+ "seconds": 0.7378921727499801,
+ "status": "ok"
+}

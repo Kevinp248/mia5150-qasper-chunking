@@ -1,0 +1,93 @@
+{
+ "split": "dev",
+ "condition": "semantic",
+ "pid": "1905.11268",
+ "qid": "8910ee2236a497c92324bbbc77c596dba39efe46",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What end tasks do they evaluate on?",
+ "prompt": "Passages:\n[Passage 1 | ScRNN with Backoff]\nBelow, we explore different ways to back off when the ScRNN predicts UNK (a frequent outcome for rare and unseen words):\n\nPass-through: word-recognizer passes on the (possibly misspelled) word as is.\n\nBackoff to neutral word: Alternatively, noting that passing $\\colorbox {gray!20}{\\texttt {UNK}}$ -predicted words through unchanged exposes the downstream model to potentially corrupted text, we consider backing off to a neutral word like `a', which has a similar distribution across classes.\n\nBackoff to background model: We also consider falling back upon a more generic word recognition model trained upon a larger, less-specialized corpus whenever the foreground word recognition model predicts UNK. Figure 1 depicts this scenario pictorially.\n\nEmpirically, we find that the background model (by itself) is less accurate, because of the large number of words it is trained to predict. Thus, it is best to train a precise foreground model on an in-domain corpus and focus on frequent words, and then to resort to a general-purpose background model for rare and unobserved words. Next, we delineate our second consideration for building robust word-recognizers.\n\n[Passage 2 | Model Sensitivity]\nGiven a sentence $s$ from the set of sentences $\\mathcal {S}$ , let $A(s) = {s_1}^{\\prime } , {s_2}^{\\prime }, \\dots , {s_n}^{\\prime }$ denote the set of $n$ perturbations to it under attack type $A$ , and let $V$ be the function that maps strings to an input representation for the downstream classifier. For a word level model, $V$ would transform sentences to a sequence of word ids, mapping OOV words to the same UNK ID. \n\n[Passage 3 | Synthesizing Adversarial Attacks]\nSuppose we are given a classifier $C: \\mathcal {S} \\rightarrow \\mathcal {Y}$ which maps natural language sentences $s \\in \\mathcal {S}$ to a label from a predefined set $y \\in \\mathcal {Y}$ . An adversary for this classifier is a function $A$ which maps a sentence $s$ to its perturbed versions $\\lbrace s^{\\prime }_1, s^{\\prime }_2, \\ldots , s^{\\prime }_{n}\\rbrace $ such that each $s^{\\prime }_i$ is close to $s$ under some notion of distance between sentences. We define the robustness of classifier $C$ to the adversary $A$ as: \n\n$$R_{C,A} = \\mathbb {E}_s \\left[\\min _{s^{\\prime } \\in A(s)} \\mathbb {1}[C(s^{\\prime }) = y]\\right],$$   (Eq. \n\n[Passage 4 | Experiments and Results]\nIn this section, we first discuss our experiments on the\n\n[Passage 5 | Word Error Correction]\nData: We evaluate the spell correctors from § \"Robust Word Recognition\" on movie reviews from the Stanford Sentiment Treebank (SST) BIBREF24 . The SST dataset consists of 8544 movie reviews, with a vocabulary of over 16K words. As a background corpus, we use the IMDB movie reviews BIBREF25 , which contain 54K movie reviews, and a vocabulary of over 78K words. The two datasets do not share any reviews in common. The spell-correction models are evaluated on their ability to correct misspellings. The test setting consists of reviews where each word (with length $\\ge 4$ , barring stopwords) is attacked by one of the attack types (from swap, add, drop and keyboard attacks). In the all attack setting, we mix all attacks by randomly choosing one for each word. \n\n[Passage 6 | Robustness to adversarial attacks]\nHowever, these gains do not consistently translate in all other settings, as lower WER is necessary but not sufficient. Besides lower error rate, we find that a solid defense should furnish the attacker the fewest options to attack, i.e. it should have a low sensitivity.\n\nAs we shall see in section § \"Understanding Model Sensitivity\" , the backoff neutral variation has the lowest sensitivity due to mapping UNK predictions to a fixed neutral word. Thus, it results in the highest robustness on most of the attack types for all four model classes.\n\nTable 4 shows the accuracy of BERT on 200 examples from the dev set of the MRPC paraphrase detection task under various attack and defense settings. We re-trained the ScRNN model variants on the MRPC training set for these experiments. Again, we find that simple 1-2 character attacks can bring down the accuracy of BERT significantly ( $89\\%$ to $31\\%$ ). Word recognition models can provide an effective defense, with both our pass-through and neutral variants recovering most of the accuracy. While the neutral backoff model is effective on 2-char attacks, it hurts performance in the no attack setting, since it incorrectly modifies certain correctly spelled entity names. Since the two variants are already effective, we did not train a background model for this task.\n\n[Passage 7 | Understanding Model Sensitivity]\nTo study model sensitivity, for each sentence, we perturb one randomly-chosen word and replace it with all possible perturbations under a given attack type. The resulting set of perturbed sentences is then fed to the word recognizer (whose sensitivity is to be estimated). As described in equation 12 , we count the number of unique predictions from the output sentences. Two corrections are considered unique if they are mapped differently by the downstream classifier.\n\nThe neutral backoff variant has the lowest sensitivity (Table 5 ). This is expected, as it returns a fixed neutral word whenever the ScRNN predicts an UNK, therefore reducing the number of unique outputs it predicts. Open vocabulary (i.e. char-only, word+char, word-piece) downstream classifiers consider every unique combination of characters differently, whereas word-only classifiers internally treat all out of vocabulary (OOV) words alike. Hence, for char-only, word+char, and word-piece models, the pass-through version is more sensitive than the background variant, as it passes words as is (and each combination is considered uniquely). However, for word-only models, pass-through is less sensitive as all the OOV character combinations are rendered identical.\n\nIdeally, a preferred defense is one with low sensitivity and word error rate. \n\n[Passage 8 | Understanding Model Sensitivity]\nIn practice, however, we see that a low error rate often comes at the cost of sensitivity. We see this trade-off in Figure 2 , where we plot WER and sensitivity on the two axes, and depict the robustness when using different backoff variants. Generally, sensitivity is the more dominant factor out of the two, as the error rates of the considered variants are reasonably low.\n\nWe verify if the sentiment (of the reviews) is preserved with char-level attacks. In a human study with 50 attacked (and subsequently misclassified), and 50 unchanged reviews, it was noted that 48 and 49, respectively, preserved the sentiment.\n\nQuestion: What end tasks do they evaluate on?\nAnswer:",
+ "references": [
+  "Sentiment analysis and paraphrase detection under adversarial attacks"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1905.11268:9:274",
+  "semantic:1905.11268:7:0",
+  "semantic:1905.11268:4:341",
+  "semantic:1905.11268:9:0",
+  "semantic:1905.11268:3:451",
+  "semantic:1905.11268:5:0",
+  "semantic:1905.11268:8:1071",
+  "semantic:1905.11268:6:0",
+  "semantic:1905.11268:1:328",
+  "semantic:1905.11268:8:225",
+  "semantic:1905.11268:3:271",
+  "semantic:1905.11268:7:177",
+  "semantic:1905.11268:11:0",
+  "semantic:1905.11268:4:0",
+  "semantic:1905.11268:5:243",
+  "semantic:1905.11268:4:476",
+  "semantic:1905.11268:8:0",
+  "semantic:1905.11268:5:392",
+  "semantic:1905.11268:1:0",
+  "semantic:1905.11268:7:305",
+  "semantic:1905.11268:0:374",
+  "semantic:1905.11268:0:0",
+  "semantic:1905.11268:8:855",
+  "semantic:1905.11268:8:670",
+  "semantic:1905.11268:8:450",
+  "semantic:1905.11268:3:0",
+  "semantic:1905.11268:2:0",
+  "semantic:1905.11268:10:0",
+  "semantic:1905.11268:0:694"
+ ],
+ "packed": [
+  {
+   "start": 9048,
+   "end": 10212,
+   "chunk_id": "semantic:1905.11268:3:451"
+  },
+  {
+   "start": 11647,
+   "end": 12072,
+   "chunk_id": "semantic:1905.11268:4:341"
+  },
+  {
+   "start": 12977,
+   "end": 13621,
+   "chunk_id": "semantic:1905.11268:5:0"
+  },
+  {
+   "start": 15248,
+   "end": 15304,
+   "chunk_id": "semantic:1905.11268:6:0"
+  },
+  {
+   "start": 15332,
+   "end": 16096,
+   "chunk_id": "semantic:1905.11268:7:0"
+  },
+  {
+   "start": 22621,
+   "end": 23945,
+   "chunk_id": "semantic:1905.11268:8:1071"
+  },
+  {
+   "start": 23947,
+   "end": 25267,
+   "chunk_id": "semantic:1905.11268:9:0"
+  },
+  {
+   "start": 25267,
+   "end": 25887,
+   "chunk_id": "semantic:1905.11268:9:274"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "They evaluate on the spell correction task.",
+ "f1": 0.0,
+ "seconds": 0.6581713312500028,
+ "status": "ok"
+}

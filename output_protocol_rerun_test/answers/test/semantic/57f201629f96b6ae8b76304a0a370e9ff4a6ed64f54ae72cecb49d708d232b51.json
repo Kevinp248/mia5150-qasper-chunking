@@ -1,0 +1,89 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1809.03680",
+ "qid": "bc6ad5964f444cf414b661a4b942dafb7640c564",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which datasets do they evaluate on?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nObservations correspond to natural language sentences that describe the event instances that occur in the story, e.g., “John went to Starbucks. He came back after ten minutes.” The standard inference algorithms, such as the Forward-Backward algorithm, are able to answer questions about the hidden states given the observed sentences, for example, “What did John do in Starbucks?”\n\nThere are two complications that need to be dealt with to adapt HMMs to model narrative scripts. First, both the set of states, i.e., event types, and the set of observations are not pre-specified but are to be learned from data. We assume that the set of possible observations and the set of event types to be bounded but unknown. We employ the clustering algorithm proposed in BIBREF4 to reduce the natural language sentences, i.e., event descriptions, to a small set of observations and states based on their Wordnet similarity.\n\nThe second complication of narrative texts is that many events may be omitted either in the narration or by the event extraction process. More importantly, there is no indication of a time lapse or a gap in the story, so the standard forward-backward algorithm does not apply. \n\n[Passage 2 | Problem Setup]\nBecause the null observations are removed from the generated observations, the length of the output string may be smaller than the number of state transitions. It could also be larger than the number of distinct state transitions, since we allow observations to be generated on the self transitions. Thus spurious and missing observations model insertions and deletions in the outputs of HMMs without introducing special states as in profile HMMs BIBREF8 .\n\nIn this paper we address the following problem. Given a set of narrative texts, each of which describes a stereotypical event sequence drawn from a fixed but unknown distribution, learn the structure\n\n[Passage 3 | Structure Scoring]\nWe now describe how we score the structures produced by our algorithm to select the best structure. We employ a Bayesian scoring function, which is the posterior probability of the model given the data, denoted INLINEFORM0 . The score is decomposed via Bayes Rule (i.e., INLINEFORM1 ), and the denominator is omitted since it is invariant with regards to the model.\n\nSince each observation sequence is independent of the others, the data likelihood INLINEFORM0 is calculated using the Forward-Backward algorithm and Equation EQREF7 in Section SECREF4 . Because the initial model fully enumerates the data, any merge can only reduce the data likelihood. Hence, the model prior INLINEFORM1 must be designed to encourage generalization via state merges and edge deletions (described in Section SECREF10 ). We employed a prior with three components: the first two components are syntactic and penalize the number of states INLINEFORM2 and the number of non-zero transitions INLINEFORM3 respectively. The third component penalizes the number of frequently-observed semantic constraint violations INLINEFORM4 . In particular, the prior probabilty of the model INLINEFORM5 . The INLINEFORM6 parameters assign weights to each component in the prior.\n\nThe semantic constraints are learned from the event sequences for use in the model prior. The constraints take the simple form “ INLINEFORM0 never follows INLINEFORM1 .” They are learned by generating all possible such rules using pairwise permutations of event types, and evaluating them on the training data. In particular, the number of times each rule is violated is counted and a INLINEFORM2 -test is performed to determine if the violation rate is lower than a predetermined error rate. Those rules that pass the hypothesis test with a threshold of INLINEFORM3 are included. \n\n[Passage 4 | Experiments and Results]\nWe now present our experimental results on SEM-HMM and SEM-HMM-Approx. The evaluation task is to predict missing events from an observed sequence of events. For comparison, four baselines were also evaluated. The “Frequency” baseline predicts the most frequent event in the training set that is not found in the observed test sequence. The “Conditional” baseline predicts the next event based on what most frequently follows the prior event. A third baseline, referred to as “BMM,” is a version of our algorithm that does not use EM for parameter estimation and instead only incrementally updates the parameters starting from the raw document counts. Further, it learns a standard HMM, that is, with no INLINEFORM0 transitions. \n\n[Passage 5 | Experiments and Results]\nThis is very similar to the Bayesian Model Merging approach for HMMs BIBREF9 . The fourth baseline is the same as above, but uses our EM algorithm for parameter estimation without INLINEFORM1 transitions. It is referred to as “BMM + EM.”\n\nThe Open Minds Indoor Common Sense (OMICS) corpus was developed by the Honda Research Institute and is based upon the Open Mind Common Sense project BIBREF17 . It describes 175 common household tasks with each task having 14 to 122 narratives describing, in short sentences, the necessary steps to complete it. Each narrative consists of temporally ordered, simple sentences from a single author that describe a plan to accomplish a task. \n\n[Passage 6 | Experiments and Results]\nExamples from the “Answer the Doorbell” task can be found in Table 2. The OMICS corpus has 9044 individual narratives and its short and relatively consistent language lends itself to relatively easy event extraction.\n\nThe 84 domains with at least 50 narratives and 3 event types were used for evaluation. For each domain, forty percent of the narratives were withheld for testing, each with one randomly-chosen event omitted. The model was evaluated on the proportion of correctly predicted events given the remaining sequence. On average each domain has 21.7 event types with a standard deviation of 4.6. Further, the average narrative length across domains is 3.8 with standard deviation of 1.7. This implies that only a frcation of the event types are present in any given narrative. \n\n[Passage 7 | Experiments and Results]\nThere is a high degree of omission of events and many different ways of accomplishing each task. Hence, the prediction task is reasonably difficult, as evidenced by the simple baselines. Neither the frequency of events nor simple temporal structure is enough to accurately fill in the gaps which indicates that most sophisticated modeling such as SEM-HMM is needed.\n\nThe average accuracy across the 84 domains for each method is found in Table 1. On average our method significantly out-performed all the baselines, with the average improvement in accuracy across OMICS tasks between SEM-HMM and each baseline being statistically significant at a .01 level across all pairs and on sizes of INLINEFORM0 and INLINEFORM1 using one-sided paired t-tests. For INLINEFORM2 improvement was not statistically greater than zero. We see that the results improve with batch size INLINEFORM3 until INLINEFORM4 for SEM-HMM and BMM+EM, but they decrease with batch size for BMM without EM. Both of the methods which use EM depend on statistics to be robust and hence need a larger INLINEFORM5 value to be accurate. However for BMM, a smaller INLINEFORM6 size means it reconciles a couple of documents with the current model in each iteration which ultimately helps guide the structure search. The accuracy for “SEM-HMM Approx.” is close to the exact version at each batch level, while only taking half the time on average.\n\nQuestion: Which datasets do they evaluate on?\nAnswer:",
+ "references": [
+  "The Open Minds Indoor Common Sense (OMICS) corpus ",
+  "Open Minds Indoor Common Sense (OMICS) corpus"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1809.03680:7:287",
+  "semantic:1809.03680:6:0",
+  "semantic:1809.03680:7:0",
+  "semantic:1809.03680:7:442",
+  "semantic:1809.03680:0:378",
+  "semantic:1809.03680:7:150",
+  "semantic:1809.03680:1:561",
+  "semantic:1809.03680:3:232",
+  "semantic:1809.03680:1:386",
+  "semantic:1809.03680:9:0",
+  "semantic:1809.03680:5:664",
+  "semantic:1809.03680:5:273",
+  "semantic:1809.03680:4:950",
+  "semantic:1809.03680:3:0",
+  "semantic:1809.03680:1:0",
+  "semantic:1809.03680:1:109",
+  "semantic:1809.03680:6:376",
+  "semantic:1809.03680:8:0",
+  "semantic:1809.03680:0:623",
+  "semantic:1809.03680:4:811",
+  "semantic:1809.03680:0:0",
+  "semantic:1809.03680:4:215",
+  "semantic:1809.03680:2:0",
+  "semantic:1809.03680:4:0",
+  "semantic:1809.03680:5:441",
+  "semantic:1809.03680:4:595",
+  "semantic:1809.03680:5:0",
+  "semantic:1809.03680:5:957",
+  "semantic:1809.03680:4:402"
+ ],
+ "packed": [
+  {
+   "start": 2068,
+   "end": 3260,
+   "chunk_id": "semantic:1809.03680:0:378"
+  },
+  {
+   "start": 7366,
+   "end": 8023,
+   "chunk_id": "semantic:1809.03680:1:561"
+  },
+  {
+   "start": 22297,
+   "end": 24121,
+   "chunk_id": "semantic:1809.03680:6:0"
+  },
+  {
+   "start": 24991,
+   "end": 25719,
+   "chunk_id": "semantic:1809.03680:7:0"
+  },
+  {
+   "start": 25719,
+   "end": 26397,
+   "chunk_id": "semantic:1809.03680:7:150"
+  },
+  {
+   "start": 26397,
+   "end": 27184,
+   "chunk_id": "semantic:1809.03680:7:287"
+  },
+  {
+   "start": 27184,
+   "end": 28591,
+   "chunk_id": "semantic:1809.03680:7:442"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The dataset used for evaluation is the Open Minds Indoor Common Sense (OMICS) corpus.",
+ "f1": 0.7368421052631579,
+ "seconds": 0.555538270624993,
+ "status": "ok"
+}

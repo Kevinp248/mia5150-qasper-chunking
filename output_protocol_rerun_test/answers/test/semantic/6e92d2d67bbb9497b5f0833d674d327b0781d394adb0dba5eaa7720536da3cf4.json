@@ -1,0 +1,86 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1909.00786",
+ "qid": "f2b1e87f61c65aaa99bcf9825de11ae237260270",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are state-of-the-art baselines?",
+ "prompt": "Passages:\n[Passage 1 | Cross-Domain Context-Depencent Semantic Parsing ::: Datasets]\nWe use SParC BIBREF0, a large-scale cross-domain context-dependent semantic parsing dataset with SQL labels, as our main evaluation benchmark. A SParC example is shown in Table TABREF1. We also report performance on ATIS BIBREF1, BIBREF2 for direct comparison to suhr2018learning. In addition, we evaluate the cross-domain context-independent text-to-SQL ability of our model on Spider BIBREF3, which SParC is built on.\n\nWe summarize and compare the data statistics in Table and Table . While the ATIS dataset has been extensively studied, it is limited to a particular domain. By contrast, SParC is both context-dependent and cross-domain. Each interaction in SParC is constructed using a question in Spider as the interaction goal, where the annotator asks inter-related questions to obtain information that completes the goal. SParC contains interactions over 200 databases and it follows the same database split as Spider where each database appears only in one of train, dev and test sets. In summary, SParC introduces new challenges to context-dependent text-to-SQL because it (1) contains more complex context dependencies, (2) has greater semantic coverage, and (3) adopts a cross-domain task setting.\n\n[Passage 2 | Methodology ::: Table-aware Decoder]\nContext Vector with the Table and User Utterance. The context vector consists of attentions to both the table and the user utterance. First, at each step $k$, the decoder computes the attention between the decoder hidden state and the column header embedding.\n\n[Passage 3 | Methodology ::: Query Editing Mechanism]\nIn an interaction with the system, the user often asks a sequence of closely related questions to complete the final query goal. Therefore, the query generated for the current turn often overlaps significantly with the previous ones.\n\nTo empirically verify the usefulness of leveraging the previous query, we consider the process of generating the current query by applying copy and insert operations to the previous query. Figure FIGREF18 shows the SQL query length and the number of copy and insert operations at different turns. As the interaction proceeds, the user question becomes more complicated as it requires longer SQL query to answer. However, more query tokens overlap with the previous query, and thus the number of new tokens remains small at the third turn and beyond.\n\n\n\n[Passage 4 | Related Work]\nFurthermore, SCONE contains three domains using stack- or list-like elements and most queries include a single binary predicate. SequentialQA is created by decomposing some complicated questions in WikiTableQuestions BIBREF40. Since both SCONE and SequentialQA are annotated with only denotations but not query labels, they don't include many questions with rich semantic and contextual types. For example, SequentialQA BIBREF38 requires that the answer to follow-up questions must be a subset of previous answers, and most of the questions can be answered by simple SQL queries with SELECT and WHERE clauses.\n\nConcurrent with our work, yu2019cosql introduced CoSQL, a large-scale cross-domain conversational text-to-SQL corpus collected under the Wizard-of-Oz setting. Each dialogue in CoSQL simulates a DB querying scenario with a crowd worker as a user and a college computer science student who is familiar with SQL as an expert. Question-SQL pairs in CoSQL reflect greater diversity in user backgrounds compared to other corpora and involve frequent changes in user intent between pairs or ambiguous questions that require user clarification. These features pose new challenges for text-to-SQL systems.\n\nOur work is also related to recently proposed approaches to code generation by editing BIBREF41, BIBREF42, BIBREF43. While they follow the framework of generating code by editing the relevant examples retrieved from training data, we focus on a context-dependent setting where we generate queries from the previous query predicted by the system itself.\n\n[Passage 5 | Experimental Results ::: Metrics]\nOn both Spider and SParC, we use the exact set match accuracy between the gold and the predicted queries . To avoid ordering issues, instead of using simple string matching, yu2018spider decompose predicted queries into different SQL clauses such as SELECT, WHERE, GROUP BY, and ORDER BY and compute scores for each clause using set matching separately. On SparC, we report two metrics: question match accuracy which is the score average over all questions and interaction match accuracy which is average over all interactions.\n\n[Passage 6 | Experimental Results ::: Baselines]\nSParC. We compare with the two baseline models released by yu2019sparc. (1) Context-dependent Seq2Seq (CD-Seq2Seq): This model is adapted from suhr2018learning. The original model was developed for ATIS and does not take the database schema as input hence cannot generalize well across domains. yu2019sparc adapt it to perform context-dependent SQL generation in multiple domains by adding a bi-LSTM database schema encoder which takes bag-of-words representations of column headers as input. They also modify the decoder to select between a SQL keyword or a column header.\n\n(2) SyntaxSQL-con: This is adapted from the original context-agnostic SyntaxSQLNet BIBREF44 by using bi-LSTMs to encode the interaction history including the utterance and the associated SQL query response. It also employs a column attention mechanism to compute representations of the previous question and SQL query.\n\nSpider. We compare with the results as reported in yu2018syntaxsqlnet. Furthermore, we also include recent results from lee2019recursive who propose to use recursive decoding procedure, bogin2019representing introducing graph neural networks for encoding schemas, and guo2019towards who achieve state-of-the-art performance by using an intermediate representation to bridge natural language questions and SQL queries.\n\n[Passage 7 | Experimental Results ::: Overall Results]\nTable shows the results on SParC dataset. Similar to Spider, our model without previous query as input already outperforms SyntaxSQL-con, achieving 31.4% question matching accuracy and 14.7% interaction matching accuracy. In addition, compared with CD-Seq2Seq, our model enjoys the benefits of the table-utterance encoder, turn attention, and the joint consideration of utterances and table schemas during the decoding stage. This boosts the performance by 10% question accuracy and 6% interaction accuracy.\n\nFurthermore, we also investigate the effect of copying segment. We use the same segment copy procedure as suhr2018learning: first deterministically extract segments from the previous query and encode each segment using an LSTM, then generate a segment by computing its output probability based on its segment encoding. However, since the segment extraction from suhr2018learning is exclusively designed for the ATIS dataset, we implement our own segment extraction procedure by extracting SELECT, FROM, GROUP BY, ORDER BY clauses as well as different conditions in WHERE clauses. In this way, 3.9 segments can be extracted per SQL on average. We found that adding segment copying to CD-Seq2Seq gives a slightly lower performance on question matching and a small gain on interaction matching, while using segments extracted from the gold query can have much higher results. This demonstrates that segment copy is vulnerable to error propagation. \n\nQuestion: What are state-of-the-art baselines?\nAnswer:",
+ "references": [
+  "guo2019towards who achieve state-of-the-art performance",
+  "For SParC, context-dependent seq2seq and syntaxSQL-con. For Spider, a recursive decoding procedure, graph neural networks, and intermediate representation models.",
+  "SQLNet, SyntaxSQLNet,\nSyntxSQLNet + data augmentation,\nRecursive Decodoing Procedure Lee(2019),\nGNN,\nIRNet and IRNet(BERT)"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1909.00786:10:0",
+  "semantic:1909.00786:8:462",
+  "semantic:1909.00786:12:233",
+  "semantic:1909.00786:1:0",
+  "semantic:1909.00786:9:0",
+  "semantic:1909.00786:7:0",
+  "semantic:1909.00786:6:249",
+  "semantic:1909.00786:8:264",
+  "semantic:1909.00786:12:535",
+  "semantic:1909.00786:8:0",
+  "semantic:1909.00786:2:0",
+  "semantic:1909.00786:6:0",
+  "semantic:1909.00786:0:175",
+  "semantic:1909.00786:12:0",
+  "semantic:1909.00786:0:0",
+  "semantic:1909.00786:7:147",
+  "semantic:1909.00786:5:0",
+  "semantic:1909.00786:0:524",
+  "semantic:1909.00786:11:0",
+  "semantic:1909.00786:3:0",
+  "semantic:1909.00786:4:0",
+  "semantic:1909.00786:13:0",
+  "semantic:1909.00786:4:223",
+  "semantic:1909.00786:14:0",
+  "semantic:1909.00786:15:0"
+ ],
+ "packed": [
+  {
+   "start": 2876,
+   "end": 4085,
+   "chunk_id": "semantic:1909.00786:1:0"
+  },
+  {
+   "start": 9463,
+   "end": 9722,
+   "chunk_id": "semantic:1909.00786:6:249"
+  },
+  {
+   "start": 10555,
+   "end": 11341,
+   "chunk_id": "semantic:1909.00786:7:0"
+  },
+  {
+   "start": 14279,
+   "end": 15840,
+   "chunk_id": "semantic:1909.00786:8:462"
+  },
+  {
+   "start": 15842,
+   "end": 16369,
+   "chunk_id": "semantic:1909.00786:9:0"
+  },
+  {
+   "start": 16371,
+   "end": 17683,
+   "chunk_id": "semantic:1909.00786:10:0"
+  },
+  {
+   "start": 19502,
+   "end": 20956,
+   "chunk_id": "semantic:1909.00786:12:233"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The state-of-the-art baselines mentioned in the passage are:\n\n1. **SyntaxSQL-con**: Adapted from the original context-agnostic SyntaxSQLNet.\n2. **Recursive Decoding Procedure** (from Lee et al., 2019):\n   - Proposed by Lee et al., their method uses recursive decoding procedures.\n3. **Graph Neural Networks** (from Bogin et al., 2019):\n   - Introduces graph neural networks for encoding schemas.\n4. **Intermediate Representation Bridge** (from Guo et al., 2019):\n   - Achieves state-of-the-art performance",
+ "f1": 0.25316455696202533,
+ "seconds": 1.2681974070000024,
+ "status": "ok"
+}

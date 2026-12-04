@@ -1,0 +1,103 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1909.00786",
+ "qid": "f2b1e87f61c65aaa99bcf9825de11ae237260270",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are state-of-the-art baselines?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\naccuracy over the previous state-of-the-art. Further analysis shows that our editing approach is more robust to error propagation than copying segments, and the improvement becomes more significant if the basic text-to-SQL generation accuracy (without editing) improves.\n\n[Passage 2 | Methodology ::: Table-aware Decoder]\nUtterance. The context vector consists of attentions to both the table and the user utterance. First, at each step $k$, the decoder computes the attention between the decoder\n\n[Passage 3 | Related Work]\nquestions into executable queries.\n\nRelatively less effort has been devoted to context-dependent semantic parsing on datasets including ATIS BIBREF1, BIBREF31, SpaceBook BIBREF32, SCONE BIBREF33, BIBREF34, BIBREF35, BIBREF36, BIBREF37, SequentialQA BIBREF38, SParC BIBREF0 and CoSQL BIBREF39. On ATIS, miller1996fully maps utterances to semantic frames which are then mapped to SQL queries; zettlemoyer2009learning starts with context-independent Combinatory Categorial Grammar (CCG) parsing and then resolves references to generate lambda-calculus logical forms for sequences of sentences. The most relevant to our work is suhr2018learning, who generate ATIS SQL queries from interactions by incorporating history with an interaction-level encoder and copying segments of previously generated queries. Furthermore, SCONE contains three domains using stack- or list-like elements and most queries include a single binary predicate. SequentialQA is created by decomposing some complicated questions in WikiTableQuestions BIBREF40. Since both \n\n[Passage 4 | Related Work]\nSCONE and SequentialQA are annotated with only denotations but not query labels, they don't include many questions with rich semantic and contextual types. For example, SequentialQA BIBREF38 requires that the answer to follow-up questions must be a subset of previous answers, and most of the questions can be answered by simple SQL queries with SELECT and WHERE clauses.\n\nConcurrent with our work, yu2019cosql introduced CoSQL, a large-scale cross-domain conversational text-to-SQL corpus collected under the Wizard-of-Oz setting. Each dialogue in CoSQL simulates a DB querying scenario with a crowd worker as a user and a college computer science student who is familiar with SQL as an expert. Question-SQL pairs in CoSQL reflect greater diversity in user backgrounds compared to other corpora and involve frequent changes in user intent between pairs or ambiguous questions that require user clarification. These features pose new challenges for text-to-SQL systems.\n\nOur work is also related to recently proposed approaches to code generation by editing BIBREF41, BIBREF42, BIBREF43. While they follow the framework of generating code by editing the relevant examples retrieved from training data, \n\n[Passage 5 | Related Work]\nwe focus on a context-dependent setting where we generate queries from the previous query predicted by the system itself.\n\n[Passage 6 | Experimental Results ::: Metrics]\nOn both Spider and SParC, we use the exact set match accuracy between the gold and the predicted queries . To avoid ordering issues, instead of using simple string matching, yu2018spider decompose predicted queries into different SQL clauses such as SELECT, WHERE, GROUP BY, and ORDER BY and compute scores for each clause using set matching separately. On SparC, we report two metrics: question match accuracy which is the score average over all questions and interaction match accuracy which is average over all interactions.\n\n[Passage 7 | Experimental Results ::: Baselines]\nSParC. We compare with the two baseline models released by yu2019sparc. (1) Context-dependent Seq2Seq (CD-Seq2Seq): This model is adapted from suhr2018learning. The original model was developed for ATIS and does not take the database schema as input hence cannot generalize well across domains. yu2019sparc adapt it to perform context-dependent SQL generation in multiple domains by adding a bi-LSTM database schema encoder which takes bag-of-words representations of column headers as input. They also modify the decoder to select between a SQL keyword or a column header.\n\n(2) SyntaxSQL-con: This is adapted from the original context-agnostic SyntaxSQLNet BIBREF44 by using bi-LSTMs to encode the interaction history including the utterance and the associated SQL query response. It also employs a column attention mechanism to compute representations of the previous question and SQL query.\n\nSpider. We compare with the results as reported in yu2018syntaxsqlnet. Furthermore, we also include recent results from lee2019recursive who propose to use recursive \n\n[Passage 8 | Experimental Results ::: Overall Results]\nperforms SyntaxSQL-con, achieving 31.4% question matching accuracy and 14.7% interaction matching accuracy. In addition, compared with CD-Seq2Seq, our model enjoys the benefits of the table-utterance encoder, turn attention, and the joint consideration of utterances and table schemas during the decoding stage. This boosts the performance by 10% question accuracy and 6% interaction accuracy.\n\nFurthermore, we also investigate the effect of copying segment. We use the same segment copy procedure as suhr2018learning: first deterministically extract segments from the previous query and encode each segment using an LSTM, then generate a segment by computing its output probability based on its segment encoding. However, since the segment extraction from suhr2018learning is exclusively designed for the ATIS dataset, we implement our own segment extraction procedure by extracting SELECT, FROM, GROUP BY, ORDER BY clauses as well as different conditions in WHERE clauses. In this way, 3.9 segments can be extracted per SQL on average. We found that adding segment copying to CD-Seq2Seq gives a slightly lower performance on question matching and a small gain on interaction matching, while using \n\n[Passage 9 | Experimental Results ::: Overall Results]\nsegments extracted from the gold query can have much higher results. This demonstrates that segment copy is vulnerable to error propagation. In addition, it can only copy whole segments hence has difficulty capturing the changes of only one or a few tokens in the query.\n\nTo better understand how models perform as the interaction proceeds, Figure FIGREF30 (Left) shows the performance split by turns on the dev set. The questions asked in later turns are more difficult to answer given longer context history. While the baselines have lower performance as the turn number increases, our model still maintains 38%-48% accuracy for turn 2 and 3, and 20% at turn 4 or beyond. Similarly, Figure FIGREF30 (Right) shows the performance split by hardness levels with the frequency of examples. This also demonstrates our model is more competitive in answering hard and extra hard questions.\n\nATIS. We also report our model performance on ATIS in Table . Our model achieves 36.2% dev and 43.9% test string accuracy, comparable to suhr2018learning. On ATIS, we only apply our editing mechanism and reuse their utterance encoder instead of the BERT utterance-table encoder, because ATIS is single domain.\n\nQuestion: What are state-of-the-art baselines?\nAnswer:",
+ "references": [
+  "guo2019towards who achieve state-of-the-art performance",
+  "For SParC, context-dependent seq2seq and syntaxSQL-con. For Spider, a recursive decoding procedure, graph neural networks, and intermediate representation models.",
+  "SQLNet, SyntaxSQLNet,\nSyntxSQLNet + data augmentation,\nRecursive Decodoing Procedure Lee(2019),\nGNN,\nIRNet and IRNet(BERT)"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1909.00786:10:0",
+  "fixed:1909.00786:0:512",
+  "fixed:1909.00786:8:256",
+  "fixed:1909.00786:8:512",
+  "fixed:1909.00786:8:768",
+  "fixed:1909.00786:12:256",
+  "fixed:1909.00786:9:0",
+  "fixed:1909.00786:12:512",
+  "fixed:1909.00786:6:256",
+  "fixed:1909.00786:1:0",
+  "fixed:1909.00786:8:0",
+  "fixed:1909.00786:7:256",
+  "fixed:1909.00786:2:0",
+  "fixed:1909.00786:10:256",
+  "fixed:1909.00786:7:0",
+  "fixed:1909.00786:0:0",
+  "fixed:1909.00786:5:256",
+  "fixed:1909.00786:6:0",
+  "fixed:1909.00786:12:0",
+  "fixed:1909.00786:13:256",
+  "fixed:1909.00786:6:512",
+  "fixed:1909.00786:4:256",
+  "fixed:1909.00786:11:0",
+  "fixed:1909.00786:5:0",
+  "fixed:1909.00786:3:0",
+  "fixed:1909.00786:1:256",
+  "fixed:1909.00786:4:0",
+  "fixed:1909.00786:14:0",
+  "fixed:1909.00786:13:0",
+  "fixed:1909.00786:4:512",
+  "fixed:1909.00786:0:256",
+  "fixed:1909.00786:15:0"
+ ],
+ "packed": [
+  {
+   "start": 2604,
+   "end": 2874,
+   "chunk_id": "fixed:1909.00786:0:512"
+  },
+  {
+   "start": 9502,
+   "end": 9676,
+   "chunk_id": "fixed:1909.00786:6:256"
+  },
+  {
+   "start": 13476,
+   "end": 14517,
+   "chunk_id": "fixed:1909.00786:8:256"
+  },
+  {
+   "start": 14517,
+   "end": 15719,
+   "chunk_id": "fixed:1909.00786:8:512"
+  },
+  {
+   "start": 15719,
+   "end": 15840,
+   "chunk_id": "fixed:1909.00786:8:768"
+  },
+  {
+   "start": 15842,
+   "end": 16369,
+   "chunk_id": "fixed:1909.00786:9:0"
+  },
+  {
+   "start": 16371,
+   "end": 17432,
+   "chunk_id": "fixed:1909.00786:10:0"
+  },
+  {
+   "start": 19616,
+   "end": 20815,
+   "chunk_id": "fixed:1909.00786:12:256"
+  },
+  {
+   "start": 20815,
+   "end": 22010,
+   "chunk_id": "fixed:1909.00786:12:512"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.4423076923076923,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Context-dependent Seq2Seq (CD-Seq2Seq) and SyntaxSQL-con",
+ "f1": 0.34782608695652173,
+ "seconds": 0.6154262408749673,
+ "status": "ok"
+}

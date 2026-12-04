@@ -1,0 +1,91 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1908.09283",
+ "qid": "643527e94e8eed1e2229915fcf8cd74d769173fc",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are the evaluation metrics used?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nKnowledge tracing (KT) is a task of modeling how much knowledge students have obtained over time so that we can accurately predict how students will perform on future exercises and arrange study plans dynamically according to their real-time situations BIBREF0, BIBREF1. Particularly, second language acquisition (SLA) modeling is a kind of KT in the filed of language learning. With the increasing importance of language-learning activity in people's daily life BIBREF2, SLA modeling attracts more and more attention. For example, NAACL 2018 had held a public SLA modeling challenge. Therefore, in this paper, we focus on SLA modeling.\n\nSLA modeling is the learning process of a specific language, thus each SLA modeling task has a corresponding language, e.g., English, Spanish, and French. Meanwhile, each language is composed of many exercises, and an exercise is the smallest data unit. For an exercise, there are three possible types, i.e., listen, Translation, and Reverse Tap, and the answers to the exercises are all sentences regardless of the type of the exercise. In an exercise, a student will answer\n\n[Passage 2 | Introduction]\nsentence will be compared word by word to evaluate the ability of the student. As shown in Fig. FIGREF2 (A), taking an English listening exercise as an example, the correct sentence is “ I love my mother and my father\", and the answer of the student is “ I love mader and fhader\"; It can be shown that are three words that are correctly answered. Therefore, SLA modeling task is to predict whether students can answer each word correctly according to the exercise information (meta-information, correct sentence with corresponding linguistic information). Thus, it can be simply token as into a word-level binary classification task.\n\nIn SLA modeling task, low-resource is a common phenomenon which affects the training process significantly. Specifically, this phenomena is mainly caused by two reasons: (1) For some specific language-learning datasets, e.g. Czech, the size of data may be very small becuse we cannot collect enough language-learning exercises; (2) For a user, he/she will encounter cold start scenario when starting to learn a new language. However, almost all existing methods for SLA modeling task train a model separately for each language-learning dataset and thus their performance largely depends on the \n\n[Passage 3 | Model ::: Problem Definition]\ndays since the student started learning this language, e.g., 1.793, (2) client: the student's device platform, e.g., android, (3) session: the session type, e.g., lesson, (4) format (or type): exercise type, e.g., Listen, (5) time: the amount of time in seconds it took for the student to construct and submit the whole answer, e.g., 16s. This is shared among all language datasets.\n\nThe context information in the exercise $e^{k}_{j}$ includes the word sequence $\\lbrace w^{1}_{e^{k}_{j}},w^{2}_{e^{k}_{j}},...,w^{l}_{e^{k}_{j}}\\rbrace $, and word's linguistic sequences, such as $\\lbrace p^{1}_{e^{k}_{j}},p^{2}_{e^{k}_{j}},...,p\n\n[Passage 4 | Experiments ::: Datasets and Settings]\nWe conduct experiments on Duolingo SLA modeling shared datasets, which have three datasets and are collected from English students who can speak Spanish (en_es), Spanish students who can speak English (es_en), and French students who can speak English (fr_en) BIBREF29. Table TABREF19 shows basic statistics of each dataset.\n\nWe compare our method with the following state-of-the-art baselines:\n\nLR Here, we use the official baseline provided by Duolingo BIBREF29. It is a simple logistic regression using all the meta information and context information provided by datasets.\n\nGBDT Here, we use NYU's method BIBREF7, which is the best method among all tree ensemble methods. It uses an ensemble of GBDTs with existing features of dataset and manually constructed features based on psychological theories.\n\nRNN Here, we use singsound's method BIBREF30, which is the best method among all sequence modeling methods. It uses an RNN architecture which has four types of encoders, representing different types of features: token context, linguistic information, user data, and exercise format.\n\nours-MTL It is our encoder\n\n[Passage 5 | Experiments ::: Metric]\nSLA modeling is actually the word level classification task, so we use area under the ROC curve (AUC) BIBREF32 and $F_{1}$ score BIBREF33 as evaluation metric.\n\nAUC is calculated as:\n\nwhere $P(\\cdot )$ is the probability, $s(\\cdot )$ is the trained classifier, $x_{1}$ is the instance randomly extracted from positive samples, and $x_{2}$ is the instance randomly extracted from negative samples.\n\n$F_{1}$ is calculated as\n\nwhere $precision$ and $recall$ are the precision rate and recall rate of the trained model.\n\n[Passage 6 | Experiments ::: Experiment in the Non-low-resource Scenario]\nThe experiments above show that our method has a huge advantage over the existing methods in low-resource scenarios. In this section, we will observe the performance of our method in the non-low-resource scenario.\n\nSpecifically, we use all the data on the three language datasets to compare our methods with existing methods. This experiment is exactly 2018 public SLA modeling challenge held by Duolingo. Here, we add a new baseline GBDT+RNN. This is SanaLabs's method BIBREF30 which combines the prediction of a GBDT and an RNN, and it is also the current best method on the 2018 public SLA modeling challenge.\n\nAs shown in Table TABREF30, it can be found that although the improvement is not very big, our method surpasses all existing methods on all three datasets and refreshes the best scores on all three datasets. Especially for the smallest dataset fr_en, our method obtains the most improvement than ours-MTL. As for the largest dataset en_es, our method also improves the AUC score by 0.003 over the best existing method GBDT+RNN. Therefore, our method also gains improvement slightly in the non-low-\n\n[Passage 7 | Model Analysis ::: Visualization]\nIn this part, we will show what meta encoder has learned from three datasets by multi-task learning.\n\nWe cluster the user embedding with k-means algorithm ($k=4$), and calculate the average accuracy of each user and the overall average accuracy of each cluster. Embeddings are processed by t-SNE BIBREF34 for visualization, as shown in Fig. FIGREF42, every point represents a user and its color represents the average accuracy of this user. Red means low accuracy and blue means high. The four large points indicate the center of clustering, and the value pointing to the point is the overall average accuracy of the corresponding cluster. It can be found that students with good grades and students with poor grades can be distinguished very well according to their user embeddings, so the user embedding trained by our model contains rich information for the final prediction.\n\nQuestion: What are the evaluation metrics used?\nAnswer:",
+ "references": [
+  "ROC curve (AUC) BIBREF32, $F_{1}$ score BIBREF33",
+  "ROC curve (AUC) BIBREF32 and $F_{1}$ score BIBREF33 "
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1908.09283:7:0",
+  "fixed:1908.09283:0:256",
+  "fixed:1908.09283:6:0",
+  "fixed:1908.09283:10:0",
+  "fixed:1908.09283:13:0",
+  "fixed:1908.09283:3:256",
+  "fixed:1908.09283:0:0",
+  "fixed:1908.09283:0:512",
+  "fixed:1908.09283:1:0",
+  "fixed:1908.09283:3:0",
+  "fixed:1908.09283:12:0",
+  "fixed:1908.09283:9:0",
+  "fixed:1908.09283:8:0",
+  "fixed:1908.09283:4:256",
+  "fixed:1908.09283:3:512",
+  "fixed:1908.09283:5:0",
+  "fixed:1908.09283:11:0",
+  "fixed:1908.09283:4:1024",
+  "fixed:1908.09283:2:0",
+  "fixed:1908.09283:0:1024",
+  "fixed:1908.09283:10:256",
+  "fixed:1908.09283:8:256",
+  "fixed:1908.09283:1:256",
+  "fixed:1908.09283:14:0",
+  "fixed:1908.09283:4:0",
+  "fixed:1908.09283:5:256",
+  "fixed:1908.09283:0:768",
+  "fixed:1908.09283:4:768",
+  "fixed:1908.09283:4:512",
+  "fixed:1908.09283:6:256",
+  "fixed:1908.09283:9:256"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1113,
+   "chunk_id": "fixed:1908.09283:0:0"
+  },
+  {
+   "start": 1215,
+   "end": 2444,
+   "chunk_id": "fixed:1908.09283:0:256"
+  },
+  {
+   "start": 7782,
+   "end": 8413,
+   "chunk_id": "fixed:1908.09283:3:256"
+  },
+  {
+   "start": 14303,
+   "end": 15420,
+   "chunk_id": "fixed:1908.09283:6:0"
+  },
+  {
+   "start": 15786,
+   "end": 16301,
+   "chunk_id": "fixed:1908.09283:7:0"
+  },
+  {
+   "start": 19901,
+   "end": 21012,
+   "chunk_id": "fixed:1908.09283:10:0"
+  },
+  {
+   "start": 22884,
+   "end": 23762,
+   "chunk_id": "fixed:1908.09283:13:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Area under the ROC curve (AUC) and F1 score.",
+ "f1": 0.75,
+ "seconds": 0.47178632187501535,
+ "status": "ok"
+}

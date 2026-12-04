@@ -1,0 +1,83 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1909.12208",
+ "qid": "14fdc8087f2a62baea9d50c4aa3a3f8310b38d17",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What supports the claim that enhancement in training is advisable as long as enhancement in test is at least as strong as in training?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nNeural networks have outperformed earlier GMM based acoustic models in terms of modeling power and increased robustness to acoustic distortions. Despite that, speech enhancement has been shown to deliver additional WER improvements, if multi-channel data is available. This is due to their ability to exploit spatial information, which is reflected by phase differences of microphone channels in the STFT domain. This information is not accessible by the ASR system, at least not if it operates on the common log mel spectral or cepstral feature sets. Also, dereverberation algorithms have been shown to consistently improve ASR results, since the temporal dispersion of the signal caused by reverberation is difficult to capture by an ASR acoustic model BIBREF0.\n\nHowever, there has been a long debate whether it is advisable to apply speech enhancement on data used for ASR training, because it is generally agreed upon that the recognizer should be exposed to as much acoustic variability as possible during training, as long as this variability matches the test scenario BIBREF1, BIBREF2, BIBREF3. Multi-channel speech enhancement, such as acoustic BF or source separation, would not only reduce the acoustic variability, it would also result in a reduction of the amount of training data by a factor of $M$, where $M$ is the number of microphones BIBREF4. Previous studies have shown the benefit of training an ASR on matching enhanced speech BIBREF5, BIBREF6 or on jointly training the enhancement and the acoustic model BIBREF7. Alternatively, the training data is often artificially increased by adding even more degraded speech to it. \n\n[Passage 2 | Introduction]\nFor instance, Ko et al. BIBREF8 found that adding simulated reverberated speech improves accuracy significantly on several large vocabulary tasks. Similarly, Manohar et al. BIBREF9 improved the WER of the baseline CHiME-5 system by relative 5.5% by augmenting the training data with approx. 160hrs of simulated reverberated speech. However, not only can the generation of new training data be costly and time consuming, the training process itself is also prolonged if the amount of data is increased.\n\nIn this contribution we advocate for the opposite approach. Although we still believe in the argument that ASR training should see sufficient variability, instead of adding degraded speech to the training data, we clean up the training data. We make, however, sure that the remaining acoustic variability is at least as large as on the test data. By applying a beamformer to the multi-channel input, we even reduce the amount of training data significantly. Consequently, this leads to cheaper and faster acoustic model training.\n\nWe perform experiments using data from the CHiME-5 challenge which focuses on distant multi-microphone conversational ASR in real home environments BIBREF10. The CHiME-5 data is heavily degraded by reverberation and overlapped speech. As much as 23% of the time more than one speaker is active at the same time BIBREF11. The challenge's baseline system poor performance (about 80% WER) is an indication that ASR training did not work well. \n\n[Passage 3 | Experiments ::: Enhancement effectiveness for ASR training and test]\nAn extensive set of experiments was performed to measure the WER impact of enhancement on the CHiME-5 training and test data. We test enhancement methods of varying strengths, as described in Section SECREF5, and the results are depicted in Table TABREF12. In all cases, the (unprocessed) worn dataset was also included for AM training since it was found to improve performance (supporting therefore the argument that data variability helps ASR robustness).\n\nIn Table TABREF12, in each row the recognition accuracy improves monotonically from left to right, i.e., as the enhancement strategy on the test data becomes stronger. \n\n[Passage 4 | Experiments ::: Enhancement effectiveness for ASR training and test]\nReading the table in each column from top to bottom, one observes that accuracy improves with increasing power of the enhancement on the training data, however, only as long as the enhancement on the training data is not stronger than on the test data. Compared with unprocessed training and test data (None-None), GSS6-GSS6 yields roughly 35% (24%) relative WER reduction on the DEV (EVAL) set, and 12% (11%) relative WER reduction when compared with the None-GSS6 scenario. Comparing the amount of training data used to train the acoustic models, we observe that it decreases drastically from no enhancement to the GSS6 enhancement.\n\n[Passage 5 | Experiments ::: State-of-the-art single-system for CHiME-5]\nTo facilitate comparison with the recently published top-line in BIBREF12 (H/UPB), we have conducted a more focused set of experiments whose results are depicted in Table TABREF14. As explained in Section SECREF16, we opted for BIBREF12 instead of BIBREF13 as baseline because the former system is stronger. The experiments include refining the GSS enhancement using time annotations from ASR output (GSS w/ ASR), performing discriminative training on top of the AMs trained with LF-MMI and performing RNN LM rescoring. All the above helped further improve ASR performance. \n\n[Passage 6 | Discussion ::: Analysis of speaker overlap effect on WER accuracy]\nBased on the distributions in Fig. FIGREF19, the test data was split. Two cases were considered: (a) same enhancement for training and test data (matched case, Table TABREF20), and (b) unprocessed training data and enhanced test data (mismatched case, Table TABREF21). As expected, the WER increases monotonically as the amount of overlap increases in both scenarios, and the recognition accuracy improves as the enhancement method becomes stronger.\n\nGraphical representations of WER gains (relative to the unprocessed case) in Tables TABREF20 and TABREF21 are given in Figs. \n\n[Passage 7 | Discussion ::: Analysis of speaker overlap effect on WER accuracy]\nFIGREF22 and FIGREF25. The plots show that as the amount of speaker overlap increases, the accuracy gain (relative to the unprocessed case) of the weaker signal enhancement (BFIt) drops. This is an expected result since BFIt is not a source separation algorithm. Conversely, as the amount of speaker overlap increases, the accuracy gain (relative to None) of the stronger GSS enhancement improves quite significantly. A rather small decrease in accuracy is observed in the mismatched case (Fig. FIGREF25) for GSS1 in the lower overlap regions. As already mentioned in Section SECREF3, this is due to the masking stage. It has previously been observed that using masking for speech enhancement without a cross talker decreases ASR recognition performance. We have also included in Fig. FIGREF25 the GSS1 version without masking (GSS w/o Mask), which indeed yields significant accuracy gains on segments with little overlap. However, since the overall accuracy of GSS1 with masking is higher than the overall gain of GSS1 without masking, GSS w/o mask was not included in the previous experiments.\n\nQuestion: What supports the claim that enhancement in training is advisable as long as enhancement in test is at least as strong as in training?\nAnswer:",
+ "references": [
+  "we performed an extensive experimental evaluation on the acoustically very challenging CHiME-5 dinner party data",
+  "accuracy improves with increasing power of the enhancement on the training data, however, only as long as the enhancement on the training data is not stronger than on the test data"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1909.12208:5:0",
+  "semantic:1909.12208:8:179",
+  "semantic:1909.12208:5:135",
+  "semantic:1909.12208:8:315",
+  "semantic:1909.12208:0:341",
+  "semantic:1909.12208:6:0",
+  "semantic:1909.12208:0:0",
+  "semantic:1909.12208:8:0",
+  "semantic:1909.12208:3:0",
+  "semantic:1909.12208:0:976",
+  "semantic:1909.12208:0:654",
+  "semantic:1909.12208:9:0",
+  "semantic:1909.12208:7:0",
+  "semantic:1909.12208:4:333",
+  "semantic:1909.12208:6:138",
+  "semantic:1909.12208:4:0",
+  "semantic:1909.12208:2:1031",
+  "semantic:1909.12208:2:0",
+  "semantic:1909.12208:2:737",
+  "semantic:1909.12208:2:359",
+  "semantic:1909.12208:3:138",
+  "semantic:1909.12208:1:0",
+  "semantic:1909.12208:10:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1644,
+   "chunk_id": "semantic:1909.12208:0:0"
+  },
+  {
+   "start": 1644,
+   "end": 3118,
+   "chunk_id": "semantic:1909.12208:0:341"
+  },
+  {
+   "start": 15521,
+   "end": 16148,
+   "chunk_id": "semantic:1909.12208:5:0"
+  },
+  {
+   "start": 16148,
+   "end": 16782,
+   "chunk_id": "semantic:1909.12208:5:135"
+  },
+  {
+   "start": 16784,
+   "end": 17358,
+   "chunk_id": "semantic:1909.12208:6:0"
+  },
+  {
+   "start": 20555,
+   "end": 21131,
+   "chunk_id": "semantic:1909.12208:8:179"
+  },
+  {
+   "start": 21131,
+   "end": 22226,
+   "chunk_id": "semantic:1909.12208:8:315"
+  }
+ ],
+ "context_tokens": 1531,
+ "coverage": 0.47607655502392343,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Unanswerable.",
+ "f1": 0.0,
+ "seconds": 0.7338250262499741,
+ "status": "ok"
+}

@@ -1,0 +1,81 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1702.02367",
+ "qid": "860257956b83099cccf1359e5d960289d7d50265",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which neural network architecture do they use?",
+ "prompt": "Passages:\n[Passage 1 | Encoding phase]\nThe input of the encoding phase is given by a query INLINEFORM0 and a set of documents INLINEFORM1 . Both queries and documents are represented by a sequence of words INLINEFORM2 , drawn from a vocabulary INLINEFORM3 . Each word is represented by a continuous INLINEFORM4 -dimensional word embedding INLINEFORM5 stored in a word embedding matrix INLINEFORM6 .\n\nThe sequences of dense representations for INLINEFORM0 and INLINEFORM1 are encoded using a bidirectional recurrent neural network encoder with Gated Recurrent Units (GRU) as in BIBREF3 which represents each word INLINEFORM2 as the concatenation of a forward encoding INLINEFORM3 and a backward encoding INLINEFORM4 . From now on, we denote the contextual representation for the word INLINEFORM5 by INLINEFORM6 and the contextual representation for the word INLINEFORM7 in the document INLINEFORM8 by INLINEFORM9 . Differently from BIBREF3 , we build a unique representation for the whole set of documents INLINEFORM10 related to the query INLINEFORM11 by stacking each contextual representation INLINEFORM12 obtaining a matrix INLINEFORM13 , where INLINEFORM14 .\n\n[Passage 2 | Prediction phase]\nwhere INLINEFORM0 is the hidden layer size, INLINEFORM1 and INLINEFORM2 are weight matrices, INLINEFORM3 , INLINEFORM4 are bias vectors, INLINEFORM5 is the sigmoid function and INLINEFORM6 is the ReLU activation function, which are applied pointwise to the given input vector.\n\nThe neural network weights are supposed to learn latent features which encode relationships between the most relevant words for the given query to predict the correct answers. The outer sigmoid activation function is used to treat the problem as a multi-label classification problem, so that each candidate answer is independent and not mutually exclusive. In this way the neural network generates a score which represents the probability that the candidate answer is correct. Moreover, differently from BIBREF3 , the candidate answer INLINEFORM0 can be any word, even those which not belong to the documents related to the query.\n\nThe model is trained by minimizing the binary cross-entropy loss function comparing the neural network output INLINEFORM0 with the target answers for the given query INLINEFORM1 represented as a binary vector, in which there is a 1 in the corresponding position of the correct answer, 0 otherwise.\n\n[Passage 3 | Experimental evaluation]\ntricks are adopted from BIBREF3 . The model is trained using ADAM BIBREF7 optimizer (learning rate= INLINEFORM0 ) with a batch size of 128 for at most 100 epochs considering the best model until the HITS@k on the validation set decreases for 5 consecutive times. Dropout BIBREF8 is applied on INLINEFORM1 and on INLINEFORM2 with a rate of INLINEFORM3 and on the prediction neural network hidden layer with a rate of INLINEFORM4 . L2 regularization is applied to the embedding matrix INLINEFORM5 with a coefficient equal to INLINEFORM6 . We clipped the gradients if their norm is greater than 5 to stabilize learning BIBREF9 . Embedding size INLINEFORM7 is fixed to 50. All GRU output sizes are fixed to 128. The number of inference steps INLINEFORM8 is set to 3. The size of the prediction neural network hidden layer INLINEFORM9 is fixed to 4096. Biases INLINEFORM10 and INLINEFORM11 are initialized to zero vectors. All weight matrices are initialized sampling from the normal distribution INLINEFORM12 . The ReLU activation function in the prediction neural network has been experimentally chosen comparing different activation functions such as sigmoid and tan\n\n[Passage 4 | Experimental evaluation]\nh and taking the one which leads to the best performance. The model is implemented in TensorFlow BIBREF10 and executed on an NVIDIA TITAN X GPU.\n\nFollowing the experimental design, the results in Table TABREF10 are promising because our model outperforms all other systems on both tasks except for the QA SYSTEM on the QA task. Despite the advantage of the QA SYSTEM, it is a carefully designed system to handle knowledge base data in the form of triples, but our model can leverage data in the form of documents, without making any assumption about the form of the input data and can be applied to different kind of tasks. Additionally, the model MEMN2N is a neural network whose weights are pre-trained on the same dataset without using the long-term memory and the models JOINT SUPERVISED EMBEDDINGS and JOINT MEMN2N are models trained across all the tasks of the dataset in order to boost performance. Despite that, our model outperforms the three above-mentioned ones without using any supplementary trick. Even though our model performance is higher than all the others on the Recs task, we believe that the obtained result may be improved and so we plan a further investigation. Moreover, the need \n\n[Passage 5 | Experimental evaluation]\nfor further investigation can be justified by the work reported in BIBREF11 which describes some issues regarding the Recs task.\n\nFigure FIGREF11 shows the attention weights computed in the last inference step of the iterative attention mechanism used by the model to answer to a given question. Attention weights, represented as red boxes with variable color shades around the tokens, can be used to interpret the reasoning mechanism applied by the model because higher shades of red are associated to more relevant tokens on which the model focus its attention. It is worth to notice that the attention weights associated to each token are the result of the inference mechanism uncovered by the model which progressively tries to focus on the relevant\n\n[Passage 6 | Related work]\nof the first neural network models able to access external memories to extract relevant information through an attention mechanism and to use them to provide the correct answer. A deep Recurrent Neural Network with Long Short-Term Memory units is presented in BIBREF18 , which solves CNN/Daily Mail datasets by designing two different attention mechanisms called Impatient Reader and Attentive Reader. Another way to incorporate attention in neural network models is proposed in BIBREF23 which defines a pointer-sum loss whose aim is to maximize the attention weights which lead to the correct answer.\n\n[Passage 7 | Conclusions and Future Work]\nmodel and by providing a mechanism which leverages attention weights to give explanations. In order to effectively train our model, we plan to collect real dialog data containing contextual information associated to each user and feedback for each dialog which represents if the user is satisfied with the conversation. Given these enhancements, we should design a system able to hold effectively a dialog with the user recognizing his intent and providing him the most suitable contents.\n\nWith this work we try to show the effectiveness of our architecture for tasks which go from pure question answering to top-n recommendation through an experimental evaluation without any assumption on the task to be solved. To do that, we do not use any hand-crafted linguistic features but we let the system learn and leverage them in the inference process which leads to the answers through multiple reasoning steps. During these steps, the system understands relevant relationships between question and documents without relying on canonical matching, but repeating an attention mechanism able to unconver related aspects in distributed representations, conditioned on an encoding of the inference process given by another neural network. Equipping agents with a reasoning mechanism like the one described in this work and exploiting the ability of neural network models to learn from data, we may be able to create truly intelligent agents.\n\nQuestion: Which neural network architecture do they use?\nAnswer:",
+ "references": [
+  "bidirectional recurrent neural network encoder with Gated Recurrent Units (GRU), additional recurrent neural network with GRU units",
+  "Gated Recurrent Units"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1702.02367:6:512",
+  "fixed:1702.02367:4:256",
+  "fixed:1702.02367:5:512",
+  "fixed:1702.02367:7:256",
+  "fixed:1702.02367:5:256",
+  "fixed:1702.02367:2:0",
+  "fixed:1702.02367:5:768",
+  "fixed:1702.02367:6:0",
+  "fixed:1702.02367:8:0",
+  "fixed:1702.02367:4:0",
+  "fixed:1702.02367:6:256",
+  "fixed:1702.02367:3:512",
+  "fixed:1702.02367:7:0",
+  "fixed:1702.02367:3:0",
+  "fixed:1702.02367:0:0",
+  "fixed:1702.02367:3:256",
+  "fixed:1702.02367:5:0",
+  "fixed:1702.02367:0:256",
+  "fixed:1702.02367:0:512",
+  "fixed:1702.02367:1:0",
+  "fixed:1702.02367:0:768"
+ ],
+ "packed": [
+  {
+   "start": 6043,
+   "end": 7166,
+   "chunk_id": "fixed:1702.02367:2:0"
+  },
+  {
+   "start": 11431,
+   "end": 12638,
+   "chunk_id": "fixed:1702.02367:4:256"
+  },
+  {
+   "start": 13886,
+   "end": 15050,
+   "chunk_id": "fixed:1702.02367:5:256"
+  },
+  {
+   "start": 15050,
+   "end": 16255,
+   "chunk_id": "fixed:1702.02367:5:512"
+  },
+  {
+   "start": 16255,
+   "end": 17008,
+   "chunk_id": "fixed:1702.02367:5:768"
+  },
+  {
+   "start": 20163,
+   "end": 20764,
+   "chunk_id": "fixed:1702.02367:6:512"
+  },
+  {
+   "start": 22205,
+   "end": 23639,
+   "chunk_id": "fixed:1702.02367:7:256"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.5069767441860465,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "A neural network whose weights are pre-trained on the same dataset without using the long-term memory and the models JOINT SUPERVISED EMBEDDINGS and JOINT MEMN2N are models trained across all the tasks of the dataset in order to boost performance.",
+ "f1": 0.0784313725490196,
+ "seconds": 0.8635987891250352,
+ "status": "ok"
+}

@@ -1,0 +1,43 @@
+{
+ "protocol": "g12-corrected-v1",
+ "seed": 5150,
+ "dataset": "06806e4608976fc2fac0a090ac425d5b2b29caf4",
+ "bge": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+ "qwen": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "claude": "claude-sonnet-5-5",
+ "context_budget": 1536,
+ "claude_output_cap": 512,
+ "api_prices": [
+  2.0,
+  10.0
+ ],
+ "chunk_prompt": "You segment scientific papers into chunks for a retrieval system. Each chunk is a run of consecutive paragraphs that discuss one idea, method, result or claim, so that a reader could understand it on its own. A chunk may be a single paragraph. Prefer chunks under about 300 words.",
+ "claude_format": {
+  "type": "json_schema",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "starts": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    }
+   },
+   "required": [
+    "starts"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "claude_input_cap": 12000,
+ "archived_ids_hash": "e846ec0d9f86ae225075c75900f072d043955b21af383ae3dc39b785115bda1c",
+ "evidence_match": "unique paragraph after stripping leading and trailing whitespace",
+ "versions": {
+  "anthropic": "0.125.0",
+  "transformers": "5.22.1",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3"
+ }
+}

@@ -1,0 +1,359 @@
+{
+ "source_sha256": "89d7c615728458b6d3073ef8e22c91e15b24d290f7a353df97aeecd493ef3ffe",
+ "paper_id": "2004.03090",
+ "method": "fixed",
+ "chunks": [
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 0,
+   "chunk_id": "fixed:2004.03090:0:0",
+   "start": 0,
+   "end": 1272,
+   "section": "Introduction",
+   "paragraph_ids": [
+    0,
+    1,
+    2
+   ],
+   "text": "Large repositories of textual communications (e.g. forum and microblog posts) have gained recent popularity as proxies for dialog BIBREF0, BIBREF1, BIBREF2. However, conversations in these settings differ from natural dialog: turns may be sparsely scattered over a large temporal span, contain distinct syntax and vocabulary BIBREF3, and differ greatly in formality and focus BIBREF4. In this paper, we investigate how appropriate such data is for modeling natural dialog, and introduce Interview, a new high-quality large-scale open-domain conversational dataset grounded in interview settings with annotations for specific speaker roles.\n\nWe compare the performance of state-of-the-art language models fine-tuned on Interview and other popular conversational datasets, demonstrating that Interview contains more complex dialog and better models the characteristics of natural spoken conversations. Our dataset is an order of magnitude larger than existing high-quality natural dialog datasets and contains speaker role annotations for each turn, facilitating the development of conversational agents and assistive systems for settings involving specific speaker roles, such as doctor-patient interviews or hosted talk shows.\n\nIn particular, we explore the tasks of role ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 0,
+   "chunk_id": "fixed:2004.03090:0:256",
+   "start": 1272,
+   "end": 1981,
+   "section": "Introduction",
+   "paragraph_ids": [
+    2,
+    3
+   ],
+   "text": "modeling in media dialog and role change detection on Interview and find that leveraging role information can enable more nuanced, on-topic and natural dialog generation, as well as improve role change classification performance.\n\nIn summary, we present Interview, the first large-scale open-domain media dialog dataset. We explore two tasks for which it serves as a promising benchmark dataset: speaker role modeling and speaker change detection. We build simple yet strong models to show quantitatively that role labels from Interview improve performance on such tasks. Interview's scale, spoken origins, role diversity, and complex utterances make it a better source for grounded open-domain conversations.",
+   "tokens": 136,
+   "bge_token_count": 136,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 1,
+   "chunk_id": "fixed:2004.03090:1:0",
+   "start": 1983,
+   "end": 3206,
+   "section": "Related Works",
+   "paragraph_ids": [
+    4,
+    5
+   ],
+   "text": "Broadly speaking, dialog and conversation datasets can be classified as constrained (goal-oriented) or open-domain, written or spoken, and scripted or spontaneous BIBREF5. In the realm of written dialog, the closest proxy to natural dialog comes in the form of role-play-style BIBREF6 conversations, featuring two agents instructed to participate in a constrained conversation. This setup has seen recent usage to construct goal-oriented BIBREF7, BIBREF8 and grounded conversations BIBREF9, BIBREF10. These datasets are expensive to collect at scale and are heavily constrained/guided by the instructions given to participants. Several initiatives have recorded and manually transcribed natural conversations occurring in the course of normal life, resulting in small, high-quality natural dialog datasets BIBREF11, BIBREF12, BIBREF13, BIBREF14. We explore an alternative venue for collecting a large-scale dataset of natural dialog: conversations and interviews on public radio.\n\nThe US Defense Advanced Research Projects Agency (DARPA) has undertaken efforts to collect broadcast and informal conversation from public and private sources including messaging boards, SMS BIBREF15, and broadcast newswire content BIBREF16, ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 1,
+   "chunk_id": "fixed:2004.03090:1:256",
+   "start": 3206,
+   "end": 4423,
+   "section": "Related Works",
+   "paragraph_ids": [
+    5,
+    6,
+    7
+   ],
+   "text": "BIBREF17. However, it proves difficult to adopt these datasets as widely available benchmarks on dialog modeling tasks, as they come with a substantial cost ($100-$1000 per dataset/year, covering up to a hundred hours of transcribed conversation). In this vein, we contribute an open-access large-scale corpus of cleanly annotated broadcast media dialog.\n\nBIBREF18 explores the patterns and discourse within media dialog and contrast the associated speaker role dynamics with spontaneous natural conversation. The author manually annotates and investigates 24 hours of Israeli news television programs. We see an opportunity for the investigation of speaker dynamics and significance of speaker roles at scale with our dataset.\n\nDialog modeling of open-domain chit-chat predicts one turn of dialog from one or many context turn(s). Structured approaches for dialog modeling build on hierarchical RNNs BIBREF19, BIBREF20, BIBREF21, with recent work employing a simple concatenation of dialog history in a transformer-based architecture BIBREF22. We draw inspiration from recent works in dialog generation that model speakers via persistent `personas,' whose representations are learned from a set of grounding facts BI",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 1,
+   "chunk_id": "fixed:2004.03090:1:512",
+   "start": 4423,
+   "end": 4718,
+   "section": "Related Works",
+   "paragraph_ids": [
+    7
+   ],
+   "text": "BREF23 or other non-conversational metadata BIBREF24. Our approach eschews external grounding and learns speaker embeddings via dialog modeling, similar to BIBREF25. We, however, propose to learn speaker embeddings for different roles and capture role-dependent lexical profiles in conversation.",
+   "tokens": 68,
+   "bge_token_count": 68,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 2,
+   "chunk_id": "fixed:2004.03090:2:0",
+   "start": 4720,
+   "end": 5803,
+   "section": "Interview Dataset",
+   "paragraph_ids": [
+    8,
+    9
+   ],
+   "text": "We collect a novel dataset of 105K multi-party interview transcripts for 7 programs on National Public Radio (NPR) over 20 years (1999–2019), total of 10k hours. These transcripts contain a total of 3M turns comprising 7.5M sentences (127M words) from 184K speakers, of which 287 are hosts. To investigate role-play in media dialog, we curate a subset, Interview 2P, with two roles: a host and a guest, comprising 23K two-party conversations encompassing 455K turns, with 1.24M sentences and 21.7M words.\n\nIn these two-party conversations, each speaker takes an average of nine turns per dialog. Guests tend to speak longer on their turns, with 1.6x as many sentences spoken and 2x as many words per turn, and also use a more diverse vocabulary (1.6x size). Meanwhile, hosts ask five times as many questions as guests, with 40% of their dialog turns containing questions. When asking questions, hosts and guests use interrogative forms BIBREF26 at the same rate (65%). We note that the host and guest roles have differing discourse patterns, which support the notion of role modeling",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 2,
+   "chunk_id": "fixed:2004.03090:2:256",
+   "start": 5803,
+   "end": 5804,
+   "section": "Interview Dataset",
+   "paragraph_ids": [
+    9
+   ],
+   "text": ".",
+   "tokens": 1,
+   "bge_token_count": 1,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 3,
+   "chunk_id": "fixed:2004.03090:3:0",
+   "start": 5806,
+   "end": 6990,
+   "section": "Interview Dataset ::: Comparison with Other Datasets",
+   "paragraph_ids": [
+    10,
+    11
+   ],
+   "text": "To assess how well Interview represents open-domain dialog, we look to two datasets in widespread usage: DailyDialog BIBREF4, 13K short dialogs written to simulate simple conversations from daily life; and CALLHOME BIBREF11, transcriptions from 120 half-hour casual telephone conversations. We measure the language modeling performance of a pre-trained transformer model—117M-parameter GPT2 BIBREF27—both in its original form and versions fine-tuned (FT) on the training splits for Interview, DailyDialog, and CALLHOME. We evaluated the zero-shot performance of these models on the test splits of these datasets, with perplexities shown in tab:datasetcomparison.\n\nWhile models fine-tuned on the training set performed best on each dataset as expected, we observe that 1) models trained on other datasets obtain relatively poor zero-shot performance on Interview; and 2) the model trained on Interview achieved the best out-of-domain performance on DailyDialog and CALLHOME by large margins. This suggests that language models trained on Interview can learn patterns characteristic of natural open-domain dialog in both simple daily conversation and informal long spoken exchanges. We ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 3,
+   "chunk_id": "fixed:2004.03090:3:256",
+   "start": 6990,
+   "end": 7571,
+   "section": "Interview Dataset ::: Comparison with Other Datasets",
+   "paragraph_ids": [
+    11
+   ],
+   "text": "also investigate DialoGPT, a model pre-trained on 147M Reddit threads as a proxy for dialog BIBREF22. Our results show that while Reddit threads can be used to emulate conversation, they may not resemble natural speech; DialoGPT posts by far the worst zero-shot modeling performance across all test datasets ($>$500 perplexity)—inferior to zero-shot GPT2. These experiments confirm that Interview, a dataset of real, complex conversations, is useful for modeling patterns in natural spoken dialog. We show statistics for Interview compared to other dialog datasets in tab:nprstats.",
+   "tokens": 135,
+   "bge_token_count": 135,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 4,
+   "chunk_id": "fixed:2004.03090:4:0",
+   "start": 7573,
+   "end": 8016,
+   "section": "Tasks and Experiments",
+   "paragraph_ids": [
+    12
+   ],
+   "text": "We additionally explore two tasks that are facilitated by speaker role annotations in Interview: 1) generating appropriate responses for a specific role given a conversation history (speaker role modeling); and 2) predicting whether a new speaker will interject on the next sentence of a conversation. These tasks are crucial components to building fluent and role-specific dialog systems, for settings such as healthcare and customer service.",
+   "tokens": 80,
+   "bge_token_count": 80,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 5,
+   "chunk_id": "fixed:2004.03090:5:0",
+   "start": 8018,
+   "end": 9076,
+   "section": "Tasks and Experiments ::: Task 1: Role Modeling",
+   "paragraph_ids": [
+    13,
+    14
+   ],
+   "text": "We generate a response conditioned on the host speaker role, to specifically model how an interview host speaks and inquires, contrary to speaker-agnostic dialog settings BIBREF28, BIBREF29. Individual guests appear sparsely and their utterances heavily rely on external world knowledge. Thus, we model host responses, which are generally aimed towards moderating the conversation via follow-up questions and acknowledgements. Role-specific generation like this can benefit the development of assistive technologies and role-dependent dialog systems.\n\nWe approach speaker role modeling conditional language modeling task: generating the next response $T_{t, \\textbf {h}}$ for host $\\textbf {h}$ with the highest likelihood given a trace of prior utterances $T_{1\\dots t, g}$ and $T_{1\\dots t-1, \\textbf {h}}$. We use a transformer decoder to generate tokens $T_{1 \\dots t}$ from inputs $T_{0 \\dots t-1}$, but calculate loss only across the target sequence (gold host response). We mimic the input schema for DialoGPT, concatenating all historical turns with ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 5,
+   "chunk_id": "fixed:2004.03090:5:256",
+   "start": 9076,
+   "end": 9129,
+   "section": "Tasks and Experiments ::: Task 1: Role Modeling",
+   "paragraph_ids": [
+    14
+   ],
+   "text": "separator tokens, appending the host target response.",
+   "tokens": 13,
+   "bge_token_count": 13,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 6,
+   "chunk_id": "fixed:2004.03090:6:0",
+   "start": 9131,
+   "end": 10206,
+   "section": "Tasks and Experiments ::: Task 1: Role Modeling ::: Conditioning on Speakers",
+   "paragraph_ids": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "text": "To condition on a speaker role, we prepend each utterance in the dialog history with a role-specific speaker ID. Hosts each have one ID, while guests share a single ID, allowing us to model idiosyncrasies and interviewing patterns for individual hosts:\n\nThese role-specific speaker IDs are modeled by a speaker embedding layer of the same dimensions as the transformer hidden state, injected into the transformer input layer. We fine-tune GPT2 (Speaker GPT2) and DialoGPT (Speaker DialoGPT) on our dataset with speaker embeddings. We also finetune (FT) DialoGPT and GPT2 on Interview without speaker information as strong speaker-agnostic baselines for host response generation.\n\nFor training and evaluation, we provide our model with up to 512 tokens of non-truncated historical turns. We use an 80-10-10 train/dev/test split with unique conversations in each split.\n\nWe use GPT2-small (Transformer with 12 layers, 768 hidden size, 12 heads, and 117M parameters) as the base architecture for all of our models. We perform BPE tokenization with the GPT2Tokenizer. We use the ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 6,
+   "chunk_id": "fixed:2004.03090:6:256",
+   "start": 10206,
+   "end": 11017,
+   "section": "Tasks and Experiments ::: Task 1: Role Modeling ::: Conditioning on Speakers",
+   "paragraph_ids": [
+    18,
+    19
+   ],
+   "text": "RAdam optimizer BIBREF30 with a learning rate of $10^{-6} \\times \\text{batch size} \\times \\text{no. of GPUs}$ to utilize linear scaling in multi-GPU training. Our models are trained to convergence on 8 NVIDIA Tesla V100 GPUs, with a batch size of 5 per GPU. We use teacher-forcing to calculate perplexity for all train/dev/test splits. We avoid modeling salutations and sign-offs (which tend to be formulaic, speaker-independent, and specific to the radio station) by restricting the target turns to those with at least three prior turns and two following turns of conversation, resulting in a target training set of 87K host-only turns and 11K host-only turns for dev and test.\n\nWe decode the host response via top-$k$ sampling BIBREF27 with $k=5$. Results across all models on the test set are in tab:metrics.",
+   "tokens": 211,
+   "bge_token_count": 211,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 7,
+   "chunk_id": "fixed:2004.03090:7:0",
+   "start": 11019,
+   "end": 11933,
+   "section": "Tasks and Experiments ::: Task 1: Role Modeling ::: Performance",
+   "paragraph_ids": [
+    20,
+    21
+   ],
+   "text": "Speaker-conditioned models generate utterances closer to gold length than speaker-agnostic baselines, with significantly lower perplexity and higher BLEU scores. This indicates that including speaker information promotes the generation of higher fidelity responses. Our speaker models, especially Speaker GPT2, produce the most inquisitive responses (59.4% question-asking rate).\n\nIn an interview setting, it is also important for host utterances to be related to the conversation at hand. We evaluate the content similarity between generated responses and the dialog history. We show that our speaker-conditioned models generate responses with the most noun-phrases / topical references. These also overlap the most with topics in the dialog history, indicating topical relatedness. We note that gold responses include more noun phrases with lower historical overlap, possibly due to hosts bringing up new topics.",
+   "tokens": 172,
+   "bge_token_count": 172,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 8,
+   "chunk_id": "fixed:2004.03090:8:0",
+   "start": 11935,
+   "end": 12609,
+   "section": "Tasks and Experiments ::: Task 1: Role Modeling ::: Speaker Role Ranking",
+   "paragraph_ids": [
+    22
+   ],
+   "text": "To measure the conditioning effect of speaker role profiles on host response generation, we generate a dialog turn with the gold host profile and a dialog history. We then compute the likelihood of generating that response conditioned on the same context but with the gold and nine randomly sampled hosts. As in BIBREF31, we rank the likelihoods for each host and report the host matching accuracy (HMA)—proportion where the gold host is highest ranked—and Mean Reciprocal Rank (MMR) BIBREF32 of the gold host. Our speaker-conditioned models achieve much higher HMA and MRR compared to strong speaker-agnostic baselines, indicating significant conditioning on host profiles.",
+   "tokens": 137,
+   "bge_token_count": 137,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 9,
+   "chunk_id": "fixed:2004.03090:9:0",
+   "start": 12611,
+   "end": 13465,
+   "section": "Tasks and Experiments ::: Task 1: Role Modeling ::: Qualitative Analysis",
+   "paragraph_ids": [
+    23
+   ],
+   "text": "Our models additionally exhibit several qualitative properties of high-quality and fluent conversation. We present a sample generation in tab:sampleconv (additional samples in the Appendix) that is indicative of broad trends across the test set. None of the models are able to introduce novel information (like Gold), but our speaker-conditioned models produce markedly better inquisitive responses. While GPT2 generates a natural-sounding short question with little relevance to the topic at hand, our Speaker DialoGPT model paraphrases previous turns and refers to existing entities to ask a substantial and coherent question. We further performed a human evaluation on a Likert scale to assess subjective dialog quality, with human raters preferring speaker model responses to speaker-agnostic models 62.5% of the time across 150 pairwise comparisons.",
+   "tokens": 166,
+   "bge_token_count": 166,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 10,
+   "chunk_id": "fixed:2004.03090:10:0",
+   "start": 13467,
+   "end": 14788,
+   "section": "Tasks and Experiments ::: Task 2: Role Change Detection",
+   "paragraph_ids": [
+    24,
+    25
+   ],
+   "text": "We also investigate role change detection as a binary classification task for two-party dialogs. As a single turn of dialog may consist of multiple sentences, we aim to use a series of historical sentences and their speakers to classify whether a role change will occur in the next sentence of dialog. In contrast to previous textual speaker change detection tasks BIBREF33, we do not provide the target sentence for which we are predicting the role change. This setting is more realistic for a real-time assistive dialog system and online prediction in general.\n\nWe fine-tune BERT BIBREF34 to encode the dialog history, classifying speaker changes with a linear layer over the [CLS] representation. To understand the role of contextual speaker information in this task, we investigate representing the dialog history with and without speaker labels for each turn. This is a difficult task on our dataset, as BERT obtains a 63.2 F1 score without speaker information, struggling to predict role changes substantially better than random. While the task remains difficult, the classifier benefits from the inclusion of speaker labels, learning speaker embeddings and achieving a 66.1 F1 score. We see the potential for further research toward learning speaker representations to predict role changes and infer the structure ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 10,
+   "chunk_id": "fixed:2004.03090:10:256",
+   "start": 14788,
+   "end": 14799,
+   "section": "Tasks and Experiments ::: Task 2: Role Change Detection",
+   "paragraph_ids": [
+    25
+   ],
+   "text": "of dialogs.",
+   "tokens": 5,
+   "bge_token_count": 5,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 11,
+   "chunk_id": "fixed:2004.03090:11:0",
+   "start": 14801,
+   "end": 15364,
+   "section": "Conclusion",
+   "paragraph_ids": [
+    26
+   ],
+   "text": "We contribute a large-scale media dialog dataset that can act as a benchmark for complex open-domain, role-dependent grounded dialog. We present baseline model for role-conditioned dialog generation and show that they benefit from speaker information when added. In future work, we aim to perform temporal analyses of trends and biases within Interview and take advantage of the news setting to investigate external knowledge grounding in long natural conversations. These directions could potentially lead to more coherent free-form and assistive dialog systems.",
+   "tokens": 106,
+   "bge_token_count": 106,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "2004.03090",
+   "section_id": 12,
+   "chunk_id": "fixed:2004.03090:12:0",
+   "start": 15366,
+   "end": 15512,
+   "section": "Generated Examples",
+   "paragraph_ids": [
+    27
+   ],
+   "text": "See the following tables for sample dialog histories and generated host responses from each of our baseline and speaker-conditioned dialog models.",
+   "tokens": 26,
+   "bge_token_count": 26,
+   "fallback_status": false
+  }
+ ],
+ "index_seconds": 0.41001319699989835
+}

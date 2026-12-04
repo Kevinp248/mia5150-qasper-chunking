@@ -1,0 +1,106 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1911.09247",
+ "qid": "2280ed1e2b3e99921e2bca21231af43b58ca04f0",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is the baseline method?",
+ "prompt": "Passages:\n[Passage 1 | MQR Dataset Construction and Analysis]\nWe do not include Stack Overflow because it is too specific to programming related questions. We also exclude all questions under the following language sub areas: Chinese, German, Spanish, Russian, Japanese, Korean, Latin, Ukrainian. This ensures that the questions in MQR are mostly English sentences. Having questions from 303 Stack Exchange sites makes the MQR dataset cover a broad range of domains.\n\nWe use “PostHistory.xml” and “Posts.xml” tables of each Stack Exchange site data dump. If a question appears in both “PostHistory.xml” and “Posts.xml”, it means the question was modified. We treat the most up-to-date Stack Exchange questions as a well formed-question and treat its version from “PostHistory.xml” as ill-formed. “PostHistory.xml” only keeps one edit for each question, so the MQR dataset does not contain duplicated questions.\n\nThe questions in the Stack Exchange raw data dumps do not always fulfill our data quality requirements. \n\n[Passage 2 | MQR Dataset Construction and Analysis]\nFor example, some questions after rewriting are still not explicit. Sometimes rewriting introduces or deletes new information and cannot be done correctly without more context or the question description. We thus perform the following steps to filter the question pairs:\n\nAll well-formed questions in the pairs must start with “how”, “why”, “when”, “what”, “which”, “who”, “whose”, “do”, “where”, “does”, “is”, “are”, “must”, “may”, “need”, “did”, “was”, “were”, “can”, “has”, “have”, “are”. This step is performed to make sure the questions are explicit questions but not statements or commands.\n\n\n\n[Passage 3 | Models and Experiments]\nIn this section, we describe the models and methods we benchmarked to perform the task of question rewriting.\n\nTo evaluate model performance, we apply our trained models to rewrite the ill-formed questions in TEST and treat the well-formed question in each pair as the reference sentence. We then compute BLEU-4 BIBREF28, ROUGE-1, ROUGE-2, ROUGE-L BIBREF29, and METEOR BIBREF30 scores. As a baseline, we also evaluate the original ill-formed question using the automatic metrics.\n\n[Passage 4 | Models and Experiments ::: Models Trained on MQR ::: Transformer.]\nWe use the Tensor2Tensor BIBREF31 implementation of the transformer model BIBREF3. We use their “transformer_base” hyperparameter setting. The details are as follows: batch size 4096, hidden size 512, 8 attention heads, 6 transformer encoder and decoder layers, learning rate 0.1 and 4000 warm-up steps. We train the model for 250,000 steps and perform early stopping using the loss values on the DEV set.\n\nIn following sections, when a transformer model is used, we follow the same setting as described above.\n\n[Passage 5 | Models and Experiments ::: Methods Built from Other Resources]\nWe also benchmark other methods involving different training datasets and models. All the methods in this subsection use transformer models.\n\n[Passage 6 | Models and Experiments ::: Results]\nTable TABREF30 shows the performance of the models and methods described above. Among these methods models trained on MQR work best. GEC corrects grammatical errors and spelling errors, so it also improves the question quality in rewriting. Round trip neural machine translation is a faithful rewrite of the questions, and it naturally corrects some spelling and grammatical errors during both rounds of translation due to the strong language models present in the NMT models. However, it fails in converting commands and statements into questions.\n\nThe paraphrase generator trained on ParaNMT does not perform well, likely because of domain difference (there are not many questions in ParaNMT). It also is unlikely to convert non-question sentences into explicit questions.\n\n[Passage 7 | Models and Experiments ::: Combining Methods]\nIn addition to the aforementioned methods, we also try combining multiple approaches. Table TABREF32 shows results when combining GEC and the Quora-augmented transformer model. We find that combining GEC and a transformer question rewriting model achieves better results than each alone. In particular, it is best to first rewrite the question using the transformer trained on MQR + Quora, then run GEC on the output.\n\nWe also tried applying the transformer (trained on MQR) twice, but it hurts the performance compared to applying it only once (see Table TABREF32).\n\n[Passage 8 | Models and Experiments ::: Human Evaluation]\nTo better evaluate model performance, we conduct a human evaluation on the model rewritten questions following the same guidelines from the “Dataset Quality” subsection. Among the 300 questions annotated earlier, we chose the ill-formed questions from the TEST split, which yields 75 questions. We evaluate questions rewritten by three methods (Transformer (MQR + Quora), GEC, and Transformer (MQR + Quora) $\\rightarrow $ GEC), and ask annotators to determine the qualities of the rewritten questions. To understand if question meanings change after rewriting, we also annotate whether a model rewritten question is semantically equivalent to the ill-formed question or equivalent to the well-formed one.\n\n\n\n[Passage 9 | Models and Experiments ::: Human Evaluation]\nTable TABREF33 shows the annotations from two annotators. When the two annotators disagree, a judge makes a final decision. Note that the examples annotated here are a subset of those annotated in Table TABREF15, so the first row is different from the ill-formed questions in Table TABREF15. According to the annotations, the GEC method slightly improves the question quality scores. Although Table TABREF30 shows that GEC improves the question quality by some automatic metrics, it simply corrects a few grammatical errors and the rewritten questions still do not meet the standards of human annotators. However, the GEC model is good at preserving question semantics.\n\nThe Transformer (MQR + Quora) model and Transformer (MQR + Quora) $\\rightarrow $ GEC excel at improving question quality in all three aspects, but they suffer from semantic drift. This suggests that future work should focus on solving the problem of semantic drift when building question rewriting models.\n\n\n\n[Passage 10 | Models and Experiments ::: Human Evaluation]\nTable TABREF34 shows two example questions rewritten by different methods. The questions rewritten by GEC remain unchanged but are still of low quality, whereas ParaNMT and round trip NMT make a variety of changes, resulting in large variations in question quality and semantics. Methods trained on MQR excel at converting ill-formed questions into explicit ones (e.g., adding “What is” in the first example and “How to” in the second example), but sometimes make grammatical errors (e.g., Trans. (MQR + Quora) misses “a” in the second example). According to Table TABREF32, combining neural models trained on MQR and GEC achieves the best results in automatic metrics. However, they still suffer from semantic drift. In the first example of Table TABREF34, the last two rewrites show significant semantic mistakes, generating non-existent words “widebutcherblock” and “widebitcherblock”.\n\nQuestion: What is the baseline method?\nAnswer:",
+ "references": [
+  "evaluate the original ill-formed question using the automatic metrics",
+  "we also evaluate the original ill-formed question using the automatic metrics"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1911.09247:5:347",
+  "semantic:1911.09247:8:0",
+  "semantic:1911.09247:18:374",
+  "semantic:1911.09247:11:0",
+  "semantic:1911.09247:15:0",
+  "semantic:1911.09247:17:0",
+  "semantic:1911.09247:9:0",
+  "semantic:1911.09247:18:156",
+  "semantic:1911.09247:5:133",
+  "semantic:1911.09247:18:0",
+  "semantic:1911.09247:5:512",
+  "semantic:1911.09247:6:473",
+  "semantic:1911.09247:19:0",
+  "semantic:1911.09247:6:325",
+  "semantic:1911.09247:0:367",
+  "semantic:1911.09247:6:0",
+  "semantic:1911.09247:6:131",
+  "semantic:1911.09247:3:0",
+  "semantic:1911.09247:5:0",
+  "semantic:1911.09247:16:0",
+  "semantic:1911.09247:14:0",
+  "semantic:1911.09247:1:0",
+  "semantic:1911.09247:12:0",
+  "semantic:1911.09247:7:0",
+  "semantic:1911.09247:10:0",
+  "semantic:1911.09247:0:0",
+  "semantic:1911.09247:4:0",
+  "semantic:1911.09247:16:296",
+  "semantic:1911.09247:2:0",
+  "semantic:1911.09247:13:0",
+  "semantic:1911.09247:20:0"
+ ],
+ "packed": [
+  {
+   "start": 7374,
+   "end": 8328,
+   "chunk_id": "semantic:1911.09247:5:133"
+  },
+  {
+   "start": 8328,
+   "end": 8926,
+   "chunk_id": "semantic:1911.09247:5:347"
+  },
+  {
+   "start": 14109,
+   "end": 14588,
+   "chunk_id": "semantic:1911.09247:8:0"
+  },
+  {
+   "start": 14590,
+   "end": 15100,
+   "chunk_id": "semantic:1911.09247:9:0"
+  },
+  {
+   "start": 15367,
+   "end": 15507,
+   "chunk_id": "semantic:1911.09247:11:0"
+  },
+  {
+   "start": 17266,
+   "end": 18040,
+   "chunk_id": "semantic:1911.09247:15:0"
+  },
+  {
+   "start": 20183,
+   "end": 20749,
+   "chunk_id": "semantic:1911.09247:17:0"
+  },
+  {
+   "start": 20751,
+   "end": 21457,
+   "chunk_id": "semantic:1911.09247:18:0"
+  },
+  {
+   "start": 21457,
+   "end": 22435,
+   "chunk_id": "semantic:1911.09247:18:156"
+  },
+  {
+   "start": 22435,
+   "end": 23323,
+   "chunk_id": "semantic:1911.09247:18:374"
+  }
+ ],
+ "context_tokens": 1533,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The baseline method is evaluating the original ill-formed question using the automatic metrics.",
+ "f1": 0.7058823529411765,
+ "seconds": 0.6852643039999293,
+ "status": "ok"
+}

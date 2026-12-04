@@ -1,0 +1,86 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1803.02914",
+ "qid": "d6a815d24c46557827d8aca65d3ffd008ac1bc07",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which movie subtitles dataset did they use?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nRecent work on sequence-to-sequence neural networks have shown remarkable progress in many domains such as speech recognition, computer vision and language processing. These neural models can be used to map a sequence to another sequence, which has direct applications in natural language understanding BIBREF0 . One of the major advantages of this framework is that it requires a limited amount of feature engineering while still improving state-of-the-art results. This allows researchers to work on tasks for which domain knowledge may not be available. Question answering (QA) systems can directly benefit from this novel approaches, because it only requires mapping between questions and their answers. Due to the complexity of this mapping, most of the previous research in this domain used a complex pipeline of conventional linguistically-based NLP techniques, such as parsing, part-of-speech tagging and co-reference resolution BIBREF1 .\n\nIn this work, we build an open-domain QA system with sequence-to-sequence neural network models. The system was trained with question-answer pairs\n\n[Passage 2 | Experimental Setting]\nIn this section, we give an overview of the sequence-to-sequence framework used in this experiment as well as information on the datasets used in our experiment. Furthermore, we give insights into the techniques to evaluate the correctness of the provided answers.\n\n[Passage 3 | Sequence-to-sequence Neural Network Toolkit]\nOpenNMT BIBREF12 is a generic deep learning framework mainly specialised in sequence-to-sequence (seq2seq) models covering a variety of tasks such as machine translation, summarisation, speech processing and question answering. We used the default neural network training parameters, i.e. 2 hidden layers, 500 hidden LSTM units, input feeding enabled, batch size of 64, 0.3 dropout probability and a dynamic learning rate decay. We train the network for 13 epochs and report the results in Section SECREF5 .\n\nA common problem in training a neural network is the computational complexity, which cause that the vocabulary has to be limited to a specific threshold. Because of this the neural network can not learn expressions of rare and unknown words, e.g. domain-specific expressions. Therefore, if the training method does not see a specific word or phrase multiple times during training, it will not learn the interpretation of the word. This challenge is even more evident in sequence-to-sequence models used for summarisation, question answering or machine translation. Therefore the vocabulary is often limited only to 50,000 or 100,000 words (in comparison to 300,000 or more unique words in our training data sets, see Table TAB\n\n[Passage 4 | Training Datasets for the QA system]\nFor our QA system we used the DBpedia repository and the Subtitles corpus. Due to the nature of training a sequence-to-sequence neural model, questions and answers need to be aligned. The statistics on the used data are shown in Table TABREF5 .\n\nIn our work, we use the DBpedia BIBREF17 repository (version 2016-04). The DBpedia project aims to extract structured knowledge from the knowledge added to the Wikipedia repository. DBpedia allows users to semantically query relationships and properties of Wikipedia resources, including links to other related datasets.\n\nFor our experiment on training a QA system, we extracted (see Section SECREF4 ) the knowledge stored in Dbpedia Infobox Properties, which with its n-triple structure represents answers to particular questions. From this dataset we extracted more than 21M question-answer entries.\n\nSince the extracted information form the DBpedia n-triples does not represent a natural language, we added to the extracted n-triples answers with dialogues from the OpenSubtitles dataset BIBREF18 . Since this dataset is stored in an XML structure with time codes, only sentences were extracted, where the first sentence ends with a question mark and the second \n\n[Passage 5 | Evaluation Metrics]\nThe automatic evaluation of the proposed QA system is based on the correspondence between the generated answer and gold standard. For the automatic evaluation we used the BLEU BIBREF19 , METEOR BIBREF20 and chrF BIBREF21 metrics. BLEU (Bilingual Evaluation Understudy) is calculated for individual generated segments (n-grams) by comparing them with a dataset of of the gold standard. Considering the shortness of the questions, we report besides the four-gram overlap (BLEU) also scores based on the unigram overlap (BLEU-1). Those scores, between 0 and 100 (perfect overlap), are then averaged over the whole evaluation dataset to reach an estimate of the overall quality of the generated answers.\n\n INLINEFORM0 \n\nMETEOR (Metric for Evaluation of Translation with Explicit ORdering) is based on the harmonic mean of precision and recall, whereby recall is weighted higher than precision. Along with exact word (or phrase) matching it has additional features, i.e. stemming, paraphrasing and synonymy matching. In contrast to BLEU, the metric produces good correlation with human judgement at the sentence or segment level. Differently to the BLEU metric, which penalises the hypothesis, \n\n[Passage 6 | Methodology]\nThe training approach to the sequence-to-sequence neural model requires an aligned dataset of questions and answers, which are aligned on a sentence level. To train our QA system on generic knowledge, we extracted this required information from the DBpedia Infobox Property repository.\n\n[Passage 7 | Manual Evaluation]\nBesides the automatic evaluation of answer generation over the DBpedia Infobox properties, we performed a detailed manual evaluation of the answers produced by the neural networks.\n\nWe first evaluated, which answers, based on the DBpedia properties (of the property-subject pair) were correctly generated based on the METEOR score. Table TABREF18 illustrates that answers, based on the property next single of or basin countries of were mostly generated correctly. On the other hand, answers, based on question containing the properties operating system of or intercommunality of were mostly generated wrongly.\n\nFinally, Table TABREF19 presents different examples of answers, based on the Dbpedia Infobox Properties. Although the properties domain of or capital of appear only once in the evaluation set, they were answered correctly. Furthermore, the neural networks often provide answers, which are synonyms or closely related words to the gold standard answers. As an example, the generated answer lawyer is an synonym word of attorney, and usa can also be referred to as united states only. Similarly, a closely related word to french is france, although this cannot be counted as a correctly generated answer to the question nationality of jean michel diot. At last, the proposed approach of using neural networks also demonstrated various wrongly generated answered. \n\n[Passage 8 | Conclusions]\nWe presented the work on a QA system trained with a sequence-to-sequence neural model with the DBpedia knowledge and movie dialogues. Although the automatic evaluation shows a low overlap of generated answers compared to the gold standard, a manual inspection of the showed promising outcomes from the experiment. Due to the nature of the training dataset, short answers are preferred, since they are more likely to have a lower log-likelihood score than the longer ones. Nevertheless, we observed several correct answers, which shows the availability of storing the entire DBpedia knowledge into neural networks. Our future work will focus on providing longer answers, as well as focusing on answering more complex questions.\n\nQuestion: Which movie subtitles dataset did they use?\nAnswer:",
+ "references": [
+  "the OpenSubtitles dataset BIBREF18",
+  "OpenSubtitles dataset BIBREF18"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1803.02914:4:0",
+  "fixed:1803.02914:2:0",
+  "fixed:1803.02914:11:0",
+  "fixed:1803.02914:7:0",
+  "fixed:1803.02914:6:0",
+  "fixed:1803.02914:3:0",
+  "fixed:1803.02914:10:0",
+  "fixed:1803.02914:0:0",
+  "fixed:1803.02914:0:256",
+  "fixed:1803.02914:1:256",
+  "fixed:1803.02914:8:0",
+  "fixed:1803.02914:1:0",
+  "fixed:1803.02914:1:512",
+  "fixed:1803.02914:4:256",
+  "fixed:1803.02914:9:0",
+  "fixed:1803.02914:1:768",
+  "fixed:1803.02914:3:256",
+  "fixed:1803.02914:5:0",
+  "fixed:1803.02914:6:256",
+  "fixed:1803.02914:12:0",
+  "fixed:1803.02914:10:256"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1094,
+   "chunk_id": "fixed:1803.02914:0:0"
+  },
+  {
+   "start": 6945,
+   "end": 7209,
+   "chunk_id": "fixed:1803.02914:2:0"
+  },
+  {
+   "start": 7211,
+   "end": 8446,
+   "chunk_id": "fixed:1803.02914:3:0"
+  },
+  {
+   "start": 9405,
+   "end": 10616,
+   "chunk_id": "fixed:1803.02914:4:0"
+  },
+  {
+   "start": 11186,
+   "end": 12375,
+   "chunk_id": "fixed:1803.02914:6:0"
+  },
+  {
+   "start": 12928,
+   "end": 13213,
+   "chunk_id": "fixed:1803.02914:7:0"
+  },
+  {
+   "start": 13709,
+   "end": 15082,
+   "chunk_id": "fixed:1803.02914:10:0"
+  },
+  {
+   "start": 15259,
+   "end": 15985,
+   "chunk_id": "fixed:1803.02914:11:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.5963855421686747,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "OpenSubtitles",
+ "f1": 0.5,
+ "seconds": 0.75955092387494,
+ "status": "ok"
+}

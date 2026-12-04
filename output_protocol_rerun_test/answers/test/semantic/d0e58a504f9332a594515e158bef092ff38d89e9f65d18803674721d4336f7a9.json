@@ -1,0 +1,94 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1909.00437",
+ "qid": "088d42ecb1e15515f6a97a0da2fed81b61d61a23",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Is this more effective for low-resource than high-resource languages?",
+ "prompt": "Passages:\n[Passage 1 | Massively Multilingual Neural Machine Translation Model ::: Pre-training ::: Data sampling policy]\nGiven the wide distribution of data across language pairs, we used a temperature based data balancing strategy. For a given language pair, $l$, let $D_l$ be the size of the available parallel corpus. Then if we adopt a naive strategy and sample from the union of the datasets, the probability of the sample being from language pair $l$ will be $p_l=\\frac{D_l}{\\Sigma _lD_l}$. However, this strategy would starve low resource language pairs. To control for the ratio of samples from different language pairs, we sample a fixed number of sentences from the training data, with the probability of a sentence belonging to language pair $l$ being proportional to $p_l^{\\frac{1}{T}}$, where $T$ is the sampling temperature. As a result, $T=1$ would correspond to a true data distribution, and, $T=100$ yields an (almost) equal number of samples for each language pair (close to a uniform distribution with over-sampling for low-resource language-pairs). We set $T=5$ for a balanced sampling strategy. To control the contribution of each\n\n[Passage 2 | Experiments and Results ::: XNLI: Cross-lingual NLI]\nThe classifier is trained on English only and evaluated on all the 15 languages. Results are reported in Table TABREF21. Please refer to Appedix Table 1 for language names associated with the codes.\n\nMMTE outperforms mBERT on 9 out of 15 languages and by 1.2 points on average. BERT achieves excellent results on English, outperforming our system by 2.5 points but its zero-shot cross-lingual transfer performance is weaker than MMTE. We see most gains in low resource languages such as ar, hi, ur, and sw. MMTE however falls short of the current state-of-the-art (SOTA) on XNLI BIBREF19. We hypothesize this might be because of 2 reasons: (1) They use only the 15 languages associated with the XNLI task for pre-training their model, and (2) They use both monolingual and parallel data for pre-training while we just use parallel data. We confirm our first hypothesis later in Section SECREF4 where we see that decreasing the number of languages in mNMT improves the performance on XNLI.\n\n[Passage 3 | Experiments and Results ::: MLDoc: Document Classification]\nWe perform both in-language and zero-shot evaluation. The in-language setting has training, development and test sets from the language. In the zero-shot setting, the train and dev sets contain only English examples but we test on all the languages. The results of both the experiments are reported in Table TABREF23.\n\nMMTE performance is on par with mBERT for in-language training on all the languages. It slightly edges over mBERT on zero-shot transfer while lagging behind SOTA by 0.2 points. Interestingly, MMTE beats SOTA on Japanese by more than 8 points. This may be due to the different nature and amount of data used for pre-training by these methods.\n\n[Passage 4 | Experiments and Results ::: POS Tagging]\nThe optimizer used is Adafactor with learning rate schedule (0.1,40k). The evaluation metric used is F1-score, which is same as accuracy in our case since we use gold-segmented data. Results of both in-language and zero-shot setting are reported in Table TABREF27.\n\nWhile mBERT outperforms MMTE on in-language training by a small margin of 0.16 points, MMTE beats mBERT by nearly 0.6 points in the zero-shot setting. Similar to results in XNLI, we see MMTE outperform mBERT on low resource languages. Since mBERT is SOTA for zero-shot cross-lingual transfer on POS tagging task BIBREF18, we also establish state-of-the-art on this dataset by beating mBERT in this setting.\n\n[Passage 5 | Analysis ::: Few Shot Transfer]\nWhile zero-shot transfer is a good measure of a model's natural cross-lingual effectiveness, the more practical setting is the few-shot transfer scenario as we almost always have access to, or can cheaply acquire, a small amount of data in the target language. We report the few-shot transfer results of mBERT and MMTE on the POS tagging dataset in TABREF33. To simulate the few-shot setting, in addition to using English data, we use 10 examples from each language (upsampled to 1000). MMTE outperforms mBERT in few-shot setting by 0.6 points averaged over 48 languages. Once again, we see that the gains are more pronounced in low resource languages.\n\n[Passage 6 | Analysis ::: Number of Languages in mNMT]\nWe perform an ablation where we vary the number of languages used in the pre-training step. Apart from the 103 language setting, we consider 2 additional settings: 1) where we train mNMT on 4 languages to and from English, and 2) where we use 25 languages. The results are presented in Table TABREF37. We see that as we scale up the languages the zero-shot performance goes down on both POS tagging and XNLI tasks. These losses align with the relative BLEU scores of these models suggesting that the regressions are due to interference arising from the large number of languages attenuating the capacity of the NMT model. Scaling up the mNMT model to include more languages without diminishing cross-lingual effectiveness is a direction for future work.\n\n[Passage 7 | Analysis ::: Effect of the Target Language Token]\nDuring the pre-training step, when we perform the translation task using the mNMT system, we prepend a $<$2xx$>$ token to the source sentence, where xx indicates the target language. The encoder therefore has always seen a $<$2en$>$ token in front of non-English sentences and variety of different tokens depending on the target language in front of English sentence. However, when fine-tuning on downstream tasks, we do not use this token. We believe this creates a mismatch between the pre-training and fine-tuning steps. To investigate this further, we perform a small scale study where we train an mNMT model on 4 languages to and from English in two different settings: 1) where we prepend the $<$2xx$>$ token, and 2) where we don't prepend the $<$2xx$>$ token but instead encode it separately. The decoder jointly attends over both the source sentence encoder and the $<$2xx$>$ token encoding. The BLEU scores on the translation tasks are comparable using both these approaches. The results on cross-lingual zero-shot transfer in both settings are provided in Table TABREF39. Removing the $<$2xx$>$ token from the source sentence during mNMT training improves cross-lingual effectiveness on both POS tagging and XNLI task. Training a massively multilingual NMT model that supports translation of 102 languages to and from English without using the $<$2xx$>$ token in the encoder is another direction for future work.\n\nQuestion: Is this more effective for low-resource than high-resource languages?\nAnswer:",
+ "references": [
+  "Yes",
+  "Yes",
+  "Yes",
+  "we see that the gains are more pronounced in low resource languages"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1909.00437:19:0",
+  "semantic:1909.00437:10:148",
+  "semantic:1909.00437:11:131",
+  "semantic:1909.00437:20:0",
+  "semantic:1909.00437:13:138",
+  "semantic:1909.00437:17:0",
+  "semantic:1909.00437:5:0",
+  "semantic:1909.00437:6:0",
+  "semantic:1909.00437:18:0",
+  "semantic:1909.00437:14:0",
+  "semantic:1909.00437:0:79",
+  "semantic:1909.00437:24:0",
+  "semantic:1909.00437:25:0",
+  "semantic:1909.00437:23:0",
+  "semantic:1909.00437:8:0",
+  "semantic:1909.00437:15:0",
+  "semantic:1909.00437:12:0",
+  "semantic:1909.00437:0:461",
+  "semantic:1909.00437:7:0",
+  "semantic:1909.00437:16:0",
+  "semantic:1909.00437:3:0",
+  "semantic:1909.00437:10:0",
+  "semantic:1909.00437:22:0",
+  "semantic:1909.00437:2:0",
+  "semantic:1909.00437:1:0",
+  "semantic:1909.00437:4:0",
+  "semantic:1909.00437:9:0",
+  "semantic:1909.00437:0:0",
+  "semantic:1909.00437:13:0",
+  "semantic:1909.00437:21:0",
+  "semantic:1909.00437:11:0",
+  "semantic:1909.00437:26:0"
+ ],
+ "packed": [
+  {
+   "start": 5546,
+   "end": 6576,
+   "chunk_id": "semantic:1909.00437:5:0"
+  },
+  {
+   "start": 10800,
+   "end": 11788,
+   "chunk_id": "semantic:1909.00437:10:148"
+  },
+  {
+   "start": 12354,
+   "end": 13014,
+   "chunk_id": "semantic:1909.00437:11:131"
+  },
+  {
+   "start": 14371,
+   "end": 15043,
+   "chunk_id": "semantic:1909.00437:13:138"
+  },
+  {
+   "start": 17399,
+   "end": 18051,
+   "chunk_id": "semantic:1909.00437:17:0"
+  },
+  {
+   "start": 18540,
+   "end": 19293,
+   "chunk_id": "semantic:1909.00437:19:0"
+  },
+  {
+   "start": 19295,
+   "end": 20717,
+   "chunk_id": "semantic:1909.00437:20:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Yes.",
+ "f1": 1.0,
+ "seconds": 0.6941318796249334,
+ "status": "ok"
+}

@@ -1,0 +1,39 @@
+{
+ "split": "train",
+ "condition": "oracle",
+ "pid": "1910.06061",
+ "qid": "439af1232a012fc4d94ef2ffe305dd405bee3888",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is baseline used?",
+ "prompt": "Passages:\n[Passage 1 | Experiments ::: Models]\nWe follow the BiLSTM architecture from BIBREF3. Only the optimizer was changed for all models to NADAM BIBREF22 as this helped with convergence problems for increasing cluster numbers. The Base is trained only on clean data while Base+Noise is trained on both the clean and the noisy data without noise handling. Global-CM uses a global confusion matrix for all noisy instances to model the noise as proposed by BIBREF3 and presented in Section SECREF3. The same architecture is used for Global-ID-CM, but the confusion matrix is initialized with the identity matrix (instead of Formula DISPLAY_FORM5) and only adapted during training.\n\n[Passage 2 | Experiments ::: Models]\nThe cluster-based models we propose in Section SECREF4 are Brown-CM and K-Means-CM. We experimented with numbers of clusters of 5, 10, 25 and 50. The models that select only the largest groups $G$ are marked as *-Freq and select either 30% or 50% of the clusters. The interpolation models have the postfix *-IP with $\\lambda \\in \\lbrace 0.3, 0.5, 0.7\\rbrace $ . The combination of both is named *-Freq-IP. As for all other hyperparameters, the choice was taken on the development set.\n\n[Passage 3 | Experiments ::: Models]\nWe implemented the Cleaning BIBREF15 and Dynamic-CM BIBREF14 models. Both were not developed for sequence labeling tasks and therefore needed to be adapted. For the Cleaning model, we followed the instructions by BIBREF3. The embedding and prediction components of the Dynamic-CM model were replaced according to our base model. The output of the dense layer was used as input to the dynamic matrix generation. We experimented with and without their proposed trace loss.\n\nQuestion: What is baseline used?\nAnswer:",
+ "references": [
+  "Base , Base+Noise, Cleaning , Dynamic-CM ,  Global-CM,  Global-ID-CM, Brown-CM ,  K-Means-CM"
+ ],
+ "ranked_chunk_ids": [
+  null,
+  null,
+  null
+ ],
+ "packed": [
+  {
+   "start": 7892,
+   "end": 8527
+  },
+  {
+   "start": 8529,
+   "end": 9013
+  },
+  {
+   "start": 9015,
+   "end": 9485
+  }
+ ],
+ "context_tokens": 401,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.5261857919999784,
+ "status": "ok"
+}

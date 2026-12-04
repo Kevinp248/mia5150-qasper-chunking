@@ -1,0 +1,97 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "2002.12699",
+ "qid": "46146ff3ef3430924e6b673a28df96ccb869dee4",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "by how much did their model outperform the other models?",
+ "prompt": "Passages:\n[Passage 1 | Related Work ::: Obituaries as a Data Source in Various Tasks of Computational Linguistics]\nfirst study is done on obituaries collected from local newspapers. They find that women's obituaries focus more on family and “care-related affairs” in contrast to men's obituaries which focus on “public and political matters”. In the second study they explore the New York Times Obituaries and find that the network of the second study differs from the first study in terms of network density, mean clustering coefficient and modularity. The last study is done on data from ObituaryData.com and the annotation with traits is performed in a semi-automatic manner.\n\nobi1 extract various facts about persons from obituaries. They use a feature scoring method that uses prior knowledge. Their method achieved high performance for the attributes person name, affiliation, position (occupation), age, gender, and cause of death.\n\nbamman2014 present an unsupervised model for learning life event classes from biographical texts in Wikipedia along with the structure that connects them. They discover evidence of systematic bias in the presentation of male and female biographies in which female biographies placed a significantly disproportionate emphasis on the personal events of marriage and divorce. This work is of interest here because it handled biographical information (Wikipedia biographies), \n\n[Passage 2 | Methods ::: CNN]\nConvolutional Neural Networks (CNN) BIBREF23, BIBREF24 have been succesfully applied to practical NLP problems in the recent years. We use the sequential model in Keras where each sentence is represented as a sequence of one-hot embeddings of its words. We use three consecutive pairs of convolutional layers with 128 output channels, the ReLu activation function and max pooling followed by the output layer with softmax as activation function and with cross entropy as loss. This model does not have access to information of neighboring sentences.\n\n[Passage 3 | Experimental Setup ::: Results]\nThe CNN model has the highest macro average $\\textrm {F}_1$ score with a value of 0.65. This results from the high values for the classes Family and Funeral information. The $\\textrm {F}_1$ score for the class Other is 0.52 in contrast with the $\\textrm {F}_1$ of the other three models, which is lower than 0.22. The macro average $\\textrm {F}_1$ for the BiLSTM (BOW) model is 0.58. It also has highest F1-scores for the classes Personal Information and Biographical Sketch among all models. For the classes Family, and Funeral information has comparable scores to the CNN model. Interestingly this model performs the best among the BiLSTM variants. The BiLSTM (W2V) model performs overall worse than the one which makes use only of a BOW. It also has the worst macro average $\\textrm {F}_1$ together with the BiLSTM-CRF with a value of 0.50. The BiLSTM-CRF performs better than the other BiLSTM variants on the rare classes Gratitude and Other.\n\nSince we have few samples labelled as Tribute none \n\n[Passage 4 | Experimental Setup ::: Results]\nof our models predict a sentence as such, resulting in precision, recall, and $\\textrm {F}_1$ value of 0 for each model.\n\nFrom the results we conclude that the CNN model works best. Apart from the high $\\textrm {F}_1$ it is also the only model that predicts the class Gratitude as well as the class Other better than the other models.\n\n[Passage 5 | Experimental Setup ::: Error Analysis]\nWe investigate the best performing model by making use of the confusion matrix (see Figure FIGREF20) and by inspecting all errors made by the model on the test set (see Table TABREF21).\n\nIn Figure FIGREF20, we observe that the diagonal has relatively high numbers with more correctly labeled instances than confused ones for all classes, with the exception of class Tribute (the rarest class). Secondly, the confusions are not globally symmetric. However, we observe that the lower left corner formed by the classes Family, Characteristics and Biographical Sketch is almost symmetric in its confusions, which led us to inspect and classify the types of errors.\n\nTherefore, we investigated all errors manually and classified them in three main types of errors: errors due to Ambiguity (39%), errors due to wrong Annotation (18%) and errors tagged as Other (42%) where the errors are more difficult to explain (see last column in Table TABREF21).\n\nThe errors due to Ambiguity are those where a test sentence could be reasonably assigned multiple different zones, and both the annotated class and the predicted class would be valid zones of the sentence. Such cases are most common between the zones Biographical Sketch, Personal Information, Characteristics, Other, and \n\n[Passage 6 | Experimental Setup ::: Error Analysis]\notated as Other. The rare class Gratitude is also 13 time wrongly annotated as Other, Personal Information or Biographical Sketch. This might explain why the model confuses these classes as well (Figure FIGREF20) Other examples for this type of error we can see for sentence 2, 6 and 16.\n\nThe rest of the errors, labeled here as Other, are diverse and more difficult to categorize. However, we see a pattern within this group of errors as well, such as when the model appears to be mislead by the presence of words that are strong predictive features of other classes. This could be seen for instance in sentence 19 where Gratitude in confused with Family due to the presence of words like “family”, “love”, “support”. This type of error can be also seen in sentence 11, 19. Another pattern that shows for errors of the type Other is when the model fails to predict the correct class because is not able to do coreference resolution as in sentences 10 and 15.\n\nRegarding Gratitude, the confusion matrix shows that it is confounded with Family, Other, and Funeral Information. Inspecting these cases shows that the wrongly classified cases are due to the presence of strong predictive features of other classes, like family mentions or \n\n[Passage 7 | Experimental Setup ::: Error Analysis]\nlocations which are more prevalent in other classes as in the sentences 18 and 19.\n\nFurther, the class Funeral Information is confounded the most with Other, followed by Personal Information and Characteristics. We see a high number of confusions between Funeral Information and Gratitude as well, and since Gratitude is one of the rare classes we decide to have a closer look at these cases. We find that most of the misclassified sentences include expressions of gratitude and are therefore wrongly annotated, which shows that the model correctly learned that expressions like “would like to thank”, “thanks”, “thank you” include predictive features for the class Gratitude (see sentence 6).\n\nWhen the class Characteristics is confounded with Other, this happens mostly due to presence of words related to memory “we will miss”, “we will always remember”, “our memories”, “will be deeply missed” which are most occurring within the class Other. This hints to a potential improvement in the Annotation Scheme, where one could add the class Societal Memory where all the sentences that mention what\n\nQuestion: by how much did their model outperform the other models?\nAnswer:",
+ "references": [
+  "In terms of macro F1 score their model has 0.65 compared to 0.58 of best other model.",
+  "Unanswerable",
+  "Their model outperforms other models by 0.01 micro F1 and 0.07 macro F1"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:2002.12699:13:0",
+  "fixed:2002.12699:13:256",
+  "fixed:2002.12699:14:0",
+  "fixed:2002.12699:10:0",
+  "fixed:2002.12699:14:512",
+  "fixed:2002.12699:3:256",
+  "fixed:2002.12699:14:768",
+  "fixed:2002.12699:15:256",
+  "fixed:2002.12699:11:0",
+  "fixed:2002.12699:9:0",
+  "fixed:2002.12699:2:1024",
+  "fixed:2002.12699:12:0",
+  "fixed:2002.12699:0:512",
+  "fixed:2002.12699:3:768",
+  "fixed:2002.12699:7:0",
+  "fixed:2002.12699:14:1024",
+  "fixed:2002.12699:15:0",
+  "fixed:2002.12699:3:512",
+  "fixed:2002.12699:8:0",
+  "fixed:2002.12699:3:0",
+  "fixed:2002.12699:0:256",
+  "fixed:2002.12699:2:512",
+  "fixed:2002.12699:14:256",
+  "fixed:2002.12699:5:0",
+  "fixed:2002.12699:2:768",
+  "fixed:2002.12699:2:256",
+  "fixed:2002.12699:6:512",
+  "fixed:2002.12699:6:768",
+  "fixed:2002.12699:4:0",
+  "fixed:2002.12699:7:256",
+  "fixed:2002.12699:0:0",
+  "fixed:2002.12699:6:256",
+  "fixed:2002.12699:6:0",
+  "fixed:2002.12699:1:0",
+  "fixed:2002.12699:4:256",
+  "fixed:2002.12699:2:0"
+ ],
+ "packed": [
+  {
+   "start": 10664,
+   "end": 11961,
+   "chunk_id": "fixed:2002.12699:3:256"
+  },
+  {
+   "start": 22489,
+   "end": 23038,
+   "chunk_id": "fixed:2002.12699:10:0"
+  },
+  {
+   "start": 23965,
+   "end": 24964,
+   "chunk_id": "fixed:2002.12699:13:0"
+  },
+  {
+   "start": 24964,
+   "end": 25298,
+   "chunk_id": "fixed:2002.12699:13:256"
+  },
+  {
+   "start": 25300,
+   "end": 26568,
+   "chunk_id": "fixed:2002.12699:14:0"
+  },
+  {
+   "start": 27780,
+   "end": 29015,
+   "chunk_id": "fixed:2002.12699:14:512"
+  },
+  {
+   "start": 29015,
+   "end": 30113,
+   "chunk_id": "fixed:2002.12699:14:768"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Yes",
+ "f1": 0.0,
+ "seconds": 0.5898438408750053,
+ "status": "ok"
+}

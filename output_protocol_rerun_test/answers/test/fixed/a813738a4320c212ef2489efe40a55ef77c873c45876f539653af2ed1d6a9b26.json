@@ -1,0 +1,88 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1911.01940",
+ "qid": "26e32f24fe0c31ef25de78935daa479534b9dd58",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Do they use all the hidden layer representations?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nand considerable depth of these pre-training models, we argue that the output of the last layer may not always be the best representation of the input text during the fine-tuning for downstream task. BIBREF2 shows diverse combinations of different layers' outputs of the pre-trained BERT result in distinct performance on CoNNL-2003 Named Entity Recognition (NER) task BIBREF9. BIBREF13 points out for pre-trained language models, including Transformer, the most transferable contextualized representations of input text tend to occur in the middle layers, while the top layers specialize for language modeling. Therefore, the onefold use of last layer's output may restrict the power of the pre-trained representation.\n\nIn this paper, we introduce RTRHI: Refined Transformer Representation with Hidden Information based on the fine-tuning approach with Transformer-based model, which leverages the hidden information in the Transformer's hiddens layer to refine the language representation. Our approch consists of two main additional components:\n\nHIdden Representation Extractor (HIRE) dynamically learns a complementary representation which contains the information that the final layer's output fails to capture. We put 2-layer bidirectional GRU beside the encoder \n\n[Passage 2 | Model and Method ::: Transformer-based encoder layer]\nTransformer-based encoder layer is responsible for encoding input text into a sequence of high-dimensional vectors, which is consided as the contextualized representation of the input sequence. Let {$w_1,\\dots , w_n$} represent a sequence of $n$ words of input text, we use a Transformer-based encoder to encode the input sequence, thereby to obtain its universal contextualized representation $R \\in \\mathbb {R}^{n\\times d}$:\n\nwhere $d$ is the hidden size of the encoder. It should be noted that $R$ is the output of Transformer-based encoder's last layer which has the same length as the input text. We call it preliminary representation in this paper to distinguish it with the one that we introduce in section SECREF6. Here, we omit a rather extensive formulations of Transformer and refer readers to BIBREF1, BIBREF2 and BIBREF3 for more details.\n\n[Passage 3 | Model and Method ::: Hidden Representation Extractor]\nSince Transformer-based encoder normally has many identical layers stacked together, for example, $\\text{BERT}_{\\text{LARGE}}$ and $\\text{XLNet}_{\\text{LARGE}}$ all contain 24 layers of the identical structure, the output of the final layer may not be the most perfect candidate to fully represent the information contained in the input text.\n\nTrying to solve this problem, we introduce an HIdden Representation Extractor (HIRE) beside the encoder to draw from the hidden states the information that the output of the last layer fails to capture. Since each layer's hidden states don't carry the information of same importance to represent a certain input sequence, we adopt a mechanism which can compute the importance dynamically. We name the importance as contribution score.\n\nThe input to the HIRE is $\\lbrace H_0, \\dots , H_j, \\dots , H_l\\rbrace $ where $ 0 < j \\le l$ and $l$ represents the number of layers in the encoder. Here $H_0$ is the initial embedding of input text, which is the input of the encoder's first layer but is updated during training \n\n[Passage 4 | Model and Method ::: Hidden Representation Extractor]\nand $H_j \\in \\mathbb {R}^{n\\times d}$ is the hidden-state of the encoder at the output of layer $j$. For the sake of simplicity, we call them all hidden-state afterwards.\n\nFor each hidden-state of encoder, we use the same 2-layer Bidirectional Gated Recurrent Unit (GRU) BIBREF19 to summarize it. Instead of taking the whole output of GRU as the representation of the hidden state, we concatenate GRU's each layer and each direction's final state together. In this way, we manage to summarize the hidden-state into a fixed-sized vector. Hence, we obtain $U \\in \\mathbb {R}^{(l+1) \\times 4d}$ with $U_i$ the summarized vector of $H_i$:\n\nwhere $0 \\le i \\le l$. Then the importance value $\\alpha _i$ for hidden-state $H_i$ is calculated by:\n\nwhere $W^T \\in \\mathbb {R}^{4d} $ and $b\\in \\mathbb \n\n[Passage 5 | Model and Method ::: Hidden Representation Extractor]\n{R}$ are trainable parameters. Let $S$ represent the computation scores for all hidden-states. $S$ is computed as follows:\n\nIt should be noted that $\\sum _{i=0}^{l}S_i = 1$ where $S_i$ is the weight of hidden-state $i$ when computing the representation. Subsequently, we obtain the input sequence's new representation $A$ by:\n\nWith the same shape as the output of Transformer-based encoder's final layer, HIRE's output $A$ is expected to contain the additional useful information from the encoder's hidden-states which is helpful for a better understanding of the input text and we call it complementary representation.\n\n[Passage 6 | Model and Method ::: Fusion Layer]\nThis layer fuses the information contained in the output of Tansformed-based encoder and the one extracted from encoders' hidden states by HIRE.\n\nGiven the preliminary representation $R$, instead of letting it flow directly into task-specfic output layer, we combine it together with the complementary representation $A$ to yeild $M$, which we define by:\n\nwhere $\\circ $ is elementwise multiplication (Hadamard Product) and $[;]$ is concatenation across the last dimension.\n\nLater, two-layer bidirectional GRU, with the output size of $d$ for each direction, is used to fully fuse the information contained in the preliminary representation and the additional useful information included in the complementary representation. We concatenate the outputs of the GPUs in two dimensions together, and we hence obtain the final contextualized representation $F$ of input text:\n\nThe use of GRUs enables the complete interaction between the two different kinds of information mentioned before. Therefore, $F$ is expected to be a refined universal representation of input text.\n\n[Passage 7 | Analysis]\nWe compare the contribution score's distribution\n\n[Passage 8 | Conclusion]\nIn this paper, we have introduced RTRHI, a novel approach that refines language representation by leveraging the Transformer-based model's hidden layers. Specifically, an HIdden Representation Extractor is used to dynamically generate complementary imformation which will be incorporated with preliminary representation in the Fusion Layer. The experimental results demonstrate the effectiveness of refined language representation for natural language understanding. The analysis highlights the distinct contribution of each layer's output for diverse task and different example. We expect future work could be conducted in the following domains: (1) explore sparse version of Hidden Representation Extractor for more effective computation and less memory usage; (2) incorporating extra knowledge information BIBREF30 or structured semantic information BIBREF18 with current language representation in the fusion layer during fine-tuning; (3) integrate multi-tasks training BIBREF31 or knowledge distillation BIBREF32, BIBREF33 into our model.\n\nQuestion: Do they use all the hidden layer representations?\nAnswer:",
+ "references": [
+  "Yes",
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1911.01940:3:0",
+  "fixed:1911.01940:4:0",
+  "fixed:1911.01940:3:512",
+  "fixed:1911.01940:0:256",
+  "fixed:1911.01940:3:256",
+  "fixed:1911.01940:2:0",
+  "fixed:1911.01940:11:0",
+  "fixed:1911.01940:10:0",
+  "fixed:1911.01940:5:0",
+  "fixed:1911.01940:0:512",
+  "fixed:1911.01940:9:0",
+  "fixed:1911.01940:0:0",
+  "fixed:1911.01940:1:0",
+  "fixed:1911.01940:8:256",
+  "fixed:1911.01940:9:512",
+  "fixed:1911.01940:1:256",
+  "fixed:1911.01940:9:256",
+  "fixed:1911.01940:8:0",
+  "fixed:1911.01940:7:0",
+  "fixed:1911.01940:7:256",
+  "fixed:1911.01940:10:256",
+  "fixed:1911.01940:6:0",
+  "fixed:1911.01940:5:256"
+ ],
+ "packed": [
+  {
+   "start": 1104,
+   "end": 2373,
+   "chunk_id": "fixed:1911.01940:0:256"
+  },
+  {
+   "start": 5115,
+   "end": 5966,
+   "chunk_id": "fixed:1911.01940:2:0"
+  },
+  {
+   "start": 5968,
+   "end": 7028,
+   "chunk_id": "fixed:1911.01940:3:0"
+  },
+  {
+   "start": 7028,
+   "end": 7819,
+   "chunk_id": "fixed:1911.01940:3:256"
+  },
+  {
+   "start": 7819,
+   "end": 8438,
+   "chunk_id": "fixed:1911.01940:3:512"
+  },
+  {
+   "start": 8440,
+   "end": 9508,
+   "chunk_id": "fixed:1911.01940:4:0"
+  },
+  {
+   "start": 16576,
+   "end": 16624,
+   "chunk_id": "fixed:1911.01940:10:0"
+  },
+  {
+   "start": 17961,
+   "end": 19004,
+   "chunk_id": "fixed:1911.01940:11:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "No",
+ "f1": 0.0,
+ "seconds": 0.6892408952500091,
+ "status": "ok"
+}

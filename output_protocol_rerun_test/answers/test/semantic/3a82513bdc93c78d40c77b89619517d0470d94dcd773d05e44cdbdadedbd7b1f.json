@@ -1,0 +1,82 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1907.05338",
+ "qid": "79e61134a6e29141cd19252571ffc92a0b4bc97f",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "did they test with other pretrained models besides bert?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nThe introduction of pre-trained language models, such as BERT BIBREF1 and Open-GPT BIBREF2 , among many others, has brought tremendous progress to the NLP research and industrial communities. The contribution of these models can be categorized into two aspects. First, pre-trained language models allow modelers to achieve reasonable accuracy without the need an excessive amount of manually labeled data. This strategy is in contrast with the classical deep learning methods, which requires a multitude more data to reach comparable results. Second, for many NLP tasks, including but not limited to, SQuAD BIBREF3 , CoQA BIBREF4 , named entity recognition BIBREF5 , Glue BIBREF6 , machine translation BIBREF7 , pre-trained model allows the creation of new state-of-art, given a reasonable amount of labelled data.\n\nIn the post pre-trained language model era, to pursue new state-of-art, two directions can be followed. \n\n[Passage 2 | Introduction]\nThe first method, is to improve the pre-training process, such as in the work of ERNIE BIBREF8 , GPT2.0 BIBREF2 and MT-DNN BIBREF9 . The second method is to stand on the shoulder of the pre-trained language models. Among the many possibilities, one of them is to build new neural network structures on top of pre-trained language models.\n\nIn principles, there are three ways to train the networks with stacked neural networks on top of pre-trained language models, as shown in Table TABREF1 . In Peters et al . BIBREF0 , the authors compare the possibility of option stack-only and finetune-only, and conclude that option finetune-only is better than option stack-only. More specifically, Peter et al. BIBREF0 argue that it is better to add a task-specific head on top of BERT than to freeze the weights of BERT and add more complex network structures. However, Peters et al. \n\n[Passage 3 | Introduction]\nBIBREF0 , this allows us to achieve better results, at least on the selected tasks. More importantly, the results of this study demonstrate the importance of neural networks design, even in the presence of all-powerful pre-trained language models. Second, during the experiment, we have found that although simply using the proposed training strategy can result in higher accuracies compared to that of Peter et al. BIBREF0 , it is still a challenging task to find the appropriate methods to design and to utilize pre-trained networks. In this regard, we find that pre-trained models differ significantly from word embeddings in terms of their training strategies. Especially, since word embeddings can be viewed as shallow transfer learning, while pre-trained model should be viewed as deep transfer learning, one must try to combat over-fitting problems with more care due to the enormous number of parameters presented in the pre-trained models. Besides, we also find that in order to achieve the maximal performance in the post-pre-trained language model era, one must design, either manually or via Auto ML, networks that best fit the structure, especially the depth of the pre-trained language models.\n\nThe rest of the paper is organized as follows. First, we review the relevant literature on pre-trained deep neural networks, the argument in Peter et al. BIBREF0 as well as fine-tuning strategies with word embeddings. Second, we present three experiments and showed the superiority of strategy stack-and-finetune compared to strategy finetune-only. Finally, we conclude with some remarks and future research possibilities.\n\n[Passage 4 | Related Studies]\nSecond, the core computational unit is matrix multiplications, which allows researchers to utilize the full computational potential of TPU BIBREF19 . After training on a large corpus, both BERT and Open-GPT are able to renew the SOTA of many important natural language tasks, such as such as SQuAD BIBREF3 , CoQA BIBREF4 , named entity recognition BIBREF5 , Glue BIBREF6 , machine translation BIBREF7 .\n\nIn the presence of the success of pre-trained language models, especially BERT BIBREF1 , it is natural to ask how to best utilize the pre-trained language models to achieve new state-of-the-art results. \n\n[Passage 5 | Related Studies]\nIn this line of work, Liu et al. BIBREF20 investigated the linguistic knowledge and transferability of contextual representations by comparing BERT BIBREF1 with ELMo BIBREF14 , and concluded that while the higher levels of LSTM's are more task-specific, this trend does not exhibit in transformer based models. Stickland and Murray BIBREF21 invented projected attention layer for multi-task learning using BERT, which results in an improvement in various state-of-the-art results compared to the original work of Devlin et al. BIBREF1 . Xu et al. BIBREF22 propose a “post-training” algorithms, which does not directly fine-tune BERT, but rather first “post-train” BERT on the task related corpus using the masked language prediction task next sentence prediction task, which helps to reduce the bias in the training corpus. Finally, Sun et al. BIBREF23 added additional fine-tuning tasks based on multi-task training, which further improves the prediction power of BERT in the tasks of text classification.\n\nIn this aspect, however, there is a simple yet crucial question that needs to be addressed. That is, whether it is possible to top BERT with the commonly used or task specific layers, and if this is possible, how to best utilize the pre-trained language models in this situation. In this regards, Peters et al. BIBREF0 investigated how to best adapt the pre-trained model to a specific task, and focused on two different adaptation method,feature extraction and directly fine-tuning the pre-trained model, which corresponding to the strategy finetune-only and the strategy stack-only in Table TABREF1 . On this regard, Peters et al. \n\n[Passage 6 | Methodology]\nBIBREF1 , the author directly trained BERT along with with a light-weighted task-specific head. In our case though, we\n\n[Passage 7 | Overview]\nWe perform three different experiments to test our hypotheses. First, we perform a named entity recognition tasks, by adding a bi-LSTM on top of the BERT model. In this experiment, we hope to test whether, without any modification to the commonly used network structure, our proposed training strategy will improve the overall accuracy. Second, we perform a text classification experiments, in this experiments, we trained three models, and perform a model ensemble. We hope to show that even the added network has not contributed to significantly in improving the accuracy, it does provide opportunities for model ensembles. Finally, we perform the textual similarity tests, in which we show that if one can tailor make a network that specifically fit the characteristics of the pre-trained languages, more significant improvement can be expected.\n\nUnder the strategy finetune-only, we use only single BERT.In order to adapt to different tasks, we will add a fully connected layer upon BERT. In the sequence labeling task, the BERT word embedding of each word passes through two fully connected layers, and the prediction probability of named entity can be obtained. In the next two verification tasks, we use “[CLS]” for prediction and add two fully connected layers subsequently. \n\nQuestion: did they test with other pretrained models besides bert?\nAnswer:",
+ "references": [
+  "No",
+  "No",
+  "No"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1907.05338:3:0",
+  "semantic:1907.05338:0:0",
+  "semantic:1907.05338:1:582",
+  "semantic:1907.05338:0:760",
+  "semantic:1907.05338:1:441",
+  "semantic:1907.05338:0:199",
+  "semantic:1907.05338:2:128",
+  "semantic:1907.05338:1:939",
+  "semantic:1907.05338:7:213",
+  "semantic:1907.05338:2:0",
+  "semantic:1907.05338:0:408",
+  "semantic:1907.05338:1:289",
+  "semantic:1907.05338:6:0",
+  "semantic:1907.05338:7:0",
+  "semantic:1907.05338:4:0",
+  "semantic:1907.05338:0:578",
+  "semantic:1907.05338:2:290",
+  "semantic:1907.05338:1:0",
+  "semantic:1907.05338:3:247",
+  "semantic:1907.05338:7:543",
+  "semantic:1907.05338:5:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 920,
+   "chunk_id": "semantic:1907.05338:0:0"
+  },
+  {
+   "start": 920,
+   "end": 1796,
+   "chunk_id": "semantic:1907.05338:0:199"
+  },
+  {
+   "start": 3403,
+   "end": 5034,
+   "chunk_id": "semantic:1907.05338:0:760"
+  },
+  {
+   "start": 6913,
+   "end": 7520,
+   "chunk_id": "semantic:1907.05338:1:441"
+  },
+  {
+   "start": 7520,
+   "end": 9161,
+   "chunk_id": "semantic:1907.05338:1:582"
+  },
+  {
+   "start": 10234,
+   "end": 10352,
+   "chunk_id": "semantic:1907.05338:2:128"
+  },
+  {
+   "start": 11814,
+   "end": 13097,
+   "chunk_id": "semantic:1907.05338:3:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.6090909090909091,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.555538270624993,
+ "status": "ok"
+}

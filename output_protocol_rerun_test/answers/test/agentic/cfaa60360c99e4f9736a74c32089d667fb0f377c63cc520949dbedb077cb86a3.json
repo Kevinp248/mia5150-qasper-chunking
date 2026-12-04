@@ -1,0 +1,108 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1811.01183",
+ "qid": "1397b1c51f722a4ee2b6c64dc9fc6afc8bd3e880",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is a study descriptor?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nExtracting data elements such as study descriptors from publication full texts is an essential step in a number of tasks including systematic review preparation BIBREF0 , construction of reference databases BIBREF1 , and knowledge discovery BIBREF2 . These tasks typically involve domain experts identifying relevant literature pertaining to a specific research question or a topic being investigated, identifying passages in the retrieved articles that discuss the sought after information, and extracting structured data from these passages. The extracted data is then analyzed, for example to assess adherence to existing guidelines BIBREF1 . Figure FIGREF2 shows an example text excerpt with information relevant to a specific task (assessment of adherence to existing guidelines BIBREF1 ) highlighted.\n\n\n\n[Passage 2 | Introduction]\nA typical approach to automated identification of relevant information in biomedical texts is to infer a prediction model from labeled training data – such a model can then be used to assign predicted labels to new data instances. However, obtaining training data for creating such prediction models can be very costly as it involves the step which these models are trying to automate – manual data extraction. Furthermore, depending on the task at hand, the types of information being extracted may vary significantly. For example, in systematic reviews of randomized controlled trials this information generally includes the patient group, the intervention being tested, the comparison, and the outcomes of the study (PICO elements) BIBREF4 . In toxicology research the extraction may focus on routes of exposure, dose, and necropsy timing BIBREF1 . Previous work has largely focused on identifying specific pieces of information such as biomedical events BIBREF6 or PICO elements BIBREF0 . However, depending on the domain and the end goal of the extraction, these may be insufficient to comprehensively describe a given study.\n\n\n\n[Passage 3 | Introduction]\nWe have developed and tested our approach on a reference database of rodent uterotropic bioassays BIBREF1 which are labeled according to their adherence to test guidelines set forth in BIBREF3 . Each study in the database is assigned a label determining whether or not it met each of six main criteria defined by the guidelines;\n\n[Passage 4 | Introduction]\nWhile our approach doesn't require any labeled data to work, we use the labels available in the dataset to evaluate the approach. We train a binary classification model for identifying publications which satisfied given criteria and show the model performs better when trained on relevant sentences identified by our method than when trained on sentences randomly picked from the text. Furthermore, for three out of the six criteria, a model trained solely on the relevant sentences outperforms a model which utilizes full text. The results of our evaluation support the intuition that semantic relatedness to criteria descriptions can help in identifying text sequences discussing sought after information.\n\n\n\n[Passage 5 | Task Description]\nThe creation of the database followed the study protocol design set forth in BIBREF3 , which is composed of six minimum criteria (MC, Table TABREF5 ). An example of information pertaining to the criteria is shown in Figure FIGREF2 . Only studies which met all six minimum criteria were considered guideline-like (GL) and were included in a follow-up detailed study and the final database BIBREF1 . However, of the 670 publications initially considered for inclusion, only 93 ( INLINEFORM0 14%) were found to contain studies which met all six MC and could therefore be included in the final database; the remaining 577 publications could not be used in the final reference set. Therefore, significant time and resources could be saved by automating the identification and extraction of the MC.\n\n\n\n[Passage 6 | Task Description]\nWhile each study present in the database is assigned a label for each MC determining whether a given MC was met and the pertinent protocol information was manually extracted, there exist no fine-grained text annotations showing the exact location within each publication's full text where a given criteria was met. Therefore, our goal was to develop a model not requiring detailed text annotations that could be used to expedite the annotation of new publications being added into the database and potentially support the development of new reference databases focusing on different domains and sets of guidelines. Due to the lack of detailed annotations, our focus was on identification of potentially relevant text segments.\n\n[Passage 7 | Approach]\nTo account for the variations in language that can be used to describe the criteria, we represent words as vectors generated using Word2Vec BIBREF7 . The following two excerpts show two different ways MC 6 was described in text:\n\nAnimals were killed 24 h after being injected and their uteri were removed and weighed.\n\nAll animals were euthanized by exposure to ethyl ether 24 h after the final treatment.\n\nWe hypothesize that the use of word embedding features will allow us to detect relevant words which are not present in the criteria descriptions. BIBREF10 have shown that an important feature of Word2Vec embeddings is that similar words will have similar vectors because they appear in similar contexts. We utilize this feature to calculate similarity between the criteria descriptions and text segments (such as sentences) extracted from each document. A high-level overview of our approach is shown in Figure FIGREF9 .\n\n\n\n[Passage 8 | Evaluation]\nThe goal of this experiment was to explore empirically whether our approach truly identifies mentions of the minimum criteria in text. As we did not have any fine-grained annotations that could be used to directly evaluate whether our model identifies the correct sequences, we have used a different methodology. We have utilized the existing 0/1 labels which were available in the database (these were discussed in Section SECREF2 ) to train one binary classifier for each MC. The task of each of the classifiers is to determine whether a publication met the given criteria or not. We have then compared a baseline classifier trained on all full text with three other models:\n\nThe only difference between the four models is which sentences from each document are passed to the classifier for training and testing. The intuition is that a classifier utilizing the correct sentences should outperform both other models.\n\n\n\n[Passage 9 | Conclusions and Future Work]\nIn this paper we presented a method for unsupervised identification of text segments relevant to specific sought after information being extracted from scientific documents. Our method is entirely unsupervised and only requires the current document itself and the input descriptions instead of corpus linked to this document. The method utilizes short descriptions of the information being extracted from the documents and the ability of word embeddings to capture word context. Consequently, it is domain independent and can potentially be applied to another set of documents and criteria with minimal effort. We have used the method on a corpus of toxicology documents and a set of guideline protocol criteria needed to be extracted from the documents. We have shown the identified text segments are very accurate. Furthermore, a binary classifier trained to identify publications that met the criteria performed better when trained on the candidate sentences than when trained on sentences randomly picked from the text, supporting our intuition that our method is able to accurately identify relevant text segments from full text documents.\n\n\n\n[Passage 10 | Conclusions and Future Work]\nThere are a number of things we plan on investigating next. In our initial experiment we have utilized criteria descriptions which were not designed to be used by our model. One possible improvement of our method could be replacing the current descriptions with example sentences taken from the documents containing the sought after information. We also plan on testing our method on an annotated dataset, for example using existing annotated PICO element datasets BIBREF24 .\n\nQuestion: What is a study descriptor?\nAnswer:",
+ "references": [
+  "Study descriptor is a set of structured data elements extracted from a publication text that contains specific expert knowledge pertaining to domain topics.",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1811.01183:1:0",
+  "agentic:1811.01183:3:296",
+  "agentic:1811.01183:1:237",
+  "agentic:1811.01183:3:131",
+  "agentic:1811.01183:7:0",
+  "agentic:1811.01183:5:180",
+  "agentic:1811.01183:10:0",
+  "agentic:1811.01183:10:197",
+  "agentic:1811.01183:1:780",
+  "agentic:1811.01183:1:630",
+  "agentic:1811.01183:4:188",
+  "agentic:1811.01183:1:900",
+  "agentic:1811.01183:7:176",
+  "agentic:1811.01183:6:159",
+  "agentic:1811.01183:9:372",
+  "agentic:1811.01183:9:28",
+  "agentic:1811.01183:8:195",
+  "agentic:1811.01183:5:0",
+  "agentic:1811.01183:9:0",
+  "agentic:1811.01183:1:450",
+  "agentic:1811.01183:5:369",
+  "agentic:1811.01183:2:0",
+  "agentic:1811.01183:1:972",
+  "agentic:1811.01183:6:0",
+  "agentic:1811.01183:8:0",
+  "agentic:1811.01183:9:201",
+  "agentic:1811.01183:5:750",
+  "agentic:1811.01183:4:0",
+  "agentic:1811.01183:1:143",
+  "agentic:1811.01183:11:0",
+  "agentic:1811.01183:6:542",
+  "agentic:1811.01183:3:0",
+  "agentic:1811.01183:0:0"
+ ],
+ "packed": [
+  {
+   "start": 1028,
+   "end": 1836,
+   "chunk_id": "agentic:1811.01183:1:0"
+  },
+  {
+   "start": 2368,
+   "end": 3500,
+   "chunk_id": "agentic:1811.01183:1:237"
+  },
+  {
+   "start": 4509,
+   "end": 4837,
+   "chunk_id": "agentic:1811.01183:1:630"
+  },
+  {
+   "start": 5251,
+   "end": 5960,
+   "chunk_id": "agentic:1811.01183:1:780"
+  },
+  {
+   "start": 7490,
+   "end": 8284,
+   "chunk_id": "agentic:1811.01183:3:131"
+  },
+  {
+   "start": 8284,
+   "end": 9010,
+   "chunk_id": "agentic:1811.01183:3:296"
+  },
+  {
+   "start": 11881,
+   "end": 12810,
+   "chunk_id": "agentic:1811.01183:5:180"
+  },
+  {
+   "start": 17857,
+   "end": 18777,
+   "chunk_id": "agentic:1811.01183:7:0"
+  },
+  {
+   "start": 24812,
+   "end": 25958,
+   "chunk_id": "agentic:1811.01183:10:0"
+  },
+  {
+   "start": 25958,
+   "end": 26433,
+   "chunk_id": "agentic:1811.01183:10:197"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "study descriptors are extracted from publication full texts",
+ "f1": 0.27586206896551724,
+ "seconds": 0.92223186037495,
+ "status": "ok"
+}

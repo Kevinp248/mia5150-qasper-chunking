@@ -1,0 +1,2 @@
+paper_id,preliminary_input_tokens,metered_input_tokens,input_cap,excess_tokens,saved_within_cap,counted_within_cap,metered_within_12000,affected_test_questions
+1908.07721,11879,12083,12000,83,True,True,False,1

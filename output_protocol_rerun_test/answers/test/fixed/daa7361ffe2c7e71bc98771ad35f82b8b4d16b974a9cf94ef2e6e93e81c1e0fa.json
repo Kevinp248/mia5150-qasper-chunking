@@ -1,0 +1,78 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1810.12897",
+ "qid": "d323f0d65b57b30ae85fb9f24298927a3d1216e9",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which widely used dataset did the authors use?",
+ "prompt": "Passages:\n[Passage 1 | Political Ideology Detection]\nPolitical ideology detection has been a relatively new field of research within the NLP community. Most of the previous efforts have focused on capturing the variations in language use in text representing content of different ideologies. Beissmann et al. ideologyPrediction-text employ bag-of-word features for ideology detection in different domains such as speeches in German parliament, party manifestos, and facebook posts. Sim et al. ideological-proportion-speeches use a labeled corpus of political writings to infer lexicons of cues strongly associated with different ideologies. These “ideology lexicons” are then used to analyze political speeches and identify their ideological leanings. Iyyer at al. rnn-ideology recently adopted a recursive neural network architecture to detect ideological bias of single sentences. In addition, topic models have also been used for ideology detection by identifying latent topic distributions across different ideologies BIBREF4 , BIBREF5 . Gerrish and Blei legislativeRollCalls connected text of the legislations to voting patterns of legislators from different parties.\n\n[Passage 2 | Using Topic Sentiments for Ideology Detection]\nLet INLINEFORM0 be a corpus of political documents such as speeches or social media postings. Let INLINEFORM1 be the set of ideology class labels. Typical scenarios would just have two class labels (i.e., INLINEFORM2 ), but we will outline our formulation for a general case. For document INLINEFORM3 , INLINEFORM4 denotes the class label for that document. Our method relies on the usage of topics, each of which are most commonly represented by a probability distribution over the vocabulary. The set of topics over INLINEFORM5 , which we will denote using INLINEFORM6 , may be identified using a topic modeling method such as LDA BIBREF6 unless a pre-defined set of handcrafted topics is available.\n\nGiven a document INLINEFORM0 and a topic INLINEFORM1 , our method relies on identifying the sentiment as expressed by content in INLINEFORM2 towards the topic INLINEFORM3 . The sentiment could be estimated in the form of a categorical label such as one of positive, negative and neutral BIBREF7 . Within our modelling, however, we adopt a more fine-grained sentiment labelling, whereby the sentiment for a topic-document pair is a probability distribution over a plurality of ordinal polarity classes ranging from strongly \n\n[Passage 3 | Nearest TSM Classification]\nWe now outline a simple classification model that uses summaries of TSMs. Given a labeled training set of documents, we would like to find the prototypical TSM corresponding to each label. This can be done by identifying the matrix that minimizes the cumulative deviation from those corresponding to the documents with the label. DISPLAYFORM0 \n\nwhere INLINEFORM0 denotes the Frobenius norm. It turns out that such a label-specific signature matrix is simply the mean of the topic-sentiment matrices corresponding to documents that bear the respective label, which may be computed using the below equation. DISPLAYFORM0 \n\nFor an unseen (test) document INLINEFORM0 , we first compute the TSM INLINEFORM1 , and assign it the label corresponding to the label whose TSM\n\n[Passage 4 | Dataset]\nWe used the publicly available Convote dataset BIBREF3 for our experiments. The dataset provides transcripts of debates in the House of Representatives of the U.S Congress for the year 2005. Each file in the dataset corresponds to a single, uninterrupted utterance by a speaker in a given debate. We combine all the utterances of a speaker in a given debate in a single file to capture different opinions/view points of the speaker about the debate topic. We call this document the view point document (VPD) representing the speaker's opinion about different aspects of the issue being debated. The dataset also provides political affiliations of all the speakers – Republican (R), Democrat (D), and Independent (I). With there being only six documents for the independent class (four in training, two in test), we excluded them from our evaluation. Table TABREF15 summarizes the statistics about the dataset and distribution of different classes. We obtained 50 topics using LDA from Mallet run over the training dataset. The topic-sentiment matrix was obtained using the Stanford CoreNLP sentiment API BIBREF9 which provides probability distributions over a set of five sentiment polarity classes.\n\n[Passage 5 | Results]\nTable TABREF20 reports the classification results for different methods described above. TSM-NC, the method that uses the INLINEFORM0 vectors and performs simple nearest class classification achieves an overall accuracy of INLINEFORM1 . Next, training a logistic regression classifier trained on INLINEFORM2 vectors as features, TSM-LR, achieves significant improvement with an overall accuracy of INLINEFORM3 . The word embedding based baseline, the GloVe-d2v method, achieves slightly lower performance with an overall accuracy of INLINEFORM4 . However, we do note that the per-class performance of GloVe-d2v method is more balanced with about INLINEFORM5 accuracy for both classes. The TSM-LR method on the other hand achieves about INLINEFORM6 for INLINEFORM7 class and only INLINEFORM8 for the INLINEFORM9 class. The results obtained are promising and lend weight to out hypothesis that ideological leanings of a person can be identified by using the fine-grained sentiment analysis of the viewpoint a person has towards different underlying topics.\n\n[Passage 6 | Discussion]\nTowards analyzing the significance of the results, we would like to start with drawing attention to the format of the data used in the TSM methods. The document-specific TSM matrices do not contain any information about the topics themselves, but only about the sentiment in the document towards each topic; one may recollect that INLINEFORM0 is a quantification of the strength of the sentiment in INLINEFORM1 towards topic INLINEFORM2 . Thus, in contrast to distributional embeddings such as doc2vec, TSMs contain only the information that directly relates to sentiment towards specific topics that are learnt from across the corpus. The results indicate that TSM methods are able to achieve comparable performance to doc2vec-based methods despite usage of only a small slice of informatiom. This points to the importance of sentiment information in determining the political leanings from text. We believe that leveraging TSMs along with distributional embeddings in a manner that can combine the best of both views would improve the state-of-the-art of political ideology detection.\n\nNext, we also studied if there are topics that are more polarizing than others and how different topics impact classification performance. We identified polarizing topics, i.e, topics that in\n\n[Passage 7 | Conclusions]\nWe proposed to exploit topic-specific sentiment analysis for the task of automatic ideology detection from text. We described a simple framework for representing political ideologies and documents as a matrix capturing sentiment distributions over topics and used this representation for classifying documents based on their topic-sentiment signatures. Empirical evaluation over a widely used dataset of US Congressional speeches showed that the proposed approach performs on a par with classifiers using distributional text representations. In addition, the proposed approach offers simplicity and easy interpretability of results making it a promising technique for ideology detection. Our immediate future work will focus on further solidifying our observations by using a larger dataset to learn better TSMs for different ideologies. Further, the framework easily lends itself to be used for detecting ideological leanings of authors, social media users, news websites, magazines, etc. by computing their TSMs and comparing against the TSMs of different ideologies.\n\nQuestion: Which widely used dataset did the authors use?\nAnswer:",
+ "references": [
+  "Convote dataset BIBREF3",
+  "Convote dataset BIBREF3"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1810.12897:7:0",
+  "fixed:1810.12897:10:0",
+  "fixed:1810.12897:11:0",
+  "fixed:1810.12897:1:0",
+  "fixed:1810.12897:9:0",
+  "fixed:1810.12897:3:0",
+  "fixed:1810.12897:5:0",
+  "fixed:1810.12897:10:512",
+  "fixed:1810.12897:0:512",
+  "fixed:1810.12897:4:0",
+  "fixed:1810.12897:2:0",
+  "fixed:1810.12897:8:0",
+  "fixed:1810.12897:0:0",
+  "fixed:1810.12897:0:256",
+  "fixed:1810.12897:6:0",
+  "fixed:1810.12897:10:256",
+  "fixed:1810.12897:3:256",
+  "fixed:1810.12897:12:0"
+ ],
+ "packed": [
+  {
+   "start": 3082,
+   "end": 4201,
+   "chunk_id": "fixed:1810.12897:1:0"
+  },
+  {
+   "start": 5299,
+   "end": 6525,
+   "chunk_id": "fixed:1810.12897:3:0"
+  },
+  {
+   "start": 8246,
+   "end": 9010,
+   "chunk_id": "fixed:1810.12897:5:0"
+  },
+  {
+   "start": 9431,
+   "end": 10630,
+   "chunk_id": "fixed:1810.12897:7:0"
+  },
+  {
+   "start": 11168,
+   "end": 12222,
+   "chunk_id": "fixed:1810.12897:9:0"
+  },
+  {
+   "start": 12224,
+   "end": 13503,
+   "chunk_id": "fixed:1810.12897:10:0"
+  },
+  {
+   "start": 15304,
+   "end": 16373,
+   "chunk_id": "fixed:1810.12897:11:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The authors used the publicly available Convote dataset.",
+ "f1": 0.4444444444444444,
+ "seconds": 0.47328291049996096,
+ "status": "ok"
+}

@@ -1,0 +1,80 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1612.07486",
+ "qid": "7380e62edcb11f728f6d617ee332dc8b5752b185",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which neural language model architecture do they use?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nNeural language models BIBREF0 , BIBREF1 , BIBREF2 have become an essential component in several areas of natural language processing (NLP), such as machine translation, speech recognition and image captioning. They have also become a common benchmarking application in machine learning research on recurrent neural networks (RNN), because producing an accurate probabilistic model of human language is a very challenging task which requires all levels of linguistic analysis, from pragmatics to phonology, to be taken into account.\n\nA typical language model is trained on text in a single language, and if one needs to model multiple languages the standard solution is to train a separate model for each language. \n\n[Passage 2 | Introduction]\nThis presupposes large quantities of monolingual data in each of the languages that needs to be covered and each model with its parameters is completely independent of any of the other models.\n\nWe propose instead to use a single model with real-valued vectors to indicate the language used, and to train this model with a large number of languages. We thus get a language model whose predictive distribution INLINEFORM0 is a continuous function of the language vector INLINEFORM1 , a property that is trivially extended to other neural NLP models. In this paper, we explore the “language space” containing these vectors, and in particular explore what happens when we move beyond the points representing the languages of the training corpus.\n\nThe motivation of combining languages into one single model is at least two-fold: First of all, languages are related and share many features and properties, a fact that is ignored when using independent models. \n\n[Passage 3 | Introduction]\nThe second motivation is data sparseness, an issue that heavily influences the reliability of data-driven models. Resources are scarce for most languages in the world (and also for most domains in otherwise well-supported languages), which makes it hard to train reasonable parameters. By combining data from many languages, we hope to mitigate this issue.\n\nIn contrast to related work, we focus on massively multilingual data sets to cover for the first time a substantial amount of the linguistic diversity in the world in a project related to data-driven language modeling. We do not presuppose any prior knowledge about language similarities and evolution and let the model discover relations on its own purely by looking at the data. The only supervision that is giving during training is a language identifier as a one-hot encoding. From that and the actual training examples, the system learns dense vector representations for each language included in our data set along with the character-level RNN parameters of the language model itself.\n\n[Passage 4 | Related Work]\nMultilingual language models is not a new idea BIBREF3 , the novelty of our work lies primarily in the use of language vectors and the empirical evaluation using nearly a thousand languages.\n\nConcurrent with this work, Johnson2016zeroshot conducted a study using neural machine translation (NMT), where a sub-word decoder is told which language to generate by means of a special language identifier token in the source sentence. This is close to our model, although beyond a simple interpolation experiment (as in our sec:generating) they did not further explore the language vectors, which would have been challenging to do given the small number of languages used in their study.\n\nAmmar2016manylanguages used one-hot language identifiers as input to a multilingual word-based dependency parser, based on multilingual word embeddings. Given that they report this resulting in higher accuracy than using features from a typological database, it is a reasonable guess that their system learned language vectors which were able to encode syntactic properties relevant to the task. Unfortunately, they also did not look closer at the language vector space, which would have been interesting given the relatively large and diverse sample of languages represented in the Universal Dependencies treebanks.\n\nOur evaluation in sec:clustering calls to mind previous work on automatic language classification, by Wichmann2010evaluating among others. However, our purpose is not to detect genealogical relationships, even though we use the strong correlation between such classifications and our language vectors as evidence that the vector space captures sensible information about languages.\n\n[Passage 5 | Methods]\nOur model is based on a standard stacked character-based LSTM BIBREF4 with two layers, followed by a hidden layer and a final output layer with softmax activations. The only modification made to accommodate the fact that we train the model with text in nearly a thousand languages, rather than one, is that language embedding vectors are concatenated to the inputs of the LSTMs at each time step and the hidden layer before the softmax. We used three separate embeddings for these levels, in an attempt to capture different types of information about languages. The model structure is summarized in fig:model.\n\nIn our experiments we use 1024-dimensional LSTMs, 128-dimensional character embeddings, and 64-dimensional language embeddings. Layer normalization BIBREF5 is used, but no dropout or other regularization since the amount of data is very large (about 3 billion characters) and training examples are seen at most twice. For smaller models early stopping is used. We use Adam BIBREF6 for optimization. Training takes between an hour and a few days on a K40 GPU, depending on the data size.\n\n[Passage 6 | Model capacity]\nOur first experiment tries to answer what happens when more and more languages are added to the model. There are two settings: adding languages in a random order, or adding the most closely related languages first. Cross-entropy plots for these settings are shown in fig:random and fig:swe.\n\nIn both cases, the model degrades gracefully (or even improves) for a number of languages, but then degrades linearly (i.e. exponential growth of perplexity) with exponentially increasing number of languages.\n\nFor comparison, fig:swesize compares this to the effect of decreasing the number of parameters in the LSTM by successively halving the hidden state size. Here the behavior is similar, but unlike the Swedish model which got somewhat better when closely related languages were added, the increase in cross-entropy is monotone. It would be interesting to investigate how the number of model parameters needs to be scaled up in order to accommodate the additional languages, but unfortunately the computational resources for such an experiment increases with the number of languages and would not be practical to carry out with our current equipment.\n\n[Passage 7 | Structure of the language space]\nWe now take a look at the language vectors found during training with the full model of 990 languages. fig:germanic shows a hierarchical clustering of the subset of Germanic languages, which closely matches the established genetic relationships in\n\n[Passage 8 | Language identification]\nIf we have a sample of an unknown language or language variant, it is possible to estimate its language vector by backpropagating through the language model with all parameters except the language vector fixed. We found that a very small set of sentences is enough to give a considerable improvement in cross-entropy on held-out sentences. In this experiment, we used 32 sentences from the King James Version of the Bible. Using the resulting language vector, test set cross-entropy improved from 1.39 (using the Modern English language vector as initial value) to 1.35. This is comparable to the result obtained in sec:interpolation, except that here we do not restrict the search space to points on a straight line between two language vectors.\n\nQuestion: Which neural language model architecture do they use?\nAnswer:",
+ "references": [
+  "character-level RNN",
+  "standard stacked character-based LSTM BIBREF4",
+  "LSTM"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1612.07486:0:146",
+  "semantic:1612.07486:1:0",
+  "semantic:1612.07486:0:0",
+  "semantic:1612.07486:3:0",
+  "semantic:1612.07486:5:0",
+  "semantic:1612.07486:9:0",
+  "semantic:1612.07486:0:329",
+  "semantic:1612.07486:6:0",
+  "semantic:1612.07486:7:0",
+  "semantic:1612.07486:10:0",
+  "semantic:1612.07486:4:0",
+  "semantic:1612.07486:8:0",
+  "semantic:1612.07486:2:128",
+  "semantic:1612.07486:2:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 715,
+   "chunk_id": "semantic:1612.07486:0:0"
+  },
+  {
+   "start": 715,
+   "end": 1670,
+   "chunk_id": "semantic:1612.07486:0:146"
+  },
+  {
+   "start": 1670,
+   "end": 2718,
+   "chunk_id": "semantic:1612.07486:0:329"
+  },
+  {
+   "start": 2720,
+   "end": 4402,
+   "chunk_id": "semantic:1612.07486:1:0"
+  },
+  {
+   "start": 6259,
+   "end": 7356,
+   "chunk_id": "semantic:1612.07486:3:0"
+  },
+  {
+   "start": 7766,
+   "end": 8914,
+   "chunk_id": "semantic:1612.07486:5:0"
+  },
+  {
+   "start": 8916,
+   "end": 9163,
+   "chunk_id": "semantic:1612.07486:6:0"
+  },
+  {
+   "start": 11517,
+   "end": 12263,
+   "chunk_id": "semantic:1612.07486:9:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "They use a stacked character-based LSTM architecture.",
+ "f1": 0.5454545454545454,
+ "seconds": 0.6852643039999293,
+ "status": "ok"
+}

@@ -1,0 +1,86 @@
+{
+ "split": "dev",
+ "condition": "agentic",
+ "pid": "1604.08504",
+ "qid": "3cd185b7adc835e1c4449eff81222f5fc15c8500",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they detect spammers?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nMicroblogging such as Twitter and Weibo is a popular social networking service, which allows users to post messages up to 140 characters. There are millions of active users on the platform who stay connected with friends. Unfortunately, spammers also use it as a tool to post malicious links, send unsolicited messages to legitimate users, etc. A certain amount of spammers could sway the public opinion and cause distrust of the social platform. Despite the use of rigid anti-spam rules, human-like spammers whose homepages having photos, detailed profiles etc. have emerged. Unlike previous \"simple\" spammers, whose tweets contain only malicious links, those \"smart\" spammers are more difficult to distinguish from legitimate users via content-based features alone BIBREF0 .\n\n\n\n[Passage 2 | Introduction]\nThere is a considerable amount of previous work on spammer detection on social platforms. Researcher from Twitter Inc. BIBREF1 collect bot accounts and perform analysis on the user behavior and user profile features. Lee et al. lee2011seven use the so-called social honeypot by alluring social spammers' retweet to build a benchmark dataset, which has been extensively explored in our paper. Some researchers focus on the clustering of urls in tweets and network graph of social spammers BIBREF2 , BIBREF3 , BIBREF4 , BIBREF5 , showing the power of social relationship features.As for content information modeling, BIBREF6 apply improved sparse learning methods. However, few studies have adopted topic-based features. Some researchers BIBREF7 discuss topic characteristics of spamming posts, indicating that spammers are highly likely to dwell on some certain topics such as promotion. But this may not be applicable to the current scenario of smart spammers.\n\n\n\n[Passage 3 | Introduction]\nIn this paper, we propose an efficient feature extraction method. In this method, two new topic-based features are extracted and used to discriminate human-like spammers from legitimate users. We consider the historical tweets of each user as a document and use the Latent Dirichlet Allocation (LDA) model to compute the topic distribution for each user. Based on the calculated topic probability, two topic-based features, the Local Outlier Standard Score (LOSS) which captures the user's interests on different topics and the Global Outlier Standard Score (GOSS) which reveals the user's interests on specific topic in comparison with other users', are extracted. The two features contain both local and global information, and the\n\n[Passage 4 | Observation]\nAfter exploring the homepages of a substantial number of spammers, we have two observations. 1) social spammers can be divided into two categories. One is content polluters, and their tweets are all about certain kinds of advertisement and campaign. The other is fake accounts, and their tweets resemble legitimate users' but it seems they are simply random copies of others to avoid being detected by anti-spam rules. 2) For legitimate users, content polluters and fake accounts, they show different patterns on topics which interest them.\n\nLegitimate users mainly focus on limited topics which interest him. They seldom post contents unrelated to their concern.\n\nContent polluters concentrate on certain topics.\n\nFake accounts focus on a wide range of topics due to random copying and retweeting of other users' tweets.\n\nSpammers and legitimate users show different interests on some topics e.g. commercial, weather, etc.\n\n\n\n[Passage 5 | Observation]\nTo better illustrate our observation, Figure. 1 shows the topic distribution of spammers and legitimate users in two employed datasets(the Honeypot dataset and Weibo dataset). We can see that on both topics (topic-3 and topic-11) there exists obvious difference between the red bars and green bars, representing spammers and legitimate users. On the Honeypot dataset, spammers have a narrower shape of distribution (the outliers on the red bar tail are not counted) than that of legitimate users. This is because there are more content polluters than fake accounts. In other word, spammers in this dataset tend to concentrate on limited topics. While on the Weibo dataset, fake accounts who are interested in different topics take large proportion of spammers. Their distribution is more flat (i.e. red bars) than that of the legitimate users. Therefore we can detect spammers by means of the difference of their topic distribution patterns.\n\n[Passage 6 | Topic-based Features]\nIf the value $GOSS\\left(x_{ik}\\right)$ is extremely high or low, the $\\emph {i}^{th}$ person showing extreme interest or no interest on topic $k$ which will probably be a distinctive pattern in the fowllowing classfication. Therefore, the topics interested or disliked by the $\\emph {k}^{th}$0 person can be manifested by $\\emph {k}^{th}$1 , from which the pattern of the interested topics with regarding to this person is found. Denote $\\emph {k}^{th}$2 our first topic-based feature, and it hopefully can get good performance on spammer detection.\n\n\n\n[Passage 7 | Comparison with Other Features]\nTo compare our extracted features with previously used features for spammer detection, we use three most discriminative feature sets according to Lee et al. lee2011seven( 4 ). Two classifiers (Adaboost and SVM) are selected to conduct feature performance comparisons. Using Adaboost, our LOSS+GOSS features outperform all other features except for UFN which is 2% higher than ours with regard to precision on the Honeypot dataset. It is caused by the incorrectly classified spammers who are mostly news source after our manual check. They keep posting all kinds of news pieces covering diverse topics, which is similar to the behavior of fake accounts. However, UFN based on friendship networks is more useful for public accounts who possess large number of followers. The best recall value of our LOSS+GOSS features using SVM is up to 6% higher than the results by other feature groups. Regarding F1-score, our features outperform all other features. To further show the advantages of our proposed features, we compare our combined LOSS+GOSS with the combination of all the features from Lee et al. lee2011seven (UFN+UC+UH). It's obvious that LOSS+GOSS have a great advantage over UFN+UC+UH in terms of recall and F1-score. Moreover, by combining our LOSS+GOSS features and UFN+UC+UH features together, we obtained another 7.1% and 2.3% performance gain with regard to precision and F1-score by Adaboost. Though there is a slight decline in terms of recall. By SVM, we get comparative results on recall and F1-score but about 3.5% improvement on precision.\n\n[Passage 8 | Conclusion]\nIn this paper, we propose a novel feature extraction method to effectively detect \"smart\" spammers who post seemingly legitimate tweets and are thus difficult to identify by existing spammer classification methods. Using the LDA model, we obtain the topic probability for each Twitter user. By utilizing the topic probability result, we extract our two topic-based features: GOSS and LOSS which represent the account with global and local information. Experimental results on a public dataset and a self-built Chinese microblog dataset validate the effectiveness of the proposed features.\n\nQuestion: How do they detect spammers?\nAnswer:",
+ "references": [
+  "Extract features from the LDA model and use them in a binary classification task"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1604.08504:2:0",
+  "agentic:1604.08504:9:0",
+  "agentic:1604.08504:2:192",
+  "agentic:1604.08504:4:416",
+  "agentic:1604.08504:0:166",
+  "agentic:1604.08504:0:0",
+  "agentic:1604.08504:8:0",
+  "agentic:1604.08504:0:377",
+  "agentic:1604.08504:6:0",
+  "agentic:1604.08504:5:192",
+  "agentic:1604.08504:5:32",
+  "agentic:1604.08504:7:0",
+  "agentic:1604.08504:5:0",
+  "agentic:1604.08504:4:0",
+  "agentic:1604.08504:4:571",
+  "agentic:1604.08504:10:0",
+  "agentic:1604.08504:1:0",
+  "agentic:1604.08504:0:637",
+  "agentic:1604.08504:4:89",
+  "agentic:1604.08504:3:268",
+  "agentic:1604.08504:3:0",
+  "agentic:1604.08504:3:540"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 778,
+   "chunk_id": "agentic:1604.08504:0:0"
+  },
+  {
+   "start": 778,
+   "end": 1740,
+   "chunk_id": "agentic:1604.08504:0:166"
+  },
+  {
+   "start": 1740,
+   "end": 2473,
+   "chunk_id": "agentic:1604.08504:0:377"
+  },
+  {
+   "start": 3636,
+   "end": 4561,
+   "chunk_id": "agentic:1604.08504:2:0"
+  },
+  {
+   "start": 4561,
+   "end": 5502,
+   "chunk_id": "agentic:1604.08504:2:192"
+  },
+  {
+   "start": 8248,
+   "end": 8799,
+   "chunk_id": "agentic:1604.08504:4:416"
+  },
+  {
+   "start": 12462,
+   "end": 14019,
+   "chunk_id": "agentic:1604.08504:8:0"
+  },
+  {
+   "start": 14021,
+   "end": 14609,
+   "chunk_id": "agentic:1604.08504:9:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "We consider the historical tweets of each user as a document and use the Latent Dirichlet Allocation (LDA) model to compute the topic distribution for each user. Based on the calculated topic probability, two topic-based features, the Local Outlier Standard Score (LOSS) which captures the user's interests on different topics and the Global Outlier Standard Score (GOSS) which reveals the user's interests on specific topic in comparison with other users', are extracted.",
+ "f1": 0.16,
+ "seconds": 1.2524643669999023,
+ "status": "ok"
+}

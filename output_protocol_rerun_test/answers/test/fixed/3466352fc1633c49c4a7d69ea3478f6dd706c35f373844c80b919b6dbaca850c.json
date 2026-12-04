@@ -1,0 +1,90 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1802.09059",
+ "qid": "a18d74109ed55ed14c33913efa62e12f207279c0",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How many layers does their model have?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nTerm Memory (BLSTM) network. This network works with neural sense vectors (i.e. sense embeddings), which are learned during model training, and employs neural word vectors (i.e. word embeddings), which are learned through an unsupervised deep learning approach called GloVe (Global Vectors for word representation) BIBREF2 for the context words. By evaluating our one-model-fits-all WSD network over the public gold standard dataset of SensEval-3 BIBREF3 , we demonstrate that the accuracy of our model in terms of F-measure is comparable with the state-of-the-art WSD algorithms'.\n\nWe outline the organization of the rest of the paper as follows. In Section 2, we briefly explore earlier efforts in WSD and discuss recent approaches that incorporate deep neural networks and word embeddings. Our main model that employs BLSTM with the sense and word embeddings is detailed in Section 3. We then present our experiments and results in Section 4 supported by a discussion on how to avoid some drawbacks of the current model in order to achieve higher accuracies and demand less number of training data which is desirable. Finally, in Section 5\n\n[Passage 2 | Model Definition]\nFor one instance (or one document), the input of the network consists of a sense and\n\n[Passage 3 | Model Definition]\nsense embeddings lookup table) is initialized randomly since no sense embedding is computed a priori.\n\nRegarding the context words inputs that form the second pairs of context components, at position m in the same context D the input is determined by: DISPLAYFORM0 \n\n Here, INLINEFORM0 is the one-hot representation of the word corresponding to INLINEFORM1 . Similar to a sense one-hot representation ( INLINEFORM2 ), this one-hot representation is a vector with dimension INLINEFORM3 consisting of INLINEFORM4 zeros and a single one which index indicates the word in the context. The INLINEFORM5 size is equal to the number of words in the language (or the domain of interest). Eq. ( EQREF7 ) will choose the column (i.e. word embeddings) from INLINEFORM6 corresponding to that word. The INLINEFORM7 (stored in the word embeddings lookup table) can be initialized using pre-trained word embeddings; in this work, GloVe vectors are used.\n\nOn the other hand, the output of the network that is examining sense INLINEFORM0 is DISPLAYFORM0 \n\n where INLINEFORM0 and INLINEFORM1 are the weights and the bias of \n\n[Passage 4 | Model Definition]\nthe classification layer (sigmoid), and INLINEFORM2 is the result of the merge layer (concatenation).\n\nWhen we train the network, for an instance with the correct sense and the given context as inputs, INLINEFORM0 is set to be 1.0, and for incorrect senses they are set to be 0.0. During testing, however, among all the senses, the output of the network for a sense that gives the highest value of INLINEFORM1 will be considered as the true sense of the ambiguous term, in other words, the correct sense would be: DISPLAYFORM0 \n\n By applying softmax to the result of estimated classification values, INLINEFORM0 , we can show them as probabilities; this facilitates interpretation of the results.\n\nFurther, the hidden layer INLINEFORM0 is computed as DISPLAYFORM0 \n\n where INLINEFORM0 means rectified linear unit; INLINEFORM1 is the concatenated outputs of the right and left traversing LSTMs of the BLSTM when the last context components are met. INLINEFORM2 and INLINEFORM3 are the weights and bias for the hidden layer.\n\n[Passage 5 | Validation for Selection of Hyper-parameters]\nSensEval-3 data BIBREF3 on which the network is evaluated, consist of separate training and test samples. In order to find hyper-parameters of the network 5% of the training samples were used for the validation in advance. Once the hyper-parameters are selected, the whole network is trained on all training samples prior to testing. As to the loss function employed for the network, even though is it common to use (binary) cross entropy loss function when the last unit is a sigmoidal classification, we observed that mean square error led to better results for the final argmax classification (Eq. ( EQREF9 )) that we used. Regarding parameter optimization, RMSprop BIBREF19 is employed. Also, all weights including embeddings are updated during training.\n\n[Passage 6 | Results]\nBetween-all-models comparisons - When SensEval-3 task was launched 47 submissions (supervised and unsupervised algorithms) were received addressing this task. Afterward, some other papers tried to work on this data and reported their results in separate articles as well. We compare the result of our model with the top-performing and low-performing algorithms (supervised). We show our single model sits among the 5 top-performing algorithms, considering that in other algorithms for each ambiguous word one separate classifier is trained (i.e. in the same number of ambiguous words in a language there have to be classifiers; which means 57 classifiers for this specific task). Table TABREF19 shows the results of the top-performing and low-performing supervised algorithms.\n\nThe first two algorithms represent the state-of-the-art models of supervised WSD when evaluated on SensEval-3. Multi-classifier BLSTM BIBREF15 consists of deep neural networks which make use of pre-trained word embeddings. While the lower layers of these networks are shared, upper layers of each network are responsible to individually classify the ambiguous that word the network is associated with. IMS+adapted CW BIBREF16 is another WSD model \n\n[Passage 7 | Results]\nour-model comparisons - Besides several internal experiments to examine the importance of some hyper-parameters to our network, we investigated if the sequential follow of cosine similarities computed between a true sense and its preceding and succeeding context words carries a pattern-like information that can be encoded with BLSTM. Table TABREF20 presents the results of these experiments.\n\nThe first row shows the best result of the network that we described above (and depicted in Fig. FIGREF4 ). Each of the other rows shows one change that we applied to the network to see the behavior of the network in terms of F-measure. In the middle part, we are specifically concerned about the importance of the presence of a BLSTM layer in our network. So, we introduced some fundamental changes in the input or in the structure of the network. Generally, it is expected that the cosine similarities of closer words (in the context) to the true sense be larger than the incorrect senses' BIBREF17 ; however, if a series of cosine similarities can be encoded through an LSTM (or BLSTM) network should be experimented. We observe if reverse the sequential follow of information into our Bidirectional LSTM, we shuffle the order \n\n[Passage 8 | Results]\nof the context words, or even replace our Bidirectional LSTMs with two different fully-connected networks of the same size 50 (the size of the LSTMs outputs), the achieved results were notably less than 72.5%.\n\nIn the third section of the table, we report our changes to the hyper-parameters. Specifically, we see the importance of using GloVe as pre-trained word embeddings, how word dropout improves generalization, and how context size plays an important role in the final classification result (showing one of our experiments).\n\nQuestion: How many layers does their model have?\nAnswer:",
+ "references": [
+  "6",
+  "6",
+  "6 layers"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1802.09059:5:512",
+  "fixed:1802.09059:10:0",
+  "fixed:1802.09059:5:256",
+  "fixed:1802.09059:10:768",
+  "fixed:1802.09059:10:512",
+  "fixed:1802.09059:6:0",
+  "fixed:1802.09059:0:256",
+  "fixed:1802.09059:5:0",
+  "fixed:1802.09059:4:256",
+  "fixed:1802.09059:4:0",
+  "fixed:1802.09059:10:256",
+  "fixed:1802.09059:7:0",
+  "fixed:1802.09059:11:0",
+  "fixed:1802.09059:9:0",
+  "fixed:1802.09059:0:512",
+  "fixed:1802.09059:1:0",
+  "fixed:1802.09059:2:0",
+  "fixed:1802.09059:11:256",
+  "fixed:1802.09059:12:0",
+  "fixed:1802.09059:8:0",
+  "fixed:1802.09059:3:0",
+  "fixed:1802.09059:2:256",
+  "fixed:1802.09059:0:0",
+  "fixed:1802.09059:12:256"
+ ],
+ "packed": [
+  {
+   "start": 1124,
+   "end": 2266,
+   "chunk_id": "fixed:1802.09059:0:256"
+  },
+  {
+   "start": 6915,
+   "end": 6999,
+   "chunk_id": "fixed:1802.09059:5:0"
+  },
+  {
+   "start": 8026,
+   "end": 9131,
+   "chunk_id": "fixed:1802.09059:5:256"
+  },
+  {
+   "start": 9131,
+   "end": 10153,
+   "chunk_id": "fixed:1802.09059:5:512"
+  },
+  {
+   "start": 10155,
+   "end": 10913,
+   "chunk_id": "fixed:1802.09059:6:0"
+  },
+  {
+   "start": 13027,
+   "end": 14252,
+   "chunk_id": "fixed:1802.09059:10:0"
+  },
+  {
+   "start": 15357,
+   "end": 16582,
+   "chunk_id": "fixed:1802.09059:10:512"
+  },
+  {
+   "start": 16582,
+   "end": 17113,
+   "chunk_id": "fixed:1802.09059:10:768"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 1.008109771500017,
+ "status": "ok"
+}

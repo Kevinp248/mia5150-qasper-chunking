@@ -1,0 +1,104 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "2004.04478",
+ "qid": "57d07d2b509c5860880583efe2ed4c5620a96747",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What two novel metrics proposed?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nhigher given all other conditions (such as data size) are the same. The rest of the paper is organized as follows. We describe related work in Section SECREF2 We then introduce our sentiment classifier in Section SECREF3 and the similarity metrics in Section SECREF4 The results are presented in Section SECREF5 followed by a discussion in Section SECREF6 Finally, we conclude the paper in Section SECREF7\n\n[Passage 2 | Similarity Metrics]\nSymmetric KL Divergence, Word2Vec embeddings, GloVe embeddings, FastText word embeddings, ELMo based embeddings and Universal Sentence Encoder based embeddings.\n\nAsymmetric Metrics - The metrics which are 2-way in nature i.e., $(D_1,D_2)$ and $(D_2,D_1)$ have different similarity values viz. Entropy Change, Doc2Vec embeddings, and FastText sentence embeddings. These metrics offer additional advantage as they can help decide which domain to train from and which domain to test on amongst $D_1$ and $D_2$.\n\n[Passage 3 | Similarity Metrics ::: Metrics: Labelled Data ::: LM1: Significant Words Overlap]\n1$ is closer to $D_2$ as compared to $D_3$, since they use relatively higher number of similar words for sentiment expression. For every target domain, we compute the intersection of significant words with all other domains and rank them on the basis of intersection count. The utility of this metric is that it can also be used in a scenario where target domain data is unlabelled, but source domain data is labelled. It is due to the fact that once we obtain significant words in the source domain, we just need to search for them in the target domain to find out common significant words.\n\n[Passage 4 | Similarity Metrics ::: Metrics: Labelled Data ::: LM3: Chameleon Words Similarity]\nThis metric is our novel contribution for domain adaptability evaluation. It helps in detection of `Chameleon Word(s)' which change their polarity across domains BIBREF11. The motivation comes from the fact that chameleon words directly affect the CDSA accuracy.\n\n[Passage 5 | Similarity Metrics ::: Metrics: Labelled Data ::: LM4: Entropy Change]\nEntropy is the degree of randomness. A relatively lower change in entropy, when two domains are concatenated, indicates that the two domains contain similar topics and are therefore closer to each other. This metric is also our novel contribution. Using this metric, we calculate the percentage change in the entropy when the target domain is concatenated with the source domain. We calculate the entropy as the combination of entropy for unigrams, bigrams, trigrams, and quadrigrams. We consider only polar words for unigrams. For bi, tri and quadrigrams, we give priority to polar words by using a weighted entropy function and this weighted entropy $E$ is calculated as:\n\nHere, $X$ is the set of n-grams that contain at least one polar word, $Y$ is the set of n-grams which do not contain any polar word, and $w$ is the weight. For our experiments, we keep the value of $w$ as 1 for unigrams and 5 for bi, tri, and quadrigrams.\n\nWe then say that a source domain $D_2$ is more suitable for target domain $D_1$ as compared to source domain $D_3$ \n\n[Passage 6 | Similarity Metrics ::: Metrics: Labelled Data ::: LM4: Entropy Change]\nif;\n\nwhere $D_2+D_1$ indicates combined data obtained by mixing $D_1$ in $D_2$ and $\\Delta E$ indicates percentage change in entropy before and after mixing of source and target domains.\n\nNote that this metric offers the advantage of asymmetricity, unlike the other three metrics for labelled data.\n\n[Passage 7 | Discussion]\nTable TABREF31 shows that, if a suitable source domain is not selected, CDSA accuracy takes a hit. The degradation suffered is as high as 23.18%. This highlights the motivation of these experiments: the choice of a source domain is critical. We also observe that the automative domain (D2) is the best source domain for clothing (D6), both being unrelated domains in terms of the products they discuss. This holds for many other domain pairs, implying that mere intuition is not enough for source domain selection.\n\nFrom the results, we observe that LM4, which is one of our novel metrics, predicts the best source domain correctly for $D_2$ and $D_4$, which all other metrics fail to do. This is a good point to highlight the fact that this metric captures features missed by other metrics. Also, it gives the best RA for K=3 and 10. Additionally, it offers the advantage of asymmetricity unlike other metrics for labelled data.\n\nFor labelled data, we observe that LM2 (Symmetric KL-Divergence) and LM3 (Chameleon Words Similarity) perform better than other metrics. Interestingly, they also perform identically \n\n[Passage 8 | Discussion]\nfor K = 3 and K = 5 in terms of both precision percentage and NRA. We accredit this observation to the fact that both determine the distance between probabilistic distributions of polar words in domain-pairs.\n\nAmongst the metrics which utilize word embeddings, ULM1 (Word2Vec) outperforms all other metrics for all values of K. We also observe that word embeddings-based metrics perform better than sentence embeddings-based metrics. Although ULM6 and ULM7 outperform every other metric, we would like to make a note that these are computationally intensive models. Therefore, there is a trade-off between the performance and time when a metric is to be chosen for source domain selection. The reported NRA is low for all the values of K across all metrics. We believe that the reason for this is the unavailability of enough data for the metrics to provide a clear distinction among the source domains. If a considerably larger amount of data would be used, the NRA should improve.\n\nWe suspect that the use of ELMo and Universal Sentence Encoder to train models for contextualized embeddings on review data in individual domains \n\n[Passage 9 | Conclusion and Future Work]\nIn this paper, we investigate how text similarity-based metrics facilitate the selection of a suitable source domain for CDSA. Based on a dataset of reviews in 20 domains, our recommendation chart that shows the best source and target domain pairs for CDSA would be useful for deployments of sentiment classifiers for these domains.\n\nIn order to compare the benefit of a domain with similarity metrics between the source and target domains, we describe a set of symmetric and asymmetric similarity metrics. These also include two novel metrics to evaluate domain adaptability: namely as LM3 (Chameleon Words Similarity) and LM4 (Entropy Change). These metrics perform at par with the metrics that use previously proposed methods. We observe that, amongst word embedding-based metrics, ULM6 (ELMo) performs the best, and amongst sentence embedding-based metrics, ULM7 (Universal Sentence Encoder) is the clear winner. We discuss various metrics, their results and provide a set of recommendations to the problem of source domain selection for CDSA.\n\nA possible future work is to use a weighted combination of multiple metrics for source domain selection. These similarity metrics may be used to extract suitable data or \n\nQuestion: What two novel metrics proposed?\nAnswer:",
+ "references": [
+  "ULM4, ULM5",
+  "LM3 (Chameleon Words Similarity) and LM4 (Entropy Change)"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:2004.04478:8:256",
+  "fixed:2004.04478:3:256",
+  "fixed:2004.04478:0:512",
+  "fixed:2004.04478:5:256",
+  "fixed:2004.04478:17:0",
+  "fixed:2004.04478:18:0",
+  "fixed:2004.04478:17:256",
+  "fixed:2004.04478:8:0",
+  "fixed:2004.04478:7:0",
+  "fixed:2004.04478:6:0",
+  "fixed:2004.04478:11:256",
+  "fixed:2004.04478:4:0",
+  "fixed:2004.04478:16:256",
+  "fixed:2004.04478:0:256",
+  "fixed:2004.04478:6:256",
+  "fixed:2004.04478:3:0",
+  "fixed:2004.04478:18:256",
+  "fixed:2004.04478:9:0",
+  "fixed:2004.04478:0:0",
+  "fixed:2004.04478:16:0",
+  "fixed:2004.04478:12:0",
+  "fixed:2004.04478:1:256",
+  "fixed:2004.04478:17:512",
+  "fixed:2004.04478:16:512",
+  "fixed:2004.04478:10:0",
+  "fixed:2004.04478:5:0",
+  "fixed:2004.04478:6:512",
+  "fixed:2004.04478:1:0",
+  "fixed:2004.04478:13:0",
+  "fixed:2004.04478:2:0",
+  "fixed:2004.04478:15:0",
+  "fixed:2004.04478:11:0",
+  "fixed:2004.04478:2:256",
+  "fixed:2004.04478:14:0"
+ ],
+ "packed": [
+  {
+   "start": 2514,
+   "end": 2919,
+   "chunk_id": "fixed:2004.04478:0:512"
+  },
+  {
+   "start": 7189,
+   "end": 7696,
+   "chunk_id": "fixed:2004.04478:3:256"
+  },
+  {
+   "start": 9486,
+   "end": 10077,
+   "chunk_id": "fixed:2004.04478:5:256"
+  },
+  {
+   "start": 12382,
+   "end": 12644,
+   "chunk_id": "fixed:2004.04478:7:0"
+  },
+  {
+   "start": 13179,
+   "end": 14226,
+   "chunk_id": "fixed:2004.04478:8:0"
+  },
+  {
+   "start": 14226,
+   "end": 14524,
+   "chunk_id": "fixed:2004.04478:8:256"
+  },
+  {
+   "start": 23486,
+   "end": 24599,
+   "chunk_id": "fixed:2004.04478:17:0"
+  },
+  {
+   "start": 24599,
+   "end": 25729,
+   "chunk_id": "fixed:2004.04478:17:256"
+  },
+  {
+   "start": 26188,
+   "end": 27407,
+   "chunk_id": "fixed:2004.04478:18:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "LM3: Chameleon Words Similarity, LM4: Entropy Change",
+ "f1": 0.9333333333333333,
+ "seconds": 0.7311664501249879,
+ "status": "ok"
+}

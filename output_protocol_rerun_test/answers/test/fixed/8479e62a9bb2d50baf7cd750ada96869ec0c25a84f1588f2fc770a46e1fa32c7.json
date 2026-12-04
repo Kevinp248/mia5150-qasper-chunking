@@ -1,0 +1,85 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1906.11085",
+ "qid": "afd1c482c311e25fc42b9dd59cdc32ac542f5752",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what is the size of this improved dataset?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nEvidence-based medicine (EBM) is of primary importance in the medical field. Its goal is to present statistical analyses of issues of clinical focus based on retrieving and analyzing numerous papers in the medical literature BIBREF0 . The PubMed database is one of the most commonly used databases in EBM BIBREF1 .\n\nBiomedical papers, describing randomized controlled trials in medical intervention, are published at a high rate every year. The volume of these publications makes it very challenging for physicians to find the best medical intervention for a given patient group and condition BIBREF2 . Computational methods and natural language processing (NLP) could be adopted in order to expedite the process of biomedical evidence synthesis. Specifically, NLP tasks applied to well structured documents and queries can help physicians extract appropriate information to identify the best available evidence in the context of medical treatment.\n\nClinical questions are formed using the PIO framework, where clinical issues are broken down into four components: Population/Problem (P), Intervention (I), Comparator (C), and Outcome (O). We will refer to these categories as PIO elements, by using the common practice of merging the C and I categories. In BIBREF3 a literature screening performed in 10 systematic \n\n[Passage 2 | Datasets]\nIn this study, we introduce PICONET, a multi-label dataset consisting of sequences with labels Population/Problem (P), Intervention (I), and Outcome (O). This dataset was created by collecting structured abstracts from PubMed and carefully choosing abstract headings representative of the desired categories. The present approach is an improvement over a similar approach used in BIBREF12 .\n\nOur aim was to perform automatic labeling while removing as much ambiguity as possible. We performed a search on April 11, 2019 on PubMed for 363,078 structured abstracts with the following filters: Article Types (Clinical Trial), Species (Humans), and Languages (English). Structured abstract sections from PubMed have labels such as introduction, goals, study design, findings, or discussion; however, the majority of these labels are not useful for P, I, and O extraction since most are general (e.g. methods) and do not isolate a specific P, I, O sequence. Therefore, in order to narrow down abstract sections that correspond to the P label, for example, we needed to find a subset of labels such as, but not limited to population, patients, and subjects. We performed a lemmatization of the abstract section labels in \n\n[Passage 3 | Datasets]\norder to cluster similar categories such as subject and subjects. Using this approach, we carefully chose candidate labels for each P, I, and O, and manually looked at a small number of samples for each label to determine if text was representative.\n\nSince our goal was to collect sequences that are uniquely representative of a description of Population, Intervention, and Outcome, we avoided a keyword-based approach such as in BIBREF12 . For example, using a keyword-based approach would yield a sequence labeled population and methods with the label P, but such abstract sections were not purely about the population and contained information about the interventions and study design making them poor candidates for a P label. Thus, we were able to extract portions of abstracts pertaining to P, I, and O categories while minimizing ambiguity and redundancy. Moreover, in the dataset from BIBREF12 , a section labeled as P that contained more than one sentence would be split into multiple P sentences to be included in the dataset. We avoided this approach and kept the full abstract sections. The full abstracts were kept in conjunction with our belief that keeping the full section retains more feature-rich sequences for each sequence, and that individual sentences from long abstract sections can be poor candidates for the corresponding label\n\n[Passage 4 | Datasets]\n.\n\nFor sections with labels such as population and intervention, we created a mutli-label. We also included negative examples by taking sentences from sections with headings such as aim. Furthermore, we cleaned the remaining data with various approaches including, but not limited to, language identification, removal of missing values, cleaning unicode characters, and filtering for sequences between 5 and 200 words, inclusive.\n\n[Passage 5 | Performance Comparison]\nIn order to quantify the performance of the classification model, we computed the precision and recall scores. On average, it was found that the model leads to better results when trained using the BioBERT embedding. In addition, the performance of the PIO classifier was measured by averaging the three Area Under Receiver Operating Characteristic Curve (ROC_AUC) scores for P, I, and O. The ROC_AUC score of 0.9951 was obtained by the model using the general BERT embedding. This score was improved to 0.9971 when using the BioBERT model pre-trained on medical context. The results are illustrated in Figure FIGREF9 .\n\n[Passage 6 | Model Boosting ]\nWe further applied ensemble methods to enhance the model. This approach consists of combining predictions from base classifiers with features of the input data to increase the accuracy of the model BIBREF17 .\n\nWe investigate an important family of ensemble methods known as boosting, and more specifically a Light Gradient Boosting Machine (LGBM) algorithm, which consists of an implementation of fast gradient boosting on decision trees. In this study, we use a library implemented by Microsoft BIBREF18 . In our model, we learn a linear combination of the prediction given by the base classifiers and the input text features to predict the labels. As features, we consider the average term frequency-inverse document frequency (TF-IDF) score for each instance and the frequency of occurrence of quantitative information elements (QIEF) (e.g. percentage, population, dose of medicine). Finally, the output of the binary cross entropy with logits layer (predicted probabilities for the three classes) and the feature information are fed to the LGBM.\n\nWe train the base classifier using the original training dataset, using INLINEFORM0 of the whole data as training dataset, and use a five-fold cross-validation framework to train the LGBM on the remaining INLINE\n\n[Passage 7 | Model Boosting ]\nFORM1 of the data to avoid any information leakage. We train the LGBM on four folds and test on the excluded one and repeat the process for all five folds.\n\nThe results of the LGBM classifier for the different boosting frameworks and the scores from the base classifiers are illustrated in Table TABREF14 . The highest average ROC_AUC score of 0.9998 is obtained in the case of combining the two base learners along with the TF-IDF and QIEF features.\n\n[Passage 8 | Discussion and Conclusion]\nIn this paper, we presented an improved methodology to extract PIO elements, with reduced ambiguity, from abstracts of medical papers. The proposed technique was used to build a dataset of PIO elements that we call PICONET. We further proposed a model of PIO elements classification using state of the art BERT embedding. It has been shown that using the contextualized\n\n[Passage 9 | Discussion and Conclusion]\na PIO elements dataset, PICONET, and a classification tool. These constitute an important component of our system of automatic mining of medical abstracts. We intend to extend the dataset to full medical articles. The model will be modified to take into account the higher complexity of full text data and more efficient features for model boosting will be investigated.\n\nQuestion: what is the size of this improved dataset?\nAnswer:",
+ "references": [
+  "363,078 structured abstracts",
+  "363,078",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1906.11085:6:256",
+  "fixed:1906.11085:5:0",
+  "fixed:1906.11085:4:0",
+  "fixed:1906.11085:1:256",
+  "fixed:1906.11085:1:0",
+  "fixed:1906.11085:1:512",
+  "fixed:1906.11085:5:256",
+  "fixed:1906.11085:0:0",
+  "fixed:1906.11085:6:0",
+  "fixed:1906.11085:0:256",
+  "fixed:1906.11085:3:0",
+  "fixed:1906.11085:0:512",
+  "fixed:1906.11085:2:0",
+  "fixed:1906.11085:3:256"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1316,
+   "chunk_id": "fixed:1906.11085:0:0"
+  },
+  {
+   "start": 3092,
+   "end": 4307,
+   "chunk_id": "fixed:1906.11085:1:0"
+  },
+  {
+   "start": 4307,
+   "end": 5659,
+   "chunk_id": "fixed:1906.11085:1:256"
+  },
+  {
+   "start": 5659,
+   "end": 6088,
+   "chunk_id": "fixed:1906.11085:1:512"
+  },
+  {
+   "start": 8564,
+   "end": 9183,
+   "chunk_id": "fixed:1906.11085:4:0"
+  },
+  {
+   "start": 9185,
+   "end": 10447,
+   "chunk_id": "fixed:1906.11085:5:0"
+  },
+  {
+   "start": 10447,
+   "end": 10897,
+   "chunk_id": "fixed:1906.11085:5:256"
+  },
+  {
+   "start": 10899,
+   "end": 11268,
+   "chunk_id": "fixed:1906.11085:6:0"
+  },
+  {
+   "start": 12187,
+   "end": 12557,
+   "chunk_id": "fixed:1906.11085:6:256"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "unanswerable",
+ "f1": 1.0,
+ "seconds": 0.6154262408749673,
+ "status": "ok"
+}

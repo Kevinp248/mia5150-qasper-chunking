@@ -1,0 +1,71 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1804.00982",
+ "qid": "f15bc40960bd3f81bc791f43ab5c94c52378692d",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what dataset did they use for this tool?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nStance detection is the task of estimating whether the attitude expressed in a text towards a given topic is `in favour', `against', or `neutral'. We collected and annotated a novel dataset, which associates\n\n[Passage 2 | Data collection]\nWe collect data using the AYLIEN News API, which provides search capabilities for news articles enriched with extracted entities and other metadata. As most extracted entities have a neutral stance or might not be of interest to users, we take steps to compile a curated list of topics, which we detail in the following.\n\nWe define a topic to include named entities, but also more abstract, controversial keywords such as `gun control' and `abortion'. We compile a diverse list of topics that people are likely to be interested in from several sources: a) We retrieve the top 10 entities with the most mentions in each month from November 2015 to June 2017 and filter out entities that are not locations, persons, or organizations and those that are generally perceived as neutral; b) we manually curate a list of current important political figures; and c) we use DBpedia to retrieve a list of controversial topics. Specifically, we included all of the topics mentioned in the Wikipedia list of controversial issues and converted them to DBpedia resource URIs (e.g. http://en.wikipedia.org/wiki/Abortion INLINEFORM0 http://dbpedia.org/resource/Abortion) in order to facilitate linking between topics and DBpedia metadata. We then used DBpedia types BIBREF12 to filter out all entities of type Place, Person and Organisation. Finally, we ranked the remaining topics based on their number of unique outbound edges within the DBpedia graph as a measure of prominence, and picked the top 300. We show the final composition of topics in Table TABREF8 . For each topic, we retrieve the most relevant articles using the News API from November 2015 to July 2017.\n\n\n\n[Passage 3 | Data collection]\nFor annotation, we need to trade-off the complexity and cost of annotation with the agreement between annotators. Annotating entire news articles places a large cognitive load on the annotator, which leads to fatigue and inaccurate annotations. For this reason, we choose to annotate excerpts from news articles. In internal studies, we found that providing a context window of 2-3 sentences around the mention of the entity together with the headline provides sufficient context to produce a reliable annotation. If the entity is not mentioned explicitly, we provide the first paragraph of the article and the headline as context. We annotate the collected data using CrowdFlower with 3 annotators per example using the interface in Figure FIGREF2 . We retain all examples where at least 2 annotators agree, which amounts to 70.5% of all examples.\n\nThe final dataset consists of 32,227 pairs of news articles and topics annotated with their stance. In particular, 47.67% examples have been annotated with `neutral', 21.9% with `against', 19.05% with `in favour', and 11.38% with `unrelated`. We use 70% of examples for training, 20% for validation, and 10% for testing according to a stratified split. As we expect to encounter novel and unknown entities in the wild, we ensure that entities do not overlap across splits and that we only test on unseen entities.\n\n[Passage 4 | Model]\nWe train a Bidirectional Encoding model BIBREF2 , which has achieved state-of-the-art results for Twitter stance detection on our dataset. The model encodes the entity using a bidirectional LSTM (BiLSTM), which is then used to initialize a BiLSTM that encodes the article and produces a prediction. To reduce the sequence length, we use the same context window that was presented to annotators for training the LSTM. We use pretrained GloVe embeddings BIBREF13 and tune hyperparameters on a validation set. The best model achieves a test accuracy of INLINEFORM0 and a macro-averaged test F1 score of INLINEFORM1 . It significantly outperforms baselines such as a bag-of-n-grams (accuracy: INLINEFORM2 ; F1: INLINEFORM3 ).\n\n[Passage 5 | 360°\\! \\! Stance Detection Demo]\nThe interactive demo interface of 360° INLINEFORM0 INLINEFORM1 Stance Detection, which can be seen in Figure FIGREF9 , takes two inputs: a news search query, which is used to retrieve news articles using News API, and a stance target topic, which is used as the target of the stance detection model. For good results, the stance target should also be included as a keyword in the news search query. Multiple keywords can be provided as the query by connecting them with `AND' or `OR' as in Figure FIGREF9 .\n\nWhen these two inputs are provided, the application retrieves a predefined number of news articles (up to 50) that match the first input, and analyzes their stance towards the target (the second input) using the stance detection model. The stance detection model is exposed as a web service and returns for each article-target entity pair a stance label (i.e. one of `in favour', `against' or `neutral') along with a probability.\n\n\n\n[Passage 6 | 360°\\! \\! Stance Detection Demo]\nThe demo then visualizes the collected news articles as a 2D scatter plot with each (x,y) coordinate representing a single news article from a particular outlet that matched the user query. The x-axis shows the stance of the article in the range INLINEFORM0 . The y-axis displays the prominence of the news outlet that published the article in the range INLINEFORM1 , measured by its Alexa ranking. A table displays the provided information in a complementary format, listing the news outlets of the articles, the stance labels, confidence scores, and prominence rankings. Excerpts of the articles can be scanned by hovering over the news outlets in the table and the original articles can be read by clicking on the source.\n\n360° INLINEFORM0 INLINEFORM1 Stance Detection is particularly useful to gain an overview of complex or controversial topics and to highlight differences in their perception across different outlets. We show visualizations for example queries and three controversial topics in Figure FIGREF14 . By extending the tool to enable retrieval of a larger number of news articles and more fine-grained filtering, we can employ it for general news analysis. For instance, we can highlight the volume and distribution of the stance of news articles from a single news outlet such as CNN towards a specified topic as in Figure FIGREF18 .\n\n[Passage 7 | Conclusion]\nWe have introduced 360° INLINEFORM0 INLINEFORM1 Stance Detection, a tool that aims to provide evidence and context in order to assist the user with forming a balanced opinion towards a controversial topic. It aggregates news with multiple perspectives on a topic, annotates them with their stance, and visualizes them on a spectrum ranging from support to opposition, allowing the user to skim excerpts of the articles or read the original source. We hope that this tool will demonstrate how NLP can be used to help combat filter bubbles and fake news and to aid users in obtaining evidence on which they can base their opinions.\n\nQuestion: what dataset did they use for this tool?\nAnswer:",
+ "references": [
+  "They collect data using the AYLIEN News API,  which provides search capabilities for news articles enriched with extracted entities and other metadata and take a step to compile a curated list of topics. The final dataset consists of 32,227 pairs of news articles and topics annotated with their stance. ",
+  "dataset consists of 32,227 pairs of news articles and topics annotated with their stance"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1804.00982:5:211",
+  "agentic:1804.00982:3:0",
+  "agentic:1804.00982:5:0",
+  "agentic:1804.00982:6:0",
+  "agentic:1804.00982:4:0",
+  "agentic:1804.00982:3:350",
+  "agentic:1804.00982:0:198",
+  "agentic:1804.00982:0:0",
+  "agentic:1804.00982:1:0",
+  "agentic:1804.00982:2:0",
+  "agentic:1804.00982:7:0"
+ ],
+ "packed": [
+  {
+   "start": 1019,
+   "end": 1226,
+   "chunk_id": "agentic:1804.00982:0:198"
+  },
+  {
+   "start": 3151,
+   "end": 4808,
+   "chunk_id": "agentic:1804.00982:3:0"
+  },
+  {
+   "start": 4808,
+   "end": 6171,
+   "chunk_id": "agentic:1804.00982:3:350"
+  },
+  {
+   "start": 6173,
+   "end": 6894,
+   "chunk_id": "agentic:1804.00982:4:0"
+  },
+  {
+   "start": 6896,
+   "end": 7835,
+   "chunk_id": "agentic:1804.00982:5:0"
+  },
+  {
+   "start": 7835,
+   "end": 9187,
+   "chunk_id": "agentic:1804.00982:5:211"
+  },
+  {
+   "start": 9189,
+   "end": 9818,
+   "chunk_id": "agentic:1804.00982:6:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "a novel dataset",
+ "f1": 0.125,
+ "seconds": 0.5573967310000398,
+ "status": "ok"
+}

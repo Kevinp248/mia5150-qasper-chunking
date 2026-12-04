@@ -1,0 +1,78 @@
+{
+ "split": "dev",
+ "condition": "semantic",
+ "pid": "1605.03481",
+ "qid": "127d5ddfabec5c58832e5865cbd8ed0978c25a13",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is the word-level baseline?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nWe understand from Zipf's Law that in any natural language corpus a majority of the vocabulary word types will either be absent or occur in low frequency. Estimating the statistical properties of these rare word types is naturally a difficult task. This is analogous to the curse of dimensionality when we deal with sequences of tokens - most sequences will occur only once in the training data. Neural network architectures overcome this problem by defining non-linear compositional models over vector space representations of tokens and hence assign non-zero probability even to sequences not seen during training BIBREF0 , BIBREF1 . In this work, we explore a similar approach to learning distributed representations of social media posts by composing them from their constituent characters, with the goal of generalizing to out-of-vocabulary words as well as sequences at test time.\n\nTraditional Neural Network Language Models (NNLMs) treat words as the basic units of language and assign independent vectors to each word type. \n\n[Passage 2 | Introduction]\nTo constrain memory requirements, the vocabulary size is fixed before-hand; therefore, rare and out-of-vocabulary words are all grouped together under a common type `UNKNOWN'. This choice is motivated by the assumption of arbitrariness in language, which means that surface forms of words have little to do with their semantic roles. Recently, BIBREF2 challenge this assumption and present a bidirectional Long Short Term Memory (LSTM) BIBREF3 for composing word vectors from their constituent characters which can memorize the arbitrary aspects of word orthography as well as generalize to rare and out-of-vocabulary words.\n\nEncouraged by their findings, we extend their approach to a much larger unicode character set, and model long sequences of text as functions of their constituent characters (including white-space). We focus on social media posts from the website Twitter, which are an excellent testing ground for character based models due to the noisy nature of text. Heavy use of slang and abundant misspellings means that there are many orthographically and semantically similar tokens, and special characters such as emojis are also immensely popular and carry useful semantic information. In our moderately sized training dataset of 2 million tweets, there were about 0.92 million unique word\n\n[Passage 3 | Introduction]\nIt would be expensive to capture all these phenomena in a word based model in terms of both the memory requirement (for the increased vocabulary) and the amount of training data required for effective learning. Additional benefits of the character based approach include language independence of the methods, and no requirement of NLP preprocessing such as word-segmentation.\n\nA crucial step in learning good text representations is to choose an appropriate objective function to optimize. Unsupervised approaches attempt to reconstruct the original text from its latent representation BIBREF4 , BIBREF0 . Social media posts however, come with their own form of supervision annotated by millions of users, in the form of hashtags which link posts about the same topic together. A natural assumption is that the posts with the same hashtags should have embeddings which are close to each other. Hence, we formulate our training objective to maximize cross-entropy loss at the task of predicting hashtags for a post from its latent representation.\n\nWe propose a Bi-directional Gated Recurrent Unit (Bi-GRU) BIBREF5 neural network for learning tweet representations. Treating white-space as a special character itself, the model does a forward and backward pass over the entire sequence, and the final GRU states are linearly combined to get the tweet embedding. Posterior probabilities over hashtags are computed by projecting this embedding to a softmax output layer. Compared to a word-level baseline this model shows improved performance at predicting hashtags for a held-out set of posts. Inspired by recent work in learning vector space text representations, we name our model tweet2vec.\n\n[Passage 4 | Word Level Baseline]\nSince our objective is to compare character-based and word-based approaches, we have also implemented a simple word-level encoder for tweets. The input tweet is first split into tokens along white-spaces. A more sophisticated tokenizer may be used, but for a fair comparison we wanted to keep language specific preprocessing to a minimum. The encoder is essentially the same as tweet2vec, with the input as words instead of characters. A lookup table stores word vectors for the $V$ (20K here) most common words, and the rest are grouped together under the `UNK' token.\n\n[Passage 5 | Implementation Details]\nWord vectors and character vectors are both set to size $d_L=150$ for their respective models. There were 2829 unique characters in the training set and we model each of these independently in a character look-up table. Embedding sizes were chosen such that each model had roughly the same number of parameters (Table 2 ). Training is performed using mini-batch gradient descent with Nesterov's momentum. We use a batch size $B=64$ , initial learning rate $\\eta _0=0.01$ and momentum parameter $\\mu _0=0.9$ . L2-regularization with $\\lambda =0.001$ was applied to all models. Initial weights were drawn from 0-mean gaussians with $\\sigma =0.1$ and initial biases were set to 0. The hyperparameters were tuned one at a time keeping others fixed, and values with the lowest validation cost were chosen. The resultant combination was used to train the models until performance on validation set stopped increasing. During training, the learning rate is halved everytime the validation set precision increases by less than 0.01 % from one epoch to the next. The models converge in about 20 epochs. Code for training both the models is publicly available on github.\n\n[Passage 6 | Results]\nWe test the character and word-level variants by predicting hashtags for a held-out test set of posts. Since there may be more than one correct hashtag per post, we generate a ranked list of tags for each post from the output posteriors, and report average precision@1, recall@10 and mean rank of the correct hashtags. These are listed in Table 3 .\n\nTo see the performance of each model on posts containing rare words (RW) and frequent words (FW) we selected two test sets each containing 2,000 posts. We populated these sets with posts which had the maximum and minimum number of out-of-vocabulary words respectively, where vocabulary is defined by the 20K most frequent words. Overall, tweet2vec outperforms the word model, doing significantly better on RW test set and comparably on FW set. This improved performance comes at the cost of increased training time (see Table 2 ), since moving from words to characters results in longer input sequences to the GRU.\n\n\n\n[Passage 7 | Results]\nWe created 3 datasets (small, medium and large) with an increasing number of hashtags to be predicted. This was done by varying the lower threshold of the minimum number of tags per post for it to be included in the dataset. Once again we observe that tweet2vec outperforms its word-based counterpart for each of the three settings.\n\nFinally, table 1 shows some predictions from the word level model and tweet2vec. We selected these to highlight some strengths of the character based approach - it is robust to word segmentation errors and spelling mistakes, effectively interprets emojis and other special characters to make predictions, and also performs comparably to the word-based approach for in-vocabulary tokens.\n\nQuestion: What is the word-level baseline?\nAnswer:",
+ "references": [
+  "a simple word-level encoder, The encoder is essentially the same as tweet2vec, with the input as words instead of characters.",
+  "The encoder is essentially the same as tweet2vec, with the input as words instead of characters."
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1605.03481:3:0",
+  "semantic:1605.03481:6:0",
+  "semantic:1605.03481:5:0",
+  "semantic:1605.03481:6:343",
+  "semantic:1605.03481:0:0",
+  "semantic:1605.03481:0:461",
+  "semantic:1605.03481:0:195",
+  "semantic:1605.03481:1:0",
+  "semantic:1605.03481:4:0",
+  "semantic:1605.03481:7:0",
+  "semantic:1605.03481:6:214",
+  "semantic:1605.03481:1:93",
+  "semantic:1605.03481:2:564",
+  "semantic:1605.03481:2:845",
+  "semantic:1605.03481:2:0",
+  "semantic:1605.03481:2:229",
+  "semantic:1605.03481:1:445",
+  "semantic:1605.03481:8:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1032,
+   "chunk_id": "semantic:1605.03481:0:0"
+  },
+  {
+   "start": 1032,
+   "end": 2339,
+   "chunk_id": "semantic:1605.03481:0:195"
+  },
+  {
+   "start": 2347,
+   "end": 4037,
+   "chunk_id": "semantic:1605.03481:0:461"
+  },
+  {
+   "start": 9195,
+   "end": 9764,
+   "chunk_id": "semantic:1605.03481:3:0"
+  },
+  {
+   "start": 10651,
+   "end": 11811,
+   "chunk_id": "semantic:1605.03481:5:0"
+  },
+  {
+   "start": 11813,
+   "end": 12779,
+   "chunk_id": "semantic:1605.03481:6:0"
+  },
+  {
+   "start": 13351,
+   "end": 14071,
+   "chunk_id": "semantic:1605.03481:6:343"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The word-level baseline is a simple word-level encoder for tweets.",
+ "f1": 0.3333333333333333,
+ "seconds": 0.746307704374999,
+ "status": "ok"
+}

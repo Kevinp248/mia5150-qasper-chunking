@@ -1,0 +1,644 @@
+{
+ "source_sha256": "7dedf9c8e663209a0d471999b07fa7659746713ea679c6f71f8381fa0ea7d34a",
+ "paper_id": "1910.09982",
+ "method": "agentic",
+ "chunks": [
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 0,
+   "chunk_id": "agentic:1910.09982:0:0",
+   "start": 0,
+   "end": 1308,
+   "section": "Introduction",
+   "paragraph_ids": [
+    0,
+    1,
+    2
+   ],
+   "text": "Propaganda aims at influencing people's mindset with the purpose of advancing a specific agenda. In the Internet era, thanks to the mechanism of sharing in social networks, propaganda campaigns have the potential of reaching very large audiences BIBREF0, BIBREF1, BIBREF2.\n\nPropagandist news articles use specific techniques to convey their message, such as whataboutism, red Herring, and name calling, among many others (cf. Section SECREF3). Whereas proving intent is not easy, we can analyse the language of a claim/article and look for the use of specific propaganda techniques. Going at this fine-grained level can yield more reliable systems and it also makes it possible to explain to the user why an article was judged as propagandist by an automatic system.\n\nWith this in mind, we organised the shared task on fine-grained propaganda detection at the NLP4IF@EMNLP-IJCNLP 2019 workshop. The task is based on a corpus of news articles annotated with an inventory of 18 propagandist techniques at the fragment level. We hope that the corpus would raise interest outside of the community of researchers studying propaganda. For example, the techniques related to fallacies and the ones relying on emotions might provide a novel setting for researchers interested in Argumentation and Sentiment Analysis.",
+   "tokens": 277,
+   "bge_token_count": 277,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 1,
+   "chunk_id": "agentic:1910.09982:1:0",
+   "start": 1310,
+   "end": 2855,
+   "section": "Related Work",
+   "paragraph_ids": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "text": "Propaganda has been tackled mostly at the article level. BIBREF3 created a corpus of news articles labelled as propaganda, trusted, hoax, or satire. BIBREF4 experimented with a binarized version of that corpus: propaganda vs. the other three categories. BIBREF5 annotated a large binary corpus of propagandist vs. non-propagandist articles and proposed a feature-based system for discriminating between them. In all these cases, the labels were obtained using distant supervision, assuming that all articles from a given news outlet share the label of that outlet, which inevitably introduces noise BIBREF6.\n\nA related field is that of computational argumentation which, among others, deals with some logical fallacies related to propaganda. BIBREF7 presented a corpus of Web forum discussions with instances of ad hominem fallacy. BIBREF8, BIBREF9 introduced Argotario, a game to educate people to recognize and create fallacies, a by-product of which is a corpus with $1.3k$ arguments annotated with five fallacies such as ad hominem, red herring and irrelevant authority, which directly relate to propaganda.\n\nUnlike BIBREF8, BIBREF9, BIBREF7, our corpus uses 18 techniques annotated on the same set of news articles. Moreover, our annotations aim at identifying the minimal fragments related to a technique instead of flagging entire arguments.\n\nThe most relevant related work is our own, which is published in parallel to this paper at EMNLP-IJCNLP 2019 BIBREF10 and describes a corpus that is a subset of the one used for this shared task.",
+   "tokens": 350,
+   "bge_token_count": 350,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 2,
+   "chunk_id": "agentic:1910.09982:2:0",
+   "start": 2857,
+   "end": 3321,
+   "section": "Propaganda Techniques",
+   "paragraph_ids": [
+    7
+   ],
+   "text": "Propaganda uses psychological and rhetorical techniques to achieve its objective. Such techniques include the use of logical fallacies and appeal to emotions. For the shared task, we use 18 techniques that can be found in news articles and can be judged intrinsically, without the need to retrieve supporting information from external resources. We refer the reader to BIBREF10 for more details on the propaganda techniques; below we report the list of techniques:",
+   "tokens": 85,
+   "bge_token_count": 85,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 3,
+   "chunk_id": "agentic:1910.09982:3:0",
+   "start": 3323,
+   "end": 3435,
+   "section": "Propaganda Techniques ::: 1. Loaded language.",
+   "paragraph_ids": [
+    8
+   ],
+   "text": "Using words/phrases with strong emotional implications (positive or negative) to influence an audience BIBREF11.",
+   "tokens": 22,
+   "bge_token_count": 22,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 4,
+   "chunk_id": "agentic:1910.09982:4:0",
+   "start": 3437,
+   "end": 3579,
+   "section": "Propaganda Techniques ::: 2. Name calling or labeling.",
+   "paragraph_ids": [
+    9
+   ],
+   "text": "Labeling the object of the propaganda as something the target audience fears, hates, finds undesirable or otherwise loves or praises BIBREF12.",
+   "tokens": 30,
+   "bge_token_count": 30,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 5,
+   "chunk_id": "agentic:1910.09982:5:0",
+   "start": 3581,
+   "end": 3695,
+   "section": "Propaganda Techniques ::: 3. Repetition.",
+   "paragraph_ids": [
+    10
+   ],
+   "text": "Repeating the same message over and over again, so that the audience will eventually accept it BIBREF13, BIBREF12.",
+   "tokens": 27,
+   "bge_token_count": 27,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 6,
+   "chunk_id": "agentic:1910.09982:6:0",
+   "start": 3697,
+   "end": 3913,
+   "section": "Propaganda Techniques ::: 4. Exaggeration or minimization.",
+   "paragraph_ids": [
+    11
+   ],
+   "text": "Either representing something in an excessive manner: making things larger, better, worse, or making something seem less important or smaller than it actually is BIBREF14, e.g., saying that an insult was just a joke.",
+   "tokens": 47,
+   "bge_token_count": 47,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 7,
+   "chunk_id": "agentic:1910.09982:7:0",
+   "start": 3915,
+   "end": 3967,
+   "section": "Propaganda Techniques ::: 5. Doubt.",
+   "paragraph_ids": [
+    12
+   ],
+   "text": "Questioning the credibility of someone or something.",
+   "tokens": 8,
+   "bge_token_count": 8,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 8,
+   "chunk_id": "agentic:1910.09982:8:0",
+   "start": 3969,
+   "end": 4124,
+   "section": "Propaganda Techniques ::: 6. Appeal to fear/prejudice.",
+   "paragraph_ids": [
+    13
+   ],
+   "text": "Seeking to build support for an idea by instilling anxiety and/or panic in the population towards an alternative, possibly based on preconceived judgments.",
+   "tokens": 33,
+   "bge_token_count": 33,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 9,
+   "chunk_id": "agentic:1910.09982:9:0",
+   "start": 4126,
+   "end": 4281,
+   "section": "Propaganda Techniques ::: 7. Flag-waving.",
+   "paragraph_ids": [
+    14
+   ],
+   "text": "Playing on strong national feeling (or with respect to a group, e.g., race, gender, political preference) to justify or promote an action or idea BIBREF15.",
+   "tokens": 38,
+   "bge_token_count": 38,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 10,
+   "chunk_id": "agentic:1910.09982:10:0",
+   "start": 4283,
+   "end": 4493,
+   "section": "Propaganda Techniques ::: 8. Causal oversimplification.",
+   "paragraph_ids": [
+    15
+   ],
+   "text": "Assuming one cause when there are multiple causes behind an issue. We include scapegoating as well: the transfer of the blame to one person or group of people without investigating the complexities of an issue.",
+   "tokens": 42,
+   "bge_token_count": 42,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 11,
+   "chunk_id": "agentic:1910.09982:11:0",
+   "start": 4495,
+   "end": 4617,
+   "section": "Propaganda Techniques ::: 9. Slogans.",
+   "paragraph_ids": [
+    16
+   ],
+   "text": "A brief and striking phrase that may include labeling and stereotyping. Slogans tend to act as emotional appeals BIBREF16.",
+   "tokens": 27,
+   "bge_token_count": 27,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 12,
+   "chunk_id": "agentic:1910.09982:12:0",
+   "start": 4619,
+   "end": 4907,
+   "section": "Propaganda Techniques ::: 10. Appeal to authority.",
+   "paragraph_ids": [
+    17
+   ],
+   "text": "Stating that a claim is true simply because a valid authority/expert on the issue supports it, without any other supporting evidence BIBREF17. We include the special case where the reference is not an authority/expert, although it is referred to as testimonial in the literature BIBREF14.",
+   "tokens": 62,
+   "bge_token_count": 62,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 13,
+   "chunk_id": "agentic:1910.09982:13:0",
+   "start": 4909,
+   "end": 5143,
+   "section": "Propaganda Techniques ::: 11. Black-and-white fallacy, dictatorship.",
+   "paragraph_ids": [
+    18
+   ],
+   "text": "Presenting two alternative options as the only possibilities, when in fact more possibilities exist BIBREF13. As an extreme case, telling the audience exactly what actions to take, eliminating any other possible choice (dictatorship).",
+   "tokens": 43,
+   "bge_token_count": 43,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 14,
+   "chunk_id": "agentic:1910.09982:14:0",
+   "start": 5145,
+   "end": 5415,
+   "section": "Propaganda Techniques ::: 12. Thought-terminating cliché.",
+   "paragraph_ids": [
+    19
+   ],
+   "text": "Words or phrases that discourage critical thought and meaningful discussion about a given topic. They are typically short and generic sentences that offer seemingly simple answers to complex questions or that distract attention away from other lines of thought BIBREF18.",
+   "tokens": 45,
+   "bge_token_count": 45,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 15,
+   "chunk_id": "agentic:1910.09982:15:0",
+   "start": 5417,
+   "end": 5534,
+   "section": "Propaganda Techniques ::: 13. Whataboutism.",
+   "paragraph_ids": [
+    20
+   ],
+   "text": "Discredit an opponent's position by charging them with hypocrisy without directly disproving their argument BIBREF19.",
+   "tokens": 29,
+   "bge_token_count": 29,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 16,
+   "chunk_id": "agentic:1910.09982:16:0",
+   "start": 5536,
+   "end": 5759,
+   "section": "Propaganda Techniques ::: 14. Reductio ad Hitlerum.",
+   "paragraph_ids": [
+    21
+   ],
+   "text": "Persuading an audience to disapprove an action or idea by suggesting that the idea is popular with groups hated in contempt by the target audience. It can refer to any person or concept with a negative connotation BIBREF20.",
+   "tokens": 50,
+   "bge_token_count": 50,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 17,
+   "chunk_id": "agentic:1910.09982:17:0",
+   "start": 5761,
+   "end": 6164,
+   "section": "Propaganda Techniques ::: 15. Red herring.",
+   "paragraph_ids": [
+    22
+   ],
+   "text": "Introducing irrelevant material to the issue being discussed, so that everyone's attention is diverted away from the points made BIBREF11. Those subjected to a red herring argument are led away from the issue that had been the focus of the discussion and urged to follow an observation or claim that may be associated with the original claim, but is not highly relevant to the issue in dispute BIBREF20.",
+   "tokens": 80,
+   "bge_token_count": 80,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 18,
+   "chunk_id": "agentic:1910.09982:18:0",
+   "start": 6166,
+   "end": 6309,
+   "section": "Propaganda Techniques ::: 16. Bandwagon.",
+   "paragraph_ids": [
+    23
+   ],
+   "text": "Attempting to persuade the target audience to join in and take the course of action because “everyone else is taking the same action” BIBREF15.",
+   "tokens": 30,
+   "bge_token_count": 30,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 19,
+   "chunk_id": "agentic:1910.09982:19:0",
+   "start": 6311,
+   "end": 6568,
+   "section": "Propaganda Techniques ::: 17. Obfuscation, intentional vagueness, confusion.",
+   "paragraph_ids": [
+    24
+   ],
+   "text": "Using deliberately unclear words, to let the audience have its own interpretation BIBREF21, BIBREF11. For instance, when an unclear phrase with multiple possible meanings is used within the argument and, therefore, it does not really support the conclusion.",
+   "tokens": 51,
+   "bge_token_count": 51,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 20,
+   "chunk_id": "agentic:1910.09982:20:0",
+   "start": 6570,
+   "end": 6691,
+   "section": "Propaganda Techniques ::: 18. Straw man.",
+   "paragraph_ids": [
+    25
+   ],
+   "text": "When an opponent's proposition is substituted with a similar one which is then refuted in place of the original BIBREF22.",
+   "tokens": 27,
+   "bge_token_count": 27,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 21,
+   "chunk_id": "agentic:1910.09982:21:0",
+   "start": 6693,
+   "end": 6731,
+   "section": "Tasks",
+   "paragraph_ids": [
+    26
+   ],
+   "text": "The shared task features two subtasks:",
+   "tokens": 9,
+   "bge_token_count": 9,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 22,
+   "chunk_id": "agentic:1910.09982:22:0",
+   "start": 6733,
+   "end": 6904,
+   "section": "Tasks ::: Fragment-Level Classification task (FLC).",
+   "paragraph_ids": [
+    27
+   ],
+   "text": "Given a news article, detect all spans of the text in which a propaganda technique is used. In addition, for each span the propaganda technique applied must be identified.",
+   "tokens": 33,
+   "bge_token_count": 33,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 23,
+   "chunk_id": "agentic:1910.09982:23:0",
+   "start": 6906,
+   "end": 7142,
+   "section": "Tasks ::: Sentence-Level Classification task (SLC).",
+   "paragraph_ids": [
+    28
+   ],
+   "text": "A sentence is considered propagandist if it contains at least one propagandist fragment. We then define a binary classification task in which, given a sentence, the correct label, either propaganda or non-propaganda, is to be predicted.",
+   "tokens": 50,
+   "bge_token_count": 50,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 24,
+   "chunk_id": "agentic:1910.09982:24:0",
+   "start": 7144,
+   "end": 8445,
+   "section": "Data",
+   "paragraph_ids": [
+    29,
+    30,
+    31
+   ],
+   "text": "The input for both tasks consists of news articles in free-text format, collected from 36 propagandist and 12 non-propagandist news outlets and then annotated by professional annotators. More details about the data collection and the annotation, as well as statistics about the corpus can be found in BIBREF10, where an earlier version of the corpus is described, which includes 450 news articles. We further annotated 47 additional articles for the purpose of the shared task using the same protocol and the same annotators.\n\nThe training, the development, and the test partitions of the corpus used for the shared task consist of 350, 61, and 86 articles and of 16,965, 2,235, and 3,526 sentences, respectively. Figure FIGREF15 shows an annotated example, which contains several propaganda techniques. For example, the fragment babies on line 1 is an instance of both Name_Calling and Labeling. Note that the fragment not looking as though Trump killed his grandma on line 4 is an instance of Exaggeration_or_Minimisation and it overlaps with the fragment killed his grandma, which is an instance of Loaded_Language.\n\nTable TABREF23 reports the total number of instances per technique and the percentage with respect to the total number of annotations, for the training and for the development sets.",
+   "tokens": 283,
+   "bge_token_count": 283,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 25,
+   "chunk_id": "agentic:1910.09982:25:0",
+   "start": 8447,
+   "end": 8990,
+   "section": "Setup",
+   "paragraph_ids": [
+    32,
+    33,
+    34,
+    35
+   ],
+   "text": "The shared task had two phases: In the development phase, the participants were provided labeled training and development datasets; in the testing phase, testing input was further provided.\n\nThe participants tried to achieve the best performance on the development set. A live leaderboard kept track of the submissions.\n\nThe test set was released and the participants had few days to make final predictions.\n\nIn phase 2, no immediate feedback on the submissions was provided. The winner was determined based on the performance on the test set.",
+   "tokens": 100,
+   "bge_token_count": 100,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 26,
+   "chunk_id": "agentic:1910.09982:26:0",
+   "start": 8992,
+   "end": 9477,
+   "section": "Evaluation ::: FLC task.",
+   "paragraph_ids": [
+    36
+   ],
+   "text": "FLC is a composition of two subtasks: the identification of the propagandist text fragments and the identification of the techniques used (18-way classification task). While F$_1$ measure is appropriate for a multi-class classification task, we modified it to account for partial matching between the spans; see BIBREF10 for more details. We further computed an F$_1$ value for each propaganda technique (not shown below for the sake of saving space, but available on the leaderboard).",
+   "tokens": 107,
+   "bge_token_count": 107,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 27,
+   "chunk_id": "agentic:1910.09982:27:0",
+   "start": 9479,
+   "end": 9663,
+   "section": "Evaluation ::: SLC task.",
+   "paragraph_ids": [
+    37
+   ],
+   "text": "SLC is a binary classification task with imbalanced data. Therefore, the official evaluation measure for the task is the standard F$_1$ measure. We further report Precision and Recall.",
+   "tokens": 39,
+   "bge_token_count": 39,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 28,
+   "chunk_id": "agentic:1910.09982:28:0",
+   "start": 9665,
+   "end": 10145,
+   "section": "Baselines",
+   "paragraph_ids": [
+    38,
+    39
+   ],
+   "text": "The baseline system for the SLC task is a very simple logistic regression classifier with default parameters, where we represent the input instances with a single feature: the length of the sentence. The performance of this baseline on the SLC task is shown in Tables TABREF33 and TABREF34.\n\nThe baseline for the FLC task generates spans and selects one of the 18 techniques randomly. The inefficacy of such a simple random baseline is illustrated in Tables TABREF36 and TABREF41.",
+   "tokens": 106,
+   "bge_token_count": 106,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 29,
+   "chunk_id": "agentic:1910.09982:29:0",
+   "start": 10147,
+   "end": 10540,
+   "section": "Participants and Approaches",
+   "paragraph_ids": [
+    40,
+    41
+   ],
+   "text": "A total of 90 teams registered for the shared task, and 39 of them submitted predictions for a total of 3,065 submissions. For the FLC task, 21 teams made a total of 527 submissions, and for the SLC task, 35 teams made a total of 2,538 submissions.\n\nBelow, we give an overview of the approaches as described in the participants' papers. Tables TABREF28 and TABREF29 offer a high-level summary.",
+   "tokens": 96,
+   "bge_token_count": 96,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 30,
+   "chunk_id": "agentic:1910.09982:30:0",
+   "start": 10542,
+   "end": 11717,
+   "section": "Participants and Approaches ::: Teams Participating in the Fragment-Level Classification Only",
+   "paragraph_ids": [
+    42,
+    43
+   ],
+   "text": "Team newspeak BIBREF23 achieved the best results on the test set for the FLC task using 20-way word-level classification based on BERT BIBREF24: a word could belong to one of the 18 propaganda techniques, to none of them, or to an auxiliary (token-derived) class. The team fed one sentence at a time in order to reduce the workload. In addition to experimenting with an out-of-the-box BERT, they also tried unsupervised fine-tuning both on the 1M news dataset and on Wikipedia. Their best model was based on the uncased base model of BERT, with 12 Transformer layers BIBREF25, and 110 million parameters. Moreover, oversampling of the least represented classes proved to be crucial for the final performance. Finally, careful analysis has shown that the model pays special attention to adjectives and adverbs.\n\nTeam Stalin BIBREF26 focused on data augmentation to address the relatively small size of the data for fine-tuning contextual embedding representations based on ELMo BIBREF27, BERT, and Grover BIBREF28. The balancing of the embedding space was carried out by means of synthetic minority class over-sampling. Then, the learned representations were fed into an LSTM.",
+   "tokens": 270,
+   "bge_token_count": 270,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 31,
+   "chunk_id": "agentic:1910.09982:31:0",
+   "start": 11719,
+   "end": 13184,
+   "section": "Participants and Approaches ::: Teams Participating in the Sentence-Level Classification Only",
+   "paragraph_ids": [
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "text": "Team CAUnLP BIBREF29 used two context-aware representations based on BERT. In the first representation, the target sentence is followed by the title of the article. In the second representation, the previous sentence is also added. They performed subsampling in order to deal with class imbalance, and experimented with BERT$_{BASE}$ and BERT$_{LARGE}$\n\nTeam LIACC BIBREF30 used hand-crafted features and pre-trained ELMo embeddings. They also observed a boost in performance when balancing the dataset by dropping some negative examples.\n\nTeam JUSTDeep BIBREF31 used a combination of models and features, including word embeddings based on GloVe BIBREF32 concatenated with vectors representing affection and lexical features. These were combined in an ensemble of supervised models: bi-LSTM, XGBoost, and variations of BERT.\n\nTeam YMJA BIBREF33 also based their approach on fine-tuned BERT. Inspired by kaggle competitions on sentiment analysis, they created an ensemble of models via cross-validation.\n\nTeam jinfen BIBREF34 used a logistic regression model fed with a manifold of representations, including TF.IDF and BERT vectors, as well as vocabularies and readability measures.\n\nTeam Tha3aroon BIBREF35 implemented an ensemble of three classifiers: two based on BERT and one based on a universal sentence encoder BIBREF36.\n\nTeam NSIT BIBREF37 explored three of the most popular transfer learning models: various versions of ELMo, BERT, and RoBERTa BIBREF38.\n\n",
+   "tokens": 334,
+   "bge_token_count": 334,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 31,
+   "chunk_id": "agentic:1910.09982:31:334",
+   "start": 13184,
+   "end": 13507,
+   "section": "Participants and Approaches ::: Teams Participating in the Sentence-Level Classification Only",
+   "paragraph_ids": [
+    51,
+    52
+   ],
+   "text": "Team Mindcoders BIBREF39 combined BERT, Bi-LSTM and Capsule networks BIBREF40 into a single deep neural network and pre-trained the resulting network on corpora used for related tasks, e.g., emotion classification.\n\nFinally, team ltuorp BIBREF41 used an attention transformer using BERT trained on Wikipedia and BookCorpus.",
+   "tokens": 77,
+   "bge_token_count": 77,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 32,
+   "chunk_id": "agentic:1910.09982:32:0",
+   "start": 13509,
+   "end": 15238,
+   "section": "Participants and Approaches ::: Teams Participating in Both Tasks",
+   "paragraph_ids": [
+    53,
+    54,
+    55
+   ],
+   "text": "Team MIC-CIS BIBREF42 participated in both tasks. For the sentence-level classification, they used a voting ensemble including logistic regression, convolutional neural networks, and BERT, in all cases using FastText embeddings BIBREF43 and pre-trained BERT models. Beside these representations, multiple features of readability, sentiment and emotions were considered. For the fragment-level task, they used a multi-task neural sequence tagger, based on LSTM-CRF BIBREF44, in conjunction with linguistic features. Finally, they applied sentence- and fragment-level models jointly.\n\nTeam CUNLP BIBREF45 considered two approaches for the sentence-level task. The first approach was based on fine-tuning BERT. The second approach complemented the fine-tuned BERT approach by feeding its decision into a logistic regressor, together with features from the Linguistic Inquiry and Word Count (LIWC) lexicon and punctuation-derived features. Similarly to BIBREF42, for the fragment-level problem they used a Bi-LSTM-CRF architecture, combining both character- and word-level embeddings.\n\nTeam ProperGander BIBREF46 also used BERT, but they paid special attention to the imbalance of the data, as well as to the differences between training and testing. They showed that augmenting the training data by oversampling yielded improvements when testing on data that is temporally far from the training (by increasing recall). In order to deal with the imbalance, they performed cost-sensitive classification, i.e., the errors on the smaller positive class were more costly. For the fragment-level classification, inspired by named entity recognition, they used a model based on BERT using Continuous Random Field stacked on top of an LSTM.",
+   "tokens": 377,
+   "bge_token_count": 377,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 33,
+   "chunk_id": "agentic:1910.09982:33:0",
+   "start": 15240,
+   "end": 16168,
+   "section": "Evaluation Results",
+   "paragraph_ids": [
+    56,
+    57
+   ],
+   "text": "The results on the test set for the SLC task are shown in Table TABREF33, while Table TABREF34 presents the results on the development set at the end of phase 1 (cf. Section SECREF6). The general decrease of the F$_1$ values between the development and the test set could indicate that systems tend to overfit on the development set. Indeed, the winning team ltuorp chose the parameters of their system both on the development set and on a subset of the training set in order to improve the robustness of their system.\n\nTables TABREF36 and TABREF41 report the results on the test and on the development sets for the FLC task. For this task, the results tend to be more stable across the two sets. Indeed, team newspeak managed to almost keep the same difference in performance with respect to team Antiganda. Note that team MIC-CIS managed to reach the third position despite never having submitted a run on the development set.",
+   "tokens": 208,
+   "bge_token_count": 208,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 34,
+   "chunk_id": "agentic:1910.09982:34:0",
+   "start": 16170,
+   "end": 17034,
+   "section": "Conclusion and Further Work",
+   "paragraph_ids": [
+    58,
+    59
+   ],
+   "text": "We have described the NLP4IF@EMNLP-IJCNLP 2019 shared task on fine-grained propaganda identification. We received 25 and 12 submissions on the test set for the sentence-level classification and the fragment-level classification tasks, respectively. Overall, the sentence-level task was easier and most submitted systems managed to outperform the baseline. The fragment-level task proved to be much more challenging, with lower absolute scores, but most teams still managed to outperform the baseline.\n\nWe plan to make the schema and the dataset publicly available to be used beyond NLP4IF. We hope that the corpus would raise interest outside of the community of researchers studying propaganda: the techniques related to fallacies and the ones relying on emotions might provide a novel setting for researchers interested in Argumentation and Sentiment Analysis.\n\n",
+   "tokens": 171,
+   "bge_token_count": 171,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 34,
+   "chunk_id": "agentic:1910.09982:34:171",
+   "start": 17034,
+   "end": 17495,
+   "section": "Conclusion and Further Work",
+   "paragraph_ids": [
+    60,
+    61,
+    62,
+    63
+   ],
+   "text": "As a kind of advertisement, Task 11 at SemEval 2020 is a follow up of this shared task. It features two complimentary tasks:\n\nGiven a free-text article, identify the propagandist text spans.\n\nGiven a text span already flagged as propagandist and its context, identify the specific propaganda technique it contains.\n\nThis setting would allow participants to focus their efforts on binary sequence labeling for Task 1 and on multi-class classification for Task 2.",
+   "tokens": 95,
+   "bge_token_count": 95,
+   "fallback_status": false
+  },
+  {
+   "method": "agentic",
+   "paper_id": "1910.09982",
+   "section_id": 35,
+   "chunk_id": "agentic:1910.09982:35:0",
+   "start": 17497,
+   "end": 18149,
+   "section": "Acknowledgments",
+   "paragraph_ids": [
+    64,
+    65
+   ],
+   "text": "This research is part of the Propaganda Analysis Project, which is framed within the Tanbih project. The Tanbih project aims to limit the effect of “fake news”, propaganda, and media bias by making users aware of what they are reading, thus promoting media literacy and critical thinking, which is arguably the best way to address disinformation and “fake news.” The project is developed in collaboration between the Qatar Computing Research Institute (QCRI), HBKU and the MIT Computer Science and Artificial Intelligence Laboratory (CSAIL).\n\nThe corpus for the task was annotated by A Data Pro, a company that performs high-quality manual annotations.",
+   "tokens": 137,
+   "bge_token_count": 137,
+   "fallback_status": false
+  }
+ ],
+ "index_seconds": 0.9023979970002074
+}

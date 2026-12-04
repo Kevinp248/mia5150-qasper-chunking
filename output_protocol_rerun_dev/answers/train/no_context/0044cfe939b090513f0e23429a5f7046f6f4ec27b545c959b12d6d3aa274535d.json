@@ -1,0 +1,22 @@
+{
+ "split": "train",
+ "condition": "no_context",
+ "pid": "1912.09152",
+ "qid": "1c68d18b4b65c4d75dc199d2043079490f6310f8",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are the two PharmaCoNER subtasks?",
+ "prompt": "Question: What are the two PharmaCoNER subtasks?\nAnswer:",
+ "references": [
+  "Entity identification with offset mapping and concept indexing"
+ ],
+ "ranked_chunk_ids": [],
+ "packed": [],
+ "context_tokens": 0,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "PharmaCoNER has two subtasks: entity recognition and relation extraction.",
+ "f1": 0.23529411764705882,
+ "seconds": 0.20204147487498858,
+ "status": "ok"
+}

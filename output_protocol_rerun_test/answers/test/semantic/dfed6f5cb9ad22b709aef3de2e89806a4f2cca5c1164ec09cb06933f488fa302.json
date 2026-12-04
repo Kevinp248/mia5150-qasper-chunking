@@ -1,0 +1,86 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1805.04558",
+ "qid": "cdbbba22e62bc9402aea74ac5960503f59e984ff",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what was the size of the datasets?",
+ "prompt": "Passages:\n[Passage 1 | Task and Data Description]\nBIBREF7 \n\nTwo labeled datasets were provided to the participants: a training set containing 10,822 tweets and a development set containing 4,845 tweets. These datasets were distributed as lists of tweet IDs, and the participants needed to download the tweets using the provided Python script. However, only about 60–70% of the tweets were accessible at the time of download (May 2017). The training set contained several hundreds of duplicate or near-duplicate messages, which we decided to remove. Near-duplicates were defined as tweets containing mostly the same text but differing in user mentions, punctuation, or other non-essential context. A separate test set of 9,961 tweets was provided without labels at the evaluation period. \n\n[Passage 2 | Task and Data Description]\nThis set was distributed to the participants, in full, by email. Table TABREF1 shows the number of instances we used for training and testing our model.\n\nTask 1 was a rerun of the shared task organized in 2016. BIBREF7 The best result obtained in 2016 was INLINEFORM0 . BIBREF8 The participants in the 2016 challenge employed various statistical machine learning techniques, such as Support Vector Machines, Maximum Entropy classifiers, Random Forests, and other ensembles. BIBREF8 , BIBREF9 A variety of features (e.g., word INLINEFORM1 -grams, word embeddings, sentiment, and topic models) as well as extensive medical resources (e.g., UMLS, lexicons of ADRs, drug lists, and lists of known drug-side effect pairs) were explored.\n\n Task 2: Classification of Tweets for Medication Intake\n\nTask 2 was formulated as follows: given a tweet, determine if it mentions personal medication intake, possible medication intake, or no intake is mentioned. This was a multi-class classification problem with three classes:\n\n\n\n[Passage 3 | Task and Data Description]\nThe official evaluation metric for this task was micro-averaged F-score of the class 1 (intake) and class 2 (possible intake): INLINEFORM0 INLINEFORM1 \n\nInformation on how the data was collected and annotated was not available until after the evaluation.\n\nTwo labeled datasets were provided to the participants: a training set containing 8,000 tweets and a development set containing 2,260 tweets. As for Task 1, the training and development sets were distributed through tweet IDs and a download script. Around 95% of the tweets were accessible through download. Again, we removed duplicate and near-duplicate messages. A separate test set of 7,513 tweets was provided without labels at the evaluation period. This set was distributed to the participants, in full, by email. Table TABREF7 shows the number of instances we used for training and testing our model.\n\nFor each task, three submissions were allowed from each participating team.\n\n[Passage 4 | Official Submissions]\nFor each task, our team submitted three sets of predictions. The submissions differed in the sets of features and parameters used to train the classification models (Table TABREF32 ).\n\nWhile developing the system for Task 1 we noticed that the results obtained through cross-validation on the training data were almost 13 percentage points higher than the results obtained by the model trained on the full training set and applied on the development set. This drop in performance was mostly due to a drop in precision. This suggests that the datasets had substantial differences in the language use, possibly because they were collected and annotated at separate times. Therefore, we decided to optimize the parameters and features for submission 1 and submission 2 using two different strategies. \n\n[Passage 5 | Official Submissions]\nThe models for the three submissions were trained as follows:\n\nSubmission 1: we randomly split the development set into 5 equal folds. We trained a classification model on the combination of four folds and the full training set, and tested the model on the remaining fifth fold of the development set. The procedure was repeated five times, each time testing on a different fold. The feature set and the classification parameters that resulted in the best INLINEFORM0 were used to train the final model.\n\nSubmission 2: the features and parameters were selected based on the performance of the model trained on the full training set and tested on the full development set.\n\nSubmission 3: we used the same features and parameters as in submission 1, except we trained an ensemble of three models, varying the class distribution in the sub-sampling procedure (1:2, 1:3, and 1:4).\n\n For Task 2, the features and parameters were selected based on the cross-validation results run on the combination of the training and development set. We randomly split the development set into 3 equal folds. We trained a classification model on the combination of two folds and the full training set, and tested the model on the remaining third fold of the development set. The procedure was repeated three times, each time testing on a different fold. The models for the three submissions were trained as follows:\n\nSubmission 1: we used the features and parameters that gave the best results during cross-validation.\n\nSubmission 2: we used the same features and parameters as in submission 1, but added features derived from two domain resources: the ADR lexicon and the Pronoun lexicon.\n\nSubmission 3: we used the same features as in submission 1, but changed the SVM C parameter to 0.1.\n\n For both tasks and all submissions, the final models were trained on the combination of the full training set and full development set, and applied on the test set.\n\n[Passage 6 | Results and Discussion]\nTask 1 (Classification of Tweets for ADR)\n\n[Passage 7 | Results and Discussion]\nTable TABREF42 shows the performance of our best system (submission 1) when one of the feature groups is removed. In this task, the general textual features (row b) played a bigger role in the overall performance than the domain-specific (row c) or sentiment lexicon (row d) features. Removing this group of features results in more than 2.5 percentage points drop in the F-measure affecting both precision and recall (row b). However, removing any one feature subgroup in this group (e.g., general INLINEFORM0 -grams, general clusters, general embeddings, etc.) results only in slight drop or even increase in the performance (rows b.1–b.4). This indicates that the features in this group capture similar information. Among the domain-specific features, the INLINEFORM1 -grams generalized over domain terms are the most useful. The model trained without these INLINEFORM2 -grams features performs almost one percentage point worse than the model that uses all the features (row c.1). The sentiment lexicon features were not helpful (row d).\n\nOur strategy of handling class imbalance through class weights did not prove successful on the test set (even though it resulted in increase of one point in F-measure in the cross-validation experiments). The model trained with the default class weights of 1 for all classes performs 0.7 percentage points better than the model trained with the class weights selected in cross-validation (row e).\n\nThe difference in how people can express medication intake vs. how they express that they have not taken a medication can be rather subtle. \n\nQuestion: what was the size of the datasets?\nAnswer:",
+ "references": [
+  "10822, 4845",
+  "training set containing 10,822 tweets and a development set containing 4,845 tweets, test set of 9,961 tweets was provided without labels, training set containing 8,000 tweets and a development set containing 2,260 tweets, test set of 7,513 tweets"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1805.04558:1:184",
+  "semantic:1805.04558:5:0",
+  "semantic:1805.04558:1:579",
+  "semantic:1805.04558:1:352",
+  "semantic:1805.04558:5:147",
+  "semantic:1805.04558:6:1253",
+  "semantic:1805.04558:6:0",
+  "semantic:1805.04558:3:212",
+  "semantic:1805.04558:3:579",
+  "semantic:1805.04558:6:320",
+  "semantic:1805.04558:2:0",
+  "semantic:1805.04558:6:1055",
+  "semantic:1805.04558:4:684",
+  "semantic:1805.04558:6:674",
+  "semantic:1805.04558:7:0",
+  "semantic:1805.04558:1:0",
+  "semantic:1805.04558:4:182",
+  "semantic:1805.04558:4:973",
+  "semantic:1805.04558:4:397",
+  "semantic:1805.04558:3:0",
+  "semantic:1805.04558:8:0",
+  "semantic:1805.04558:4:0",
+  "semantic:1805.04558:0:0",
+  "semantic:1805.04558:0:309",
+  "semantic:1805.04558:8:129",
+  "semantic:1805.04558:6:1587"
+ ],
+ "packed": [
+  {
+   "start": 3867,
+   "end": 4604,
+   "chunk_id": "semantic:1805.04558:1:184"
+  },
+  {
+   "start": 4604,
+   "end": 5618,
+   "chunk_id": "semantic:1805.04558:1:352"
+  },
+  {
+   "start": 5618,
+   "end": 6558,
+   "chunk_id": "semantic:1805.04558:1:579"
+  },
+  {
+   "start": 14770,
+   "end": 15568,
+   "chunk_id": "semantic:1805.04558:5:0"
+  },
+  {
+   "start": 15568,
+   "end": 17505,
+   "chunk_id": "semantic:1805.04558:5:147"
+  },
+  {
+   "start": 17507,
+   "end": 17548,
+   "chunk_id": "semantic:1805.04558:6:0"
+  },
+  {
+   "start": 23097,
+   "end": 24678,
+   "chunk_id": "semantic:1805.04558:6:1253"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The training set contained several hundreds of duplicate or near-duplicate messages, which we decided to remove.",
+ "f1": 0.11764705882352941,
+ "seconds": 0.6113057183749788,
+ "status": "ok"
+}

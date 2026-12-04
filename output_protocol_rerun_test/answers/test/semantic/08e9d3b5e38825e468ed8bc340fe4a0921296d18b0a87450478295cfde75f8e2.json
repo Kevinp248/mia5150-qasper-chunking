@@ -1,0 +1,106 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1908.07721",
+ "qid": "0b10cfa61595b21bf3ff13b4df0fe1c17bbbf4e9",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How do they perform the joint training?",
+ "prompt": "Passages:\n[Passage 1 | Related Work]\nEntity and relation extraction is to extract relational entity triplets which are composed of two entities and their relationship. Pipeline and joint learning are two kinds of methods to handle this task. Pipeline methods try to solve it as two subsequent tasks, namely named entity recognition (NER) and relation classification (RC), while joint learning methods attempt to solve the two tasks simultaneously.\n\n[Passage 2 | Related Work ::: Relation Classification]\nThe former are based on feature-basedBIBREF17, BIBREF18, BIBREF19 or kernel-basedBIBREF20 approaches. These models usually spend a lot of time on feature engineering. Neural network methods can extract the relation features without complicated feature engineering. e.g., convolutional neural network BIBREF21, BIBREF22, BIBREF23, recurrent neural network BIBREF24 and long short term memory BIBREF25, BIBREF26. In medical domain, there are recurrent capsule network BIBREF27 and domain invariant convolutional neural network BIBREF28. However, These methods cannot utilize the joint features between entity and relation, resulting in lower generalization performance when compared with joint learning methods.\n\n[Passage 3 | Related Work ::: Joint Entity and Relation Extraction]\nJoint entity and relation extraction tasks solve NER and RC simultaneously. Compared with pipeline methods, joint learning methods are able to capture the joint features between entities and relations BIBREF29.\n\nState-of-the-art joint learning methods can be divided into two categories, i.e., joint tagging and parameter sharing methods. Joint tagging transforms NER and RC tasks into sequence tagging tasks through a specially designed tagging scheme, e.g., novel tagging scheme proposed by Zheng et al. BIBREF3. Parameter sharing mechanism shares the feature extraction layer in the models of NER and RC. Compared to joint tagging methods, parameter sharing methods are able to effectively process multi-map problem. The most commonly shared parameter layer in medical domain is the Bi-LSTM network BIBREF9. However, compared with language model, the feature extraction ability of Bi-LSTM is relatively weaker, and the model cannot obtain pre-training knowledge through a large amount of unsupervised corpora, which further reduces the robustness of extracted features.\n\n[Passage 4 | Proposed Method ::: BERT Language Model]\nAdditionally, MASK matrix is used to control the range of attention, which will be analyzed in detail in Section SECREF14.\n\nIn summary, SA-encoder obtains the corresponding context-dependent representation by inputting the sequence $S$ and the MASK matrix:\n\nFinally, the output of SA-encoder is passed to the corresponding downstream task layer to get the final results. In BERT, SA-encoder can connect several downstream task layers. In terms of the content in the paper, the tasks are NER and RC, which will be further detailed in Section SECREF25 and SECREF32.\n\n[Passage 5 | Proposed Method ::: Focused Attention Model]\nIn addition, the segmentation point $K$ is a hyperparameter, which is discussed in Section SECREF47.\n\nGiven a sequence, we add a $[CLS]$ token in front of the sequence as BERT does, and a $[SEP]$ token at the end of the sequence as the end symbol. After the Embedding layer, the initial vector of each word in the sequence $S$ is represented as $H_0$, and is calculated by Equation (DISPLAY_FORM9). Then we input $H_0$ to the former $N-K$ multi-head self-attention layers. In theses layers, attention of a single word is evenly distributed on all the words in the sentence to capture the context information. Given the output (${H}_{m-1}$) from the $(m-1)$-th layer, the output of current layer is calculated as:\n\nwhere $MASK^{all}\\in {\\lbrace 1\\rbrace }^{T\\times T}$ indicates each word calculates attention with all the other words of the sequence.\n\nThe remaining $K$ layers focus on words of downstream task by task-specific matrix $MASK^{task}$ based on dynamic range attention mechanism. Given the output\n\n[Passage 6 | Proposed Method ::: Focused Attention Model ::: The Construction of NER Downstream Task Layer]\nAfterwards, layer ranks the sequence of tags by means of transition probabilities of the CRF layer. Finally, the probability distribution of tags is obtained by softmax function:\n\n$H_N^{ner}$ is the output of STR-encoder when given $MASK^{ner}$, $H_N^{ner}[1:T]$ denotes the representation of all words except $[CLS]$ token. $H_p^{ner}$ is the emission probability matrix of CRF layer, $Score(L|H_p^{ner})$ represents the score of the tag sequence $L$, $A_{L_{t-1},L_t}$ means the probability of the $(t-1)$-th tag transfering to the $t$-th tag, and ${H_p^{ner}}_{t,L_t}$ represents the probability that the $t$-th word is predicted as an $L_t$ tag. $p_{ner}(L|S,MASK^{ner},MASK^{all})$ indicates the probabilities of the tag sequence $L$ when given $S$, $MASK^{ner}$ and $MASK^{all}$, and $J$ is the possible tag sequence.\n\nThe loss function of NER is shown as Equation (DISPLAY_FORM29), and the training goal is to minimize $L_{ner}$, where $L^{\\prime }$ indicates the real tag sequence.\n\n[Passage 7 | Proposed Method ::: Joint Learning]\nNote that, the parameters are shared in the model except the downstream task layers of NER and RC, which enables STR-encoder to learn the joint features of entities and relations. Moreover, compared with the existing parameter sharing model (e.g., Joint-Bi-LSTMBIBREF6), the feature representation ability of STR-encoder is improved by the feature extraction ability of BERT and its knowledge obtained through pre-training.\n\n[Passage 8 | Experimental Studies]\nIn this section, we compare the proposed model with NER, RC and joint models. Dataset description and evaluation metrics are first introduced in the following contents, followed by the experimental settings and results.\n\n[Passage 9 | Experimental Analysis ::: Ablation Analysis]\nIn order to evaluate the influence of joint learning, we train NER and RC models separately as an ablation experiment. In addition, we use correct entities to evaluate RC, exclude the effect of NER results on the RC results, and independently compare the NRE and RC tasks.\n\nAs shown in Table TABREF49, compared with training separately, the results are improved by 0.52% score in F$_1$score for NER and 2.37% score in F$_1$score for RC. It shows that joint learning can help to learn the joint features between NER and RC and improves the accuracy of two tasks at the same time. For NER, precision score is improved by 1.55%, but recall score is reduced by 0.55%. One possible reason is that, although the relationship type can guide the model to learn more accurate entity types, it also introduces some uncontrollable noise. In summary, joint learning is an effective method to obtain the best performance.\n\nQuestion: How do they perform the joint training?\nAnswer:",
+ "references": [
+  "They train a single model that integrates a BERT language model as a shared parameter layer on NER and RC tasks.",
+  "They perform joint learning through shared parameters for NER and RC."
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1908.07721:21:0",
+  "semantic:1908.07721:4:0",
+  "semantic:1908.07721:1:0",
+  "semantic:1908.07721:13:0",
+  "semantic:1908.07721:15:0",
+  "semantic:1908.07721:10:138",
+  "semantic:1908.07721:6:645",
+  "semantic:1908.07721:3:133",
+  "semantic:1908.07721:8:214",
+  "semantic:1908.07721:0:470",
+  "semantic:1908.07721:18:338",
+  "semantic:1908.07721:8:527",
+  "semantic:1908.07721:3:0",
+  "semantic:1908.07721:8:0",
+  "semantic:1908.07721:0:800",
+  "semantic:1908.07721:12:0",
+  "semantic:1908.07721:18:0",
+  "semantic:1908.07721:19:0",
+  "semantic:1908.07721:10:0",
+  "semantic:1908.07721:0:379",
+  "semantic:1908.07721:6:332",
+  "semantic:1908.07721:11:0",
+  "semantic:1908.07721:22:0",
+  "semantic:1908.07721:0:0",
+  "semantic:1908.07721:6:511",
+  "semantic:1908.07721:20:0",
+  "semantic:1908.07721:2:0",
+  "semantic:1908.07721:17:0",
+  "semantic:1908.07721:16:0",
+  "semantic:1908.07721:9:0",
+  "semantic:1908.07721:0:981",
+  "semantic:1908.07721:5:0",
+  "semantic:1908.07721:14:0",
+  "semantic:1908.07721:6:0",
+  "semantic:1908.07721:23:0",
+  "semantic:1908.07721:7:0"
+ ],
+ "packed": [
+  {
+   "start": 4814,
+   "end": 5224,
+   "chunk_id": "semantic:1908.07721:1:0"
+  },
+  {
+   "start": 6885,
+   "end": 7594,
+   "chunk_id": "semantic:1908.07721:3:133"
+  },
+  {
+   "start": 7596,
+   "end": 8668,
+   "chunk_id": "semantic:1908.07721:4:0"
+  },
+  {
+   "start": 11418,
+   "end": 11981,
+   "chunk_id": "semantic:1908.07721:6:645"
+  },
+  {
+   "start": 13820,
+   "end": 14829,
+   "chunk_id": "semantic:1908.07721:8:214"
+  },
+  {
+   "start": 16909,
+   "end": 17898,
+   "chunk_id": "semantic:1908.07721:10:138"
+  },
+  {
+   "start": 20011,
+   "end": 20434,
+   "chunk_id": "semantic:1908.07721:13:0"
+  },
+  {
+   "start": 20706,
+   "end": 20925,
+   "chunk_id": "semantic:1908.07721:15:0"
+  },
+  {
+   "start": 26315,
+   "end": 27223,
+   "chunk_id": "semantic:1908.07721:21:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "They train NER and RC models separately as an ablation experiment.",
+ "f1": 0.42857142857142855,
+ "seconds": 0.7856089371250619,
+ "status": "ok"
+}

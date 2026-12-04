@@ -1,0 +1,86 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "2004.02363",
+ "qid": "37ac705166fa87dc74fe86575bf04bea56cc4930",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what evaluation metrics were used?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nis the primary objective of this work.\n\nWe focus on buyer-seller negotiations BIBREF4 where two individuals negotiate the price of a given product. Leveraging the recent advancements BIBREF7, BIBREF8 in pre-trained language encoders, we attempt to predict negotiation outcomes early on in the conversation, in a completely data-driven manner (Figure FIGREF3). Early prediction of outcomes is essential for effective planning of an automatically negotiating agent. Although there have been attempts to gain insights into negotiations BIBREF9, BIBREF10, to the best of our knowledge, we are the first to study early natural language cues through a data-driven neural system (Section SECREF3). Our evaluations show that natural language allows the models to make better predictions by looking at only a fraction of the negotiation. Rather than just realizing the strategy in natural language, our empirical results suggest that language can be crucial in the planning as well. We provide a sample negotiation from the test set BIBREF4 along with our model predictions in Table TABREF1.\n\n[Passage 2 | Experimental Details]\nWe perform experiments on the CB dataset to primarily answer two questions: 1) Is it feasible to predict negotiation outcomes without observing the complete conversation between the buyer and seller? 2) To what extent does the natural language incorporation help in the prediction? In order to answer these questions, we compare our model empirically with a number of baseline methods. This section presents the methods we compare to, the training setup and the evaluation metrics.\n\nMethods: The first baseline is the Listing Price (LP) where the model ignores the negotiation and returns the listing price of the product. Similarly, we use Target Price (TP), where the model just returns the target price for the buyer. We also consider the mean of Listing and Target price (TP+LP/2) as another baseline. Although trivial, these baselines help in benchmarking our results and also show good performance in some cases.\n\nNext, we build another baseline which completely ignores the natural language incorporation. In this case, the model only sees a sequence of prices shared across the messages in the negotiation. We keep the input format the same as our model and all the parameters are randomly initialized to remove learning from natural language. We refer to this model as Prices-only.\n\nWe compare two variants for BERT\n\n[Passage 3 | Experimental Details]\n-based models. First, for the BERT method, we keep only the first [CLS] token in the input and then train the model with fine-tuning using a single feed-forward network on top of the [CLS] representation. Secondly, we call our complete approach as BERT+GRU, where we use a recurrent network with BERT fine-tuning, as depicted in Figure FIGREF3.\n\nTraining Details: Given the multiple segments in our model input and small data size, we use BERT-base BIBREF8, having output dimension of 768. To tackle the variance in product prices across different categories, all prices in the inputs and outputs were normalized by the listing price. The predictions were unnormalized before final evaluations. Further, we only considered the negotiations where an agreement was reached. These were the instances for which ground truth was available ($\\sim 75\\%$ of the data). We use a two-layer GRU with a dropout of $0.1$ and 50 hidden units. The models were trained for a maximum of 5000 iterations, with AdamW optimizer BIBREF13, a learning rate of 2x$10^{^-5}$ and a batch size of 4. We used \n\n[Passage 4 | Experimental Details]\na linear warmup schedule for the first $0.1$ fraction of the steps. All the hyper-parameters were optimized on the provided development set.\n\nEvaluation Metrics: We study the variants of the same model by training with different proportions of the negotiation seen, namely, $f \\in \\lbrace 0.0, 0.2, 0.4, 0.6, 0.8, 1.0\\rbrace $. We compare the models on two evaluation metrics: MAE: Mean Absolute Error between the predicted and ground-truth agreed prices along with Accuracy$\\pm k$: the percentage of cases where the predicted price lies within $k$ percent of the ground-truth. We use $k=5$ and $k=10$ in our experiments.\n\n[Passage 5 | Results and Discussion]\nWe present our results in Figure FIGREF6. We also show Accuracy$\\pm 10$ for different product categories in the Appendix. First, Target Price (TP) and (TP+LP)/2 prove to be strong baselines, with the latter achieving $61.07\\%$ Accuracy$\\pm 10$. This performance is also attested by relatively strong numbers on the other metrics as well. Prices-only, which does not incorporate any knowledge from natural language, fails to beat the average baseline even with $60\\%$ of the negotiation history. This can be attributed to the observation that in many negotiations, before discussing the price, buyers tend to get more information about the product by exchanging messages: what is the condition of the product, how old it is, is there an urgency for any of the buyer/seller and so on. Incorporating natural language in both the scenario and event messages paves the way to leverage such cues and make better predictions early on in the conversation, as depicted in the plots. Both BERT and BERT-GRU consistently perform well on the complete test set. There is no clear winner, although using a recurrent network proves to be more helpful in the early stages of the negotiation. Note that BERT method \n\n[Passage 6 | Results and Discussion]\nstill employs multiple [SEP] tokens along with alternating segment embeddings (Section SECREF3). Without this usage, the fine-tuning pipeline proves to be inadequate. Overall, BERT-GRU achieves $67.08\\%$ Accuracy$\\pm 10$ with just the product scenario, reaching to $71.16\\%$ with $60\\%$ of the messages and crosses $90\\%$ as more\n\n[Passage 7 | Results and Discussion]\nobserve that the model predictions at $f$=$0.2$ increase when the buyer shows more interest in the product, indicating more willingness to pay. With the capability to incorporate cues from natural language, such a framework can be used in the future to get negotiation feedback, in order to guide the planning of a negotiating agent. This can be a viable middle-ground between following the average human behavior through supervised learning or exploring the wild by optimizing on rewards using reinforcement learning BIBREF6, BIBREF4.\n\n[Passage 8 | Conclusion]\nWe presented a framework to attempt early predictions of the agreed product prices in buyer-seller negotiations. We construct sentence templates to encode the product scenario, exchanged messages and associated auxiliary information into the same hidden space. By combining a recurrent network and the pre-trained BERT encoder, our model leverages natural language cues in the exchanged messages to predict the negotiation outcomes early on in the conversation. With this capability, such a framework can be used in a feedback mechanism to guide the planning of a negotiating agent.\n\n[Passage 9 | Category-wise performance]\nWe show the category-wise performance in Figure FIGREF11.\n\nQuestion: what evaluation metrics were used?\nAnswer:",
+ "references": [
+  "Accuracy,  MAE: Mean Absolute Error ",
+  "MAE: Mean Absolute Error, Accuracy$\\pm k$",
+  "MAE: Mean Absolute Error, Accuracy$\\pm k$"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:2004.02363:3:512",
+  "fixed:2004.02363:6:0",
+  "fixed:2004.02363:4:0",
+  "fixed:2004.02363:3:0",
+  "fixed:2004.02363:0:256",
+  "fixed:2004.02363:5:0",
+  "fixed:2004.02363:4:512",
+  "fixed:2004.02363:3:256",
+  "fixed:2004.02363:4:256",
+  "fixed:2004.02363:2:0",
+  "fixed:2004.02363:2:256",
+  "fixed:2004.02363:1:0",
+  "fixed:2004.02363:0:0",
+  "fixed:2004.02363:1:256",
+  "fixed:2004.02363:1:512"
+ ],
+ "packed": [
+  {
+   "start": 1391,
+   "end": 2473,
+   "chunk_id": "fixed:2004.02363:0:256"
+  },
+  {
+   "start": 6800,
+   "end": 8124,
+   "chunk_id": "fixed:2004.02363:3:0"
+  },
+  {
+   "start": 8124,
+   "end": 9205,
+   "chunk_id": "fixed:2004.02363:3:256"
+  },
+  {
+   "start": 9205,
+   "end": 9826,
+   "chunk_id": "fixed:2004.02363:3:512"
+  },
+  {
+   "start": 9828,
+   "end": 11026,
+   "chunk_id": "fixed:2004.02363:4:0"
+  },
+  {
+   "start": 11026,
+   "end": 11355,
+   "chunk_id": "fixed:2004.02363:4:256"
+  },
+  {
+   "start": 12138,
+   "end": 12673,
+   "chunk_id": "fixed:2004.02363:4:512"
+  },
+  {
+   "start": 12675,
+   "end": 13257,
+   "chunk_id": "fixed:2004.02363:5:0"
+  },
+  {
+   "start": 13259,
+   "end": 13316,
+   "chunk_id": "fixed:2004.02363:6:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "MAE: Mean Absolute Error between the predicted and ground-truth agreed prices along with Accuracy±k: the percentage of cases where the predicted price lies within k percent of the ground-truth.",
+ "f1": 0.3225806451612903,
+ "seconds": 0.6584705380000742,
+ "status": "ok"
+}

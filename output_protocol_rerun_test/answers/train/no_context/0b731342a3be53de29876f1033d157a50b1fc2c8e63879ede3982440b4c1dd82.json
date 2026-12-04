@@ -1,0 +1,22 @@
+{
+ "split": "train",
+ "condition": "no_context",
+ "pid": "1808.00265",
+ "qid": "17f5f4a5d943c91d46552fb75940b67a72144697",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "By how much do they outperform existing state-of-the-art VQA models?",
+ "prompt": "Question: By how much do they outperform existing state-of-the-art VQA models?\nAnswer:",
+ "references": [
+  "the rank-correlation for MFH model increases by 36.4% when is evaluated in VQA-HAT dataset and 7.7% when is evaluated in VQA-X"
+ ],
+ "ranked_chunk_ids": [],
+ "packed": [],
+ "context_tokens": 0,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable. The given text does not provide information on how well these models perform compared to others.",
+ "f1": 0.0,
+ "seconds": 0.20204147487498858,
+ "status": "ok"
+}

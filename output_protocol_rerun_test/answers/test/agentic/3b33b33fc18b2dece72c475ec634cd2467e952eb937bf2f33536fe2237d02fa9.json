@@ -1,0 +1,106 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1910.14589",
+ "qid": "290ebf0d1c49b67a6d1858366be751d89086a78b",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what automatic evaluation is performed?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nVery detailed information about social venues such as restaurants is available from user-generated reviews in applications like Google Maps, TripAdvisor or Foursquare. Most of these reviews are written in the local language and are not directly exploitable by foreign visitors: an analysis of the Foursquare database shows that, in Paris, only 49% of the restaurants have at least one review in English. It can be much worse for other cities and languages (e.g., only 1% of Seoul restaurants for a French-only speaker).\n\nMachine Translation of such\n\n[Passage 2 | Introduction]\nWe asked professionals to translate 11.5k French Foursquare reviews (18k sentences) to English. We believe that this resource will be valuable to the community for training and evaluating MT systems addressing challenges posed by user-generated content, which we discuss in detail in this paper.\n\nWe conduct extensive experiments and combine techniques that seek to solve these challenges (e.g., factored case, noise generation, domain adaptation with tags) on top of a strong Transformer baseline. In addition to BLEU evaluation and human evaluation, we use targeted metrics that measure how well polysemous words are translated, or how well sentiments expressed in the original review can still be recovered from its translation.\n\n[Passage 3 | Related work]\nAddressing the technical issues of robustness and adaptation of an NMT system is decisive for real-world deployment, but evaluation is also critical. This aspect is stressed by BIBREF13 (NMT of curated hotel descriptions), who point out that automatic metrics like BLEU tend to neglect semantic differences that have a small textual footprint, but may be seriously misleading in practice, for instance by interpreting available parking as if it meant free parking. To mitigate this, we conduct additional evaluations of our models: human evaluation, translation accuracy of polysemous words, and indirect evaluation with sentiment analysis.\n\n[Passage 4 | Task description ::: Corpus description]\nWe sampled 11.5k French reviews from Foursquare, mostly in the food category, split them into 18k sentences, and grouped them into train, valid and test sets (see Table TABREF6). The French reviews contain on average 1.5 sentences and 17.9 words. Then, we hired eight professional translators to translate them to English. Two of them created the training set by post-editing (PE) the outputs of baseline NMT systems. The other six translated the valid and test sets from scratch. They were asked to translate (or post-edit) the reviews sentence-by-sentence (to avoid any alignment problem), but they could see the full context. We manually filtered the test set to remove translations that were not satisfactory. The full reviews and additional metadata (e.g., location and type of the restaurant) are also available as part of this resource, to encourage research on contextual machine translation.\n\nFoursquare-HT was translated from scratch by the same translators who post-edited Foursquare-PE. While we did not use it in this work, it can be used as extra training or development data. We also release a human translation of the French-language test set (668 sentences) of the Aspect-Based Sentiment Analysis task at SemEval 2016 BIBREF14.\n\n[Passage 5 | Experiments ::: Evaluation methodology]\nDuring our work, we used BLEU BIBREF28 on newstest[2012, 2013] to ensure that our models stayed good on a more general domain, and on Foursquare-valid to measure performance on the Foursquare domain.\n\nFor sake of brevity, we only give the final BLEU scores on newstest2014 and Foursquare-test. Scores on Foursquare-valid, and MTNT-test (for comparison with BIBREF0, BIBREF2) are given in Appendix. We evaluate “detokenized” MT outputs against raw references using SacreBLEU BIBREF29.\n\nIn addition to BLEU, we do an indirect evaluation on an Aspect-Based Sentiment Analysis (ABSA) task, a human evaluation, and a task-related evaluation based on polysemous words.\n\n[Passage 6 | Experiments ::: BLEU evaluation ::: Capital letters]\nTable TABREF41 compares the case handling techniques presented in Section SECREF10. To better evaluate the robustness of our models to changes of case, we built 3 synthetic test sets from Foursquare-test, with the same target, but all source words in upper, lower or title case.\n\nInline and factored case perform equally well, significantly better than the default (cased) model, especially on all-uppercase inputs. Lowercasing the source is a good option, but gives a slightly lower score on regular Foursquare-test. Finally, synthetic case noise added to the source gives surprisingly good results. It could also be combined with factored or inline case.\n\n[Passage 7 | Experiments ::: BLEU evaluation ::: Natural noise]\nTable TABREF44 compares the baseline “inline case” model with the same model augmented with natural noise (Section SECREF17). Performance is the same on Foursquare-test, but significantly better on newstest2014 artificially augmented with Foursquare-like noise.\n\n[Passage 8 | Experiments ::: Targeted evaluation ::: Indirect evaluation with sentiment analysis]\nWe also measure adequacy by how well the translation preserves the polarity of the sentence regarding various aspects. To evaluate this, we perform an indirect evaluation on the SemEval 2016 Aspect-Based Sentiment Analysis (ABSA) task BIBREF14. We use our internal ABSA systems trained on English or French SemEval 2016 data. The evaluation is done on the SemEval 2016 French test set: either the original version (ABSA French), or its translation (ABSA English). As shown in Table TABREF61, translations obtained with domain-adapted models lead to significantly better scores on ABSA than the generic models.\n\n[Passage 9 | Experiments ::: Human Evaluation]\nWe conduct a human evaluation to confirm the observations with BLEU and to overcome some of the limitations of this metric.\n\nWe select 4 MT models for evaluation (see Table TABREF63) and show their 4 outputs at once, sentence-by-sentence, to human judges, who are asked to rank them given the French source sentence in context (with the full review). For each pair of models, we count the number of wins, ties and losses, and apply the Wilcoxon signed-rank test.\n\nWe took the first 300 test sentences to create 6 tasks of 50 sentences each. Then we asked bilingual colleagues to rank the output of 4 models by their translation quality. They were asked to do one or more of these tasks. The judge did not know about the list of models, nor the model that produced any given translation. We got 12 answers. The inter-judge Kappa coefficient ranged from 0.29 to 0.63, with an average of 0.47, which is a good value given the difficulty of the task. Table TABREF63 gives the results of the evaluation, which confirm our observations with BLEU.\n\nWe also did a larger-scale monolingual evaluation using Amazon Mechanical Turk (see Appendix), which lead to similar conclusions.\n\nQuestion: what automatic evaluation is performed?\nAnswer:",
+ "references": [
+  "BLEU BIBREF28, indirect evaluation on an Aspect-Based Sentiment Analysis (ABSA) task,  task-related evaluation based on polysemous words",
+  "BLEU, accuracy"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1910.14589:29:0",
+  "agentic:1910.14589:23:0",
+  "agentic:1910.14589:22:0",
+  "agentic:1910.14589:28:0",
+  "agentic:1910.14589:1:365",
+  "agentic:1910.14589:0:165",
+  "agentic:1910.14589:24:0",
+  "agentic:1910.14589:3:0",
+  "agentic:1910.14589:0:0",
+  "agentic:1910.14589:20:0",
+  "agentic:1910.14589:30:0",
+  "agentic:1910.14589:26:0",
+  "agentic:1910.14589:15:0",
+  "agentic:1910.14589:25:0",
+  "agentic:1910.14589:13:0",
+  "agentic:1910.14589:12:0",
+  "agentic:1910.14589:25:214",
+  "agentic:1910.14589:4:0",
+  "agentic:1910.14589:8:0",
+  "agentic:1910.14589:14:0",
+  "agentic:1910.14589:27:0",
+  "agentic:1910.14589:2:0",
+  "agentic:1910.14589:4:284",
+  "agentic:1910.14589:1:0",
+  "agentic:1910.14589:6:0",
+  "agentic:1910.14589:17:0",
+  "agentic:1910.14589:18:0",
+  "agentic:1910.14589:25:82",
+  "agentic:1910.14589:11:0",
+  "agentic:1910.14589:21:0",
+  "agentic:1910.14589:9:0",
+  "agentic:1910.14589:19:0",
+  "agentic:1910.14589:16:0",
+  "agentic:1910.14589:10:0",
+  "agentic:1910.14589:7:0",
+  "agentic:1910.14589:5:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 548,
+   "chunk_id": "agentic:1910.14589:0:0"
+  },
+  {
+   "start": 806,
+   "end": 1537,
+   "chunk_id": "agentic:1910.14589:0:165"
+  },
+  {
+   "start": 3209,
+   "end": 3849,
+   "chunk_id": "agentic:1910.14589:1:365"
+  },
+  {
+   "start": 3968,
+   "end": 5212,
+   "chunk_id": "agentic:1910.14589:3:0"
+  },
+  {
+   "start": 16334,
+   "end": 16996,
+   "chunk_id": "agentic:1910.14589:22:0"
+  },
+  {
+   "start": 16998,
+   "end": 17654,
+   "chunk_id": "agentic:1910.14589:23:0"
+  },
+  {
+   "start": 17656,
+   "end": 17917,
+   "chunk_id": "agentic:1910.14589:24:0"
+  },
+  {
+   "start": 20181,
+   "end": 20790,
+   "chunk_id": "agentic:1910.14589:28:0"
+  },
+  {
+   "start": 20792,
+   "end": 21963,
+   "chunk_id": "agentic:1910.14589:29:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "Human evaluation, translation accuracy of polysemous words, and indirect evaluation with sentiment analysis.",
+ "f1": 0.4827586206896552,
+ "seconds": 0.7027764871249929,
+ "status": "ok"
+}

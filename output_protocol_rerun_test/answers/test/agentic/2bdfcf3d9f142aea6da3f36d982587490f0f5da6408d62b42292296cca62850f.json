@@ -1,0 +1,94 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "2004.03090",
+ "qid": "c66e0aa86b59bbf9e6a1dc725fb9785473bfa137",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which news outlets did they focus on?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nLarge repositories of textual communications (e.g. forum and microblog posts) have gained recent popularity as proxies for dialog BIBREF0, BIBREF1, BIBREF2. However, conversations in these settings differ from natural dialog: turns may be sparsely scattered over a large temporal span, contain distinct syntax and vocabulary BIBREF3, and differ greatly in formality and focus BIBREF4. In this paper, we investigate how appropriate such data is for modeling natural dialog, and introduce Interview, a new high-quality large-scale open-domain conversational dataset grounded in interview settings with annotations for specific speaker roles.\n\nWe compare the performance of state-of-the-art language models fine-tuned on Interview and other popular conversational datasets, demonstrating that Interview contains more complex dialog and better models the characteristics of natural spoken conversations. Our dataset is an order of magnitude larger than existing high-quality natural dialog datasets and contains speaker role annotations for each turn, facilitating the development of conversational agents and assistive systems for settings involving specific speaker roles, such as doctor-patient interviews or hosted talk shows.\n\nIn particular, we explore the tasks of role modeling in media dialog and role change detection on Interview and find that leveraging role information can enable more nuanced, on-topic and natural dialog generation, as well as improve role change classification performance.\n\nIn summary, we present Interview, the first large-scale open-domain media dialog dataset. We explore two tasks for which it serves as a promising benchmark dataset: speaker role modeling and speaker change detection. We build simple yet strong models to show quantitatively that role labels from Interview improve performance on such tasks. \n\n[Passage 2 | Introduction]\nInterview's scale, spoken origins, role diversity, and complex utterances make it a better source for grounded open-domain conversations.\n\n[Passage 3 | Related Works]\nBroadly speaking, dialog and conversation datasets can be classified as constrained (goal-oriented) or open-domain, written or spoken, and scripted or spontaneous BIBREF5. In the realm of written dialog, the closest proxy to natural dialog comes in the form of role-play-style BIBREF6 conversations, featuring two agents instructed to participate in a constrained conversation. This setup has seen recent usage to construct goal-oriented BIBREF7, BIBREF8 and grounded conversations BIBREF9, BIBREF10. These datasets are expensive to collect at scale and are heavily constrained/guided by the instructions given to participants. Several initiatives have recorded and manually transcribed natural conversations occurring in the course of normal life, resulting in small, high-quality natural dialog datasets BIBREF11, BIBREF12, BIBREF13, BIBREF14. We explore an alternative venue for collecting a large-scale dataset of natural dialog: conversations and interviews on public radio.\n\nThe US Defense Advanced Research Projects Agency (DARPA) has undertaken efforts to collect broadcast and informal conversation from public and private sources including messaging boards, SMS BIBREF15, and broadcast newswire content BIBREF16, BIBREF17. However, it proves difficult to adopt these datasets as widely available benchmarks on dialog modeling tasks, as they come with a substantial cost ($100-$1000 per dataset/year, covering up to a hundred hours of transcribed conversation). In this vein, we contribute an open-access large-scale corpus of cleanly annotated broadcast media dialog.\n\nBIBREF18 explores the patterns and discourse within media dialog and contrast the associated speaker role dynamics with spontaneous natural conversation. The author manually annotates and investigates 24 hours of Israeli news television programs. \n\n[Passage 4 | Related Works]\nWe see an opportunity for the investigation of speaker dynamics and significance of speaker roles at scale with our dataset.\n\n\n\n[Passage 5 | Interview Dataset]\nWe collect a novel dataset of 105K multi-party interview transcripts for 7 programs on National Public Radio (NPR) over 20 years (1999–2019), total of 10k hours. These transcripts contain a total of 3M turns comprising 7.5M sentences (127M words) from 184K speakers, of which 287 are hosts. To investigate role-play in media dialog, we curate a subset, Interview 2P, with two roles: a host and a guest, comprising 23K two-party conversations encompassing 455K turns, with 1.24M sentences and 21.7M words.\n\nIn these two-party conversations, each speaker takes an average of nine turns per dialog. Guests tend to speak longer on their turns, with 1.6x as many sentences spoken and 2x as many words per turn, and also use a more diverse vocabulary (1.6x size). Meanwhile, hosts ask five times as many questions as guests, with 40% of their dialog turns containing questions. When asking questions, hosts and guests use interrogative forms BIBREF26 at the same rate (65%). We note that the host and guest roles have differing discourse patterns, which support the notion of role modeling.\n\n[Passage 6 | Interview Dataset ::: Comparison with Other Datasets]\nWe show statistics for Interview compared to other dialog datasets in tab:nprstats.\n\n[Passage 7 | Tasks and Experiments]\nWe additionally explore two tasks that are facilitated by speaker role annotations in Interview: 1) generating appropriate responses for a specific role given a conversation history (speaker role modeling); and 2) predicting whether a new speaker will interject on the next sentence of a conversation. These tasks are crucial components to building fluent and role-specific dialog systems, for settings such as healthcare and customer service.\n\n[Passage 8 | Tasks and Experiments ::: Task 1: Role Modeling ::: Performance]\nSpeaker-conditioned models generate utterances closer to gold length than speaker-agnostic baselines, with significantly lower perplexity and higher BLEU scores. This indicates that including speaker information promotes the generation of higher fidelity responses. Our speaker models, especially Speaker GPT2, produce the most inquisitive responses (59.4% question-asking rate).\n\nIn an interview setting, it is also important for host utterances to be related to the conversation at hand. We evaluate the content similarity between generated responses and the dialog history. We show that our speaker-conditioned models generate responses with the most noun-phrases / topical references. These also overlap the most with topics in the dialog history, indicating topical relatedness. We note that gold responses include more noun phrases with lower historical overlap, possibly due to hosts bringing up new topics.\n\n[Passage 9 | Tasks and Experiments ::: Task 2: Role Change Detection]\nWe also investigate role change detection as a binary classification task for two-party dialogs. As a single turn of dialog may consist of multiple sentences, we aim to use a series of historical sentences and their speakers to classify\n\n[Passage 10 | Conclusion]\nWe contribute a large-scale media dialog dataset that can act as a benchmark for complex open-domain, role-dependent grounded dialog. We present baseline model for role-conditioned dialog generation and show that they benefit from speaker information when added. In future work, we aim to perform temporal analyses of trends and biases within Interview and take advantage of the news setting to investigate external knowledge grounding in long natural conversations. These directions could potentially lead to more coherent free-form and assistive dialog systems.\n\nQuestion: Which news outlets did they focus on?\nAnswer:",
+ "references": [
+  "natural dialog",
+  "Unanswerable",
+  "NPR"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:2004.03090:11:0",
+  "agentic:2004.03090:2:0",
+  "agentic:2004.03090:1:0",
+  "agentic:2004.03090:4:0",
+  "agentic:2004.03090:0:365",
+  "agentic:2004.03090:7:0",
+  "agentic:2004.03090:3:371",
+  "agentic:2004.03090:0:0",
+  "agentic:2004.03090:1:379",
+  "agentic:2004.03090:10:0",
+  "agentic:2004.03090:5:0",
+  "agentic:2004.03090:3:0",
+  "agentic:2004.03090:8:0",
+  "agentic:2004.03090:6:158",
+  "agentic:2004.03090:6:0",
+  "agentic:2004.03090:1:401",
+  "agentic:2004.03090:12:0",
+  "agentic:2004.03090:9:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 1844,
+   "chunk_id": "agentic:2004.03090:0:0"
+  },
+  {
+   "start": 1844,
+   "end": 1981,
+   "chunk_id": "agentic:2004.03090:0:365"
+  },
+  {
+   "start": 1983,
+   "end": 3809,
+   "chunk_id": "agentic:2004.03090:1:0"
+  },
+  {
+   "start": 3809,
+   "end": 3935,
+   "chunk_id": "agentic:2004.03090:1:379"
+  },
+  {
+   "start": 4720,
+   "end": 5804,
+   "chunk_id": "agentic:2004.03090:2:0"
+  },
+  {
+   "start": 7488,
+   "end": 7571,
+   "chunk_id": "agentic:2004.03090:3:371"
+  },
+  {
+   "start": 7573,
+   "end": 8016,
+   "chunk_id": "agentic:2004.03090:4:0"
+  },
+  {
+   "start": 11019,
+   "end": 11933,
+   "chunk_id": "agentic:2004.03090:7:0"
+  },
+  {
+   "start": 13467,
+   "end": 13703,
+   "chunk_id": "agentic:2004.03090:10:0"
+  },
+  {
+   "start": 14801,
+   "end": 15364,
+   "chunk_id": "agentic:2004.03090:11:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "National Public Radio",
+ "f1": 0.0,
+ "seconds": 0.6943754598750047,
+ "status": "ok"
+}

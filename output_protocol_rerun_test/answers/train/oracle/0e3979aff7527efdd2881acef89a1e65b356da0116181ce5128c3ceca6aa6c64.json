@@ -1,0 +1,29 @@
+{
+ "split": "train",
+ "condition": "oracle",
+ "pid": "1910.06061",
+ "qid": "8951fde01b1643fcb4b91e51f84e074ce3b69743",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How they evaluate their approach?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nOur contributions are as follows: We propose to cluster the input words with the help of additional, unlabeled data. Based on this partition of the feature space, we obtain different confusion matrices that describe the relationship between clean and noisy labels. We evaluate our newly proposed models and related baselines in several low-resource settings across different languages with real, distantly supervised data with non-synthetic noise. The advanced modeling of the noisy labels substantially improves the performance up to 36% over methods without noise-handling and up to 9% over all other noise-handling baselines.\n\nQuestion: How they evaluate their approach?\nAnswer:",
+ "references": [
+  "They  evaluate newly proposed models in several low-resource settings across different languages with real, distantly supervised data with non-synthetic noise"
+ ],
+ "ranked_chunk_ids": [
+  null
+ ],
+ "packed": [
+  {
+   "start": 1297,
+   "end": 1925
+  }
+ ],
+ "context_tokens": 125,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "They evaluate their approach in several low-resource settings across different languages with real, distantly supervised data with non-synthetic noise.",
+ "f1": 0.8717948717948718,
+ "seconds": 0.5261857919999784,
+ "status": "ok"
+}

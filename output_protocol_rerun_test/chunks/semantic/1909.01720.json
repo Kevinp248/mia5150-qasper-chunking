@@ -1,0 +1,568 @@
+{
+ "source_sha256": "c21478db7ee94434299c6e76802b8e2015132ee8c8d112dcf4b61056d9744d93",
+ "paper_id": "1909.01720",
+ "method": "semantic",
+ "chunks": [
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 0,
+   "chunk_id": "semantic:1909.01720:0:0",
+   "start": 0,
+   "end": 782,
+   "section": "Introduction",
+   "paragraph_ids": [
+    0
+   ],
+   "text": "In recent years, the proliferation of fake news with various content, high-speed spreading, and extensive influence has become an increasingly alarming issue. A concrete instance was cited by Time Magazine in 2013 when a false announcement of Barack Obama's injury in a White House explosion “wiped off 130 Billion US Dollars in stock value in a matter of seconds\". Other examples, an analysis of the US Presidential Election in 2016 BIBREF0 revealed that fake news was widely shared during the three months prior to the election with 30 million total Facebook shares of 115 known pro-Trump fake stories and 7.6 million of 41 known pro-Clinton fake stories. Therefore, automatically detecting fake news has attracted significant research attention in both industries and academia.\n\n",
+   "tokens": 147,
+   "bge_token_count": 147,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 0,
+   "chunk_id": "semantic:1909.01720:0:147",
+   "start": 782,
+   "end": 1319,
+   "section": "Introduction",
+   "paragraph_ids": [
+    1
+   ],
+   "text": "Most existing methods devise deep neural networks to capture credibility features for fake news detection. Some methods provide in-depth analysis of text features, e.g., linguistic BIBREF1, semantic BIBREF2, emotional BIBREF3, stylistic BIBREF4, etc. On this basis, some work additionally extracts social context features (a.k.a. meta-data features) as credibility features, including source-based BIBREF5, user-centered BIBREF6, post-based BIBREF7 and network-based BIBREF8, etc. These methods have attained a certain level of success. ",
+   "tokens": 131,
+   "bge_token_count": 131,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 0,
+   "chunk_id": "semantic:1909.01720:0:278",
+   "start": 1319,
+   "end": 2056,
+   "section": "Introduction",
+   "paragraph_ids": [
+    1,
+    2
+   ],
+   "text": "Additionally, recent researches BIBREF9, BIBREF10 find that doubtful and opposing voices against fake news are always triggered along with its propagation. Fake news tends to provoke controversies compared to real news BIBREF11, BIBREF12. Therefore, stance analysis of these controversies can serve as valuable credibility features for fake news detection.\n\nThere is an effective and novel way to improve the performance of fake news detection combined with stance analysis, which is to build multi-task learning models to jointly train both tasks BIBREF13, BIBREF14, BIBREF15. These approaches model information sharing and representation reinforcement between the two tasks, which expands valuable features for their respective tasks. ",
+   "tokens": 139,
+   "bge_token_count": 139,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 0,
+   "chunk_id": "semantic:1909.01720:0:417",
+   "start": 2056,
+   "end": 2838,
+   "section": "Introduction",
+   "paragraph_ids": [
+    2,
+    3
+   ],
+   "text": "However, prominent drawback to these methods and even typical multi-task learning methods, like the shared-private model, is that the shared features in the shared layer are equally sent to their respective tasks without filtering, which causes that some useless and even adverse features are mixed in different tasks, as shown in Figure FIGREF2(a). By that the network would be confused by these features, interfering effective sharing, and even mislead the predictions.\n\nTo address the above problems, we design a sifted multi-task learning model with filtering mechanism (Figure FIGREF2(b)) to detect fake news by joining stance detection task. Specifically, we introduce a selected sharing layer into each task after the shared layer of the model for filtering shared features. ",
+   "tokens": 155,
+   "bge_token_count": 155,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 0,
+   "chunk_id": "semantic:1909.01720:0:572",
+   "start": 2838,
+   "end": 3983,
+   "section": "Introduction",
+   "paragraph_ids": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "text": "The selected sharing layer composes of two cells: gated sharing cell for discarding useless features and attention sharing cell for focusing on features that are conducive to their respective tasks. Besides, to better capture long-range dependencies and improve the parallelism of the model, we apply transformer encoder module BIBREF16 to our model for encoding input representations of both tasks. Experimental results reveal that the proposed model outperforms the compared methods and gains new benchmarks.\n\nIn summary, the contributions of this paper are as follows:\n\nWe explore a selected sharing layer relying on gate mechanism and attention mechanism, which can selectively capture valuable shared features between tasks of fake news detection and stance detection for respective tasks.\n\nThe transformer encoder is introduced into our model for encoding inputs of both tasks, which enhances the performance of our method by taking advantages of its long-range dependencies and parallelism.\n\nExperiments on two public, widely used fake news datasets demonstrate that our method significantly outperforms previous state-of-the-art methods.",
+   "tokens": 216,
+   "bge_token_count": 216,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 1,
+   "chunk_id": "semantic:1909.01720:1:0",
+   "start": 3985,
+   "end": 4623,
+   "section": "Related Work",
+   "paragraph_ids": [
+    8
+   ],
+   "text": "Fake News Detection Exist studies for fake news detection can be roughly summarized into two categories. The first category is to extract or construct comprehensive and complex features with manual ways BIBREF5, BIBREF8, BIBREF17. The second category is to automatically capture deep features based on neural networks. There are two ways in this category. One is to capture linguistic features from text content, such as semantic BIBREF7, BIBREF18, writing styles BIBREF4, and textual entailments BIBREF19. The other is to focus on gaining effective features from the organic integration of text and user interactions BIBREF20, BIBREF21. ",
+   "tokens": 137,
+   "bge_token_count": 137,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 1,
+   "chunk_id": "semantic:1909.01720:1:137",
+   "start": 4623,
+   "end": 5743,
+   "section": "Related Work",
+   "paragraph_ids": [
+    8,
+    9,
+    10
+   ],
+   "text": "User interactions include users' behaviours, profiles, and networks between users. In this work, following the second way, we automatically learn representations of text and stance information from response and forwarding (users' behaviour) based on multi-task learning for fake news detection.\n\nStance Detection The researches BIBREF22, BIBREF23 demonstrate that the stance detected from fake news can serve as an effective credibility indicator to improve the performance of fake news detection. The common way of stance detection in rumors is to catch deep semantics from text content based on neural networksBIBREF24. For instance, Kochkina et al.BIBREF25 project branch-nested LSTM model to encode text of each tweet considering the features and labels of the predicted tweets for stance detection, which reflects the best performance in RumourEval dataset. In this work, we utilize transformer encoder to acquire semantics from responses and forwarding of fake news for stance detection.\n\nMulti-task Learning A collection of improved models BIBREF26, BIBREF27, BIBREF28 are developed based on multi-task learning. ",
+   "tokens": 233,
+   "bge_token_count": 233,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 1,
+   "chunk_id": "semantic:1909.01720:1:370",
+   "start": 5743,
+   "end": 6585,
+   "section": "Related Work",
+   "paragraph_ids": [
+    10
+   ],
+   "text": "Especially, shared-private model, as a popular multi-task learning model, divides the features of different tasks into private and shared spaces, where shared features, i.e., task-irrelevant features in shared space, as supplementary features are used for different tasks. Nevertheless, the shared space usually mixes some task-relevant features, which makes the learning of different tasks introduce noise. To address this issue, Liu et al. BIBREF29 explore an adversarial shared-private model to alleviate the shared and private latent feature spaces from interfering with each other. However, these models transmit all shared features in the shared layer to related tasks without distillation, which disturb specific tasks due to some useless and even harmful shared features. How to solve this drawback is the main challenge of this work.",
+   "tokens": 164,
+   "bge_token_count": 164,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 2,
+   "chunk_id": "semantic:1909.01720:2:0",
+   "start": 6587,
+   "end": 6969,
+   "section": "Method",
+   "paragraph_ids": [
+    11
+   ],
+   "text": "We propose a novel sifted multi-task learning method on the ground of shared-private model to jointly train the tasks of stance detection and fake news detection, filter original outputs of shared layer by a selected sharing layer. Our model consists of a 4-level hierarchical structure, as shown in Figure FIGREF6. Next, we will describe each level of our proposed model in detail.",
+   "tokens": 78,
+   "bge_token_count": 78,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 3,
+   "chunk_id": "semantic:1909.01720:3:0",
+   "start": 6971,
+   "end": 7922,
+   "section": "Method ::: Input Embeddings",
+   "paragraph_ids": [
+    12
+   ],
+   "text": "In our notation, a sentence of length $l$ tokens is indicated as ${\\rm \\textbf {X}}=\\lbrace x_1, x_2, ... ,x_l\\rbrace $. Each token is concatenated by word embeddings and position embeddings. Word embeddings $w_i$ of token $x_i$ are a $d_w$-dimensional vector obtained by pre-trained Word2Vec model BIBREF30, i.e., $w_i \\in \\mathbb {R}^{d_w}$. Position embeddings refer to vectorization representations of position information of words in a sentence. We employ one-hot encoding to represent position embeddings $p_i$ of token $x_i$, where $p_i \\in \\mathbb {R}^{d_p}$, $d_p$ is the positional embedding dimension. Therefore, the embeddings of a sentence are represented as $ {\\rm \\textbf {E}}=\\lbrace [w_1;p_1 ], [w_2;p_2], ..., [w_l;p_l]\\rbrace , {\\rm \\textbf {E}}\\in \\mathbb {R}^{l \\times (d_p+d_w)}$. In particular, we adopt one-hot encoding to embed positions of tokens, rather than sinusoidal position encoding recommended in BERT model BIBREF31. ",
+   "tokens": 350,
+   "bge_token_count": 350,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 3,
+   "chunk_id": "semantic:1909.01720:3:350",
+   "start": 7922,
+   "end": 8126,
+   "section": "Method ::: Input Embeddings",
+   "paragraph_ids": [
+    12
+   ],
+   "text": "The reason is that our experiments show that compared with one-hot encoding, sinusoidal position encoding not only increases the complexity of models but also performs poorly on relatively small datasets.",
+   "tokens": 38,
+   "bge_token_count": 38,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 4,
+   "chunk_id": "semantic:1909.01720:4:0",
+   "start": 8128,
+   "end": 9437,
+   "section": "Method ::: Shared-private Feature Extractor",
+   "paragraph_ids": [
+    13,
+    14,
+    15
+   ],
+   "text": "Shared-private feature extractor is mainly used for extracting shared features and private features among different tasks. In this paper, we apply the encoder module of transformer BIBREF16 (henceforth, transformer encoder) to the shared-private extractor of our model. Specially, we employ two transformer encoders to encode the input embeddings of the two tasks as their respective private features. A transformer encoder is used to encode simultaneously the input embeddings of the two tasks as shared features of both tasks. This process is illustrated by the shared-private layer of Figure FIGREF6. The red box in the middle denotes the extraction of shared features and the left and right boxes represent the extraction of private features of two tasks. Next, we take the extraction of the private feature of fake news detection as an example to elaborate on the process of transformer encoder.\n\nThe kernel of transformer encoder is the scaled dot-product attention, which is a special case of attention mechanism. It can be precisely described as follows:\n\nwhere ${\\rm \\textbf {Q}} \\in \\mathbb {R}^{l \\times (d_p+d_w)}$, ${\\rm \\textbf {K}} \\in \\mathbb {R}^{l \\times (d_p+d_w)}$, and ${\\rm \\textbf {V}} \\in \\mathbb {R}^{l \\times (d_p+d_w)}$ are query matrix, key matrix, and value matrix, respectively. ",
+   "tokens": 347,
+   "bge_token_count": 347,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 4,
+   "chunk_id": "semantic:1909.01720:4:347",
+   "start": 9437,
+   "end": 10427,
+   "section": "Method ::: Shared-private Feature Extractor",
+   "paragraph_ids": [
+    15,
+    16,
+    17
+   ],
+   "text": "In our setting, the query ${\\rm \\textbf {Q}}$ stems from the inputs itself, i.e., ${\\rm \\textbf {Q}}={\\rm \\textbf {K}}={\\rm \\textbf {V}}={\\rm \\textbf {E}}$.\n\nTo explore the high parallelizability of attention, transformer encoder designs a multi-head attention mechanism based on the scaled dot-product attention. More concretely, multi-head attention first linearly projects the queries, keys and values $h$ times by using different linear projections. Then $h$ projections perform the scaled dot-product attention in parallel. Finally, these results of attention are concatenated and once again projected to get the new representation. Formally, the multi-head attention can be formulated as follows:\n\nwhere ${\\rm \\textbf {W}}_i^Q \\in \\mathbb {R}^{(d_p+d_w) \\times d_k}$, ${\\rm \\textbf {W}}_i^K \\in \\mathbb {R}^{(d_p+d_w) \\times d_k}$, ${\\rm \\textbf {W}}_i^V \\in \\mathbb {R}^{(d_p+d_w) \\times d_k}$ are trainable projection parameters. $d_k$ is $(d_p+d_w)/h$, $h$ is the number of heads. ",
+   "tokens": 344,
+   "bge_token_count": 344,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 4,
+   "chunk_id": "semantic:1909.01720:4:691",
+   "start": 10427,
+   "end": 10546,
+   "section": "Method ::: Shared-private Feature Extractor",
+   "paragraph_ids": [
+    17
+   ],
+   "text": "In Eq.(DISPLAY_FORM11), ${\\rm \\textbf {W}}^o \\in \\mathbb {R}^{(d_p+d_w) \\times (d_p+d_w)}$ is also trainable parameter.",
+   "tokens": 62,
+   "bge_token_count": 62,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 5,
+   "chunk_id": "semantic:1909.01720:5:0",
+   "start": 10548,
+   "end": 11605,
+   "section": "Method ::: Selected Sharing Layer",
+   "paragraph_ids": [
+    18,
+    19
+   ],
+   "text": "In order to select valuable and appropriate shared features for different tasks, we design a selected sharing layer following the shared layer. The selected sharing layer consists of two cells: gated sharing cell for filtering useless features and attention sharing cell for focusing on valuable shared features for specific tasks. The description of this layer is depicted in Figure FIGREF6 and Figure FIGREF15. In the following, we introduce two cells in details.\n\nGated Sharing Cell Inspired by forgotten gate mechanism of LSTM BIBREF32 and GRU BIBREF33, we design a single gated cell to filter useless shared features from shared layer. There are two reasons why we adopt single-gate mechanism. One is that transformer encoder in shared layer can efficiently capture the features of long-range dependencies. The features do not need to capture repeatedly by multiple complex gate mechanisms of LSTM and GRU. The other is that single-gate mechanism is more convenient for training BIBREF34. Formally, the gated sharing cell can be expressed as follows:\n\n",
+   "tokens": 214,
+   "bge_token_count": 214,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 5,
+   "chunk_id": "semantic:1909.01720:5:214",
+   "start": 11605,
+   "end": 12884,
+   "section": "Method ::: Selected Sharing Layer",
+   "paragraph_ids": [
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "text": "where ${\\rm \\textbf {H}}_{shared}\\! \\in \\! \\mathbb {R}^{1 \\times l(d_p+d_w)}$ denotes the outputs of shared layer upstream, ${\\rm \\textbf {W}}_{fake} \\in \\mathbb {R}^{l(d_p+d_w) \\times l(d_p+d_w)}$ and ${\\rm \\textbf {b}}_{fake} \\in \\mathbb {R}^{1 \\times l(d_p+d_w)}$ are trainable parameters. $\\sigma $ is a non-linear activation - sigmoid, which makes final choices for retaining and discarding features in shared layer.\n\nThen the shared features after filtering via gated sharing cell ${\\rm \\textbf {g}}_{fake}$ for the task of fake news detection are represented as:\n\nwhere $\\odot $ denotes element-wise multiplication.\n\nSimilarly, for the auxiliary task - the task of stance detection, filtering process in the gated sharing cell is the same as the task of fake news detection, so we do not reiterate them here.\n\nAttention Sharing Cell To focus on helpful shared features that are beneficial to specific tasks from upstream shared layer, we devise an attention sharing cell based on attention mechanism. Specifically, this cell utilizes input embeddings of the specific task to weight shared features for paying more attention to helpful features. The inputs of this cell include two matrixes: the input embeddings of the specific task and the shared features of both tasks. ",
+   "tokens": 355,
+   "bge_token_count": 355,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 5,
+   "chunk_id": "semantic:1909.01720:5:569",
+   "start": 12884,
+   "end": 13471,
+   "section": "Method ::: Selected Sharing Layer",
+   "paragraph_ids": [
+    24
+   ],
+   "text": "The basic attention architecture of this cell, the same as shared-private feature extractor, also adopts transformer encoder (the details in subsection SECREF8). However, in this architecture, query matrix and key matrix are not projections of the same matrix, i.e., query matrix ${\\rm \\textbf {E}}_{fake}$ is the input embeddings of fake news detection task, and key matrix ${\\rm \\textbf {K}}_{shared}$ and value matrix ${\\rm \\textbf {V}}_{shared}$ are the projections of shared features ${\\rm \\textbf {H}}_{shared}$. Formally, the attention sharing cell can be formalized as follows:\n\n",
+   "tokens": 167,
+   "bge_token_count": 167,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 5,
+   "chunk_id": "semantic:1909.01720:5:736",
+   "start": 13471,
+   "end": 14307,
+   "section": "Method ::: Selected Sharing Layer",
+   "paragraph_ids": [
+    25,
+    26,
+    27
+   ],
+   "text": "where the dimensions of ${\\rm \\textbf {E}}_{fake}$, ${\\rm \\textbf {K}}_{shared}$, and ${\\rm \\textbf {V}}_{shared}$ are all $\\mathbb {R}^{l\\times (d_p+d_w)}$. The dimensions of remaining parameters in Eqs.(DISPLAY_FORM16, DISPLAY_FORM17) are the same as in Eqs.(DISPLAY_FORM10, DISPLAY_FORM11). Moreover, in order to guarantee the diversity of focused shared features, the number of heads $h$ should not be set too large. Experiments show that our method performs the best performance when $h$ is equal to 2.\n\nIntegration of the Two Cells We first convert the output of the two cells to vectors ${\\rm \\textbf {G}}$ and ${\\rm \\textbf {A}}$, respectively, and then integrate the vectors in full by the absolute difference and element-wise product BIBREF35.\n\nwhere $\\odot $ denotes element-wise multiplication and $;$ denotes concatenation.",
+   "tokens": 253,
+   "bge_token_count": 253,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 6,
+   "chunk_id": "semantic:1909.01720:6:0",
+   "start": 14309,
+   "end": 15139,
+   "section": "Method ::: The Output Layer",
+   "paragraph_ids": [
+    28,
+    29,
+    30,
+    31
+   ],
+   "text": "As the last layer, softmax functions are applied to achieve the classification of different tasks, which emits the prediction of probability distribution for the specific task $i$.\n\nwhere $\\hat{{\\rm \\textbf {y}}}_i$ is the predictive result, ${\\rm \\textbf {F}}_i$ is the concatenation of private features ${\\rm \\textbf {H}}_i$ of task $i$ and the outputs ${\\rm \\textbf {SSL}}_i$ of selected sharing layer for task $i$. ${\\rm \\textbf {W}}_i$ and ${\\rm \\textbf {b}}_i$ are trainable parameters.\n\nGiven the prediction of all tasks, a global loss function forces the model to minimize the cross-entropy of prediction and true distribution for all the tasks:\n\nwhere $\\lambda _i$ is the weight for the task $i$, and $N$ is the number of tasks. In this paper, $N=2$, and we give more weight $\\lambda $ to the task of fake news detection.",
+   "tokens": 246,
+   "bge_token_count": 246,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 7,
+   "chunk_id": "semantic:1909.01720:7:0",
+   "start": 15141,
+   "end": 16480,
+   "section": "Experiments ::: Datasets and Evaluation Metrics",
+   "paragraph_ids": [
+    32,
+    33,
+    34
+   ],
+   "text": "We use two public datasets for fake news detection and stance detection, i.e., RumourEval BIBREF36 and PHEME BIBREF12. We introduce both the datasets in details from three aspects: content, labels, and distribution.\n\nContent. Both datasets contain Twitter conversation threads associated with different newsworthy events including the Ferguson unrest, the shooting at Charlie Hebdo, etc. A conversation thread consists of a tweet making a true and false claim, and a series of replies. Labels. Both datasets have the same labels on fake news detection and stance detection. Fake news is labeled as true, false, and unverified. Because we focus on classifying true and false tweets, we filter the unverified tweets. Stance of tweets is annotated as support, deny, query, and comment. Distribution. RumourEval contains 325 Twitter threads discussing rumours and PHEME includes 6,425 Twitter threads. Threads, tweets, and class distribution of the two datasets are shown in Table TABREF24.\n\nIn consideration of the imbalance label distributions, in addition to accuracy (A) metric, we add Precision (P), Recall (R) and F1-score (F1) as complementary evaluation metrics for tasks. We hold out 10% of the instances in each dataset for model tuning, and the rest of the instances are performed 5-fold cross-validation throughout all experiments.",
+   "tokens": 307,
+   "bge_token_count": 307,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 8,
+   "chunk_id": "semantic:1909.01720:8:0",
+   "start": 16482,
+   "end": 17270,
+   "section": "Experiments ::: Settings",
+   "paragraph_ids": [
+    35,
+    36
+   ],
+   "text": "Pre-processing - Processing useless and inappropriate information in text: (1) removing nonalphabetic characters; (2) removing website links of text content; (3) converting all words to lower case and tokenize texts.\n\nParameters - hyper-parameters configurations of our model: for each task, we strictly turn all the hyper-parameters on the validation dataset, and we achieve the best performance via a small grid search. The sizes of word embeddings and position embeddings are set to 200 and 100. In transformer encoder, attention heads and blocks are set to 6 and 2 respectively, and the dropout of multi-head attention is set to 0.7. Moreover, the minibatch size is 64; the initial learning rate is set to 0.001, the dropout rate to 0.3, and $\\lambda $ to 0.6 for fake news detection.",
+   "tokens": 187,
+   "bge_token_count": 187,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 9,
+   "chunk_id": "semantic:1909.01720:9:0",
+   "start": 17272,
+   "end": 18432,
+   "section": "Experiments ::: Performance Evaluation ::: Baselines",
+   "paragraph_ids": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+   ],
+   "text": "SVM A Support Vector Machines model in BIBREF36 detects misinformation relying on manually extracted features.\n\nCNN A Convolutional Neural Network model BIBREF37 employs pre-trained word embeddings based on Word2Vec as input embeddings to capture features similar to n-grams.\n\nTE Tensor Embeddings BIBREF38 leverages tensor decomposition to derive concise claim embeddings, which are used to create a claim-by-claim graph for label propagation.\n\nDeClarE Evidence-Aware Deep Learning BIBREF39 encodes claims and articles by Bi-LSTM and focuses on each other based on attention mechanism, and then concatenates claim source and article source information.\n\nMTL-LSTM A multi-task learning model based on LSTM networks BIBREF14 trains jointly the tasks of veracity classification, rumor detection, and stance detection.\n\nTRNN Tree-structured RNN BIBREF40 is a bottom-up and a top-down tree-structured model based on recursive neural networks.\n\nBayesian-DL Bayesian Deep Learning model BIBREF41 first adopts Bayesian to represent both the prediction and uncertainty of claim and then encodes replies based on LSTM to update and generate a posterior representations.",
+   "tokens": 268,
+   "bge_token_count": 268,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 10,
+   "chunk_id": "semantic:1909.01720:10:0",
+   "start": 18434,
+   "end": 19701,
+   "section": "Experiments ::: Performance Evaluation ::: Compared with State-of-the-art Methods",
+   "paragraph_ids": [
+    44,
+    45,
+    46,
+    47
+   ],
+   "text": "We perform experiments on RumourEval and PHEME datasets to evaluate the performance of our method and the baselines. The experimental results are shown in Table TABREF27. We gain the following observations:\n\nOn the whole, most well-designed deep learning methods, such as ours, Bayesian-DL, and TRNN, outperform feature engineering-based methods, like SVM. This illustrates that deep learning methods can represent better intrinsic semantics of claims and replies.\n\nIn terms of recall (R), our method and MTL-LSTM, both based on multi-task learning, achieve more competitive performances than other baselines, which presents that sufficient features are shared for each other among multiple tasks. Furthermore, our method reflects a more noticeable performance boost than MTL-LSTM on both datasets, which extrapolates that our method earns more valuable shared features.\n\nAlthough our method shows relatively low performance in terms of precision (P) and recall (R) compared with some specific models, our method achieves the state-of-the-art performance in terms of accuracy (A) and F1-score (F1) on both datasets. Taking into account the tradeoff among different performance measures, this reveals the effectiveness of our method in the task of fake news detection.",
+   "tokens": 268,
+   "bge_token_count": 268,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 11,
+   "chunk_id": "semantic:1909.01720:11:0",
+   "start": 19703,
+   "end": 20868,
+   "section": "Experiments ::: Discussions ::: Model Ablation",
+   "paragraph_ids": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+   ],
+   "text": "To evaluate the effectiveness of different components in our method, we ablate our method into several simplified models and compare their performance against related methods. The details of these methods are described as follows:\n\nSingle-task Single-task is a model with transformer encoder as the encoder layer of the model for fake news detection.\n\nMT-lstm The tasks of fake news detection and stance detection are integrated into a shared-private model and the encoder of the model is achieved by LSTM.\n\nMT-trans The only difference between MT-trans and MT-lstm is that encoder of MT-trans is composed of transformer encoder.\n\nMT-trans-G On the basis of MT-trans, MT-trans-G adds gated sharing cell behind the shared layer of MT-trans to filter shared features.\n\nMT-trans-A Unlike MT-trans-G, MT-trans-A replaces gated sharing cell with attention sharing cell for selecting shared features.\n\nMT-trans-G-A Gated sharing cell and attention sharing cell are organically combined as selected sharing layer behind the shared layer of MT-trans, called MT-trans-G-A.\n\nTable TABREF30 provides the experimental results of these methods on RumourEval and PHEME datasets. ",
+   "tokens": 270,
+   "bge_token_count": 270,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 11,
+   "chunk_id": "semantic:1909.01720:11:270",
+   "start": 20868,
+   "end": 21708,
+   "section": "Experiments ::: Discussions ::: Model Ablation",
+   "paragraph_ids": [
+    55,
+    56,
+    57,
+    58
+   ],
+   "text": "We have the following observations:\n\nEffectiveness of multi-task learning. MT-trans boosts about 9% and 15% performance improvements in accuracy on both datasets compared with Single-task, which indicates that the multi-task learning method is effective to detect fake news.\n\nEffectiveness of transformer encoder. Compared with MT-lstm, MT-trans obtains more excellent performance, which explains that transformer encoder has better encoding ability than LSTM for news text on social media.\n\nEffectiveness of the selected sharing layer. Analysis of the results of the comparison with MT-trans, MT-trans-G, MT-Trans-A, and MT-trans-G-A shows that MT-trans-G-A ensures optimal performance with the help of the selected sharing layer of the model, which confirms the reasonability of selectively sharing different features for different tasks.",
+   "tokens": 181,
+   "bge_token_count": 181,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 12,
+   "chunk_id": "semantic:1909.01720:12:0",
+   "start": 21710,
+   "end": 22413,
+   "section": "Experiments ::: Discussions ::: Error Analysis",
+   "paragraph_ids": [
+    59
+   ],
+   "text": "Although the sifted multi-task learning method outperforms previous state-of-the-art methods on two datasets (From Table TABREF27), we observe that the proposed method achieves more remarkable performance boosts on PHEME than on RumourEval. There are two reasons for our analysis according to Table TABREF24 and Table TABREF27. One is that the number of training examples in RumourEval (including 5,568 tweets) is relatively limited as compared with PHEME (including 105,354 tweets), which is not enough to train deep neural networks. Another is that PHEME includes more threads (6,425 threads) than RumourEval (325 threads) so that PHEME can offer more rich credibility features to our proposed method.",
+   "tokens": 168,
+   "bge_token_count": 168,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 13,
+   "chunk_id": "semantic:1909.01720:13:0",
+   "start": 22415,
+   "end": 22817,
+   "section": "Experiments ::: Case Study",
+   "paragraph_ids": [
+    60
+   ],
+   "text": "In order to obtain deeper insights and detailed interpretability about the effectiveness of the selected shared layer of the sifted multi-task learning method, we devise experiments to explore some ideas in depth: 1) Aiming at different tasks, what effective features can the selected sharing layer in our method obtain? 2) In the selected sharing layer, what features are learned from different cells?",
+   "tokens": 75,
+   "bge_token_count": 75,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 14,
+   "chunk_id": "semantic:1909.01720:14:0",
+   "start": 22819,
+   "end": 23941,
+   "section": "Experiments ::: Case Study ::: The Visualization of Shared Features Learned from Two Tasks",
+   "paragraph_ids": [
+    61,
+    62,
+    63
+   ],
+   "text": "We visualize shared features learned from the tasks of fake news detection and stance detection. Specifically, we first look up these elements with the largest values from the outputs of the shared layer and the selected shared layer respectively. Then, these elements are mapped into the corresponding values in input embeddings so that we can find out specific tokens. The experimental results are shown in Figure FIGREF35. We draw the following observations:\n\nComparing PL-FND and PL-SD, private features in private layer from different tasks are different. From PL-FND, PL-SD, and SLT, the combination of the private features and shared features from shared layer increase the diversity of features and help to promote the performance of both fake news detection and stance detection.\n\nBy compared SL, SSL-FND, and SSL-SD, selected sharing layers from different tasks can not only filter tokens from shared layer (for instance, `what', `scary', and `fact' present in SL but not in SSL-SD), but also capture helpful tokens for its own task (like `false' and `real' in SSL-FND, and `confirm' and `misleading' in SSL-SD).",
+   "tokens": 254,
+   "bge_token_count": 254,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 15,
+   "chunk_id": "semantic:1909.01720:15:0",
+   "start": 23943,
+   "end": 24576,
+   "section": "Experiments ::: Case Study ::: The Visualization of Different Features Learned from Different Cells",
+   "paragraph_ids": [
+    64
+   ],
+   "text": "To answer the second question, we examine the neuron behaviours of gated sharing cell and attention sharing cell in the selected sharing layer, respectively. More concretely, taking the task of fake news detection as an example, we visualize feature weights of ${\\rm \\textbf {H}}_{shared}$ in the shared layer and show the weight values ${\\rm \\textbf {g}}_{fake}$ in gated sharing cell. By that we can find what kinds of features are discarded as interference, as shown in Figure FIGREF42(a). In addition, for attention sharing cell, we visualize which tokens are concerned in attention sharing cell, as shown in Figure FIGREF42(b). ",
+   "tokens": 157,
+   "bge_token_count": 157,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 15,
+   "chunk_id": "semantic:1909.01720:15:157",
+   "start": 24576,
+   "end": 25393,
+   "section": "Experiments ::: Case Study ::: The Visualization of Different Features Learned from Different Cells",
+   "paragraph_ids": [
+    64,
+    65,
+    66
+   ],
+   "text": "From Figure FIGREF42(a) and FIGREF42(b), we obtain the following observations:\n\nIn Figure FIGREF42(a), only the tokens “gunmen, hostages, Sydney, ISIS\" give more attention compared with vanilla shared-private model (SP-M). In more details, `gunmen' and `ISIS' obtain the highest weights. These illustrate that gated sharing cell can effectively capture key tokens.\n\nIn Figure FIGREF42(b), “live coverage\", as a prominent credibility indicator, wins more concerns in the task of fake news detection than other tokens. By contrast, when the sentence of Figure FIGREF42(b) is applied to the task of stance detection, the tokens “shut down\" obtain the maximum weight, instead of “live coverage\". These may reveal that attention sharing cell focuses on different helpful features from the shared layer for different tasks.",
+   "tokens": 192,
+   "bge_token_count": 192,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 16,
+   "chunk_id": "semantic:1909.01720:16:0",
+   "start": 25395,
+   "end": 26065,
+   "section": "Conclusion",
+   "paragraph_ids": [
+    67
+   ],
+   "text": "In this paper, we explored a sifted multi-task learning method with a novel selected sharing structure for fake news detection. The selected sharing structure fused single gate mechanism for filtering useless shared features and attention mechanism for paying close attention to features that were helpful to target tasks. We demonstrated the effectiveness of the proposed method on two public, challenging datasets and further illustrated by visualization experiments. There are several important directions remain for future research: (1) the fusion mechanism of private and shared features; (2) How to represent meta-data of fake news better to integrate into inputs.",
+   "tokens": 118,
+   "bge_token_count": 118,
+   "fallback_status": false
+  },
+  {
+   "method": "semantic",
+   "paper_id": "1909.01720",
+   "section_id": 17,
+   "chunk_id": "semantic:1909.01720:17:0",
+   "start": 26067,
+   "end": 26553,
+   "section": "Acknowledgments",
+   "paragraph_ids": [
+    68
+   ],
+   "text": "The research work is supported by “the World-Class Universities(Disciplines) and the Characteristic Development Guidance Funds for the Central Universities\"(PY3A022), Shenzhen Science and Technology Project(JCYJ20180306170836595), the National Natural Science Fund of China (No.F020807), Ministry of Education Fund Project “Cloud Number Integration Science and Education Innovation\" (No.2017B00030), Basic Scientific Research Operating Expenses of Central Universities (No.ZDYF2017006).",
+   "tokens": 118,
+   "bge_token_count": 118,
+   "fallback_status": false
+  }
+ ],
+ "index_seconds": 2.948845971999617
+}

@@ -1,0 +1,75 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1907.05338",
+ "qid": "79e61134a6e29141cd19252571ffc92a0b4bc97f",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "did they test with other pretrained models besides bert?",
+ "prompt": "Passages:\n[Passage 1 | Related Studies]\nThe aforementioned deficiencies prompt researchers to propose deep neural networks that are able to be trained in an unsupervised fashion while being able to capture the contextual meaning of the words presented in the texts. Some early attempts include pre-trained models includes, CoVe BIBREF11 , CVT BIBREF12 , BIBREF13 , ELMo BIBREF14 and ULMFiT BIBREF15 . However, the most successful ones are BERT BIBREF1 and Open-GPT BIBREF2 . Unlike standard NLP deep learning model, BERT and Open-GPT are built on top of transformer BIBREF16 structures, instead of LSTM BIBREF17 or GRU BIBREF18 . The difference between BERT and Open-GPT is that BERT uses bi-directional self-attentions while Open-GPT uses only unidirectional ones, as shown in Figure FIGREF2 . The transformer structures differ from the LSTM's in the two important aspects. First, it allows for stacking of multiple layers with residual connections and batch normalizations, which allows for free gradient flow. Second, the core computational unit is matrix multiplications, which allows researchers to utilize the full computational potential of TPU BIBREF19 . After training on a large corpus, both BERT and Open-GPT are able to renew the SOTA of many important natural language tasks, such as such as SQuAD BIBREF3 , CoQA BIBREF4 , named entity recognition BIBREF5 , Glue BIBREF6 , machine translation BIBREF7 .\n\n\n\n[Passage 2 | Related Studies]\nIn the presence of the success of pre-trained language models, especially BERT BIBREF1 , it is natural to ask how to best utilize the pre-trained language models to achieve new state-of-the-art results. In this line of work, Liu et al. BIBREF20 investigated the linguistic knowledge and transferability of contextual representations by comparing BERT BIBREF1 with ELMo BIBREF14 , and concluded that while the higher levels of LSTM's are more task-specific, this trend does not exhibit in transformer based models. Stickland and Murray BIBREF21 invented projected attention layer for multi-task learning using BERT, which results in an improvement in various state-of-the-art results compared to the original work of Devlin et al. BIBREF1 . Xu et al. BIBREF22 propose a “post-training” algorithms, which does not directly fine-tune BERT, but rather first “post-train” BERT on the task related corpus using the masked language prediction task next sentence prediction task, which helps to reduce the bias in the training corpus. Finally, Sun et al. BIBREF23 added additional fine-tuning tasks based on multi-task training, which further improves the prediction power of BERT in the tasks of text classification.\n\n\n\n[Passage 3 | Related Studies]\nIn this aspect, however, there is a simple yet crucial question that needs to be addressed. That is, whether it is possible to top BERT with the commonly used or task specific layers, and if this is possible, how to best utilize the pre-trained language models in this situation. In this regards, Peters et al. BIBREF0 investigated how to best adapt the pre-trained model to a specific task, and focused on two different adaptation method,feature extraction and directly fine-tuning the pre-trained model,\n\n[Passage 4 | Methodology]\nUnder our strategy stack-and-finetune, the model training process is divided into two phases, which are described in detail below. In the first phase, the parameters of the pre-training model are fixed, and only the upper-level models added for a specific task is learned. In the second phase, we fine-tune the upper-level models together with the pre-trained language models. We choose this strategy for the following reasons. Pre-training models have been used to obtain more effective word representations through the study of a large number of corpora. In the paradigm proposed in the original work by Devlin et al. BIBREF1 , the author directly trained BERT along with with a light-weighted task-specific head. In our case though, we top BERT with a more complex network structure, using Kaiming initialization BIBREF28 . If one would fine-tune directly the top models along with the weights in BERT, one is faced with the following dilemma: on the one hand, if the learning rate is too large, it is likely to disturb the structure innate to the pre-trained language models; on the other hand, if the learning rate is too small, since we top BERT with relatively complex models, the convergence of the top models might be impeded. Therefore, in the first phase we fix the weights in the pre-training language models, and only train the model on top of it.\n\nAnother aspect that is worth commenting in the first phase is that it is most beneficial that one does not train the top model until it reaches the highest accuracy on the training or validation data sets, but rather only up to a point where the prediction accuracy of the training and validation data sets do not differ much. This is intuitively reasonable for the following reasons. \n\n[Passage 5 | Overview]\nWe perform three different experiments to test our hypotheses. First, we perform a named entity recognition tasks, by adding a bi-LSTM on top of the BERT model. In this experiment, we hope to test whether, without any modification to the commonly used network structure, our proposed training strategy will improve the overall accuracy. Second, we perform a text classification experiments, in this experiments, we trained three models, and perform a model ensemble. We hope to show that even the added network has not contributed to significantly in improving the accuracy, it does provide opportunities for model ensembles. Finally, we perform the textual similarity tests, in which we show that if one can tailor make a network that specifically fit the characteristics of the pre-trained languages, more significant improvement can be expected.\n\n\n\n[Passage 6 | Overview]\nUnder the strategy finetune-only, we use only single BERT.In order to adapt to different tasks, we will add a fully connected layer upon BERT. In the sequence labeling task, the BERT word embedding of each word passes through two fully connected layers, and the prediction probability of named entity can be obtained. In the next two verification tasks, we use “[CLS]” for prediction and add two fully connected layers subsequently. Under our strategy stack-and-finetune, we set different learning rates for the two phases. We tried to set the learning rate of the first stage to INLINEFORM0 , INLINEFORM1 , INLINEFORM2 , INLINEFORM3 and INLINEFORM4 , and set it to a smaller number in the latter stage, such as INLINEFORM5 , INLINEFORM6 , INLINEFORM7 and INLINEFORM8 . After our experiments, we found that it gets better results while the learning rate is set to 0.001 in the stage of training only the upper model and set to INLINEFORM9 in the later stage. Since BERT-Adam BIBREF1 has excellent performance, in our experiments, we use it as an optimizer with INLINEFORM10 , INLINEFORM11 -weight decay of INLINEFORM12 .We apply a dropout trick on all layers and set the dropout probability as 0.1.\n\nQuestion: did they test with other pretrained models besides bert?\nAnswer:",
+ "references": [
+  "No",
+  "No",
+  "No"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1907.05338:3:0",
+  "agentic:1907.05338:1:535",
+  "agentic:1907.05338:2:0",
+  "agentic:1907.05338:3:159",
+  "agentic:1907.05338:1:203",
+  "agentic:1907.05338:1:802",
+  "agentic:1907.05338:0:0",
+  "agentic:1907.05338:7:198",
+  "agentic:1907.05338:0:894",
+  "agentic:1907.05338:2:361",
+  "agentic:1907.05338:0:284",
+  "agentic:1907.05338:7:0",
+  "agentic:1907.05338:6:0",
+  "agentic:1907.05338:0:533",
+  "agentic:1907.05338:4:0",
+  "agentic:1907.05338:0:1003",
+  "agentic:1907.05338:7:518",
+  "agentic:1907.05338:1:0",
+  "agentic:1907.05338:5:0"
+ ],
+ "packed": [
+  {
+   "start": 5940,
+   "end": 7317,
+   "chunk_id": "agentic:1907.05338:1:203"
+  },
+  {
+   "start": 7317,
+   "end": 8528,
+   "chunk_id": "agentic:1907.05338:1:535"
+  },
+  {
+   "start": 8528,
+   "end": 9033,
+   "chunk_id": "agentic:1907.05338:1:802"
+  },
+  {
+   "start": 9614,
+   "end": 11361,
+   "chunk_id": "agentic:1907.05338:2:0"
+  },
+  {
+   "start": 11814,
+   "end": 12664,
+   "chunk_id": "agentic:1907.05338:3:0"
+  },
+  {
+   "start": 12664,
+   "end": 13862,
+   "chunk_id": "agentic:1907.05338:3:159"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "No",
+ "f1": 1.0,
+ "seconds": 0.7493237029999591,
+ "status": "ok"
+}

@@ -1,0 +1,85 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1908.08788",
+ "qid": "15aeda407ae3912419fd89211cdb98989d9cde58",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What pretrained language representations are used?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nSuch non-parametric models only need to learn the representation of the samples and the metric measure.\n\nRecently, a variety of techniques were proposed for training general-purpose language representation models using an enormous amount of unannotated text, such as ELMo BIBREF10 and generative pretrained transformer (GPT) BIBREF11 . Pretrained models can be fine-tuned on natural language processing (NLP) tasks and have achieved significant improvements over training on task-specific annotated data. More recently, a pretraining technique named bidirectional encoder representations from transformers (BERT) BIBREF12 was proposed and has enabled the creation of state-of-the-art models for a wide variety of NLP tasks, including question answering (SQuAD v1.1) and natural language inference, among others.\n\nHowever, there have not been many efforts in exploring pretrained language representations for few-shot text classification. The technical contributions of this work are two-fold: 1) we explore the pretrained model to address the poor generalization capability of text classification, and 2) we propose a meta-learning model based on model-agnostic meta-learning (MAML) which explicitly disentangles the task-agnostic feature learning and task-specific feature learning to demonstrate that the proposed model achieves significant improvement on text classification accuracy on public benchmark datasets. To the best of our knowledge, we are the first to bridge the pretraining strategy with meta-learning methods for few-shot text classification.\n\n[Passage 2 | Background: Meta-Learning]\nOur work is built on the recently proposed MAML framework BIBREF4 , which we describe briefly here. MAML aims to learn the learners (for the tasks) and the meta-learner in the few-shot meta-learning setup BIBREF13 , BIBREF14 , BIBREF15 . Formally, it considers a model that is represented by a function INLINEFORM0 with parameters INLINEFORM1 . When the model adapts to a new task INLINEFORM2 , the model changes the parameters from one INLINEFORM3 to the next, where a task contains INLINEFORM4 training examples and one or more test examples (K-shot learning). MAML updates the parameters INLINEFORM5 via one or a few iterations of gradient descent based on the training examples of task INLINEFORM6 . \n\n[Passage 3 | Training Procedure]\nThe training procedure of our approach consists of two parts. Language Representation Pretraining. Given all the training samples, we first utilize pretraining strategies to learn task-agnostic contextualized features that capture linguistic properties to benefit downstream few-shot text classification tasks.\n\nEpisode-based Meta Training. Given the pretrained language representations, we construct episodes to compute gradients and update the model in each training iteration with MAML.\n\n[Passage 4 | Language Representation Pretraining]\nWhile the pretraining tasks have been designed with particular downstream tasks in mind BIBREF16 , we focus on those training tasks that seek to induce universal representations suitable for downstream few-shot learning tasks. We utilize BERT BIBREF12 as a recent study BIBREF17 has shown its potential to achieve state-of-the-art performance when fine-tuned in NLP tasks. BERT combines both word and sentence representations (via masked language model and next sentence prediction objectives) in a single very large pretrained transformer BIBREF18 . It is adapted to both word- and sentence-level tasks with task-specific layers. We feed the sentence representation into a softmax layer for text classification based on BIBREF12 .\n\n[Passage 5 | Episode-Based Meta Training]\nGiven the pretrained language representations, we construct episodes to compute the gradients and update our model in each training iteration. The training episode is formed by randomly selecting a subset of classes from the training set, then choosing a subset of examples within each selected class to act as the support set INLINEFORM0 with a subset of the remaining examples to serve as the query set INLINEFORM1 . Training with such episodes is achieved by feeding the support set INLINEFORM2 to the model and updating its parameters to minimize the loss in the query set INLINEFORM3 . We call this strategy as episode-based meta training. The adaptation of meta-learning using the MAML framework with pretrained language representations is summarized in Algorithm SECREF4 , called P-MAML. The use of episodes makes the training procedure more faithful to the test environment, thereby improving generalization. \n\n[Passage 6 | Datasets and Evaluation]\nWe use the multiple tasks with the multi-domain sentiment classification BIBREF19 dataset ARSC. This dataset comprises English reviews for 23 types of products on Amazon. For each product domain, there are three different binary classification tasks. These buckets then form 23 INLINEFORM0 3 = 69 tasks in total. Following BIBREF20 , we select 12 (4 INLINEFORM1 3) tasks from four domains (i.e., Books, DVDs, Electronics, and Kitchen) as the test set, with only five examples as support set for each label in the test set. We thus create 5-shot learning models on this dataset. We evaluate the performance by few-shot classification accuracy following previous studies in few-shot learning BIBREF8 , BIBREF9 . To evaluate the proposed model objectively with the baselines, note that for ARSC, the support set for testing is fixed by BIBREF20 ; therefore, we need to run the test episode once for each of the target\n\n[Passage 7 | Ablation Study]\nTo analyze the contributions and effects of language representation pretraining in our approach, we perform ablation tests. GloVe is the method with pretrained GloVe BIBREF22 word embeddings; w/o pretrain is our method without pre-trained embeddings (random initialization). From the evaluation results in Table TABREF11 , we observe the performance drop significantly without pretraining, which proves the effectiveness of explicit common linguistic features learning. We also notice that our model with GloVe does not achieve good performance even compared with the random initialization, which indicates that the poor generalization capability for few-shot text classification.\n\n[Passage 8 | Discussions]\nIt should be noted that human beings are intelligent to leverage learned knowledge about the world in understanding language. BIBREF23 think human beings have a universal grammar, and our daily language system is only a formal expression of this universal grammar. In other words, there are deep structures related to concepts and superficial structures related to speech and symbols in a language. Moreover, neuroscience research has proposed a prominent idea that language processing may offer such a principle that the brain contains partially separate systems for processing syntax and semantics. The part of the prefrontal cortex responsible for language production, called Broca’s area, is thought to be important for parsing syntactic information and applying selective attention to help a separate comprehension system interpret the semantics BIBREF24 . Our idea for few-shot learning in NLP is somewhat similar to this assumption as the pretraining stage may learn common syntax information across tasks, and the meta-learning stage may learn semantic knowledge, which is task specific.\n\n[Passage 9 | Conclusion]\nIn this study, we attempt to analyze language representation pretraining for few-shot text classification empirically. We combine the MAML algorithm with the pretraining strategy to disentangle the task-agnostic and task-specific representation learning. Results show that our model outperforms conventional state-of-the-art few-shot text classification models. In the future, we plan to apply our method to other NLP scenarios.\n\nQuestion: What pretrained language representations are used?\nAnswer:",
+ "references": [
+  " GloVe",
+  "BERT BIBREF12"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1908.08788:3:0",
+  "semantic:1908.08788:8:0",
+  "semantic:1908.08788:10:0",
+  "semantic:1908.08788:0:426",
+  "semantic:1908.08788:4:0",
+  "semantic:1908.08788:9:0",
+  "semantic:1908.08788:5:0",
+  "semantic:1908.08788:1:0",
+  "semantic:1908.08788:6:0",
+  "semantic:1908.08788:0:0",
+  "semantic:1908.08788:7:0",
+  "semantic:1908.08788:2:0",
+  "semantic:1908.08788:5:175",
+  "semantic:1908.08788:0:298",
+  "semantic:1908.08788:1:163"
+ ],
+ "packed": [
+  {
+   "start": 2166,
+   "end": 3725,
+   "chunk_id": "semantic:1908.08788:0:426"
+  },
+  {
+   "start": 3727,
+   "end": 4431,
+   "chunk_id": "semantic:1908.08788:1:0"
+  },
+  {
+   "start": 6419,
+   "end": 6908,
+   "chunk_id": "semantic:1908.08788:3:0"
+  },
+  {
+   "start": 6910,
+   "end": 7641,
+   "chunk_id": "semantic:1908.08788:4:0"
+  },
+  {
+   "start": 7643,
+   "end": 8560,
+   "chunk_id": "semantic:1908.08788:5:0"
+  },
+  {
+   "start": 9224,
+   "end": 10138,
+   "chunk_id": "semantic:1908.08788:6:0"
+  },
+  {
+   "start": 12149,
+   "end": 12829,
+   "chunk_id": "semantic:1908.08788:8:0"
+  },
+  {
+   "start": 12831,
+   "end": 13926,
+   "chunk_id": "semantic:1908.08788:9:0"
+  },
+  {
+   "start": 13928,
+   "end": 14356,
+   "chunk_id": "semantic:1908.08788:10:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Given all the training samples, we first utilize pretraining strategies to learn task-agnostic contextualized features that capture linguistic properties to benefit downstream few-shot text classification tasks.",
+ "f1": 0.0,
+ "seconds": 0.6113057183749788,
+ "status": "ok"
+}

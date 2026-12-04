@@ -1,0 +1,92 @@
+{
+ "split": "test",
+ "condition": "semantic",
+ "pid": "1703.10152",
+ "qid": "d0b967bfca2039c7fb05b931c8b9955f99a468dc",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What hand-crafted features are used?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nOne of the crucial tasks for researchers to carry out scientific investigations is to detect existing ideas that are related to their research topics. Research ideas are usually documented in scientific publications. Normally, there is one main idea stated in the abstract, explicitly presenting the aim of the paper. There are also other sub-ideas distributed across the entire paper. As the growth rate of scientific publication has been rising dramatically, researchers are overwhelmed by the explosive information. It is almost impossible to digest the ideas contained in the documents emerged everyday. Therefore, computer assisted technologies such as document summarization are expected to play a role in condensing information and providing readers with more relevant short texts.\n\n[Passage 2 | Introduction]\nFor example, given a specific task, which sentences should be shown to the reader is related to the features of the sentences. For the task of identifying a paper's unique contribution, sentences expressing research purpose should be retrieved with higher priority. For comparing ideas, statements of comparison with other works would be more useful. Teufel et. al. BIBREF2 introduced their rhetorical annotation scheme which takes into account of the aspects of argumentation, metadiscourse and relatedness to other works. Their scheme resulted seven categories of rhetorical status and the categories are assigned to full sentences. Examples of human annotated sentences with their rhetorical status are shown in Table. TABREF2 . The seven categories are aim, contrast, own, background, other, basis and textual.\n\nAnalyzing the rhetorical status of sentences manually requires huge amount of efforts, especially for structuring information from multiple documents. \n\n[Passage 3 | Introduction]\nThose problems have been addressed from many angles, one of which is feature extraction and representation. At the early stage of document summarization, features are usually engineered manually. Although the hand-crafted features have shown the ability for document summarization and sentiment analysis BIBREF13 , BIBREF9 , there are not enough efficient features to capture the semantic relations between words, phrases and sentences. Moreover, building a sufficient pool of features manually is difficult, because it requires expert knowledge and it is time-consuming. Teufel et. al. BIBREF2 have built feature pool of sixteen types of features to classify sentences, such as the position of sentence, sentence length and tense. Widyantoro et. al. used content features, qualifying adjectives and meta-discourse features BIBREF14 to explore AZ task. \n\n[Passage 4 | Introduction]\nIt took efforts to engineer these features and it is also time consuming to optimize the combination of the entire features. With the advent of neural networks BIBREF15 , it is possible for computers to learn feature representations automatically. Recently, word embedding technique BIBREF16 has been widely used in the NLP community. There are plenty of cases where word embedding and sentence representations have been applied to short text classification BIBREF17 and paraphrase detection BIBREF18 . However, the effectiveness of this technique on AZ needs further study. The research question is, is it possible to extract word embeddings as features to classify sentences into the seven categories mentioned above using supervised machine learning approach?\n\n[Passage 5 | Models]\nIn this study, sentence embeddings were learned from large text corpus as features to classify sentences into seven categories in the task of AZ. Three models were explored to obtain the sentence vectors: averaging the vectors of the words in one sentence, paragraph vectors and specific word vectors.\n\nThe first model, averaging word vectors ( INLINEFORM0 ), is to average the vectors in word sequence INLINEFORM1 . The main process in this model is to learn the word embedding matrix INLINEFORM2 :\n\n INLINEFORM0 INLINEFORM1 INLINEFORM2 INLINEFORM3 (4)\n\nwhere INLINEFORM0 is the word embedding for word INLINEFORM1 , which is learned by the classical word2vec algorithm BIBREF16 .\n\nThe second model, INLINEFORM0 , is aiming at training paragraph vectors. It is also called distributed memory model of paragraph vectors (PV-DM) BIBREF26 , which is an extension of word2vec. In comparison with the word2vec framework, the only change in PV-DM is in the equation (3), where INLINEFORM1 is constructed from INLINEFORM2 and INLINEFORM3 , where matrix INLINEFORM4 is the word vector and INLINEFORM5 holds the paragraph vectors in such a way that every paragraph is mapped to a unique vector represented by a column in matrix INLINEFORM6 .\n\nThe third model is constructed for the purpose of improving classification results for a certain category. \n\n[Passage 6 | Models]\nIn this study specifically, the optimization task was focused on identifying the category INLINEFORM0 . In this study, INLINEFORM1 specific word embeddings were trained ( INLINEFORM2 ) inspired by Tang et al. BIBREF21 's model: Sentiment-Specific Word Embedding (unified model: INLINEFORM3 ). After obtaining the word vectors via INLINEFORM4 , the same scheme was used to average the vectors in one sentence as in the model INLINEFORM5 .\n\n[Passage 7 | Parameters]\nInspired by the work from Sadeghian and Sharafat BIBREF25 , the word to vector features were set up as follows: the Minimum word count is 40; The number of threads to run in parallel is 4 and the context window is 10.\n\n[Passage 8 | Results of classification for per category]\nTable. TABREF19 and TABREF20 show the classification performance of different methods. \n\nThe results were examined from the following aspects:\n\n\n\n[Passage 9 | Results of classification for per category]\nWhen the feature dimension is set to 100 and the training corpus is ACL, the results generated by different models were compared (AVGWVEC,\n\nPARAVEC and AVGWVEC+BSWE for BAS category only). Looking at the F-measure, AVGWVEC performs better than PARAVEC, but PARAVEC gave a better precision results on several categories, such as AIM, CTR, TXT and OWN. The results showed that PARAVEC model is not robust, for example, it performs badly for the category of BAS. For specific category classification, take the BAS category for example, the BSWE model outperforms others in terms of F-measure.\n\nWhen the model is fixed to AVGWVEC and the training corpus is ACL, the feature size impact (300 and 100 dimensions) was investigated. From the F-measure, it can be seen that for some categories, 300-dimension features perform better than the 100-dimension ones, for example, CTR and BKG, but they are not as good as 100-dimension features for some categories, such as BAS.\n\nWhen the model is set to AVGWVEC and the feature dimension is 100, the results computed from different training corpus were compared (ACL+AZ, MixedAbs and Brown corpus). ACL+AZ outperforms others and brown corpus is better than MixedAbs for most of the categories, but brown corpus is not as good as MixedAbs for the category of OWN.\n\nFinally, the results were compared between word embeddings and the methods of cuewords, Teufel 2002 and baseline. To evaluate word embeddings on AZ, the model AVGWVEC trained on ACL+AZ was used for the comparison. It can be seen from the table. \n\nQuestion: What hand-crafted features are used?\nAnswer:",
+ "references": [
+  "position of sentence, sentence length, tense, qualifying adjectives, meta-discourse features",
+  " sentences with their rhetorical status ",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "semantic:1703.10152:0:629",
+  "semantic:1703.10152:0:263",
+  "semantic:1703.10152:9:0",
+  "semantic:1703.10152:0:798",
+  "semantic:1703.10152:9:28",
+  "semantic:1703.10152:2:291",
+  "semantic:1703.10152:7:0",
+  "semantic:1703.10152:2:0",
+  "semantic:1703.10152:0:0",
+  "semantic:1703.10152:3:0",
+  "semantic:1703.10152:1:141",
+  "semantic:1703.10152:6:0",
+  "semantic:1703.10152:0:449",
+  "semantic:1703.10152:8:0",
+  "semantic:1703.10152:11:0",
+  "semantic:1703.10152:10:0",
+  "semantic:1703.10152:1:0",
+  "semantic:1703.10152:1:391",
+  "semantic:1703.10152:9:404",
+  "semantic:1703.10152:5:0",
+  "semantic:1703.10152:4:0"
+ ],
+ "packed": [
+  {
+   "start": 0,
+   "end": 788,
+   "chunk_id": "semantic:1703.10152:0:0"
+  },
+  {
+   "start": 1461,
+   "end": 2428,
+   "chunk_id": "semantic:1703.10152:0:263"
+  },
+  {
+   "start": 3302,
+   "end": 4155,
+   "chunk_id": "semantic:1703.10152:0:629"
+  },
+  {
+   "start": 4155,
+   "end": 4917,
+   "chunk_id": "semantic:1703.10152:0:798"
+  },
+  {
+   "start": 7761,
+   "end": 9103,
+   "chunk_id": "semantic:1703.10152:2:0"
+  },
+  {
+   "start": 9103,
+   "end": 9540,
+   "chunk_id": "semantic:1703.10152:2:291"
+  },
+  {
+   "start": 11054,
+   "end": 11271,
+   "chunk_id": "semantic:1703.10152:7:0"
+  },
+  {
+   "start": 11904,
+   "end": 12048,
+   "chunk_id": "semantic:1703.10152:9:0"
+  },
+  {
+   "start": 12048,
+   "end": 13593,
+   "chunk_id": "semantic:1703.10152:9:28"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.9367588932806324,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 1.0,
+ "seconds": 1.1351099333750199,
+ "status": "ok"
+}

@@ -1,0 +1,87 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1811.01183",
+ "qid": "47b7bc232af7bf93338bd3926345e23e9e80c0c1",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is their binary classifier?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\n, rather than an entire training corpus linked to the target document. More specifically, we utilize representation learning methods BIBREF7 , where words or phrases are embedded into the same vector space. This allows us to compute semantic relatedness among text fragments, in particular sentences or text segments in a given document and a short description of the type of information being extracted from the document, by using similarity measures in the feature space. The model has the potential to speed up identification of relevant segments in text and therefore to expedite annotation of domain specific information without reliance on costly labeled data.\n\nWe have developed and tested our approach on a reference database of rodent uterotropic bioassays BIBREF1 which are labeled according to their adherence to test guidelines set forth in BIBREF3 . Each study in the database is assigned a label determining whether or not it met each of six main criteria defined by the guidelines; however, the database does not contain sentence-level annotations or any information about where the criteria was mentioned in each publication. Due to the lack of fine-grained annotations, supervised learning methods cannot be easily applied to aid annotating new publications or to annotate related but distinct types of studies. This database therefore presents an \n\n[Passage 2 | Introduction]\nideal use-case for unsupervised approaches.\n\nWhile our approach doesn't require any labeled data to work, we use the labels available in the dataset to evaluate the approach. We train a binary classification model for identifying publications which satisfied given criteria and show the model performs better when trained on relevant sentences identified by our method than when trained on sentences randomly picked from the text. Furthermore, for three out of the six criteria, a model trained solely on the relevant sentences outperforms a model which utilizes full text. The results of our evaluation support the intuition that semantic relatedness to criteria descriptions can help in identifying text sequences discussing sought after information.\n\nThere are two main contributions of this work. We present an unsupervised method that employs representation learning to identify text segments from publication full text which are relevant to/contain specific sought after information (such as number of dose groups). In addition, we explore a new dataset which hasn't been previously used in the field of information extraction.\n\nThe remainder of this paper is organized as follows. In the following section we provide more details of the task and the dataset used in this study. In Section SECREF3 we describe our approach. In Section SECREF4 we evaluate our model and \n\n[Passage 3 | Evaluation]\nThe goal of this experiment was to explore empirically whether our approach truly identifies mentions of the minimum criteria in text. As we did not have any fine-grained annotations that could be used to directly evaluate whether our model identifies the correct sequences, we have used a different methodology. We have utilized the existing 0/1 labels which were available in the database (these were discussed in Section SECREF2 ) to train one binary classifier for each MC. The task of each of the classifiers is to determine whether a publication met the given criteria or not. We have then compared a baseline classifier trained on all full text with three other models:\n\nThe only difference between the four models is which sentences from each document are passed to the classifier for training and testing. The intuition is that a classifier utilizing the correct sentences should outperform both other models.\n\nTo avoid selecting the same sentences across the three models we removed documents which contained less than INLINEFORM0 sentences (Table TABREF17 , row Number of documents shows how many documents satisfied this condition). In all of the experiments presented in this section, the publication full text was tokenized, lower-cased, stemmed, and stop words were removed. All models used a Bernoulli Naïve \n\n[Passage 4 | Evaluation]\nBayes classifier (scikit-learn implementation which used a uniform class prior) trained on binary occurrence matrices created using 1-3-grams extracted from the publications, with n-grams appearing in only one document removed. The complete results obtained from leave-one-out cross validation are shown in Table TABREF17 . In all cases we report classification accuracy. In the case of the random-k sentences model the accuracy was averaged over 10 runs of the model.\n\nWe compare the results to two baselines: (1) a baseline obtained by classifying all documents as belonging to the majority class (baseline 1 in Table TABREF17 ) and (2) a baseline obtained using the same setup (features and classification algorithm) as in the case of the top-/random-/bottom-k sentences models but which utilized all full text instead of selected sentences extracted from the text only (baseline 2 in Table TABREF17 ).\n\n[Passage 5 | Results analysis]\nTable TABREF17 shows that for four out of the six criteria (MC 1, MC 4, MC 5, and MC 6) the top-k sentences model outperforms baseline 1 as well the bottom-k and the random-k sentences models by a significant margin. Furthermore, for three of the six criteria (MC 4, MC 5, and MC 6) the top-k sentences model also outperforms the baseline\n\n[Passage 6 | Results analysis]\nIn the case of MC 2, only 33 out of 592 publications (5.57%) represent negative examples (Table TABREF17 ). As the top-k sentences model picks only sentences closely related to MC 2, it is possible that due to the class imbalance the top sentences don't contain enough negative examples to learn from. On the other hand, the bottom-k and random-k sentences models may select text not necessarily related to the criteria but potentially containing linguistic patterns which the model learns to associate with the criteria; for example, certain chemicals may require the use of a certain study protocol which may not be aligned with the MC and the model may key in on the appearance of these chemicals in text rather than the appearance of MC indicators. The situation is similar in the case of MC 3. We would like to emphasize that the goal of this experiment was not to achieve state-of-the-art results but to investigate empirically the viability of utilizing semantic relatedness of text segments to criteria descriptions for identifying relevant segments.\n\n[Passage 7 | Conclusions and Future Work]\nIn this paper we presented a method for unsupervised identification of text segments relevant to specific sought after information being extracted from scientific documents. Our method is entirely unsupervised and only requires the current document itself and the input descriptions instead of corpus linked to this document. The method utilizes short descriptions of the information being extracted from the documents and the ability of word embeddings to capture word context. Consequently, it is domain independent and can potentially be applied to another set of documents and criteria with minimal effort. We have used the method on a corpus of toxicology documents and a set of guideline protocol criteria needed to be extracted from the documents. We have shown the identified text segments are very accurate. Furthermore, a binary classifier trained to identify publications that met the criteria performed better when trained on the candidate sentences than when trained on sentences randomly picked from the text, supporting our intuition that our method is able to accurately identify relevant text segments from full text documents.\n\nThere are a number of things we plan on investigating next. In our initial experiment we have utilized criteria descriptions which were not designed to be used by our model. One possible improvement of our method could be replacing the current descriptions with example sentences taken from the documents containing the sought after information. We also \n\nQuestion: What is their binary classifier?\nAnswer:",
+ "references": [
+  "Bernoulli Naïve Bayes classifier",
+  "Bernoulli Naïve Bayes classifier"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1811.01183:7:256",
+  "fixed:1811.01183:7:0",
+  "fixed:1811.01183:8:256",
+  "fixed:1811.01183:1:768",
+  "fixed:1811.01183:1:512",
+  "fixed:1811.01183:10:0",
+  "fixed:1811.01183:8:0",
+  "fixed:1811.01183:1:256",
+  "fixed:1811.01183:5:256",
+  "fixed:1811.01183:5:0",
+  "fixed:1811.01183:9:0",
+  "fixed:1811.01183:9:256",
+  "fixed:1811.01183:6:256",
+  "fixed:1811.01183:1:0",
+  "fixed:1811.01183:6:0",
+  "fixed:1811.01183:5:512",
+  "fixed:1811.01183:4:256",
+  "fixed:1811.01183:3:256",
+  "fixed:1811.01183:4:0",
+  "fixed:1811.01183:5:768",
+  "fixed:1811.01183:6:512",
+  "fixed:1811.01183:10:256",
+  "fixed:1811.01183:11:0",
+  "fixed:1811.01183:1:1024",
+  "fixed:1811.01183:3:0",
+  "fixed:1811.01183:0:0",
+  "fixed:1811.01183:2:0"
+ ],
+ "packed": [
+  {
+   "start": 3841,
+   "end": 5206,
+   "chunk_id": "fixed:1811.01183:1:512"
+  },
+  {
+   "start": 5206,
+   "end": 6581,
+   "chunk_id": "fixed:1811.01183:1:768"
+  },
+  {
+   "start": 17857,
+   "end": 19181,
+   "chunk_id": "fixed:1811.01183:7:0"
+  },
+  {
+   "start": 19181,
+   "end": 20086,
+   "chunk_id": "fixed:1811.01183:7:256"
+  },
+  {
+   "start": 20088,
+   "end": 20426,
+   "chunk_id": "fixed:1811.01183:8:0"
+  },
+  {
+   "start": 21235,
+   "end": 22293,
+   "chunk_id": "fixed:1811.01183:8:256"
+  },
+  {
+   "start": 24812,
+   "end": 26312,
+   "chunk_id": "fixed:1811.01183:10:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "A binary classifier for identifying publications which satisfied given criteria.",
+ "f1": 0.15384615384615385,
+ "seconds": 0.47178632187501535,
+ "status": "ok"
+}

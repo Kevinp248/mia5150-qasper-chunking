@@ -1,0 +1,22 @@
+{
+ "split": "train",
+ "condition": "no_context",
+ "pid": "1905.11037",
+ "qid": "b9025c39838ccc2a79c545bec4a676f7cc4600eb",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Why do they think this task is hard?  What is the baseline performance?",
+ "prompt": "Question: Why do they think this task is hard?  What is the baseline performance?\nAnswer:",
+ "references": [
+  "1. there may be situations where more than one action is reasonable, and also because writers tell a story playing with elements such as surprise or uncertainty.\n2. Macro F1 = 14.6 (MLR, length 96 snippet)\nWeighted F1 = 31.1 (LSTM, length 128 snippet)"
+ ],
+ "ranked_chunk_ids": [],
+ "packed": [],
+ "context_tokens": 0,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable. The given text does not provide information about why the task is considered difficult or what the baseline performance is.",
+ "f1": 0.06779661016949153,
+ "seconds": 0.20204147487498858,
+ "status": "ok"
+}

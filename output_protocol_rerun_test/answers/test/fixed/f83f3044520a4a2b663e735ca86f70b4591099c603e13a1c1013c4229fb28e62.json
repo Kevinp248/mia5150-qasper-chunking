@@ -1,0 +1,76 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1710.11027",
+ "qid": "915e4d0b3cb03789a20380ead961d473cb95bfc3",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What features are extracted from text?",
+ "prompt": "Passages:\n[Passage 1 | Related Work]\nOver the past few years, the problem of recognizing named entities in natural language texts has been addressed by several approaches and frameworks BIBREF7 , BIBREF8 . Existing approaches basically adopt look-up strategies and use standard local features, such as part-of-speech tags, previous and next words, substrings, shapes and regex expressions, for instance. The main drawback is the performance of those models with noisy data, such as Tweets. A major reason is that they rely heavily on hand-crafted features and domain-specific knowledge. In terms of architecture, NER algorithms may also be designed based on generative (e.g., Naive Bayes) or discriminative (e.g., MaxEnt) models. Furthermore, sequence models (HMMs, CMM, MEMM and CRF) are a natural choice to design such systems. A more recent study proposed by Lample et al., 2016 BIBREF9 used neural architectures to solve this problem. Similarly in terms of architecture, Al-Rfou et al., 2015 BIBREF10 had also proposed a model (without dependency) that learns distributed word representations (word embeddings) which encode semantic and syn\n\n[Passage 2 | Related Work]\ntactic features of words in each language. Chiu and Nichols, 2015 BIBREF11 proposed a neural network architecture that automatically detects word and character-level features using a hybrid bidirectional LSTM and CNN. Thus, these models work without resorting to any language-specific knowledge or resources such as gazetteers. They, however, focused on newswire to improve current state-of-the-art systems and not on the microblogs context, in which they are naturally harder to outperform due to the aforementioned issues. According to Derczynski et al., 2015 BIBREF1 some approaches have been proposed for Twitter, but they are mostly still in development and often not freely available.\n\n[Passage 3 | Conceptual Architecture]\nThe main insight underlying this work is that we can produce a NER model which performs similarly to state-of-the-art approaches but without relying on any specific resource or encoded rule. To this aim, we propose a multi-level architecture which intends to produce biased indicators to a certain class (LOC, PER or ORG). These outcomes are then used as input features for our final classifier. We perform clustering on images and texts associated to a given term INLINEFORM0 existing in complete or partial sentences INLINEFORM1 (e.g., “new york” or “einstein”), leveraging the global context obtained from the Web providing valuable insights apart from standard local features and hand-coded information. fig:architecture gives an overview of the proposed architecture.\n\nIn the first step (A), we simply apply POS Tagging and Shallow Parsing to filter out tokens except for those tagged as INLINEFORM0 or INLINEFORM1 and their INLINEFORM2 (local context). Afterwards, we use the search engine (B) to query and cache (C) the top INLINEFORM3 texts and images associated to each term INLINEFORM4 , where INLINEFORM5 is the set resulting of the pre-processing step (A) for each (\n\n[Passage 4 | Conceptual Architecture]\npartial or complete) sentence INLINEFORM6 . This resulting data (composed of excerpts of texts and images from web pages) is used to predict a possible class for a given term. These outcomes are then used in the first two levels (D.1 and D.2) of our approach: the Computer Vision and Text Analytics components, respectively, which we introduce as follows:\n\nComputer Vision (CV): Detecting Objects: Function Description (D.1): given a set of images INLINEFORM0 , the basic idea behind this component is to detect a specific object (denoted by a class INLINEFORM1 ) in each image. Thus, we query the web for a given term INLINEFORM2 and then extract the features from each image and try to detect a specific object (e.g., logos for ORG) for the top INLINEFORM3 images retrieved as source candidates. The mapping between objects and NER classes is detailed in tab:tbempirical.\n\nTraining (D.1): we used SIFT (Scale Invariant Feature Transform) features BIBREF12 for extracting image descriptors and BoF (Bag of Features) BIBREF13 , BIBREF14 for clustering the histograms of extracted features. The clustering \n\n[Passage 5 | Conceptual Architecture]\nis possible by constructing a large vocabulary of many visual words and representing each image as a histogram of the frequency words that are in the image. We use k-means BIBREF15 to cluster the set of descriptors to INLINEFORM0 clusters. The resulting clusters are compact and separated by similar characteristics. An empirical analysis shows that some image groups are often related to certain named entities (NE) classes when using search engines, as described in tab:tbempirical. For training purposes, we used the Scene 13 dataset BIBREF16 to train our classifiers for location (LOC), “faces” from Caltech 101 Object Categories\n\n[Passage 6 | Conceptual Architecture]\nbutively” similar. Thus, for each retrieved web page (title and excerpt of its content), we perform the classification based on the main NER classes. We extracted features using a classical sparse vectorizer (Term frequency-Inverse document frequency - TF-IDF. In experiments, we did not find a significant performance gain using HashingVectorizer) - Training (D.2): with this objective in mind, we trained classifiers that rely on a bag-of-words technique. We collected data using DBpedia instances to create our training dataset ( INLINEFORM0 ) and annotated each instance with the respective MUC classes, i.e. PER, ORG and LOC. Listing shows an example of a query to obtain documents of organizations (ORG class). Thereafter, we used this annotated dataset to train our model.\n\nwhere INLINEFORM0 and INLINEFORM1 represent the INLINEFORM2 and INLINEFORM3 position of INLINEFORM4 and INLINEFORM5 , respectively. INLINEFORM6 represents the n-gram of POS tag. INLINEFORM7 and INLINEFORM8 ( INLINEFORM9 ) represent the total objects found by a classifier INLINEFORM10 for a given class INLINEFORM11 ( INLINEFORM12 ) (\n\n[Passage 7 | Conclusions]\nIn this paper we presented a novel architecture for NER that expands the feature set space based on feature clustering of images and texts, focused on microblogs. Due to their terse nature, such noisy data often lack enough context, which poses a challenge to the correct identification of named entities. To address this issue we have presented and evaluated a novel approach using the Ritter dataset, showing consistent results over state-of-the-art models without using any external resource or encoded rule, achieving an average of 0.59 F1. The results slightly outperformed state-of-the-art models which do not rely on encoded rules (0.49 and 0.54 F1), suggesting the viability of using the produced metadata to also boost existing NER approaches. A further important contribution is the ability to handle single tokens and misspelled words successfully, which is of utmost importance in order to better understand short texts. Finally, the architecture of the approach and its indicators introduce potential to transparently support multilingual data, which is the subject of ongoing investigation.\n\nQuestion: What features are extracted from text?\nAnswer:",
+ "references": [
+  "word feature",
+  "extracted features using a classical sparse vectorizer (Term frequency-Inverse document frequency - TF-ID"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1710.11027:2:256",
+  "fixed:1710.11027:2:768",
+  "fixed:1710.11027:2:0",
+  "fixed:1710.11027:1:256",
+  "fixed:1710.11027:5:0",
+  "fixed:1710.11027:1:0",
+  "fixed:1710.11027:2:512",
+  "fixed:1710.11027:4:0",
+  "fixed:1710.11027:0:0",
+  "fixed:1710.11027:0:256",
+  "fixed:1710.11027:4:256",
+  "fixed:1710.11027:3:0",
+  "fixed:1710.11027:2:1024",
+  "fixed:1710.11027:0:512",
+  "fixed:1710.11027:3:256",
+  "fixed:1710.11027:6:0"
+ ],
+ "packed": [
+  {
+   "start": 2438,
+   "end": 3545,
+   "chunk_id": "fixed:1710.11027:1:0"
+  },
+  {
+   "start": 3545,
+   "end": 4235,
+   "chunk_id": "fixed:1710.11027:1:256"
+  },
+  {
+   "start": 4237,
+   "end": 5415,
+   "chunk_id": "fixed:1710.11027:2:0"
+  },
+  {
+   "start": 5415,
+   "end": 6520,
+   "chunk_id": "fixed:1710.11027:2:256"
+  },
+  {
+   "start": 6520,
+   "end": 7153,
+   "chunk_id": "fixed:1710.11027:2:512"
+  },
+  {
+   "start": 7659,
+   "end": 8774,
+   "chunk_id": "fixed:1710.11027:2:768"
+  },
+  {
+   "start": 13494,
+   "end": 14598,
+   "chunk_id": "fixed:1710.11027:5:0"
+  }
+ ],
+ "context_tokens": 1533,
+ "coverage": 0.8428571428571429,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "SIFT (Scale Invariant Feature Transform) features BIBREF12 for extracting image descriptors and BoF (Bag of Features) BIBREF13 , BIBREF14 for clustering the histograms of extracted features.",
+ "f1": 0.11428571428571428,
+ "seconds": 0.7311664501249879,
+ "status": "ok"
+}

@@ -1,0 +1,92 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1907.00168",
+ "qid": "903ac8686ed7e6e3269a5d863f06ff11c50e49e8",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are the restrictions of the restricted track?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nWe submitted systems to two different tracks. The low-resource track did not permit the use of parallel training data except a small development set with around 4K sentence pairs. For our low-resource system we extended our prior work on finite state transducer based GEC BIBREF3 to handle new error types such as punctuation errors as well as insertions and deletions of a small number of frequent words. For the restricted track, the organizers provided 1.2M pairs (560K without identity mappings) of corrected and uncorrected sentences. Our goal on the restricted track was to explore the potential of purely neural models for grammatical error correction. We confirm the results of BIBREF4 and report substantial gains by applying back-translation BIBREF5 to GEC – a data augmentation technique common in machine translation. Furthermore, we noticed that large parts of the training data do not match the target domain. We mitigated the domain gap by over-sampling the in-domain training corpus, and by fine-tuning through continued training. Our final model is an ensemble of four neural machine translation (NMT) models and two neural language models (LMs) with Transformer architecture BIBREF6 . Our purely neural system was also part of the joint submission with the Cambridge University Computer Lab described by BIBREF7 .\n\n[Passage 2 | FST-based Grammatical Error Correction]\nWe found it challenging to allow insertions in LM-based GEC because the LM often prefers inserting words with high unigram probability such as articles and prepositions before less predictable words like proper names. We therefore restrict insertions to the three tokens “,”, “-”, and “'s” and allow only one insertion per sentence. We achieve this by adding the transducer INLINEFORM0 in Fig. FIGREF8 to our composition cascade.\n\n\n\n[Passage 3 | FST-based Grammatical Error Correction]\nFinally, we map the word-level\n\n[Passage 4 | Experimental Setup]\nWe use neural LMs and neural machine translation (NMT) models in our restricted track entry. Our neural LM is as described in Sec. SECREF15 . Our LMs and NMT models share the same subword segmentation. We perform exploratory NMT experiments with the Base setup, but switch to the Big setup for our final models. Tab. TABREF21 shows the differences between both setups. Tab. TABREF22 lists some corpus statistics for the BEA-2019 training sets. In our experiments without fine-tuning we decode with the average of the 20 most recent checkpoints BIBREF26 . We use the SGNMT decoder BIBREF13 , BIBREF14 in all our experiments.\n\n\n\n[Passage 5 | Experimental Setup]\nAs explained previously, we over-sample the W&I+LOCNESS corpus by factor 4 to mitigate the domain gap between the training set and the BEA-2019 dev and test sets. To further adapt our system to the target domain, we fine-tune the NMT models on W&I+LOCNESS after convergence on the full training set. We do that by continuing training on W&I+LOCNESS from the last checkpoint of the first training pass. Fig. FIGREF30 plots the INLINEFORM0 score on the BEA-2019 dev set for two different setups. For the red curve, we average all checkpoints BIBREF26 (including the last unadapted checkpoint) up to a certain training iteration. Checkpoints are dumped every 500 steps. The green curve does not use any checkpoint averaging. Checkpoint averaging helps to smooth out fluctuations in INLINEFORM1 score, and also generalizes better to CoNLL-2014 (Tab. TABREF31 ).\n\n\n\n[Passage 6 | Experimental Setup]\nTab. TABREF33 contains our experiments with the Big configuration. In addition to W&I+LOCNESS over-sampling, back-translation with 5M sentences, and fine-tuning with checkpoint averaging, we report further gains by adding the language models from our low-resource system (Sec. SECREF15 ) and ensembling. Our best system (4 NMT models, 2 language models) achieves 58.9 M2 on CoNLL-2014, which is slightly (2.25 points) worse than the best published result on that test set BIBREF27 . However, we note that we have tailored our system towards the BEA-2019 dev set and not the CoNLL-2013 or CoNLL-2014 test sets. As we argued in Sec. SECREF18 , our results throughout this work suggest strongly that the optimal system parameters for these test sets are very different from each other, and that our final system settings are not optimal for CoNLL-2014. We also note that unlike the system of BIBREF27 , our system for the restricted track does not use spell checkers or other NLP tools but relies solely on neural sequence models.\n\n[Passage 7 | Results]\nTab. TABREF9 summarizes our low-resource experiments. Our substitution-only system already outperforms the prior work of BIBREF3 . Allowing for deletions and insertions improves the ERRANT score on BEA-2019 Dev by 2.57 points. We report further gains on both test sets by ensembling two language models and increasing the beam size.\n\n[Passage 8 | Differences Between CoNLL-2014 and BEA-2019 Dev]\nOur results in Tab. TABREF9 differ significantly between the CoNLL-2014 test set and the BEA-2019 dev set. Allowing insertions is beneficial on BEA-2019 Dev but decreases the M2 score on CoNLL-2014. Increasing the beam size improves our system by 3.28 points on CoNLL-2014 while the impact on BEA-2019 Dev is smaller (+0.85 points). These differences can be partially explained by comparing the error type frequencies in the reference annotations in both test sets (Tab. TABREF19 ). Samples in CoNLL-2014 generally need more corrections per sentence than in BEA-2019 Dev. More importantly, the CoNLL-2014 test set contains fewer missing words, but much more unnecessary words than BEA-2019 Dev. This mismatch tempers with tuning as we explicitly tune insertion and deletion penalties.\n\n[Passage 9 | Conclusion]\nWe participated in the BEA 2019 Shared Task on grammatical error correction with submissions to the low-resource and the restricted track. Our low-resource system is an extension of prior work on FST-based GEC BIBREF3 to allow insertions and deletions. Our restricted track submission is a purely neural system based on standard NMT and LM architectures. We pointed out the similarity between GEC and machine translation, and demonstrated that several techniques which originate from MT research such as over-sampling, back-translation, and fine-tuning, are also useful for GEC. Our models have been used in a joint submission with the Cambridge University Computer Lab BIBREF7 .\n\nQuestion: What are the restrictions of the restricted track?\nAnswer:",
+ "references": [
+  "explore the potential of purely neural models for grammatical error correction",
+  "The organizers provided a dataset allowed to use for training",
+  "goal on the restricted track was to explore the potential of purely neural models for grammatical error correction"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1907.00168:2:169",
+  "agentic:1907.00168:0:110",
+  "agentic:1907.00168:6:0",
+  "agentic:1907.00168:1:417",
+  "agentic:1907.00168:2:1045",
+  "agentic:1907.00168:2:1249",
+  "agentic:1907.00168:4:0",
+  "agentic:1907.00168:3:104",
+  "agentic:1907.00168:1:517",
+  "agentic:1907.00168:1:165",
+  "agentic:1907.00168:2:858",
+  "agentic:1907.00168:3:0",
+  "agentic:1907.00168:5:0",
+  "agentic:1907.00168:1:274",
+  "agentic:1907.00168:2:323",
+  "agentic:1907.00168:1:0",
+  "agentic:1907.00168:2:655",
+  "agentic:1907.00168:7:0",
+  "agentic:1907.00168:2:517",
+  "agentic:1907.00168:2:0",
+  "agentic:1907.00168:0:0"
+ ],
+ "packed": [
+  {
+   "start": 533,
+   "end": 1864,
+   "chunk_id": "agentic:1907.00168:0:110"
+  },
+  {
+   "start": 3729,
+   "end": 4160,
+   "chunk_id": "agentic:1907.00168:1:417"
+  },
+  {
+   "start": 4160,
+   "end": 4190,
+   "chunk_id": "agentic:1907.00168:1:517"
+  },
+  {
+   "start": 5858,
+   "end": 6483,
+   "chunk_id": "agentic:1907.00168:2:169"
+  },
+  {
+   "start": 9798,
+   "end": 10657,
+   "chunk_id": "agentic:1907.00168:2:1045"
+  },
+  {
+   "start": 10657,
+   "end": 11684,
+   "chunk_id": "agentic:1907.00168:2:1249"
+  },
+  {
+   "start": 12101,
+   "end": 12433,
+   "chunk_id": "agentic:1907.00168:3:104"
+  },
+  {
+   "start": 12435,
+   "end": 13219,
+   "chunk_id": "agentic:1907.00168:4:0"
+  },
+  {
+   "start": 14337,
+   "end": 15016,
+   "chunk_id": "agentic:1907.00168:6:0"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "The restricted track allowed the use of back-translation and fine-tuning.",
+ "f1": 0.25,
+ "seconds": 0.7442368492500009,
+ "status": "ok"
+}

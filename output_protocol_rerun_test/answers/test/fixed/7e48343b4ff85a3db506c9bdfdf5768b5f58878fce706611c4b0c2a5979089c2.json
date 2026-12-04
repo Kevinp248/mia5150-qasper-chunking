@@ -1,0 +1,84 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1908.05731",
+ "qid": "8701ec7345ccc2c35eca4e132a8e16d58585cd63",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which language pairs do they evaluate on?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nlanguages with similar word order, it can be sufficient to predict the first target token based on a short source prefix, but for languages where word order differs significantly, we may need to take the entire source sentence into account to make a decision.\n\nIn this paper, we show that a standard sequence to sequence model is an effective parameterization of the channel probability. We train the model on full sentences and apply it to score the source given an incomplete target sentence. This bases decoding decisions on scoring the entire source sequence and it is very simple and effective (§SECREF2). We analyze this approach for various target prefix sizes and find that it is most accurate for large target context sizes. Our simple noisy channel approach consistently outperforms strong baselines such as online ensembles and left-to-right re-ranking setups (§SECREF3).\n\n[Passage 2 | Approach ::: Complexity.]\nThe model of BIBREF9 factorizes over source and target prefixes. During decoding, their model alternates between incrementally reading the target prefix and scoring a source prefix, resulting in a runtime of $O(n+m)$, where $n$ and $m$ are the source and target lengths, respectively. In comparison, our approach repeatedly scores the entire source for each target prefix, resulting in $O(mn)$ runtime. Although our approach has greater time complexity, the practical difference of scoring the tokens of a single source sentence instead of just one token is likely to be negligible on modern GPUs since all source tokens can be scored in parallel. Inference is mostly slowed down by the autoregressive nature of decoding. Scoring the entire source enables capturing more dependencies between the source and target, since the beginning of the target must explain the entire source, not just the beginning. This is especially critical when the word order between the source and target language varies considerably, and likely accounts for the lower performance of the direct model of BIBREF9 in comparison to a standard seq2seq model.\n\n[Passage 3 | Approach ::: Model combinaton.]\nSince the direct model needs to be evaluated for pre-pruning, we also include these probabilities in making decoding decisions. We use the following linear combination of the channel model, the language model and the direct model for decoding:\n\nwhere $t$ is the length of the target prefix $y$, $s$ is the source sentence length and $\\lambda $ is a tunable weight. Initially, we used separate weights for $p(x|y)$ and $p(y)$ but we found that a single weight resulted in the same accuracy and was easier to tune. Scaling by $t$ and $s$ makes the scores of the direct and channel model comparable to each other throughout decoding. In n-best re-ranking, we have complete target sentences which are of roughly equal length and therefore do not use per word scores.\n\n[Passage 4 | Experiments ::: Datasets.]\nFor English-German (En-De) we train on WMT'17 data, validate on news2016 and test on news2017. For reranking, we train models with a 40K joint byte pair encoding vocabulary (BPE; BIBREF11). To be able to use the language model during online decoding, we use the vocabulary of the langauge model on the target side. For the source vocabulary, we learn a 40K byte pair encoding on the source portion of the bitext; we find using LM and bitext vocabularies give similar accuracy. For Chinese-English (Zh-En), we pre-process WMT'17 data following BIBREF12, we develop on dev2017 and test on news2017. For IWSLT'14 De-En we follow the setup of BIBREF13 and measure case-sensitive tokenized BLEU. For WMT De-En, En-De and Zh-En we measure detokenized BLEU BIBREF14.\n\n[Passage 5 | Experiments ::: Simple Channel Model]\nWe first motivate a standard sequence to sequence model to parameterize $p(x|y)$ as opposed to a model that is trained to operate over prefixes. We train Transformer models to translate from the target to the source (En-De) and compare two variants: i) a standard sequence to sequence model trained to predict full source sentences based on full targets (seq2seq). ii) a model trained to predict the full source based on a prefix of the target; we train on all possible prefixes of a target sentence, each paired with the full source (prefix-model).\n\nFigure FIGREF12 shows that the prefix-model performs slightly better for short target prefixes but this advantage disappears after 15 tokens. On full target sentences seq2seq outperforms the prefix model by 5.7 BLEU. This is likely because the prefix-model needs to learn how to process both long and short prefixes which results in lower accuracy. The lower performance on long prefixes is even more problematic considering our subsequent finding that channel models perform over-proportionally well on long target prefixes (§SECREF18). The seq2seq model has not been trained to process incomplete targets \n\n[Passage 6 | Experiments ::: Effect of Scoring the Entire Source Given Partial Target Prefixes]\nThe model of BIBREF9 uses a latent variable to incrementally score the source for prefixes of the target. Although this results in a faster run time, the model makes decoding decisions based on source prefixes even though the full source is available. In order to quantify the benefit of scoring the entire source instead of a learned prefix length, we simulate different fractions of the source and target in an n-best list reranking setup.\n\nThe n-best list is generated by the direct model and we re-rank the list in setups where we only have a fraction of the candidate hypothesis and the source sentence. We report BLEU of the selected full candidate hypothesis.\n\nFigure FIGREF15 shows that for any given fraction of the target, scoring the entire source (src 1) has better or comparable performance than all other source prefix lengths. It is therefore beneficial to have a channel model that scores the entire source sentence.\n\n[Passage 7 | Experiments ::: Re-ranking]\nNext, we switch to n-best re-ranking where we have the full target sentence available compared to online decoding. Noisy channel model re-ranking has been used by the top ranked entries of the WMT 2019 news translation shared task for English-German, German-English, Englsh-Russian and Russian-English BIBREF19. We compare to various baselines including right-to-left sequence to sequence models which are a popular choice for re-ranking and regularly feature in successful WMT submissions\n\n[Passage 8 | Experiments ::: Re-ranking]\nis still significantly lower than for the noisy channel approach. Adding a language model benefits all settings (, , ) but the channel approach benefits most ( vs ). The direct model with a language model () performs better than for online decoding, likely because the constrained re-ranking setup mitigates explaining away effects (cf. Table TABREF16).\n\nInterestingly, both or give only modest improvements compared to . Although previous work demonstrated that reranking with can improve over , we show that the channel model is important to properly leverage the language model without suffering from explaining away effects BIBREF23, BIBREF24. Test results on all language directions confirm that performs best (Table TABREF21).\n\nQuestion: Which language pairs do they evaluate on?\nAnswer:",
+ "references": [
+  "English-German, Chinese-English",
+  "English-German; Chinese-English; German-English",
+  "En-De, De-En, Zh-En, Englsh-Russian and Russian-English"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1908.05731:6:0",
+  "fixed:1908.05731:0:256",
+  "fixed:1908.05731:5:0",
+  "fixed:1908.05731:13:256",
+  "fixed:1908.05731:4:0",
+  "fixed:1908.05731:10:0",
+  "fixed:1908.05731:9:0",
+  "fixed:1908.05731:13:0",
+  "fixed:1908.05731:11:0",
+  "fixed:1908.05731:1:0",
+  "fixed:1908.05731:8:0",
+  "fixed:1908.05731:12:0",
+  "fixed:1908.05731:7:0",
+  "fixed:1908.05731:2:0",
+  "fixed:1908.05731:3:0",
+  "fixed:1908.05731:0:0",
+  "fixed:1908.05731:14:0",
+  "fixed:1908.05731:9:256"
+ ],
+ "packed": [
+  {
+   "start": 1181,
+   "end": 2063,
+   "chunk_id": "fixed:1908.05731:0:256"
+  },
+  {
+   "start": 4095,
+   "end": 5227,
+   "chunk_id": "fixed:1908.05731:4:0"
+  },
+  {
+   "start": 5229,
+   "end": 5991,
+   "chunk_id": "fixed:1908.05731:5:0"
+  },
+  {
+   "start": 5993,
+   "end": 6752,
+   "chunk_id": "fixed:1908.05731:6:0"
+  },
+  {
+   "start": 7594,
+   "end": 8752,
+   "chunk_id": "fixed:1908.05731:9:0"
+  },
+  {
+   "start": 8834,
+   "end": 9766,
+   "chunk_id": "fixed:1908.05731:10:0"
+  },
+  {
+   "start": 11591,
+   "end": 12080,
+   "chunk_id": "fixed:1908.05731:13:0"
+  },
+  {
+   "start": 12588,
+   "end": 13320,
+   "chunk_id": "fixed:1908.05731:13:256"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "English-German (En-De), Chinese-English (Zh-En), and IWSLT'14 De-En.",
+ "f1": 0.6153846153846154,
+ "seconds": 1.1756637572500495,
+ "status": "ok"
+}

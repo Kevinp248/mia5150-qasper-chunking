@@ -1,0 +1,89 @@
+{
+ "split": "dev",
+ "condition": "fixed",
+ "pid": "1809.06537",
+ "qid": "06cc8fcafc0880cf69a2514bb7341642b9833041",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what is the size of the real-world civil case dataset?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nbinary judgments, i.e., support or reject, as the target classes. These works focus on the situation where only one result is expected, e.g., the US Supreme Court's decisions BIBREF2 , and the charge name prediction for criminal cases BIBREF3 . Despite these recent efforts and their progress, automatic judgment prediction in civil law system is still confronted with two main challenges:\n\nOne-to-Many Relation between Case and Plea. Every single civil case may contain multiple pleas and the result of each plea is co-determined by related law articles and specific aspects of the involved case. For example, in divorce proceedings, judgment of alienation of mutual affection is the key factor for granting divorce but custody of children depends on which side can provide better an environment for children's growth as well as parents' financial condition. Here, different pleas are independent.\n\nHeterogeneity of Input Triple. Inputs to a judgment prediction system consist of three heterogeneous yet complementary parts, i.e., fact description, plaintiff's plea, and related law articles. Concatenating them together and treating them simply as a sequence of words as in previous works BIBREF2 , BIBREF1 would cause a great loss of \n\n[Passage 2 | Introduction]\nChina. We collect and construct a large-scale real-world data set of INLINEFORM0 case documents that the Supreme People's Court of People's Republic of China has made publicly available. Fact description, pleas, and results can be extracted easily from these case documents with regular expressions, since the original documents have special typographical characteristics indicating the discourse structure. We also take into account law articles and their corresponding juridical interpretations. We also implement and evaluate previous methods on our dataset, which prove to be strong baselines.\n\nOur experiment results show significant improvements over previous methods. Further experiments demonstrate that our model also achieves considerable improvement over other off-the-shelf state-of-the-art models under classification and question answering framework respectively. Ablation tests carried out by taking off some components of our model further prove its robustness and effectiveness.\n\nTo sum up, our contributions are as follows:\n\n(1) We introduce reading mechanism and re-formalize judgment prediction as Legal Reading Comprehension to better model the complementary inputs.\n\n(2) We construct a real-world dataset for experiments, and plan to publish it for further research.\n\n(3) Besides baselines from previous works, we also carry out comprehensive experiments comparing different existing deep neural network methods \n\n[Passage 3 | Legal Reading Comprehension]\nExisting works usually formalize judgment prediction as a text classification task and focus on extracting well-designed features of specific cases. Such simplification ignores that the judgment of a case is determined by its fact description and multiple pleas. Moreover, the final judgment should act up to the legal provisions, especially in civil law systems. Therefore, how to integrate the information (i.e., fact descriptions, pleas, and law articles) in a reasonable way is critical for judgment prediction.\n\nInspired by the successful application of RC, we propose a framework of Legal Reading Comprehension(LRC) for judgment prediction in the legal area. As illustrated in Fig. FIGREF1 , for each plea in a given case, the prediction of judgment result is made based the fact description and the potentially relevant law articles.\n\nIn a nutshell, LRC can be formalized as the following quadruplet task: DISPLAYFORM0 \n\nwhere INLINEFORM0 is the fact description, INLINEFORM1 is the plea, INLINEFORM2 is the law articles and INLINEFORM3 is the result. Given INLINEFORM4 , LRC aims to predict the judgment result as DISPLAYFORM0 \n\nThe probability is calculated with respect to the interaction among the triple INLINEFORM0 , which will draw on the experience of the interaction \n\n[Passage 4 | Dataset Construction for Evaluation]\nSince none of the datasets from previous works have been published, we decide to build a new one. We randomly collect INLINEFORM0 cases from China Judgments Online, among which INLINEFORM1 cases are for training, INLINEFORM2 each for validation and testing. Among the original cases, INLINEFORM3 are granted divorce and others not. There are INLINEFORM4 valid pleas in total, with INLINEFORM5 supported and INLINEFORM6 rejected. Note that, if the divorce plea in a case is not granted, the other pleas of this case will not be considered by the judge. Case materials are all natural language sentences, with averagely INLINEFORM7 tokens per fact description and INLINEFORM8 per plea. There are 62 relevant law articles in total, each with INLINEFORM9 tokens averagely. Note that the case documents include special typographical signals, making it easy to extract labeled data with regular expression.\n\nWe apply some rules with legal prior to preprocess the dataset according to previous works BIBREF33 , BIBREF34 , BIBREF35 , which have proved effective in our experiments.\n\nName Replacement: All names in case documents are replaced with marks indicating their roles, instead of simply anonymizing them, e.g\n\n[Passage 5 | Ablation Test]\nmay be the redundancy of RNNs. AutoJudge has employed several GRU layers to encode text sequences. Another RNN layer may be useless to capture sequential dependencies, while CNN can catch the local structure in convolution windows.\n\n(3) Motivated by existing rule-based works, we conduct data pre-processing on cases,\n\n[Passage 6 | Ablation Test]\nan article indicates the corresponding crime, law articles in civil cases work as reference, and can be applied in both the cases of supports and rejects. As law articles cut both ways for the judgment result, this is one of the characteristics that distinguishes civil cases from criminal ones. We also need to remember that, the performance of INLINEFORM1 in accuracy or INLINEFORM2 in F1 score is unattainable in real-world setting for automatic prediction where ground-truth articles are not available.\n\nIn the area of civil cases, the understanding of the case materials and how they interact is a critical factor. The inclusion of law articles is not enough. As is shown in Table TABREF38 , compared to feeding the model with an un-selected set of law articles, taking away the reading mechanism results in greater performance drop. Therefore, the ability to read, understand and select relevant information from the complex multi-sourced case materials is necessary. It's even more important in real world since we don't have access to ground-truth law articles to make predictions.\n\n[Passage 7 | Conclusion]\nIn this paper, we explore the task of predicting judgments of civil cases. Comparing with conventional text classification framework, we propose Legal Reading Comprehension framework to handle multiple and complex textual inputs. Moreover, we present a novel neural model, AutoJudge, to incorporate law articles for judgment prediction. In experiments, we compare our model on divorce proceedings with various state-of-the-art baselines of various frameworks. Experimental results show that our model achieves considerable improvement than all the baselines. Besides, visualization results also demonstrate the effectiveness and interpretability of our proposed model.\n\nIn the future, we can explore the following directions: (1) Limited by the datasets, we can only verify our proposed model on divorce proceedings. A more general and larger dataset will benefit the research on judgment prediction. (2) Judicial decisions in some civil cases are not always binary, but more diverse and flexible ones, e.g. compensation amount. Thus, it is critical for judgment prediction to manage various judgment forms.\n\nQuestion: what is the size of the real-world civil case dataset?\nAnswer:",
+ "references": [
+  "100 000 documents",
+  " INLINEFORM1 cases"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1809.06537:15:512",
+  "fixed:1809.06537:11:0",
+  "fixed:1809.06537:0:768",
+  "fixed:1809.06537:17:0",
+  "fixed:1809.06537:5:0",
+  "fixed:1809.06537:0:256",
+  "fixed:1809.06537:15:256",
+  "fixed:1809.06537:0:0",
+  "fixed:1809.06537:11:256",
+  "fixed:1809.06537:1:0",
+  "fixed:1809.06537:5:256",
+  "fixed:1809.06537:10:0",
+  "fixed:1809.06537:0:512",
+  "fixed:1809.06537:13:0",
+  "fixed:1809.06537:14:256",
+  "fixed:1809.06537:16:0",
+  "fixed:1809.06537:3:0",
+  "fixed:1809.06537:15:0",
+  "fixed:1809.06537:14:0",
+  "fixed:1809.06537:0:1024",
+  "fixed:1809.06537:12:0",
+  "fixed:1809.06537:2:0",
+  "fixed:1809.06537:9:0",
+  "fixed:1809.06537:6:0",
+  "fixed:1809.06537:7:0",
+  "fixed:1809.06537:4:0",
+  "fixed:1809.06537:11:512",
+  "fixed:1809.06537:8:256",
+  "fixed:1809.06537:8:0"
+ ],
+ "packed": [
+  {
+   "start": 1335,
+   "end": 2572,
+   "chunk_id": "fixed:1809.06537:0:256"
+  },
+  {
+   "start": 3898,
+   "end": 5332,
+   "chunk_id": "fixed:1809.06537:0:768"
+  },
+  {
+   "start": 8456,
+   "end": 9739,
+   "chunk_id": "fixed:1809.06537:5:0"
+  },
+  {
+   "start": 15374,
+   "end": 16582,
+   "chunk_id": "fixed:1809.06537:11:0"
+  },
+  {
+   "start": 22723,
+   "end": 23040,
+   "chunk_id": "fixed:1809.06537:15:256"
+  },
+  {
+   "start": 23993,
+   "end": 25082,
+   "chunk_id": "fixed:1809.06537:15:512"
+  },
+  {
+   "start": 26023,
+   "end": 27130,
+   "chunk_id": "fixed:1809.06537:17:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.8484848484848485,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "62",
+ "f1": 0.0,
+ "seconds": 0.5981794264999962,
+ "status": "ok"
+}

@@ -1,0 +1,76 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1809.08899",
+ "qid": "7da138ec43a88ea75374c40e8491f7975db29480",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How is urgency identified and what metric is used to quantify it?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nS, ASAS and sentiment analysis BIBREF8 , BIBREF9 to identify some percentage of responses that fit patterns seen in known alerts and send them to be assessed by a team of reviewers.\n\nAssessment organizations typically perform some sort of alert detection as part of doing business. In among hundreds of millions of long and short responses we find cases of alerts in which students have outlined cases of physical abuse, drug abuse, depression, anxiety, threats to others or plans to harm themselves BIBREF10 . Such cases are interesting from a linguistic, educational, statistical and psychological viewpoint BIBREF11 . While some of these responses require urgent attention, given the volume of responses many testing agencies deal with, it is not feasible to systematically review every single student response within a reasonable time-frame. The benefits of an automated system for alert detection is that we can prioritize a small percentage which can be reviewed quickly so that clients can receive alerts within some fixed time period, which is typically 24 hours. Given the prevalence of school shootings and similarly urgent situations, reducing the number of false positives can effectively speed up the review process and hence optimize our clients ability to intervene when necessary.\n\nAs a classification problem in data science, our problem has all the hallmark\n\n[Passage 2 | Defining the Data]\nfurther review. For simplification, both types of responses are flagged as alerts are treated equivalently by the system. This means the classification we seek is binary. Table TABREF1 and Table TABREF2 outline certain subcategories of this classification in addition to some example responses.\n\nThe American Institutes for Research has a hand-scoring team specifically devoted to verifying whether a given response satisfies the requirements of being an alert. At the beginning of this program, we had very few examples of student responses that satisfied the above requirements, moreover, given the diverse nature of what constitutes an alert, the alerts we did have did not span all the types of responses we considered to be worthy of attention. As part of the initial data collection, we accumulated synthetic responses from the sites Reddit and Teen Line that were likely to be of interest. These were sent to the hand-scoring team and assessed as if they were student responses. The responses pulled consisted of posts from forums that we suspected of containing alerts as well as generic forums so that the engine produced did not simply classify forum posts from student responses. We observed that the manner in which the students engaged with the our essay platform in cases of alerts mimicked the way in which students used \n\n[Passage 3 | Defining the Data]\nonline forums in a sufficiently similar manner for the data to faithfully represent real alerts. This additional data also provided crucial examples of classes of alerts found too infrequently in student data for a valid classification. This initial data allowed us to build preliminary models and hence build better engines.\n\nSince the programs inception, we have greatly expanded our collection of training data, which is summarized below in Table TABREF3 . While we have accumulated over 1.11 million essay responses, which include many types of essays over a range of essay topics, student age ranges, styles of writing as well as a multitude of types of alerts, we find that many of them are mapped to the same set of words after applying our preprocessing steps. When we disregard duplicate responses after preprocessing, our training sample consists of only 866,137 unique responses.\n\nOur training sample has vastly over-sampled alerts compared with a typical responses in order to make it easier to train an engine. This also means that a typical test train split would not necessarily be useful in determining the efficacy of our models. The metric we use to evaluate the efficacy of our model is an approximation of the probability that a held-out alert is flagged if\n\n[Passage 4 | Defining the Data]\ntypical population were to be flagged as potential alerts.\n\nThis method also lends itself to a method of approximating the number of alerts in a typical population. we use any engine produced to score a set of responses, which we call the threshold data, which consisted of a representative sample of 200,014 responses. Using these scores and given a percentage of responses we wish to flag for review, we produce a threshold value in which scores above this threshold level are considered alerts and those below are normal responses. This threshold data was scored using our best engine and the 200 responses that looked most like alerts were sent to be evaluated by our hand-scorers and while only 14 were found to be true alerts. Using the effectiveness of the model used, this suggests between 15 and 17 alerts may be in the entire threshold data set. We aggregated the estimates at various levels of sensitivity in combination with the efficacy of our best model to estimate that the rate of alerts is approximately 77 to 90 alerts per million responses. Further study is required to approximate what percentage are Tier A and Tier B.\n\n[Passage 5 | Recurrent Structures Considered]\nfirst to last. Indeed, it is possible to state the most important information at the beginning of a text or at the end. The idea behind bidirectional recurrent units is that we double the number of set units and have half the units fed the sequence in the right order, while the other half of the units are fed the sequence in reverse. Due to the lack of symmetry in the relations between states, we are potentially able to model new types of sequences in this way.\n\nThe last mechanism we wish to test is an attention mechanism BIBREF22 . The key to attention mechanisms is that we apply weights to the sequences, INLINEFORM0 , outputted by the recurrent layer, not just the final output. This means that the attention is a function of the intermediate states of the recurrent layer as well as the final output. This may be useful when identifying when key phrases are mentioned for example. This weighted sequence is sent to a soft-max layer to create a context vector. The attention vector is then multiplied by INLINEFORM1 to produce resulting attention vector, INLINEFORM2 . We have implemented the following attention mechanism ht = ct ht,\n\nct = t,j hj,\n\ni,j = (eij)(eik), \n\n[Passage 6 | Methodology and Results]\nthe efficacy of each model, our methodology consisted of constructing three sets of data:\n\nThe idea is that we use the generic test responses to determine how each model would score the types of responses the engine would typically see. While the number of alerts in any set can vary wildly, it is assumed that the set includes both normal and alert responses in the proportions we expect in production. Our baseline model is logistic regression applied to a TF-IDF model with latent semantic analysis used to reduce the representations of words to three hundred dimensions. This baseline model performs poorly at lower thresholds and fairly well at higher thresholds.\n\nTo evaluate our models, we did a 5-fold validation on a withheld set of 1000 alerts. That is to say we split our set into 5 partitions of 200 alerts, each of which was used as a validation sample for a neural network trained on all remaining data. This produced five very similar models whose performance is given by the percentage of 1000 alerts that were flagged. The percentage of 1000 alerts flagged was computed for each level of sensitivity considered, as measured by the percentage of the total population flagged for potentially being an alert.\n\nEach of the models had 512 recurrent units (the attention mechanisms were not recurrent\n\nQuestion: How is urgency identified and what metric is used to quantify it?\nAnswer:",
+ "references": [
+  "Urgency is manually identified by a team of reviewers.",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1809.08899:1:1024",
+  "fixed:1809.08899:3:256",
+  "fixed:1809.08899:2:1024",
+  "fixed:1809.08899:0:256",
+  "fixed:1809.08899:1:512",
+  "fixed:1809.08899:1:768",
+  "fixed:1809.08899:0:0",
+  "fixed:1809.08899:3:0",
+  "fixed:1809.08899:4:0",
+  "fixed:1809.08899:2:512",
+  "fixed:1809.08899:0:1024",
+  "fixed:1809.08899:2:768",
+  "fixed:1809.08899:1:0",
+  "fixed:1809.08899:0:512",
+  "fixed:1809.08899:2:1280",
+  "fixed:1809.08899:1:256",
+  "fixed:1809.08899:3:512",
+  "fixed:1809.08899:0:768",
+  "fixed:1809.08899:2:256",
+  "fixed:1809.08899:2:0",
+  "fixed:1809.08899:5:0"
+ ],
+ "packed": [
+  {
+   "start": 1206,
+   "end": 2581,
+   "chunk_id": "fixed:1809.08899:0:256"
+  },
+  {
+   "start": 8150,
+   "end": 9486,
+   "chunk_id": "fixed:1809.08899:1:512"
+  },
+  {
+   "start": 9486,
+   "end": 10763,
+   "chunk_id": "fixed:1809.08899:1:768"
+  },
+  {
+   "start": 10788,
+   "end": 11927,
+   "chunk_id": "fixed:1809.08899:1:1024"
+  },
+  {
+   "start": 16239,
+   "end": 17417,
+   "chunk_id": "fixed:1809.08899:2:1024"
+  },
+  {
+   "start": 18953,
+   "end": 20264,
+   "chunk_id": "fixed:1809.08899:3:256"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.44329896907216493,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 1.0,
+ "seconds": 0.6837951803750002,
+ "status": "ok"
+}

@@ -1,0 +1,115 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1912.11637",
+ "qid": "a98ae529b47362f917a398015c8525af3646abf0",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What datasets they used for evaluation?",
+ "prompt": "Passages:\n[Passage 1 | Results]\nWe conducted a series of experiments on three natural language processing tasks, including neural machine translation, image captioning and language modeling. Detailed experimental settings are in Appendix SECREF42.\n\n[Passage 2 | Results ::: Neural Machine Translation ::: Dataset]\nTo evaluate the performance of Explicit Sparse Transformer in NMT, we conducted experiments on three NMT tasks, English-to-German translation (En-De) with a large dataset, English-to-Vietnamese (En-Vi) translation and German-to-English translation (De-En) with two datasets of medium size. For En-De, we trained Explicit Sparse Transformer on the standard dataset for WMT 2014 En-De translation. The dataset consists of around 4.5 million sentence pairs. The source and target languages share a vocabulary of 32K sub-word units. We used the newstest 2013 for validation and the newstest 2014 as our test set. We report the results on the test set.\n\nFor En-Vi, we trained our model on the dataset in IWSLT 2015 BIBREF20. The dataset consists of around 133K sentence pairs from translated TED talks. The vocabulary size for source language is around 17,200 and that for target language is around 7,800. We used tst2012 for validation, and tst2013 for testing and report the testing results. For De-En, we used the dataset in IWSLT 2014. The training set contains 160K \n\n[Passage 3 | Results ::: Neural Machine Translation ::: Dataset]\nsentence pairs and the validation set contains 7K sentences. Following BIBREF21, we used the same test set with around 7K sentences. The data were preprocessed with byte-pair encoding BIBREF22. The vocabulary size is 14,000.\n\n[Passage 4 | Results ::: Neural Machine Translation ::: Result]\nTable TABREF10 presents the results of the baselines and our Explicit Sparse Transformer on the three datasets. For En-De, Transformer-based models outperform the previous methods. Compared with the result of Transformer BIBREF0, Explicit Sparse Transformer reaches 29.4 in BLEU score evaluation, outperforming vanilla Transformer by 0.3 BLEU score. For En-Vi, vanilla Transformer reaches 30.2, outperforming previous best method BIBREF7. Our model, Explicit Sparse Transformer, achieves a much better performance, 31.1, by a margin of 0.5 over vanilla Transformer. For De-En, we demonstrate that Transformer-based models outperform the other baselines. Compared with Transformer, our Explicit Sparse Transformer reaches a better performance, 35.6. Its advantage is +0.3. To the best of our knowledge, Explicit Sparse Transformer reaches a top line performance on the dataset.\n\n[Passage 5 | Results ::: Image Captioning ::: Dataset]\nWe evaluated our approach on the image captioning task. Image captioning is a task that combines image understanding and language generation. We conducted experiments on the Microsoft COCO 2014 dataset BIBREF23. It contains 123,287 images, each of which is paired 5 with descriptive sentences. We report the results and evaluate the image captioning model on the MSCOCO 2014 test set for image captioning. Following previous works BIBREF24, BIBREF25, we used the publicly-available splits provided by BIBREF26. The validation set and test set both contain 5,000 images.\n\n[Passage 6 | Results ::: Image Captioning ::: Result]\nTable TABREF17 shows the results of the baseline models and Explicit Sparse Transformer on the COCO Karpathy test\n\n[Passage 7 | Results ::: Language Modeling ::: Dataset]\nEnwiki8 is large-scale dataset for character-level language modeling. It contains 100M bytes of unprocessed Wikipedia texts. The inputs include Latin alphabets, non-Latin alphabets, XML markups and special characters. The vocabulary size 205 tokens, including one for unknown characters. We used the same preprocessing method following BIBREF33. The training set contains 90M bytes of data, and the validation set and the test set contains 5M respectively.\n\n[Passage 8 | Results ::: Language Modeling ::: Result]\nTable TABREF23 shows the results of the baseline models and Explicit Sparse Transformer-XL on the test set of enwiki8. Compared with the other strong baselines, Transformer-XL can reach a better performance, and Explicit Sparse Transformer outperforms Transformer-XL with an advantage.\n\n[Passage 9 | Discussion ::: How to Select a Proper k?]\nThe natural question of how to choose the optimal $k$ comes with the proposed method. We compare the effect of the value of $k$ at exponential scales. We perform experiments on En-Vi and De-En from 3 different initializations for each value of $K$, and report the mean BLEU scores on the valid set. The figure FIGREF27 shows that regardless of the value of 16 on the En-Vi dataset, the model performance generally rises first and then falls as $k$ increases. For $k\\in \\lbrace 4,8,16,32\\rbrace $, setting the value of $k$ to 8 achieves consistent improvements over the transformer baseline.\n\n[Passage 10 | Appendix ::: Experimental Details ::: Neural Machine Translation]\nTraining： For En-Vi translation, we use default scripts and hyper-parameter setting of tensor2tensor v1.11.0 to preprocess, train and evaluate our model. We use the default scripts of fairseq v0.6.1 to preprocess the De-En and En-De dataset. We train the model on the En-Vi dataset for $35K$ steps with batch size of $4K$. For IWSLT 2015 De-En dataset, batch size is also set to $4K$, we update the model every 4 steps and train the model for 90epochs. For WMT 2014 En-De dataset, we train the model for 72 epochs on 4 GPUs with update frequency of 32 and batch size of 3584. We train all models on a single RTX2080TI for two small IWSLT datasets and on a single machine of 4 RTX TITAN for WMT14 En-De. In order to reduce the impact of random initialization, we perform experiments with three different initializations for all models and report the highest for small datasets.\n\nEvaluation： We use case-sensitive tokenized BLEU score BI\n\n[Passage 11 | Appendix ::: Experimental Details ::: Image Captioning]\nWe still use the default setting of Transformer for training our proposed Explicit Sparse Transformer. We report the standard automatic evaluation metrics with the help of the COCO captioning evaluation toolkit BIBREF53, which includes the commonly-used evaluation metrics, BLEU-4 BIBREF55, METEOR BIBREF54, and CIDEr BIBREF56.\n\nQuestion: What datasets they used for evaluation?\nAnswer:",
+ "references": [
+  "For En-De translation the newstest 2014 set from WMT 2014 En-De translation dataset, for En-Vi translation the tst2013 from IWSLT 2015 dataset. and for De-En translation the teste set from IWSLT 2014.",
+  "newstest 2014, tst2013, Following BIBREF21, we used the same test set with around 7K sentences., MSCOCO 2014 test set, Enwiki8"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1912.11637:3:256",
+  "fixed:1912.11637:20:0",
+  "fixed:1912.11637:5:0",
+  "fixed:1912.11637:2:0",
+  "fixed:1912.11637:8:0",
+  "fixed:1912.11637:19:0",
+  "fixed:1912.11637:11:0",
+  "fixed:1912.11637:7:0",
+  "fixed:1912.11637:4:0",
+  "fixed:1912.11637:3:0",
+  "fixed:1912.11637:6:0",
+  "fixed:1912.11637:1:512",
+  "fixed:1912.11637:19:256",
+  "fixed:1912.11637:1:256",
+  "fixed:1912.11637:14:0",
+  "fixed:1912.11637:12:0",
+  "fixed:1912.11637:10:0",
+  "fixed:1912.11637:16:0",
+  "fixed:1912.11637:9:0",
+  "fixed:1912.11637:17:0",
+  "fixed:1912.11637:22:0",
+  "fixed:1912.11637:21:0",
+  "fixed:1912.11637:17:256",
+  "fixed:1912.11637:1:768",
+  "fixed:1912.11637:13:0",
+  "fixed:1912.11637:18:0",
+  "fixed:1912.11637:0:256",
+  "fixed:1912.11637:16:256",
+  "fixed:1912.11637:0:512",
+  "fixed:1912.11637:14:256",
+  "fixed:1912.11637:0:0",
+  "fixed:1912.11637:1:0",
+  "fixed:1912.11637:15:0",
+  "fixed:1912.11637:23:0",
+  "fixed:1912.11637:13:256"
+ ],
+ "packed": [
+  {
+   "start": 7444,
+   "end": 7659,
+   "chunk_id": "fixed:1912.11637:2:0"
+  },
+  {
+   "start": 7661,
+   "end": 8727,
+   "chunk_id": "fixed:1912.11637:3:0"
+  },
+  {
+   "start": 8727,
+   "end": 8951,
+   "chunk_id": "fixed:1912.11637:3:256"
+  },
+  {
+   "start": 8953,
+   "end": 9829,
+   "chunk_id": "fixed:1912.11637:4:0"
+  },
+  {
+   "start": 9831,
+   "end": 10400,
+   "chunk_id": "fixed:1912.11637:5:0"
+  },
+  {
+   "start": 10402,
+   "end": 10515,
+   "chunk_id": "fixed:1912.11637:6:0"
+  },
+  {
+   "start": 10791,
+   "end": 11247,
+   "chunk_id": "fixed:1912.11637:7:0"
+  },
+  {
+   "start": 11249,
+   "end": 11534,
+   "chunk_id": "fixed:1912.11637:8:0"
+  },
+  {
+   "start": 13043,
+   "end": 13633,
+   "chunk_id": "fixed:1912.11637:11:0"
+  },
+  {
+   "start": 20928,
+   "end": 21863,
+   "chunk_id": "fixed:1912.11637:19:0"
+  },
+  {
+   "start": 22380,
+   "end": 22707,
+   "chunk_id": "fixed:1912.11637:20:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "En-De, En-Vi, and De-En.",
+ "f1": 0.24242424242424243,
+ "seconds": 0.8635987891250352,
+ "status": "ok"
+}

@@ -1,0 +1,79 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1701.03578",
+ "qid": "a3a867f7b3557c168d05c517c468ff6c7337bff9",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What dataset did they use?",
+ "prompt": "Passages:\n[Passage 1 | Measures]\nThe perplexity is one of the popular measures for a language model. It measures how well the language model predicts a sample. However, it is not good at measuring how well the output of the language model matches a target language style. Another measure, the BLEU score algorithm BIBREF4 , has been widely used for the automatic evaluation of the model output. However, it cannot be applied directly to measuring a quality of the personalized model output because it considers the similarity between one language and the target language. Other research was conducted on proving authorship and fraud in literature, for instance, Jane Austen's left-over novel with partially completed BIBREF5 . This research counted the occurrence of several words in the literature, compared their relative frequencies with those of the words in the target literature, and concluded that the target literature was a forgery. This approach could be applied to a text evaluation where a large amount of data is available and certain words are used more frequently. In spoken language, such as in the message-reply case, however, whole word distribution must be considered instead of considering the occurrence of several words, because the data is usually not enough than the literature case. So, we use a simple and efficient metric to measure the similarity between the \n\n[Passage 2 | Literary-Style to Spoken-Style Sentence Completion]\noutput of the personalized language model trained with human-dialogue-style data. Scheme_1 to scheme_3 are relearn-whole, surplus layer, and fixed-n layer, respectively. Given input word sequence for the test was, “It is possible, however.\" As can be seen in the table, both outputs differ in length and style. The sentence completed using the general language model tends to be longer than that of obtained using the personalized language model. This result indicates that the personalized language model is properly trained with the spoken language characteristics because human dialogue is usually briefer than the language in official documents.\n\nWe also apply the transfer learning schemes with some of the English bible data. The same general language model, which involved previously training with the WMT'14 corpus for 10 days, is used. English bible data is added and employed in training for another 4 hours using proposed transfer learning schemes.\n\nThe “personalized language model 2\" in Table 2 shows the sample output of the personalized language model trained with another style of document data, English bible data. As shown in Table 2, the output of the personalized language model contains more bible-like vocabulary and sentence styles.\n\n[Passage 3 | General-Style to Personal-Style Message-Reply Prediction]\ncorpus for tracking validation curve and another 753 test messages are prepared for predicting the responses. These data remained unseen from training phase. The word distributions of the model output from the test messages and the target corpus data are calculated to measure their similarity.\n\nFigure 1 shows the validation curve while training. Perplexity values from various model output are plotted. The perplexity of baseline model, “scheme_1\", decreases until around epoch 10, and then it starts to increase because model is over-fitted to training data. The proposed “scheme_2\" and “scheme_3\", however, show continuous decreasing tendency and reach lower perplexity values compared to that of the baseline model. It is interesting that proposed methods achieve lower perplexity than baseline while saving computing power with reduced parameters.\n\nTable 3 shows the performances of various models measured with the same validation dataset used in Figure 1. An unpruned n-gram language models using modified Kneser-Ney smoothing are used for performance comparisons BIBREF7 . The n-gram models were trained by using KenLM software package BIBREF8 . The chandler n-gram model was trained with “Chandler” corpus and the friends n-gram model was trained with “Friends” corpus. \n\n[Passage 4 | General-Style to Personal-Style Message-Reply Prediction]\nThe proposed scheme_1 to scheme_3 were trained with “Chandler” corpus from “Friends” general language model. We see that our proposed schemes outperform the n-gram models (n=3 and 5).\n\nTo check the influence of training data size (number of sentences) in personalized language model, we trained the general language model (trained with “Friends\" corpus, message-reply prediction model) with different sizes of personal (“chandler\" and “rachel\") dataset. The proposed scheme_2 method was used for this test. Table 4 shows evaluation results of the trained models. Dataset '0' means the model is not trained with personal dataset. The perplexity shows lower value as we use more dataset in training, and it outperforms “friends 5-gram” model from the 2,000 dataset cases.\n\nTable 5 indicates the cross entropy measure between the output of “scheme_1\" to “scheme_3\" model and that of the target corpus, the “friends\" drama corpus, the “chandler\" corpus, and the “bible\" corpus. It shows the similarity between the personalized model output and the target corpus as the number of training epoch increasing. The general model was pre-trained \n\n[Passage 5 | General-Style to Personal-Style Message-Reply Prediction]\nwith the “Friends” corpus and the “Chandler” corpus was used training personalized model. Each Model is selected from various training epoch (0, 10, 20 and 40) and schemes, and test messages of 753 are used for the reply generation with the selected model used. As the table shows, the cross entropy measure has the highest value when the target corpus is the “bible” as expected because it is written in different style than dialogues in drama script. For the drama script case, the cross entropy measured with the “chandler\" corpus shows the lowest value among schemes. This result reveals that the personalized language model is trained properly from the general language model. Thus it is more similar in style to the target data corpus than the general language model. The “epoch 0\" case means the initial model state trained from general language corpus, “friends\"\n\n[Passage 6 | Related Work]\nIn the commercial sphere, Google recently released a smart-reply service that could generate a response to a given email by using a sequence-to-sequence learning model BIBREF12 . There was another trial on the generation of responses in technical troubleshooting discourses BIBREF13 . This research also required complete data in one place and did not provide a personalized model.\n\nMoreover, many researchers have conducted studies on transfer learning. BIBREF14 , BIBREF15 suggested that a base-trained model with general data could be transferred to another domain. Recently, BIBREF16 showed, through experiments, that the lower layers tended to have general features whereas the higher layer tended to have specific features. However, none of this research was applied to an RNN language model.\n\nTo adapt a neural network model to an embedded system with limited resources, BIBREF17 BIBREF18 reduced the size of the model by pruning the unnecessary connections within it. It repeatedly tried to reduce the model size without accuracy degradation. This research inspired us to a considerable extent. It applied a neural model to mobile devices. However, the research focused on reducing the model size using a powerful machine and releasing the final model to an embedded system, whereas ours investigated how to train \n\nQuestion: What dataset did they use?\nAnswer:",
+ "references": [
+  "Workshop on Statistical Machine Translation (WMT) data, script of the drama, “Friends,\", English bible data",
+  "WMT'14, English bible corpus, Drama corpus, and main character corpora"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1701.03578:8:512",
+  "fixed:1701.03578:5:0",
+  "fixed:1701.03578:7:256",
+  "fixed:1701.03578:9:256",
+  "fixed:1701.03578:8:256",
+  "fixed:1701.03578:8:768",
+  "fixed:1701.03578:0:512",
+  "fixed:1701.03578:9:0",
+  "fixed:1701.03578:6:0",
+  "fixed:1701.03578:7:0",
+  "fixed:1701.03578:1:0",
+  "fixed:1701.03578:8:0",
+  "fixed:1701.03578:10:0",
+  "fixed:1701.03578:3:0",
+  "fixed:1701.03578:5:256",
+  "fixed:1701.03578:5:512",
+  "fixed:1701.03578:0:256",
+  "fixed:1701.03578:4:0",
+  "fixed:1701.03578:2:0",
+  "fixed:1701.03578:3:256",
+  "fixed:1701.03578:0:0",
+  "fixed:1701.03578:2:256",
+  "fixed:1701.03578:4:256",
+  "fixed:1701.03578:9:512"
+ ],
+ "packed": [
+  {
+   "start": 8633,
+   "end": 9987,
+   "chunk_id": "fixed:1701.03578:5:0"
+  },
+  {
+   "start": 13511,
+   "end": 14766,
+   "chunk_id": "fixed:1701.03578:7:256"
+  },
+  {
+   "start": 15956,
+   "end": 17236,
+   "chunk_id": "fixed:1701.03578:8:256"
+  },
+  {
+   "start": 17236,
+   "end": 18372,
+   "chunk_id": "fixed:1701.03578:8:512"
+  },
+  {
+   "start": 18372,
+   "end": 19242,
+   "chunk_id": "fixed:1701.03578:8:768"
+  },
+  {
+   "start": 20615,
+   "end": 21937,
+   "chunk_id": "fixed:1701.03578:9:256"
+  }
+ ],
+ "context_tokens": 1535,
+ "coverage": 0.16286644951140064,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "English bible data",
+ "f1": 0.35294117647058826,
+ "seconds": 0.7005058326249127,
+ "status": "ok"
+}

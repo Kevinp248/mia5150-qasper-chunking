@@ -1,0 +1,89 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1908.11053",
+ "qid": "17fd6deb9e10707f9d1b70165dedb045e1889aac",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What are their evaluation metrics?",
+ "prompt": "Passages:\n[Passage 1 | Framework]\n. Consider the fact that the target query structure INLINEFORM0 may not appear in INLINEFORM1 (i.e., there is no query in the training data that is structurally-equivalent to INLINEFORM2 ), we design a method (described in Section SECREF22 ) to merge question-contained query substructures for building new query structures. The merged results are ranked using the same function as existing query structures. Several query structures (including the merged results and the existing query structures) for the example question are shown in the middle of Figure FIGREF12 .\n\n4. Grounding and validation. We leverage the query structure ranking result, alongside with the entity/relation linking result from some existing black box systems BIBREF6 to generate executable formal query for the input question. For each query structure, we try all possible combinations of the linking results according to the descending order of the overall linking score, and perform validation including grammar check, domain/range check and empty query check. The first non-empty query passing all validations is considered as the output for SubQG. The grounding and validation results for the example question are shown in the bottom of Figure FIGREF12 .\n\n[Passage 2 | Query Structure Ranking]\nIn this step, we use a combinational function to score each query structure in the training data for the input question. Since the prediction result for each query substructure is independent, the score for query structure INLINEFORM0 is measured by joint probability, which is DISPLAYFORM0 \n\nAssume that INLINEFORM0 , INLINEFORM1 , we have INLINEFORM2 . Thus, INLINEFORM3 should be 1 in the ideal condition. On the other hand, INLINEFORM4 , INLINEFORM5 should be 0. Thus, we have INLINEFORM6 , and INLINEFORM7 , we have INLINEFORM8 .\n\n[Passage 3 | Experimental Setup]\nWe employed the same datasets as BIBREF3 ( BIBREF3 ) and BIBREF4 ( BIBREF4 ): (i) the large-scale complex question answering dataset (LC-QuAD) BIBREF8 , containing 3,253 questions with non-empty results on DBpedia (2016-04), and (ii) the fifth edition of question answering over linked data (QALD-5) dataset BIBREF9 , containing 311 questions with non-empty results on DBpedia (2015-10). Both datasets are widely used in KBQA studies BIBREF10 , BIBREF6 , and have become benchmarks for some annual KBQA competitions. We did not employ the WebQuestions BIBREF11 dataset, since approximately 85% of its questions are simple. Also, we did\n\n[Passage 4 | End-to-End Results]\nWe compared SubQG with several existing approaches. SINA BIBREF13 and NLIWOD conduct query generation by predefined rules and existing templates. SQG BIBREF4 firstly generates candidate queries by finding valid walks containing all of entities and properties mentioned in questions, and then ranks them based on Tree-LSTM similarity. CompQA BIBREF2 is a KBQA system which achieved state-of-the-art performance on WebQuesions and ComplexQuestions over Freebase. We re-implemented its query generation component for DBpedia, which generates candidate queries by staged query generation, and ranks them using an encode-and-compare network.\n\nThe average F1-scores for the end-to-end query generation task are reported in Table TABREF35 . All these results are based on the gold standard entity/relation linking result as input. Our approach SubQG outperformed all the comparative approaches on both datasets. Furthermore, as the results shown in Table TABREF36 , it gained a more significant improvement on complex questions compared with CompQA.\n\nhttps://github.com/dice-group/NLIWOD\n\nBoth SINA and NLIWOD \n\n[Passage 5 | End-to-End Results]\ndid not employ a query ranking mechanism, i.e., their accuracy and coverage are limited by the rules and templates. Although both CompQA and SQG have a strong ability of generating candidate queries, they perform not quite well in query ranking. According to our observation, the main reason is that these approaches tried to learn entire representations for questions with different query structures (from simple to complex) using a single network, thus, they may suffer from the lack of training data, especially for the questions with rarely appeared structures. As a contrast, our approach leveraged multiple networks to learn predictors for different query substructures, and ranked query structures using combinational function, which gained a better performance.\n\nThe results on QALD-5 dataset is not as high as the result on LC-QuAD. This is because QALD-5 contains 11% of very difficult questions, requiring complex filtering conditions such as Regex and numerical comparison. These questions are currently beyond our approach's ability. Also, the size of training data is significant smaller.\n\n[Passage 6 | Detailed Analysis]\nWe compared the following settings of SubQG:\n\nRank w/o substructures. We replaced the query substructure prediction and query structure ranking module, by choosing an existing query structure in the training data for the input question, using a BiLSTM multiple classification network.\n\nRank w/ substructures We removed the merging module described in Section SECREF22 . This setting assumes that the appropriate query structure for an input question exists in the training data.\n\nMerge query substructures This setting ignored existing query structures in the training data, and only considered the merged results of query substructures.\n\nAs the results shown in Table TABREF39 , the full version of SubQG achieved the best results on both datasets. Rank w/o substructures gained a comparatively low performance, especially when there is inadequate training data (on QALD-5). Compared with Rank w/ substructures, SubQG gained a further improvement, which indicates that the merging method successfully handled questions with unseen query structures.\n\nTable TABREF40 shows the accuracy of some alternative networks for query substructure prediction (Section SECREF13 ). By removing the attention mechanism (replaced by \n\n[Passage 7 | Detailed Analysis]\nunweighted average), the accuracy declined approximately 3%. Adding additional part of speech tag sequence of the input question gained no significant improvement. We also tried to replace the attention based BiLSTM with the network in BIBREF14 , which encodes questions with a convolutional layer followed by a max pooling layer. This approach did not perform well since it cannot capture long-term dependencies.\n\nWe simulated the real KBQA environment by considering noisy entity/relation linking results. We firstly mixed the correct linking result for each mention with the top-5 candidates generated from EARL BIBREF6 , which is a joint entity/relation linking system with state-of-the-art performance on LC-QuAD. The result is shown in the second row of Table TABREF42 . Although the precision for first output declined 11.4%, in 85% cases we still can generate correct answer in top-5. This is because SubQG ranked query structures first and considered linking results in the last step. Many error linking results can be filtered out by the empty query check or domain/range check.\n\nWe also test the performance of our approach only using the EARL linking results. The performance dropped dramatically in comparison to the first two rows. The \n\nQuestion: What are their evaluation metrics?\nAnswer:",
+ "references": [
+  "average F1-score, accuracy",
+  "average F1-scores"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1908.11053:10:256",
+  "fixed:1908.11053:9:256",
+  "fixed:1908.11053:3:512",
+  "fixed:1908.11053:9:0",
+  "fixed:1908.11053:10:0",
+  "fixed:1908.11053:5:0",
+  "fixed:1908.11053:8:0",
+  "fixed:1908.11053:7:0",
+  "fixed:1908.11053:6:0",
+  "fixed:1908.11053:3:256",
+  "fixed:1908.11053:8:256",
+  "fixed:1908.11053:10:512",
+  "fixed:1908.11053:4:256",
+  "fixed:1908.11053:1:256",
+  "fixed:1908.11053:3:0",
+  "fixed:1908.11053:1:0",
+  "fixed:1908.11053:2:0",
+  "fixed:1908.11053:0:0",
+  "fixed:1908.11053:4:0",
+  "fixed:1908.11053:13:0",
+  "fixed:1908.11053:10:768",
+  "fixed:1908.11053:11:256",
+  "fixed:1908.11053:1:512",
+  "fixed:1908.11053:0:256",
+  "fixed:1908.11053:11:0",
+  "fixed:1908.11053:0:512",
+  "fixed:1908.11053:6:256",
+  "fixed:1908.11053:12:0",
+  "fixed:1908.11053:11:512"
+ ],
+ "packed": [
+  {
+   "start": 8870,
+   "end": 10103,
+   "chunk_id": "fixed:1908.11053:3:512"
+  },
+  {
+   "start": 12148,
+   "end": 12682,
+   "chunk_id": "fixed:1908.11053:5:0"
+  },
+  {
+   "start": 14445,
+   "end": 15080,
+   "chunk_id": "fixed:1908.11053:8:0"
+  },
+  {
+   "start": 16077,
+   "end": 17180,
+   "chunk_id": "fixed:1908.11053:9:0"
+  },
+  {
+   "start": 17180,
+   "end": 18282,
+   "chunk_id": "fixed:1908.11053:9:256"
+  },
+  {
+   "start": 18284,
+   "end": 19502,
+   "chunk_id": "fixed:1908.11053:10:0"
+  },
+  {
+   "start": 19502,
+   "end": 20752,
+   "chunk_id": "fixed:1908.11053:10:256"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "F1-scores",
+ "f1": 0.6666666666666666,
+ "seconds": 0.7928962256249861,
+ "status": "ok"
+}

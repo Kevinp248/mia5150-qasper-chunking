@@ -1,0 +1,107 @@
+{
+ "split": "test",
+ "condition": "agentic",
+ "pid": "1612.05202",
+ "qid": "07a214748a69b31400585aef7aba6af3e3d9cce2",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What language pairs are considered?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nAfter presenting related work in Section SECREF2 , the extraction of word gs and their mapping across languages are detailed in Section SECREF3 . The corpus on which experiments are carried out and the results of our experiments are presented in Section SECREF4 . Finally, we conclude with a discussion of possible directions in Section SECREF5 .\n\n[Passage 2 | Approach]\nOur approach consists in creating distributional word representations in the source and target languages, and map them to each other with a linear transform trained given a small bilingual dictionary of frequent words. Then, source language words from the polarity lexicon can be projected in the target language embedding. The closest words to the projecting are used as translation.\n\nIn our experiments, word embeddings are estimated on the source and target language Wikipedia corpora using the word2vec toolkit BIBREF19 . The embeddings are trained using skip-gram approach with a window of size 7 and 5 iterations. The dimension of the embeddings is fixed to 200.\n\n \n\n[Passage 3 | Approach]\nBIBREF20 have shown that the skip-gram word embedding model is in fact a linear decomposition of the cooccurrence matrix. This decomposition is unique up to a linear transformation. Therefore, given two word representations created from the same cooccurrence matrix, a linear transform can be devised to map words from the first to the second. Assuming that cooccurrence matrices for the source and target languages are sampled from the same language-independent cooccurrent matrix, one can find a linear transform for mapping source words to target words, up to an error component which represents sampling error. This assumption is realistic for comparable corpora, such as embeddings trained on wikipedia in various languages. In our experiments, we preferred to estimate word embeddings on Wikipedia rather than Twitter corpora because across languages, Tweets can cover different event from different countries, reducing the overlap.\n\nHowever, word embeddings represent a mixture from the senses of each word, making the cross-language mapping non bijective (a word can have multiple translations), which will probably contribute to the residual. Therefore, it should be reasonable to train a linear transform to map words between the source and target languages. Note that a linear transform would conserve the translations associated to linguistic regularities observed in the vector spaces.\n\n\n\n[Passage 4 | Approach]\nThe idea is to translate words in another language in the goal to generate sentiment lexicon. In BIBREF7 , the authors propose to estimate a transformation matrix INLINEFORM0 such that INLINEFORM1 , where INLINEFORM2 is the embedding of a word in the source language and INLINEFORM3 is the embedding of its translation in the target language. In order to estimate the INLINEFORM4 matrix, suppose we are given a set of word pairs and their associated vector representations INLINEFORM5 where INLINEFORM6 is the embeddings of word INLINEFORM7 in the source language and INLINEFORM8 is the embedding of its translation. The matrix INLINEFORM9 can be learned by the following optimization problem: DISPLAYFORM0 \n\nwhich we solve with the least square method.\n\n\n\n[Passage 5 | Approach]\nAt prediction time, for any given new word INLINEFORM0 , we can map it to the other language space by computing INLINEFORM1 . Then we find the words whose representations are closest to INLINEFORM2 in the target language space using the cosine similarity as distance metric. In our experiments, we select all representations which cosine similarity is superior to INLINEFORM3 (with INLINEFORM4 set empirically).\n\nIn practice, we only have manual translations for a small subset of words, not necessarily polarity infused, on which we train INLINEFORM0 . We use that INLINEFORM1 to find translations for all words of the sentiment lexicon.\n\n[Passage 6 | Corpus and Metrics]\nThe sentiment polarity classification task is set as a three-class problem: positive, negative and neutral. The metrics used to measure performance is macro-fmeasure. We developed our system on French and apply the same components on Italian, Spanish and German. A concise description of the training data follows.\n\nThe French (FR) corpus comes from the DEFT'15 evaluation campaign . It consists of 7,836 tweets for training and 3,381 tweets for testing. The Italian (IT) corpus was released as part of the SentiPOLC'14 evaluation campaign BIBREF24 . It consists of 4,513 tweets for training and 1,930 tweets for testing. For Spanish (ES), the TASS'15 corpus is used BIBREF25 . Since the evaluation campaign was still ongoing at the time of writing, we use 3-fold validation on the training corpus composed of 7,219 tweets. German (DE) tweets come from the Multilingual Sentiment Dataset BIBREF26 . It consists of 844 tweets for training and 844 tweets for testing.\n\n\n\n[Passage 7 | System]\nWe did not implement part-of-speech and cluster features as they cannot be assumed to be available in the target languages. This system was part of the system combination that obtained the best results at the TASS 2015 BIBREF25 , BIBREF33 and DEFT 2015 BIBREF34 , BIBREF35 evaluation campaigns.\n\n[Passage 8 | Results]\nThe Moses system consists in translating the different sentiment lexicons with the Moses SMT toolkit. It is trained on the Europarl bi-texts. The approach based on translation obtains better results than the Baseline systems. In our experiments, we observe that some words have not been correctly translated (for example: slang words). The main drawback on this approach is that for correctly translating sentiment lexica, the SMT system must be trained on in-domain bi-texts..\n\nThe BWE (Bilingual Word Embeddings) system consists in translating the sentiment lexicons with our method. This approach obtains results comparable to the SMT approach. The main advantage of this approach is to be able to generalize on words unknown to the SMT system.\n\n\n\n[Passage 9 | Results]\nMoses and BWE can be combined by creating a lexicon from the union of the lexicons obtained by those systems. This combination yields even better results than translation or mapping alone.\n\n\n\n[Passage 10 | Results]\nOur second experiment consists in varying the size of the bilingual dictionary used to train INLINEFORM0 . Figure FIGREF20 shows the evolution of average macro f-measure (over the four languages) when the INLINEFORM1 most frequent words from Wikipedia are part of the bilingual dictionary. It can be observed that using the 50k most frequent words leads to the best performance (an average macro-fmeasure of 61.72) while only 1,000 words already brings nice improvements.\n\n\n\n[Passage 11 | Results]\nIn a last experiment, we look into the gains that can be obtained by manually translating a small part of the lexicon and use it as bilingual dictionary when training the transformation matrix. Figure FIGREF21 shows average macro-fmeasure on the four languages when translating up to 2,000 words from the MPQA lexicon (out of 8k). It can be observed that from 600 words on, performance is better than that of the statistical translation system.\n\n[Passage 12 | Conclusions]\nThis paper is focused on translating sentiment polarity lexicons\n\nQuestion: What language pairs are considered?\nAnswer:",
+ "references": [
+  "English-French, English-Italian, English-Spanish, English-German.",
+  "French, Italian, Spanish and German, Existing English sentiment lexicons are translated to the target languages"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1612.05202:4:243",
+  "agentic:1612.05202:0:501",
+  "agentic:1612.05202:2:138",
+  "agentic:1612.05202:2:0",
+  "agentic:1612.05202:2:570",
+  "agentic:1612.05202:2:411",
+  "agentic:1612.05202:5:295",
+  "agentic:1612.05202:5:392",
+  "agentic:1612.05202:5:101",
+  "agentic:1612.05202:5:258",
+  "agentic:1612.05202:3:0",
+  "agentic:1612.05202:6:0",
+  "agentic:1612.05202:0:331",
+  "agentic:1612.05202:1:0",
+  "agentic:1612.05202:5:0",
+  "agentic:1612.05202:4:94",
+  "agentic:1612.05202:0:190",
+  "agentic:1612.05202:3:277",
+  "agentic:1612.05202:3:239",
+  "agentic:1612.05202:4:0",
+  "agentic:1612.05202:0:0",
+  "agentic:1612.05202:7:0"
+ ],
+ "packed": [
+  {
+   "start": 2518,
+   "end": 2864,
+   "chunk_id": "agentic:1612.05202:0:501"
+  },
+  {
+   "start": 3474,
+   "end": 4145,
+   "chunk_id": "agentic:1612.05202:2:0"
+  },
+  {
+   "start": 4145,
+   "end": 5545,
+   "chunk_id": "agentic:1612.05202:2:138"
+  },
+  {
+   "start": 5545,
+   "end": 6300,
+   "chunk_id": "agentic:1612.05202:2:411"
+  },
+  {
+   "start": 6300,
+   "end": 6938,
+   "chunk_id": "agentic:1612.05202:2:570"
+  },
+  {
+   "start": 6940,
+   "end": 7907,
+   "chunk_id": "agentic:1612.05202:3:0"
+  },
+  {
+   "start": 9707,
+   "end": 10001,
+   "chunk_id": "agentic:1612.05202:4:243"
+  },
+  {
+   "start": 10444,
+   "end": 11193,
+   "chunk_id": "agentic:1612.05202:5:101"
+  },
+  {
+   "start": 11193,
+   "end": 11383,
+   "chunk_id": "agentic:1612.05202:5:258"
+  },
+  {
+   "start": 11383,
+   "end": 11856,
+   "chunk_id": "agentic:1612.05202:5:295"
+  },
+  {
+   "start": 11856,
+   "end": 12300,
+   "chunk_id": "agentic:1612.05202:5:392"
+  },
+  {
+   "start": 12302,
+   "end": 12366,
+   "chunk_id": "agentic:1612.05202:6:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.0,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "French and Italian, Spanish, German",
+ "f1": 0.5263157894736842,
+ "seconds": 0.5303438541250216,
+ "status": "ok"
+}

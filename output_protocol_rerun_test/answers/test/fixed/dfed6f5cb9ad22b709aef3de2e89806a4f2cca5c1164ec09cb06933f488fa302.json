@@ -1,0 +1,84 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1805.04558",
+ "qid": "cdbbba22e62bc9402aea74ac5960503f59e984ff",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "what was the size of the datasets?",
+ "prompt": "Passages:\n[Passage 1 | Task and Data Description]\nonly about 60–70% of the tweets were accessible at the time of download (May 2017). The training set contained several hundreds of duplicate or near-duplicate messages, which we decided to remove. Near-duplicates were defined as tweets containing mostly the same text but differing in user mentions, punctuation, or other non-essential context. A separate test set of 9,961 tweets was provided without labels at the evaluation period. This set was distributed to the participants, in full, by email. Table TABREF1 shows the number of instances we used for training and testing our model.\n\nTask 1 was a rerun of the shared task organized in 2016. BIBREF7 The best result obtained in 2016 was INLINEFORM0 . BIBREF8 The participants in the 2016 challenge employed various statistical machine learning techniques, such as Support Vector Machines, Maximum Entropy classifiers, Random Forests, and other ensembles. BIBREF8 , BIBREF9 A variety of features (e.g., word INLINEFORM1 -grams, word embeddings, sentiment, and topic models) as well as extensive medical resources (e.g., UMLS, lexicons of ADRs, drug lists, \n\n[Passage 2 | Machine Learning Framework]\nperformance in our cross-validation experiments was obtained using under-sampling with the class proportion 1:2. To train the model, we provided the classifier with all available data for the minority class (ADR) and a randomly sampled subset of the majority class (non-ADR) data in such a way that the number of instances in the majority class was twice the number of instances in the minority class. We found that this strategy significantly outperformed the more traditional balanced under-sampling where the majority class is sub-sampled to create a balanced class distribution. In one of our submissions for Task 1 (submission 3), we created an ensemble of three classifiers trained on the full set of instances in the minority class (ADR) and different subsets of the majority class (non-ADR) data. We varied the proportion of the majority class instances to the minority class instances: 1:2, 1:3, and 1:4. The final predictions were obtained by majority voting on the predictions of the three individual classifiers.\n\nFor Task 2 (Classification of tweets for medication intake), the provided datasets were also imbalanced but not as much as for Task 1: the class proportion in all subsets was close to 1\n\n[Passage 3 | Official Submissions]\nFor each task, our team submitted three sets of predictions. The submissions differed in the sets of features and parameters used to train the classification models (Table TABREF32 ).\n\nWhile developing the system for Task 1 we noticed that the results obtained through cross-validation on the training data were almost 13 percentage points higher than the results obtained by the model trained on the full training set and applied on the development set. This drop in performance was mostly due to a drop in precision. This suggests that the datasets had substantial differences in the language use, possibly because they were collected and annotated at separate times. Therefore, we decided to optimize the parameters and features for submission 1 and submission 2 using two different strategies. The models for the three submissions were trained as follows:\n\nSubmission 1: we randomly split the development set into 5 equal folds. We trained a classification model on the combination of four folds and the full training set, and tested the model on the remaining fifth fold of the development set. The procedure was repeated five times, each time testing on a different fold. The feature set and the classification parameters that resulted in the best INLINEFORM0 were used to train the final model.\n\nSubmission 2: the features and parameters were selected based on the performance of the \n\n[Passage 4 | Official Submissions]\nmodel trained on the full training set and tested on the full development set.\n\nSubmission 3: we used the same features and parameters as in submission 1, except we trained an ensemble of three models, varying the class distribution in the sub-sampling procedure (1:2, 1:3, and 1:4).\n\n For Task 2, the features and parameters were selected based on the cross-validation results run on the combination of the training and development set. We randomly split the development set into 3 equal folds. We trained a classification model on the combination of two folds and the full training set, and tested the model on the remaining third fold of the development set. The procedure was repeated three times, each time testing on a different fold. The models for the three submissions were trained as follows:\n\nSubmission 1: we used the features and parameters that gave the best results during cross-validation.\n\nSubmission 2: we used the same features and parameters as in submission 1, but added features derived from two domain resources: the ADR lexicon and the Pronoun lexicon.\n\nSubmission 3: we used the same features as in submission 1, but changed the SVM C parameter to 0.1.\n\n For both tasks and all submissions, the final models were trained on the combination \n\n[Passage 5 | Results and Discussion]\nTask 1 (Classification of Tweets for ADR)\n\nThe results for our three official submissions are presented in Table TABREF39 (rows c.1–c.3). The best results in INLINEFORM0 were obtained with submission 1 (row c.1). The results for submission 2 are the lowest, with F-measure being 3.5 percentage points lower than the result for submission 1 (row c.2). The ensemble classifier (submission 3) shows a slightly worse performance than the best result. However, in the post-competition experiments, we found that larger ensembles (with 7–11 classifiers, each trained on a random sub-sample of the majority class to reduce class imbalance to 1:2) outperform our best single-classifier model by over one percentage point with INLINEFORM1 reaching up to INLINEFORM2 (row d). Our best submission\n\n[Passage 6 | Results and Discussion]\nsubmission 2 and submission 3, are quite similar to the results of submission 1 in both precision and recall (rows c.2–c.3). Adding the features from the ADR lexicon and the Pronoun lexicon did not result in performance improvement on the test set. Our best system is ranked third among the nine teams participated in this task (rows b.1–b.3).\n\nTable TABREF41 also shows the results for two baseline classifiers. The first baseline is a classifier that assigns class 2 (possible medication intake) to all instances (row a.1). Class 2 is the majority class among the two positive classes, class 1 and class 2, in the training set. The performance of this baseline is quite low ( INLINEFORM0 ) since class 2 covers only 36% of the instances in the test set. The second baseline is an SVM classifier trained only on the unigram features (row a.2). The performance of such a simple model is surprisingly high ( INLINEFORM1 ), only 4.7 percentage points below the top result in the competition.\n\nTable TABREF42 shows the performance of our best system (submission 1) when one of the feature groups is removed. In this \n\nQuestion: what was the size of the datasets?\nAnswer:",
+ "references": [
+  "10822, 4845",
+  "training set containing 10,822 tweets and a development set containing 4,845 tweets, test set of 9,961 tweets was provided without labels, training set containing 8,000 tweets and a development set containing 2,260 tweets, test set of 7,513 tweets"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1805.04558:5:0",
+  "fixed:1805.04558:1:256",
+  "fixed:1805.04558:5:256",
+  "fixed:1805.04558:3:256",
+  "fixed:1805.04558:6:1024",
+  "fixed:1805.04558:6:0",
+  "fixed:1805.04558:0:512",
+  "fixed:1805.04558:1:512",
+  "fixed:1805.04558:4:512",
+  "fixed:1805.04558:6:512",
+  "fixed:1805.04558:6:1280",
+  "fixed:1805.04558:2:0",
+  "fixed:1805.04558:1:0",
+  "fixed:1805.04558:4:768",
+  "fixed:1805.04558:7:0",
+  "fixed:1805.04558:6:256",
+  "fixed:1805.04558:3:0",
+  "fixed:1805.04558:4:0",
+  "fixed:1805.04558:3:512",
+  "fixed:1805.04558:0:0",
+  "fixed:1805.04558:4:256",
+  "fixed:1805.04558:8:0",
+  "fixed:1805.04558:5:512",
+  "fixed:1805.04558:4:1024",
+  "fixed:1805.04558:6:768",
+  "fixed:1805.04558:0:256",
+  "fixed:1805.04558:8:256",
+  "fixed:1805.04558:6:1536",
+  "fixed:1805.04558:1:768"
+ ],
+ "packed": [
+  {
+   "start": 4169,
+   "end": 5278,
+   "chunk_id": "fixed:1805.04558:1:256"
+  },
+  {
+   "start": 8016,
+   "end": 9227,
+   "chunk_id": "fixed:1805.04558:3:256"
+  },
+  {
+   "start": 14770,
+   "end": 16161,
+   "chunk_id": "fixed:1805.04558:5:0"
+  },
+  {
+   "start": 16161,
+   "end": 17426,
+   "chunk_id": "fixed:1805.04558:5:256"
+  },
+  {
+   "start": 17507,
+   "end": 18292,
+   "chunk_id": "fixed:1805.04558:6:0"
+  },
+  {
+   "start": 22106,
+   "end": 23219,
+   "chunk_id": "fixed:1805.04558:6:1024"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 0.6764705882352942,
+ "recovered": false,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 0.0,
+ "seconds": 0.47328291049996096,
+ "status": "ok"
+}

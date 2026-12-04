@@ -1,0 +1,14 @@
+.DS_Store
+__MACOSX/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+chroma_db/
+output_protocol_rerun/
+output_protocol_guarded/
+*.tmp
+*.pem
+*.key

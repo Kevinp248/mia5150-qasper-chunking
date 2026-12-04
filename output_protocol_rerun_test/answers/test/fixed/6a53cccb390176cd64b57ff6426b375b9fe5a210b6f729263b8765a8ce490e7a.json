@@ -1,0 +1,81 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1809.08899",
+ "qid": "6edef748370e63357a57610b5784204c9715c0b4",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "How is validity identified and what metric is used to quantify it?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nS, ASAS and sentiment analysis BIBREF8 , BIBREF9 to identify some percentage of responses that\n\n[Passage 2 | Defining the Data]\nfurther review. For simplification, both types of responses are flagged as alerts are treated equivalently by the system. This means the classification we seek is binary. Table TABREF1 and Table TABREF2 outline certain subcategories of this classification in addition to some example responses.\n\nThe American Institutes for Research has a hand-scoring team specifically devoted to verifying whether a given response satisfies the requirements of being an alert. At the beginning of this program, we had very few examples of student responses that satisfied the above requirements, moreover, given the diverse nature of what constitutes an alert, the alerts we did have did not span all the types of responses we considered to be worthy of attention. As part of the initial data collection, we accumulated synthetic responses from the sites Reddit and Teen Line that were likely to be of interest. These were sent to the hand-scoring team and assessed as if they were student responses. The responses pulled consisted of posts from forums that we suspected of containing alerts as well as generic forums so that the engine produced did not simply classify forum posts from student responses. We observed that the manner in which the students engaged with the our essay platform in cases of alerts mimicked the way in which students used \n\n[Passage 3 | Defining the Data]\nonline forums in a sufficiently similar manner for the data to faithfully represent real alerts. This additional data also provided crucial examples of classes of alerts found too infrequently in student data for a valid classification. This initial data allowed us to build preliminary models and hence build better engines.\n\nSince the programs inception, we have greatly expanded our collection of training data, which is summarized below in Table TABREF3 . While we have accumulated over 1.11 million essay responses, which include many types of essays over a range of essay topics, student age ranges, styles of writing as well as a multitude of types of alerts, we find that many of them are mapped to the same set of words after applying our preprocessing steps. When we disregard duplicate responses after preprocessing, our training sample consists of only 866,137 unique responses.\n\nOur training sample has vastly over-sampled alerts compared with a typical responses in order to make it easier to train an engine. This also means that a typical test train split would not necessarily be useful in determining the efficacy of our models. The metric we use to evaluate the efficacy of our model is an approximation of the probability that a held-out alert is flagged if a fixed percentage of a \n\n[Passage 4 | Defining the Data]\ntypical population were to be flagged as potential alerts.\n\nThis method also lends itself to a method of approximating the number of alerts in a typical population. we use any engine produced to score a set of responses, which we call the threshold data, which consisted of a representative sample of 200,014 responses. Using these scores and given a percentage of responses we wish to flag for review, we produce a threshold value in which scores above this threshold level are considered alerts and those below are normal responses. This threshold data was scored using our best engine and the 200 responses that looked most like alerts were sent to be evaluated by our hand-scorers and while only 14 were found to be true alerts. Using the effectiveness of the model used, this suggests between 15 and 17 alerts may be in the entire threshold data set. We aggregated the estimates at various levels of sensitivity in combination with the efficacy of our best model to estimate that the rate of alerts is approximately 77 to 90 alerts per million responses. Further study is required to approximate what percentage are Tier A and Tier B.\n\n[Passage 5 | Methodology and Results]\nUnlike many tasks in NLP, our goal is not to explicitly maximize accuracy. The framework is that we may only review a certain percentage of documents, given this, we want to maximize the probability than an alert will be caught. I.e., the cost of a false-positive is negligible, while we consider false negatives to be more serious. Conversely, this same information could be used to set a percentage of documents required to be read in order to have have some degree of certainty that an alert is flagged. If we encode all alerts with the value 1 and all normal documents with a value of 0, any neural network model will serve as a statistical mechanism in which an alert that was not used in training will, a priori, be given a score by the engine from a distribution of numbers between 0 and 1 which is skewed towards 1 while normal documents will also have scores from another distribution skewed towards 0. The thresholds values where we set are values in which all scores given by the engine above the cut-off are considered possible alerts while all below are considered normal. We can adjust the number of documents read, or the percentage of alerts caught by increasing or decreasing this cut-off value.\n\nTo examine \n\n[Passage 6 | Methodology and Results]\nthe efficacy of each model, our methodology consisted of constructing three sets of data:\n\nThe idea is that we use the generic test responses to determine how each model would score the types of responses the engine would typically see. While the number of alerts in any set can vary wildly, it is assumed that the set includes both normal and alert responses in the proportions we expect in production. Our baseline model is logistic regression applied to a TF-IDF model with latent semantic analysis used to reduce the representations of words to three hundred dimensions. This baseline model performs poorly at lower thresholds and fairly well at higher thresholds.\n\nTo evaluate our models, we did a 5-fold validation on a withheld set of 1000 alerts. That is to say we split our set into 5 partitions of 200 alerts, each of which was used as a validation sample for a neural network trained on all remaining data. This produced five very similar models whose performance is given by the percentage of 1000 alerts that were flagged. The percentage of 1000 alerts flagged was computed for each level of sensitivity considered, as measured by the percentage of the total population flagged for potentially being an alert.\n\nEach of the models had 512 recurrent units (the attention mechanisms were not recurrent\n\n[Passage 7 | Conclusions]\nThe problem of depression and violence in our schools is one that has recently garnered high levels of media attention. This type of problem is not confined to the scope of educational research, but this type of anomaly detection is also applicable to social media platforms where there are posts that indicate potential cases of users alluding to suicide, depression, using hate-speech and engaging in cyberbullying. The program on which this study concerns is in place and has contributed to the detection an intervention of cases of depression and violence across America. This study itself has led to a dramatic increase in our ability to detect such cases.\n\nWe should also mention that the above results do not represent the state-of-the-art, since we were able to take simple aggregated results from the models to produce better statistics at each threshold level than our best model. This can be done in a similar manner to the work of BIBREF23 , however, this is a topic we leave for a future paper. It is also unclear as to whether traditional sentiment analysis provides additional information from which better estimates may be possible.\n\nQuestion: How is validity identified and what metric is used to quantify it?\nAnswer:",
+ "references": [
+  "approximation of the probability that a held-out alert is flagged if a fixed percentage of a typical population were to be flagged as potential alerts",
+  "Unanswerable"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1809.08899:1:1024",
+  "fixed:1809.08899:3:256",
+  "fixed:1809.08899:1:512",
+  "fixed:1809.08899:4:0",
+  "fixed:1809.08899:1:768",
+  "fixed:1809.08899:3:0",
+  "fixed:1809.08899:0:256",
+  "fixed:1809.08899:0:1024",
+  "fixed:1809.08899:0:0",
+  "fixed:1809.08899:1:0",
+  "fixed:1809.08899:2:1024",
+  "fixed:1809.08899:2:512",
+  "fixed:1809.08899:0:512",
+  "fixed:1809.08899:3:512",
+  "fixed:1809.08899:1:256",
+  "fixed:1809.08899:2:768",
+  "fixed:1809.08899:0:768",
+  "fixed:1809.08899:2:256",
+  "fixed:1809.08899:2:1280",
+  "fixed:1809.08899:2:0",
+  "fixed:1809.08899:5:0"
+ ],
+ "packed": [
+  {
+   "start": 1206,
+   "end": 1300,
+   "chunk_id": "fixed:1809.08899:0:256"
+  },
+  {
+   "start": 8150,
+   "end": 9486,
+   "chunk_id": "fixed:1809.08899:1:512"
+  },
+  {
+   "start": 9486,
+   "end": 10788,
+   "chunk_id": "fixed:1809.08899:1:768"
+  },
+  {
+   "start": 10788,
+   "end": 11927,
+   "chunk_id": "fixed:1809.08899:1:1024"
+  },
+  {
+   "start": 17728,
+   "end": 18953,
+   "chunk_id": "fixed:1809.08899:3:0"
+  },
+  {
+   "start": 18953,
+   "end": 20264,
+   "chunk_id": "fixed:1809.08899:3:256"
+  },
+  {
+   "start": 21403,
+   "end": 22551,
+   "chunk_id": "fixed:1809.08899:4:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "Unanswerable",
+ "f1": 1.0,
+ "seconds": 0.7005058326249127,
+ "status": "ok"
+}

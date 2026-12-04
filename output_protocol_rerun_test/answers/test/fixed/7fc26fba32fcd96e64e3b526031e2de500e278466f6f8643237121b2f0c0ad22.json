@@ -1,0 +1,89 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1704.06851",
+ "qid": "b78bb6fe817c2d4bc69236df998f546e94c3ee21",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Is the performance improvement (with and without affect attributes) statistically significant?",
+ "prompt": "Passages:\n[Passage 1 | Sentence Generation Perception Study]\ncategories, overall affective valence as well as the sentence's grammatical correctness and were paid 0.05USD per sentence. We measured inter-rater agreement using Krippendorff’s $\\alpha $ and observed considerable agreement between raters across all categories (e.g., for valence $\\alpha = 0.510$ and grammatical correctness $\\alpha = 0.505$ ).\n\nFor each target emotion (i.e., intended emotion of generated sentences) we conducted an initial MANOVA, with human ratings of affect categories the DVs (dependent variables) and the affect strength parameter $\\beta $ the IV (independent variable). We then conducted follow-up univariate ANOVAs to identify which DV changes significantly with $\\beta $ . In total we conducted 5 MANOVAs and 30 follow-up ANOVAs, which required us to update the significance level to p $<$ 0.001 following a Bonferroni correction.\n\n[Passage 2 | MTurk Perception Experiments]\nIn the following we address research question Q2 by reporting the main statistical findings of our MTurk study, which are visualized in Figures 2 and 3 .\n\nPositive Emotion Sentences. The multivariate result was significant for positive emotion generated sentences (Pillai's Trace $=$ .327, F(4,437) $=$ 6.44, p $<$ .0001). Follow up ANOVAs revealed significant results for all DVs except angry with p $<$ .0001, indicating that both affective valence and happy DVs were successfully manipulated with $\\beta $ , as seen in Figure 2 (a). Grammatical correctness was also significantly influenced by the affect strength parameter $\\beta $ and results show that the correctness deteriorates with increasing $\\beta $ (see Figure 3 ). However, a post-hoc Tukey test revealed that only the highest $\\beta $ value shows a significant drop in grammatical correctness at p $<$ .05.\n\nNegative Emotion Sentences. The multivariate result was significant for negative emotion generated sentences (Pillai's Trace $=$ .130, F(4,413) $=$ 2.30, p $<$ .000\n\n[Passage 3 | MTurk Perception Experiments]\n5). Follow up ANOVAs revealed significant results for affective valence and happy DVs with p $<$ .0005, indicating that the affective valence DV was successfully manipulated with $\\beta $ , as seen in Figure 2 (b). Further, as intended there were no significant differences for DVs angry, sad and anxious, indicating that the negative emotion DV refers to a more general affect related concept rather than a specific negative emotion. This finding is in concordance with the intended LIWC category of negative affect that forms a parent category above the more specific emotions, such as angry, sad, and anxious BIBREF11 . Grammatical correctness was also significantly influenced by the affect strength $\\beta $ and results show that the correctness deteriorates with increasing $\\beta $ (see Figure 3 ). As for positive emotion, a post-hoc Tukey test revealed that only the highest $\\beta $ value shows a significant drop in grammatical correctness at p $<$ .05.\n\nAngry Sentences. The multivariate result was significant for angry generated sentences (Pillai's Trace $=$ .199, F(4,433) $=$ 3.76, p $<$ .000\n\n[Passage 4 | MTurk Perception Experiments]\n1). Follow up ANOVAs revealed significant results for affective valence, happy, and angry DVs with p $<$ .0001, indicating that both affective valence and angry DVs were successfully manipulated with $\\beta $ , as seen in Figure 2 (c). Grammatical correctness was not significantly influenced by the affect strength parameter $\\beta $ , which indicates that angry sentences are highly stable across a wide range of $\\beta $ (see Figure 3 ). However, it seems that human raters could not successfully distinguish between angry, sad, and anxious affect categories, indicating that the generated sentences likely follow a general negative affect dimension.\n\nSad Sentences. The multivariate result was significant for sad generated sentences (Pillai's Trace $=$ .377, F(4,425) $=$ 7.33, p $<$ .0001). Follow up ANOVAs revealed significant results only for the sad DV with p $<$ .0001, indicating that while the sad DV can be successfully manipulated with $\\beta $ , as seen in Figure 2 (d). The grammatical correctness deteriorates significantly with $\\beta $ . Specifically, a post-hoc Tukey \n\n[Passage 5 | MTurk Perception Experiments]\ntest revealed that only the two highest $\\beta $ values show a significant drop in grammatical correctness at p $<$ .05 (see Figure 3 ). A post-hoc Tukey test for sad reveals that $\\beta =3$ is optimal for this DV, since it leads to a significant jump in the perceived sadness scores at p $<$ .005 for $=$0 .\n\nAnxious Sentences. The multivariate result was significant for anxious generated sentences (Pillai's Trace $=$ .289, F(4,421) $=$ 6.44, p $<$ .0001). Follow up ANOVAs revealed significant results for affective valence, happy and anxious DVs with p $<$ .0001, indicating that both affective valence and anxiety DVs were successfully manipulated with $\\beta $ , as seen in Figure 2 (e). Grammatical correctness was also significantly influenced by the affect strength parameter $\\beta $ and results show that the correctness deteriorates with increasing $\\beta $ . Similarly for sad, a post-hoc Tukey test revealed that only the two highest $\\beta $ values show a significant drop in grammatical correctness at p $<$ \n\n[Passage 6 | Language Modeling Results]\nIn Table 3 , we address research question Q3 by presenting the perplexity scores obtained by the baseline model and Affect-LM, when trained on the Fisher corpus and subsequently adapted on three emotional corpora (each adapted model is individually trained on CMU-MOSI, DAIC and SEMAINE). The models trained on Fisher are evaluated on all corpora while each adapted model is evaluated only on it's respective corpus. For all corpora, we find that Affect-LM achieves lower perplexity on average than the baseline model, implying that affect category information obtained from the context words improves language model prediction. The average perplexity improvement is 1.44 (relative improvement 1.94%) for the model trained on Fisher, while it is 0.79 (1.31%) for the adapted models. We note that larger improvements in perplexity are observed for corpora with higher content of emotional words. This is supported by the results in Table 3 , where Affect-LM obtains a larger reduction in perplexity for the CMU-MOSI and SEMAINE corpora, which respectively consist of\n\nQuestion: Is the performance improvement (with and without affect attributes) statistically significant?\nAnswer:",
+ "references": [
+  "Yes",
+  "Yes"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1704.06851:12:0",
+  "fixed:1704.06851:12:256",
+  "fixed:1704.06851:10:256",
+  "fixed:1704.06851:12:512",
+  "fixed:1704.06851:12:768",
+  "fixed:1704.06851:13:0",
+  "fixed:1704.06851:10:0",
+  "fixed:1704.06851:0:512",
+  "fixed:1704.06851:5:0",
+  "fixed:1704.06851:9:0",
+  "fixed:1704.06851:9:256",
+  "fixed:1704.06851:3:256",
+  "fixed:1704.06851:3:0",
+  "fixed:1704.06851:6:0",
+  "fixed:1704.06851:1:256",
+  "fixed:1704.06851:0:0",
+  "fixed:1704.06851:4:0",
+  "fixed:1704.06851:14:0",
+  "fixed:1704.06851:12:1024",
+  "fixed:1704.06851:15:0",
+  "fixed:1704.06851:8:0",
+  "fixed:1704.06851:4:256",
+  "fixed:1704.06851:1:512",
+  "fixed:1704.06851:0:256",
+  "fixed:1704.06851:7:512",
+  "fixed:1704.06851:11:0",
+  "fixed:1704.06851:5:256",
+  "fixed:1704.06851:7:256",
+  "fixed:1704.06851:7:0",
+  "fixed:1704.06851:2:256",
+  "fixed:1704.06851:2:512",
+  "fixed:1704.06851:16:0",
+  "fixed:1704.06851:2:0",
+  "fixed:1704.06851:1:0"
+ ],
+ "packed": [
+  {
+   "start": 20063,
+   "end": 20920,
+   "chunk_id": "fixed:1704.06851:10:256"
+  },
+  {
+   "start": 21452,
+   "end": 22489,
+   "chunk_id": "fixed:1704.06851:12:0"
+  },
+  {
+   "start": 22489,
+   "end": 23597,
+   "chunk_id": "fixed:1704.06851:12:256"
+  },
+  {
+   "start": 23597,
+   "end": 24686,
+   "chunk_id": "fixed:1704.06851:12:512"
+  },
+  {
+   "start": 24686,
+   "end": 25711,
+   "chunk_id": "fixed:1704.06851:12:768"
+  },
+  {
+   "start": 25946,
+   "end": 27011,
+   "chunk_id": "fixed:1704.06851:13:0"
+  }
+ ],
+ "context_tokens": 1534,
+ "coverage": 0.9613670133729569,
+ "recovered": false,
+ "multi_paragraph": true,
+ "answer": "Yes",
+ "f1": 1.0,
+ "seconds": 0.75955092387494,
+ "status": "ok"
+}

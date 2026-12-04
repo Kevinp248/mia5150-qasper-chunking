@@ -1,0 +1,84 @@
+{
+ "split": "test",
+ "condition": "fixed",
+ "pid": "1701.03578",
+ "qid": "6d55e377335815b7ad134d1a2977d231ad34a25b",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "Which similarity metrics are used for quantitative analysis?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nwith spoken-style data. Then we evaluated the model output for sentence completion task in a qualitative and a quantitative manner. The test result showed that the model learned the style of the target language properly. Another test was conducted by training the general language model with the script of the drama, “Friends,\" and by applying transfer learning with main character corpora from the script to generate the personalized language model. The message-reply prediction task was evaluated with this model. The test result shows higher similarity between the output of the personalized language model and the same user dialogue than the one between the output of the personalized language model and other users' dialogues.\n\nThe contributions of this paper are as follows. First, we propose efficient transfer learning schemes for personalized language modeling, which is the first research on transfer learning for RNN based language models with privacy preserving. Second, we show the applicability of our research to the target scenario in the short message reply application by training the model in the similar environment to that of the mobile device, and highlight its test results.\n\n[Passage 2 | Measures]\nThe perplexity is one of the popular measures for a language model. It measures how well the language model predicts a sample. However, it is not good at measuring how well the output of the language model matches a target language style. Another measure, the BLEU score algorithm BIBREF4 , has been widely used for the automatic evaluation of the model output. However, it cannot be applied directly to measuring a quality of the personalized model output because it considers the similarity between one language and the target language. Other research was conducted on proving authorship and fraud in literature, for instance, Jane Austen's left-over novel with partially completed BIBREF5 . This research counted the occurrence of several words in the literature, compared their relative frequencies with those of the words in the target literature, and concluded that the target literature was a forgery. This approach could be applied to a text evaluation where a large amount of data is available and certain words are used more frequently. In spoken language, such as in the message-reply case, however, whole word distribution must be considered instead of considering the occurrence of several words, because the data is usually not enough than the literature case. So, we use a simple and efficient metric to measure the similarity between the \n\n[Passage 3 | Measures]\nuser style and the output of the personalized model.\n\nAn output of a personalized language model can be measured by calculating the cross entropy between the word distribution of the model output and that of the target data. Word distribution can be acquired by normalizing a word histogram which is calculated based on word counts in the target corpus. Equation (3) shows the metric formulation. \n\n$$\\begin{aligned}\n& Y_1=g( f_{LM}( M_i ) ), Y_2=g( T_i ) \\\\\n& measure = Cross~Entropy(Y_1, Y_2), \\\\\n\\end{aligned}$$   (Eq. 11) \n\nwhere $M_i$ is a message $\\in {D_{test}}$ , $T_i$ is a corpus $\\in {D_{target}}$ , $f_{LM}$ is a language model, $g(\\cdot )$ calculates word distribution with given corpus, CrossEntropy(p, q) is $- \\sum _{x} p(x) \\log q(x)$ .\n\nThe characteristics of a user speech can mainly be distinguished \n\n[Passage 4 | Measures]\nby the word dictionary. Thus, this metric tries to measure the differences of the word dictionary among the comparing set. Table 1 shows the quantitative measure results from the dialogue set of the main characters in drama data from “Friends,\" a famous American television sitcom. In the figures, “character_1\" to “character_6\" are the main characters of the drama (Chandler, Joey, Monica, Phoebe, Rachel, and Ross, respectively). The dialogues were measured against one another by using the cross entropy metric. As shown in the table, the lower cross entropy value among the same character's dialogue was calculated, and the higher value was calculated among the different character's dialogues as expected. This result demonstrates that the cross entropy metric can be used to measure the similarities among the members of the set.\n\n[Passage 5 | Experiments]\nWe mainly conduct two types of experiments. The first one is a sentence completion experiment, and the other one is a message-reply prediction experiment. In the former case, we train a general language model with literary-style data and apply a proposed transfer learning scheme with spoken-style data to achieve a personalized language model. With this setting, the difference between general and personalized language models can be measured in a quantitative and a qualitative manner. For the latter case, we use dialogue-style data such as drama scripts to train a general language model. From the drama scripts, some characters' data are taken apart and are used to train the personalized language model. With this setting, the output of the personalized\n\n[Passage 6 | General-Style to Personal-Style Message-Reply Prediction]\ncorpus for tracking validation curve and another 753 test messages are prepared for predicting the responses. These data remained unseen from training phase. The word distributions of the model output from the test messages and the target corpus data are calculated to measure their similarity.\n\nFigure 1 shows the validation curve while training. Perplexity values from various model output are plotted. The perplexity of baseline model, “scheme_1\", decreases until around epoch 10, and then it starts to increase because model is over-fitted to training data. The proposed “scheme_2\" and “scheme_3\", however, show continuous decreasing tendency and reach lower perplexity values compared to that of the baseline model. It is interesting that proposed methods achieve lower perplexity than baseline while saving computing power with reduced parameters.\n\nTable 3 shows the performances of various models measured with the same validation dataset used in Figure 1. An unpruned n-gram language models using modified Kneser-Ney smoothing are used for performance comparisons BIBREF7 . The n-gram models were trained by using KenLM software package BIBREF8 . The chandler n-gram model was trained with “Chandler” corpus and the friends n-gram model was trained with “Friends” corpus. \n\n[Passage 7 | General-Style to Personal-Style Message-Reply Prediction]\nwith the “Friends” corpus and the “Chandler” corpus was used training personalized model. Each Model is selected from various training epoch (0, 10, 20 and 40) and schemes, and test messages of 753 are used for the reply generation with the selected model used. As the table shows, the cross entropy measure has the highest value when the target corpus is the “bible” as expected because it is written in different style than dialogues in drama script. For the drama script case, the cross entropy measured with the “chandler\" corpus shows the lowest value among schemes. This result reveals that the personalized language model is trained properly from the general language model. Thus it is more similar in style to the target data corpus than the general language model. The “epoch 0\" case means the initial model state trained from general language corpus, “friends\" corpus. Thus cross entropy with “friends\" target corpus shows lower value than that of “chandler\" and “bible\" target corpus cases.\n\nQuestion: Which similarity metrics are used for quantitative analysis?\nAnswer:",
+ "references": [
+  "Cross entropy between word distribution of model output and word distribution of target data.",
+  "cross entropy"
+ ],
+ "ranked_chunk_ids": [
+  "fixed:1701.03578:5:512",
+  "fixed:1701.03578:5:0",
+  "fixed:1701.03578:5:256",
+  "fixed:1701.03578:8:768",
+  "fixed:1701.03578:8:256",
+  "fixed:1701.03578:0:512",
+  "fixed:1701.03578:6:0",
+  "fixed:1701.03578:8:512",
+  "fixed:1701.03578:9:256",
+  "fixed:1701.03578:9:0",
+  "fixed:1701.03578:3:256",
+  "fixed:1701.03578:7:256",
+  "fixed:1701.03578:8:0",
+  "fixed:1701.03578:2:256",
+  "fixed:1701.03578:7:0",
+  "fixed:1701.03578:1:0",
+  "fixed:1701.03578:0:256",
+  "fixed:1701.03578:3:0",
+  "fixed:1701.03578:2:0",
+  "fixed:1701.03578:10:0",
+  "fixed:1701.03578:0:0",
+  "fixed:1701.03578:4:256",
+  "fixed:1701.03578:4:0",
+  "fixed:1701.03578:9:512"
+ ],
+ "packed": [
+  {
+   "start": 2619,
+   "end": 3816,
+   "chunk_id": "fixed:1701.03578:0:512"
+  },
+  {
+   "start": 8633,
+   "end": 9987,
+   "chunk_id": "fixed:1701.03578:5:0"
+  },
+  {
+   "start": 9987,
+   "end": 10807,
+   "chunk_id": "fixed:1701.03578:5:256"
+  },
+  {
+   "start": 10807,
+   "end": 11642,
+   "chunk_id": "fixed:1701.03578:5:512"
+  },
+  {
+   "start": 11644,
+   "end": 12403,
+   "chunk_id": "fixed:1701.03578:6:0"
+  },
+  {
+   "start": 15956,
+   "end": 17236,
+   "chunk_id": "fixed:1701.03578:8:256"
+  },
+  {
+   "start": 18372,
+   "end": 19373,
+   "chunk_id": "fixed:1701.03578:8:768"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "Cross entropy",
+ "f1": 1.0,
+ "seconds": 1.1756637572500495,
+ "status": "ok"
+}

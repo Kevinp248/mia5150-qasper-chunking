@@ -1,0 +1,34 @@
+{
+ "split": "train",
+ "condition": "oracle",
+ "pid": "1805.12032",
+ "qid": "b43a8a0f4b8496b23c89730f0070172cd5dca06a",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What is the architecture of their model?",
+ "prompt": "Passages:\n[Passage 1 | Introduction]\nHence, the contributions of this work are two-fold: (1) we develop a linguistically-infused neural network model to classify reactions in social media posts, and (2) we apply our model to label 10.8M Twitter posts and 6.2M Reddit comments in order to evaluate the speed and type of user reactions to various news sources.\n\n[Passage 2 | Model]\nWe develop a neural network architecture that relies on content and other linguistic signals extracted from reactions and parent posts, and takes advantage of a “late fusion” approach previously used effectively in vision tasks BIBREF13 , BIBREF14 . More specifically, we combine a text sequence sub-network with a vector representation sub-network as shown in Figure FIGREF5 . The text sequence sub-network consists of an embedding layer initialized with 200-dimensional GloVe embeddings BIBREF15 followed by two 1-dimensional convolution layers, then a max-pooling layer followed by a dense layer. The vector representation sub-network consists of two dense layers. We incorporate information from both sub-networks through concatenated padded text sequences and vector representations of normalized Linguistic Inquiry and Word Count (LIWC) features BIBREF16 for the text of each post and its parent.\n\nQuestion: What is the architecture of their model?\nAnswer:",
+ "references": [
+  "we combine a text sequence sub-network with a vector representation sub-network as shown in Figure FIGREF5 . The text sequence sub-network consists of an embedding layer initialized with 200-dimensional GloVe embeddings BIBREF15 followed by two 1-dimensional convolution layers, then a max-pooling layer followed by a dense layer. The vector representation sub-network consists of two dense layers. We incorporate information from both sub-networks through concatenated padded text sequences and vector representations of normalized Linguistic Inquiry and Word Count (LIWC) features BIBREF16 for the text of each post and its parent."
+ ],
+ "ranked_chunk_ids": [
+  null,
+  null
+ ],
+ "packed": [
+  {
+   "start": 2291,
+   "end": 2612
+  },
+  {
+   "start": 3664,
+   "end": 4566
+  }
+ ],
+ "context_tokens": 266,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": true,
+ "answer": "A neural network architecture that relies on content and other linguistic signals extracted from reactions and parent posts, and takes advantage of a \"late fusion\" approach previously used effectively in vision tasks.",
+ "f1": 0.14545454545454545,
+ "seconds": 0.40509736537495655,
+ "status": "ok"
+}

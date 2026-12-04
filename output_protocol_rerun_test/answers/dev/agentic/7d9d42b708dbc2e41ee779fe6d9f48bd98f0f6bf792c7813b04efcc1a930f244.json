@@ -1,0 +1,88 @@
+{
+ "split": "dev",
+ "condition": "agentic",
+ "pid": "1611.08661",
+ "qid": "b36f867fcda5ad62c46d23513369337352aa01d2",
+ "evaluation_hash": "9041a45a465410823ef017ee7300cb7a77a1d167a4cedfe0d9d273657dfc0046",
+ "question": "What datasets are used to evaluate this paper?",
+ "prompt": "Passages:\n[Passage 1 | Training]\nWe use the contrastive max-margin criterion BIBREF2 , BIBREF3 to train our model.\n\n[Passage 2 | Training]\nThe positive example are the triplets from training dataset, and the negative examples are generated as follows: $ \\mathcal {\\hat{D}} = \\lbrace (h_l, r_k, t_k) | h_l \\ne h_k \\wedge y_k = 1\\rbrace \\cup \\lbrace (h_k, r_k, t_l) | t_l \\ne t_k \\wedge y_k = 1\\rbrace \\cup \\lbrace (h_k, r_l, t_k) | r_l \\ne r_k \\wedge y_k = 1\\rbrace $ . The sampling strategy is Bernoulli distribution described in BIBREF8 . Let the set of all parameters be $\\Theta $ , we minimize the following objective: \n\n$$J(\\Theta )=\\sum _{(h,r,t) \\in \\mathcal {D}}\\sum _{( \\hat{h},\\hat{r},\\hat{t}) \\in \\mathcal {\\hat{D}}} \\max \\left(0,\\gamma - \\right. \\nonumber \\\\\nf( h,r,t)+f(\\hat{h},\\hat{r},\\hat{t})\\left.\\right)+ \\eta \\Vert \\Theta \\Vert _2^2,$$   (Eq. 22) \n\nwhere $\\gamma > 0$ is a margin between golden triplets and negative triplets., $f(h, r, t)$ is the score function. We use the standard $L_2$ regularization of all the parameters, weighted by the hyperparameter $\\eta $ .\n\n[Passage 3 | Experiment]\nIn this section, we study the empirical performance of our proposed models on two benchmark tasks: triplet classification and link prediction.\n\n[Passage 4 | Datasets]\nWe use two popular knowledge bases: WordNet BIBREF0 and Freebase BIBREF1 in this paper. Specifically, we use WN18 (a subset of WordNet) BIBREF24 and FB15K (a subset of Freebase) BIBREF2 since their text descriptions are easily publicly available. Table 1 lists statistics of the two datasets.\n\n[Passage 5 | Link Prediction]\nLink prediction is a subtask of knowledge graph completion to complete a triplet $(h, r, t)$ with $h$ or $t$ missing, i.e., predict $t$ given $(h, r)$ or predict $h$ given $(r, t)$ . Rather than requiring one best answer, this task emphasizes more on ranking a set of candidate entities from the knowledge graph.\n\nSimilar to BIBREF2 , we use two measures as our evaluation metrics. (1) Mean Rank: the averaged rank of correct entities or relations; (2) Hits@p: the proportion of valid entities or relations ranked in top $p$ predictions. Here, we set $p=10$ for entities and $p=1$ for relations. A lower Mean Rank and a higher Hits@p should be achieved by a good embedding model. We call this evaluation setting “Raw”. Since a false predicted triplet may also exist in knowledge graphs, it should be regard as a valid triplet. Hence, we should remove the false predicted triplets included in training, validation and test sets before ranking (except the test triplet of interest). We call this evaluation setting “Filter”. The evaluation results are reported under these two settings.\n\n\n\n[Passage 6 | Link Prediction]\nExperimental results on both WN18 and FB15k are shown in Table 2 , where we use “Jointly(CBOW)”, “Jointly(LSTM)” and “Jointly(A-LSTM)” to represent our jointly encoding models with CBOW, LSTM and attentive LSTM text encoders. Our baseline is TransE since that the score function of our models is based on TransE.\n\nFrom the results, we observe that proposed models surpass the baseline, TransE, on all metrics, which indicates that knowledge representation can benefit greatly from text description.\n\nOn WN18, the reason why “Jointly(A-LSTM)” is slightly worse than “Jointly(LSTM)” is probably because the number of relations is limited. Therefore, the attention mechanism does not have obvious advantage. On FB15K, “Jointly(A-LSTM)” achieves the best performance and is significantly higher than baseline methods on mean rank.\n\nAlthough the Hits@10 of our models are worse than the best state-of-the-art method, TransD, it is worth noticing that the score function of our models is based on TransE, not TransD. Our models are compatible with other state-of-the-art knowledge embedding models. We believe that our model can be further improved by adopting the score functions of other state-of-the-art methods, such as TransD.\n\nBesides, textual information largely alleviates the issue of sparsity and our model achieves substantial improvement on Mean Rank comparing with TransD. However, textual information may slightly degrade the representation of frequent entities which have been well-trained. This may be another reason why our Hits@10 is worse than TransD which only utilizes structural information.\n\n\n\n[Passage 7 | Link Prediction]\nFor the comparison of Hits@10 of different kinds of relations, we categorized the relationships according to the cardinalities of their head and tail arguments into four classes: 1-to-1, 1-to-many, many-to-1, many-to-many. Mapping properties of relations follows the same rules in BIBREF2 .\n\nTable 3 shows the detailed results by mapping properties of relations on FB15k. We can see that our models outperform baseline TransE in all types of relations (1-to-1, 1-to-N, N-to-1 and N-to-N), especially when (1) predicting “1-to-1” relations and (2) predicting the 1 side for “1-to-N” and “N-to-1” relations.\n\n\n\n[Passage 8 | Triplet Classification]\nTriplet classification is a binary classification task, which aims to judge whether a given triplet $(h, r, t)$ is a correct fact or not. Since our used test sets (WN18 and FB15K) only contain correct triplets, we construct negative triplets following the same setting used in BIBREF3 .\n\nFor triplets classification, we set a threshold $\\delta _r$ for each relation $r$ . $\\delta _r$ is obtained by maximizing the classification accuracies on the valid set. For a given triplet $(h, r, t)$ , if its score is larger than $\\delta _r$ , it will be classified as positive, otherwise negative.\n\nTable 4 shows the evaluation results of triplets classification. The results reveal that our joint encoding models is effective and also outperform the baseline method.\n\nOn WN18, “Jointly(A-LSTM)” achieves the best performance, and the “Jointly(LSTM)” is slightly worse than “Jointly(A-LSTM)”. The reason is that the number of relations is relatively small. Therefore, the attention mechanism does not show obvious advantage. On FB15K, the classification accuracy of “Jointly(A-LSTM)” achieves 91.5%, which is the best and significantly higher than that of state-of-the-art methods.\n\nQuestion: What datasets are used to evaluate this paper?\nAnswer:",
+ "references": [
+  "WordNet BIBREF0, Freebase BIBREF1, WN18 (a subset of WordNet) BIBREF24 , FB15K (a subset of Freebase) BIBREF2"
+ ],
+ "ranked_chunk_ids": [
+  "agentic:1611.08661:9:0",
+  "agentic:1611.08661:8:0",
+  "agentic:1611.08661:10:0",
+  "agentic:1611.08661:10:996",
+  "agentic:1611.08661:7:290",
+  "agentic:1611.08661:11:0",
+  "agentic:1611.08661:10:623",
+  "agentic:1611.08661:7:0",
+  "agentic:1611.08661:1:0",
+  "agentic:1611.08661:2:0",
+  "agentic:1611.08661:5:337",
+  "agentic:1611.08661:1:220",
+  "agentic:1611.08661:10:265",
+  "agentic:1611.08661:3:0",
+  "agentic:1611.08661:0:232",
+  "agentic:1611.08661:4:0",
+  "agentic:1611.08661:12:0",
+  "agentic:1611.08661:13:0",
+  "agentic:1611.08661:5:0",
+  "agentic:1611.08661:0:497",
+  "agentic:1611.08661:10:1166",
+  "agentic:1611.08661:6:0",
+  "agentic:1611.08661:0:0",
+  "agentic:1611.08661:12:381"
+ ],
+ "packed": [
+  {
+   "start": 10741,
+   "end": 10822,
+   "chunk_id": "agentic:1611.08661:7:0"
+  },
+  {
+   "start": 11658,
+   "end": 12604,
+   "chunk_id": "agentic:1611.08661:7:290"
+  },
+  {
+   "start": 12606,
+   "end": 12748,
+   "chunk_id": "agentic:1611.08661:8:0"
+  },
+  {
+   "start": 12750,
+   "end": 13042,
+   "chunk_id": "agentic:1611.08661:9:0"
+  },
+  {
+   "start": 13044,
+   "end": 14130,
+   "chunk_id": "agentic:1611.08661:10:0"
+  },
+  {
+   "start": 15187,
+   "end": 16796,
+   "chunk_id": "agentic:1611.08661:10:623"
+  },
+  {
+   "start": 16796,
+   "end": 17403,
+   "chunk_id": "agentic:1611.08661:10:996"
+  },
+  {
+   "start": 17985,
+   "end": 19157,
+   "chunk_id": "agentic:1611.08661:11:0"
+  }
+ ],
+ "context_tokens": 1536,
+ "coverage": 1.0,
+ "recovered": true,
+ "multi_paragraph": false,
+ "answer": "WordNet and Freebase",
+ "f1": 0.23529411764705882,
+ "seconds": 0.5915926901249691,
+ "status": "ok"
+}

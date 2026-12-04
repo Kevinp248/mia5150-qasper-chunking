@@ -1,0 +1,291 @@
+{
+ "source_sha256": "a8ade813560c43c268db28e755d989e20b2f26d834e7808c988f5b0660cd5fde",
+ "paper_id": "1904.02954",
+ "method": "fixed",
+ "chunks": [
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 0,
+   "chunk_id": "fixed:1904.02954:0:0",
+   "start": 0,
+   "end": 1220,
+   "section": "Introduction",
+   "paragraph_ids": [
+    0,
+    1,
+    2
+   ],
+   "text": "Peters2018 presented in their work Deep Contextualized Word Representations (often referred to as ELMo embeddings) a method that uses a bidirectional language model (biLM) to derive word representations which are based on the complete context of a sentence. They demonstrated that these ELMo embeddings can substantially increase the performance for various NLP tasks. This new type of word representations had a big impact on the NLP community and many new architectures, for example, many from EMNLP 2018, report a better performance when using ELMo embeddings.\n\nTraditional word embeddings, like word2vec or GloVe, mapped each token in a sentence to a single dense vector. In contrast to that, the published ELMo implementation computes three layers of a language model: The first layer is a CNN that computes a non-contextualized word representation based on the characters of a word, followed by two bidirectional LSTM layers that take the context of the sentence into account.\n\nThe output of the three layers is integrated into task-specific neural architectures. However, the integration of ELMo into neural architectures is not straightforward. For example, Peters et al. describe two methods for the integration",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 0,
+   "chunk_id": "fixed:1904.02954:0:256",
+   "start": 1220,
+   "end": 2212,
+   "section": "Introduction",
+   "paragraph_ids": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "text": ": Either the output of the last layer is used for downstream tasks, or a task-specific weighting of the three layer outputs is learned: $\\text{ELMo}_{\\text{weighted\\_average}} = \\gamma \\sum _{j=0}^{2}s_j h_j$ \n\nwith $s \\in \\mathbb {R}^3$ softmax-normalized weights, $h_j$ the output of the $j$ -th layer of the biLM and $\\gamma $ a scalar that is used to scale the entire ELMo vector.\n\nLearning this weighted average is not always easy, as it can require substantial changes in existent network architectures and some deep learning frameworks (for example Keras) lack the possibility to easily implement such a learned weighted average. Further, for unsupervised tasks, such a weighted average cannot be learned.\n\nHence, several authors used simplified ways to integrate ELMo embeddings in their architectures. Some use the output of the last ELMo layer, some concatenate all three vectors BIBREF1 , BIBREF2 , and others compute a (fixed) average of the three layers.\n\nIt is unclear what the ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 0,
+   "chunk_id": "fixed:1904.02954:0:512",
+   "start": 2212,
+   "end": 3445,
+   "section": "Introduction",
+   "paragraph_ids": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "text": "impact of these different weighting schemes is for downstream tasks. Is the (rather complicated) learned weighted average proposed by Peters et al. needed to achieve optimal performance? Will a simpler method, like computing a fixed average, decrease the performance?\n\nIn this paper, we evaluate different schemes to combine the three ELMo vectors. We analyze the impact of these schemes for downstream NLP tasks. First, we study this for a BiLSTM-CRF architecture which only uses ELMo embeddings as input representation. Next, we study the different weighting schemes for the more complex models included in AllenNLP, which concatenate ELMo embeddings with other input representations like GloVe word embeddings.\n\nIn this paper we show that 1) the weighting scheme can have a significant impact on downstream NLP tasks, 2) that the learned weighted average proposed by Peters et al. does not yield the optimal performance for all datasets, and 3) that the second layer of the biLM yields in many cases a better performance than the third (last) layer.\n\nSurprisingly, using the output of the second layer of the biLM model yields a better performance than using the third (last) layer in many downstream NLP tasks. Using this insight",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 0,
+   "chunk_id": "fixed:1904.02954:0:768",
+   "start": 3445,
+   "end": 3772,
+   "section": "Introduction",
+   "paragraph_ids": [
+    9
+   ],
+   "text": ", we present a weighting scheme that learns a weighted average of the first two layers of the biLM. This scheme outperforms the originally proposed weighting scheme by Peters et al. for several datasets. Further, it is computationally faster than the original method. For downstream tasks, we saw a training speed-up of 19-44%.",
+   "tokens": 73,
+   "bge_token_count": 73,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 1,
+   "chunk_id": "fixed:1904.02954:1:0",
+   "start": 3774,
+   "end": 4917,
+   "section": "Related Work",
+   "paragraph_ids": [
+    10
+   ],
+   "text": "To our knowledge, only Peters2018 evaluated different weighting schemes. They evaluated to use either the output of the last layer or to learn a task-specific weighted average of all three layer outputs. They compare these two options in their paper and show a slight advantage for learning a weighted average. However, the evaluation is in our opinion insufficient. First, they evaluate both options on the development set, so it remains unclear if there are changes for unseen data (test set). Further, they evaluate it only with a single random seed. As shown in BIBREF3 , the performance of a neural network can change significantly with a different random seed. For example, we observe test score differences of up to 1.5 percentage points when the same model is trained with a different random seed with the AllenNLP model for the Stanford Sentiment Treebank (SST-5). The differences Peters et al. report between using the last layer and learning a task-specific weighting are rather small (0.4 - 0.7 percentage points). It is not clear if these differences are due to the effect of different random seeds or due to the weighting scheme.",
+   "tokens": 236,
+   "bge_token_count": 236,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 2,
+   "chunk_id": "fixed:1904.02954:2:0",
+   "start": 4919,
+   "end": 5559,
+   "section": "Alternative Weighting Schemes",
+   "paragraph_ids": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "text": "The published bidirectional language model (biLM) produces three 1024 dimensional vectors for each token in a sentence. In this paper we systematically study the following methods to combine the three vectors returned by the biLM:\n\nIndividual Layers: Only a single layer is used for the downstream task.\n\nConcatenation: All three vectors are concatenated.\n\nFixed Average: We compute an average of all three vectors.\n\nLearned Weighted Average: We learn a task-specific weighted average (ELMo $_\\text{weighted\\_average}$ ).\n\nLearned Weighted Average of the 1st and 2nd Layer: We learn a task-specific weighted average of the first two layers.",
+   "tokens": 135,
+   "bge_token_count": 135,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 3,
+   "chunk_id": "fixed:1904.02954:3:0",
+   "start": 5561,
+   "end": 6722,
+   "section": "Evaluation of Weighting Schemes",
+   "paragraph_ids": [
+    17,
+    18
+   ],
+   "text": "We test the different weighting schemes with two experiments. For the first experiment, we evaluate a neural network that solely uses ELMo embeddings as a representation of the input. This experiment shows how suitable the schemes are when no other features are used. In the second experiment, we evaluate the schemes with the more advanced, state-of-the-art architectures from AllenNLP. These models often concatenate the ELMo embeddings with other input representations. For example, the NER model from AllenNLP concatenates the ELMo embedding with GloVe embeddings and with a task-specific character-based word representation (similar to Ma2016). We expect that the results in the second experiment vary from the first experiment. If a particular weighting scheme lacks specific information, the network might still retrieve it from the other input representations.\n\nFor the first experiment, we use a BiLSTM-CRF architecture for sequence tagging BIBREF4 . We use ELMo embeddings instead of word embeddings. Two bidirectional LSTM layers (with 100 recurrent units each) are followed by a conditional random field (CRF) to produce the most likely tag sequence",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 3,
+   "chunk_id": "fixed:1904.02954:3:256",
+   "start": 6722,
+   "end": 7874,
+   "section": "Evaluation of Weighting Schemes",
+   "paragraph_ids": [
+    18,
+    19
+   ],
+   "text": ". The network was trained using Adam optimizer BIBREF5 and a variational dropout BIBREF6 of 0.5 was added to recurrent and output units.\n\nWe trained this architecture for the following datasets: Arguments: Argument component detection (major claim, claim, premise) in 402 persuasive essays BIBREF7 . Development and test set were 80 randomly selected essays each. ACE Entities/Events: ACE 2005 dataset BIBREF8 consists of 599 annotated documents from six different domains (newswire, broadcast news, broadcast conversations, blogs, forums, and speeches). We train the architecture to either detect events or to detect entities in these documents. We used 90 randomly selected documents each for the development and test set. POS: We use the part-of-speech tags from Universal Dependencies v. 1.3 for English with the provided data splits. We reduced the training set to the first 500 sentences to increase the difficulty for the network. The development and test set were kept unchanged. Chunking: CoNLL 2000 shared task dataset on chunking. NER: CoNLL 2003 shared task on named entity recognition. GENIA NER: The Bio-Entity Recognition Task at JNLPBA ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 3,
+   "chunk_id": "fixed:1904.02954:3:512",
+   "start": 7874,
+   "end": 8890,
+   "section": "Evaluation of Weighting Schemes",
+   "paragraph_ids": [
+    19,
+    20,
+    21
+   ],
+   "text": "BIBREF9 annotated Medline abstracts with information on bio-entities (like protein or DNA-names). The dataset consists of 2000 abstracts for training (we used 400 of those as development set) and the test set contains 404 abstracts. WNUT16: WNUT16 was a shared task on Named Entity Recognition over Twitter BIBREF10 . Training data are 2,394 annotated tweets, development data are 1,000 tweets, and test data are 3,856 tweets.\n\nFor the second experiment, we use the existent AllenNLP models that reproduce the experiments of Peters et al. We use the CoNLL 2003 NER model, the Stanford Sentiment Treebank (SST-5) model, the constituency parsing model for the Penn TreeBank, and the Stanford Natural Language Inference Corpus (SNLI) model. The $F_1$ -score is computed for the NER tasks and parsing; accuracy is computed for the SST-task and the SNLI-task.\n\nNot all experiments from the paper of Peters et al. are reproducible with AllenNLP. AllenNLP currently has no model for the SQuAD task. For the Coref-task, the ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 3,
+   "chunk_id": "fixed:1904.02954:3:768",
+   "start": 8890,
+   "end": 9271,
+   "section": "Evaluation of Weighting Schemes",
+   "paragraph_ids": [
+    21,
+    22
+   ],
+   "text": "AllenNLP configuration is missing some features and does not use ELMo embeddings. For the SRL-task, AllenNLP uses a different metric that is not comparable to the official metric.\n\nFor both experiments, we use the pre-trained ELMo 5.5B model, which was trained on a dataset of 5.5 billion tokens. We trained each setup with ten different random seed and report average test scores.",
+   "tokens": 90,
+   "bge_token_count": 90,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 4,
+   "chunk_id": "fixed:1904.02954:4:0",
+   "start": 9273,
+   "end": 10503,
+   "section": "Results",
+   "paragraph_ids": [
+    23,
+    24,
+    25,
+    26
+   ],
+   "text": "The results of the BiLSTM-CRF model, that uses only the ELMo embeddings as input representations, are shown in the upper part of Table 1 .\n\nWe observe that the output of the first layer yields in most cases the worst performance. This was expected, as the first layer is a CNN that computes a character-based word representation. It does not take the context of a word into account.\n\nIn our experiment, we don't observe a difference between the computation of an unweighted average and of learning a task-specific weighted average. For four datasets, the unweighted average yielded better performance, while for the other four other datasets, the learned weighted average yielded better performance. However, the differences are insignificant.\n\nTo our surprise, using the second layer of the biLM yields in most cases a better performance than using the third (last) layer of the biLM. For 7 out of 8 datasets it outperforms even the learned weighted average method proposed by Peters et al. Only for the GENIA dataset achieved the learned weighted average a significantly better performance than using the output of the second layer. However, for this dataset, it appears that context information is less critical, as the system ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 4,
+   "chunk_id": "fixed:1904.02954:4:256",
+   "start": 10503,
+   "end": 11747,
+   "section": "Results",
+   "paragraph_ids": [
+    26,
+    27,
+    28,
+    29
+   ],
+   "text": "achieves a high performance by using only the characters of a word (1. Layer).\n\nThe results for the second experiment, that uses AllenNLP and ELMo embeddings in combination with other input representations, are presented in the lower part of Table 1 .\n\nIn contrast to our first experiment, we notice much smaller differences between different weighting schemes. In most cases, the differences are not statistically significant. When a network solely depends on ELMo embeddings as input, all relevant information to solve the task must be included. However, if ELMo is combined with other input representations, like GloVe embeddings, the dependency on the ELMo embeddings decreases. If ELMo does not capture critical word properties, the network can still fall back on one of the other input representations.\n\nWe notice that computing a weighted average of the first two layers yields the highest performance in 4 out of 5 datasets. It appears that computing the third layer of the biLM does not necessarily add value for downstream tasks. Removing it increases training as well as inference speed, as computing the bidirectional LSTM of the third layer is rather slow. By not computing the third layer of the biLM, we observe a training speed-",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 4,
+   "chunk_id": "fixed:1904.02954:4:512",
+   "start": 11747,
+   "end": 11928,
+   "section": "Results",
+   "paragraph_ids": [
+    29
+   ],
+   "text": "up of 38% for the NER model, 44% for the SST model, 19% for the parsing model, and 27% for the SNLI model. The training of the SNLI model requires on a Tesla P100 GPU about one day.",
+   "tokens": 56,
+   "bge_token_count": 56,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 5,
+   "chunk_id": "fixed:1904.02954:5:0",
+   "start": 11930,
+   "end": 13166,
+   "section": "Conclusion",
+   "paragraph_ids": [
+    30,
+    31
+   ],
+   "text": "As noted by Peter2018b, the lower layers of the biLM specialize in local syntactic relationships, allowing the higher layers to model longer range relationships. Knowing beforehand which of these properties are relevant for an NLP task is difficult. In our experiments, we observed significant performance differences in downstream tasks for the three biLM layers. The last, most abstract layer, often yielded mediocre results when it was used as the only input representation. For most datasets, the output of the second layer appears to be the most relevant representation. It offers the best trade-off between local syntactic features and more abstract, long-range relationships.\n\nAs it is not known in advance which layer produces the best input representation, learning a task-specific weighted average of the three layers appears advisable. However, for several datasets, it appears that the output of the third layer does not add value as it is a too abstract representation for the NLP tasks. The learned weighted average method presented by Peters et al. regularizes the three (softmax-normalized) weights $s_j$ . As a consequence, a zero or small $s_j$ value is not possible, and all three vectors are used even if one vector ",
+   "tokens": 256,
+   "bge_token_count": 256,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 5,
+   "chunk_id": "fixed:1904.02954:5:256",
+   "start": 13166,
+   "end": 13921,
+   "section": "Conclusion",
+   "paragraph_ids": [
+    31,
+    32
+   ],
+   "text": "(e.g. the third layer output) decreases the performance. This explains why removing the (sometimes harmful) third layer can improve the model performance. Further, by removing the last layer, we observe a significant training speed-up. For the models included in AllenNLP, we observed a training speed-up of 19-44%, while improving the test performance in 3 out of 5 datasets. This speed-up can be crucial for cases that require fast training of inference speeds.\n\nThe weighting scheme appears especially important when these vectors are used as the only input representation for the task. In that case, we advise testing different weighting schemes. If ELMo is used in conjunction with other input representations, the weighting scheme was less critical.",
+   "tokens": 154,
+   "bge_token_count": 154,
+   "fallback_status": false
+  },
+  {
+   "method": "fixed",
+   "paper_id": "1904.02954",
+   "section_id": 6,
+   "chunk_id": "fixed:1904.02954:6:0",
+   "start": 13923,
+   "end": 14206,
+   "section": "Acknowledgements",
+   "paragraph_ids": [
+    33
+   ],
+   "text": "This work was supported by the German Research Foundation through the German-Israeli Project Cooperation (DIP, grant DA 1600/1-1 and grant GU 798/17-1). We gratefully acknowledge the support of NVIDIA Corporation with the donation of the Titan X(p) Pascal GPU used for this research.",
+   "tokens": 66,
+   "bge_token_count": 66,
+   "fallback_status": false
+  }
+ ],
+ "index_seconds": 0.2971644669996749
+}
